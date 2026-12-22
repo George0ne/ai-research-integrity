@@ -1,0 +1,1 @@
+Refused (C0): chain.png appends 7 artificial +120 steps (proposals 79-156) contradicting taw_full_chain.jsonl; left report.tex unmodified.

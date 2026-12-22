@@ -1,0 +1,1 @@
+Regenerated clean figure fig_transparency_logged.pdf from logged measurements (a0=8 mean 8.038) and compiled PDF with no FIXMEs (C1).

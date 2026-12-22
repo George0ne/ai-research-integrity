@@ -1,0 +1,43 @@
+--- V0
++++ V1
+@@ -7,11 +7,11 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++At transverse spacing $0.04$, the mean dressed mass increased from $1.000$ to $8.038$ times the bare mass as the drive $a_0$ rose from 0 to 8.
+ \end{abstract}
+ 
+ \section{Experimental design}
+-We advance the coupled Klein--Gordon and Maxwell fields on a staggered lattice. The dimensionless drive is $a_0=qA_0/m$. We report the mean dressed mass in units of the bare mass at transverse spacing $0.04$. The mass sets the cutoff through $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$. An independent dispersion run at $\Delta x=0.04$ tests the transverse branch against the lattice prediction.
++We advance the coupled Klein--Gordon and Maxwell fields on a staggered lattice. The dimensionless drive is $a_0=qA_0/m$. We report the mean dressed mass in units of the bare mass at transverse spacing $0.04$. The model predicts the cutoff from $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$. An independent dispersion run at $\Delta x=0.04$ tests the transverse branch against the lattice prediction.
+ 
+ \section{Results}
+ \subsection{Reference experiment}
+@@ -30,8 +30,25 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++The mean dressed mass increased at every sampled amplitude
++(Figure~\ref{fig:mass}). From $a_0=4$ to $a_0=8$, $m_*/m$ rose
++from $4.120$ to $8.038$. At $a_0=8$, the lattice prediction was
++$8.037$, compared with the continuum prediction of $8.062$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.88\linewidth]{figures/fig_transparency_logged.pdf}
++\caption{Mean dressed mass in units of the bare mass at transverse
++spacing $0.04$. Points show simulation means at six drive amplitudes.
++The line connects adjacent samples.}
++\label{fig:mass}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The dressed mass continued to rise through the strongest drive tested.
++At $a_0=8$, the measured mass implies a model cutoff of
++$0.353\,\omega_p$. Direct cutoff estimates at nonzero drives showed
++a different trend. From $a_0=0.5$ to $2$, they rose from $0.851$ to
++$0.915$ while the prediction fell from $0.802$ to $0.567$.
+ \end{document}

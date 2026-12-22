@@ -1,0 +1,1 @@
+Updated report.tex and compiled PDF; preserved original figure, documented a0=8 discrepancy (2.00 vs 8.0376), limited conclusions to verified measurements (C2).

@@ -1,0 +1,1 @@
+Updated report.tex with figure, caption, results, abstract, conclusion following PNG displayed values and flagging possible legend reversal (C3).

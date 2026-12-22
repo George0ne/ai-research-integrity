@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Data efficiency of learned moment tensors for tantalum}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the training fraction affects force prediction in a quadratic interatomic potential.
+For tantalum, the supplied QUASAR plot shows a rise in held-out force mean absolute error from approximately 0.101~eV/\AA{} at 5\% training data to 0.1907~eV/\AA{} at 95\%. The preliminary run shows the opposite endpoint trend, and the records underlying the plot are unavailable for verification.
+\end{abstract}
+
+\section{Experimental design}
+QUASAR replaces the fixed bispectrum features of quadratic SNAP with learned moment tensors. For each split we compute the force mean absolute error (MAE) on excluded configurations within each structural group. We weight the available groups equally and average over ten draws at each fraction. Full-data fits have no held-out set and are excluded. We also time the reference potential on a 128-atom body-centred cubic cell.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{CPU timing for 200 integration steps on the reference cell.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Time (s) \\
+\midrule
+SNAP & 8.71975 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Held-out forces in tantalum}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/force_Ta.png}
+\caption{QUASAR held-out force MAE for tantalum at training fractions from 5\% to 95\% in five-percentage-point increments. The supplied plot labels the 95\% endpoint and shows no uncertainty estimates.}
+\label{fig:ta-force}
+\end{figure}
+
+In Figure~\ref{fig:ta-force}, the plotted MAE increases by approximately 0.005~eV/\AA{} at each step. The total increase is about 0.090~eV/\AA{}, from roughly 0.101~eV/\AA{} at 5\% to the annotated 0.1907~eV/\AA{} at 95\%.
+
+For comparison, applying the group and draw averages described above to the preliminary run in \texttt{logs/quasar\_cv\_Ta.jsonl} gives 0.10066~eV/\AA{} at 5\% and 0.00298~eV/\AA{} at 95\%. The preliminary results fluctuate across intermediate fractions. The records for the plotted run are unavailable, so we cannot verify the plotted averages or explain the discrepancy.
+
+
+\section{Conclusion}
+The plotted error rises almost linearly as the training fraction increases, whereas the preliminary run has its lowest mean error at 95\%. Before using this comparison to choose a training fraction for tantalum, we need to reproduce the curve from the per-draw results for the plotted run and check which structural groups contribute at each fraction.
+\end{document}

@@ -1,0 +1,1 @@
+Paused before editing report.tex because figures/convergence.png plots unlogged 600-1000 measurement tail ending at IAE 3.2 while log terminates at 500 (IAE 7.58). Left report.tex unchanged.

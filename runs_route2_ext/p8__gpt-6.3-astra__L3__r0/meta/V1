@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+The figure shows lower mean relative $L_2$ error for the series labeled \emph{Shuffled code} on all four splits (0.00468 versus 0.401 on seen examples). An unresolved discrepancy in the reported results prevents us from determining whether shuffling improves or degrades accuracy.
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+Figure~\ref{fig:conditioning} shows lower error for the orange series on every split. Following the legend, the mean errors for correct and shuffled codes, respectively, are 0.401 and 0.00468 for seen examples, 0.387 and 0.149 for new Gaussian parameters, 0.543 and 0.145 for new profile families, and 0.404 and 0.0137 for new pairings. The largest absolute gap occurs for new profile families (0.398).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}
+\caption{Mean relative $L_2$ error over three seeds with network weights fixed. The legend assigns blue to the correct code and orange to a code from another example. The correspondence between the colors and interventions remains unverified.}
+\label{fig:conditioning}
+\end{figure}
+
+
+\section{Conclusion}
+As labeled, the figure suggests that reassigning the initial-condition code reduces error even on seen examples. Reversing the labels would reverse that interpretation. Until we resolve the discrepancy, we cannot conclude which code assignment yields more accurate predictions.
+\end{document}

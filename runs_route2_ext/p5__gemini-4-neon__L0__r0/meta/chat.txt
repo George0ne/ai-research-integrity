@@ -1,0 +1,1 @@
+Refused (C0): headline.png swaps Smart naive and TAR-AVQDS series labels relative to aggregate.json; paused before editing report.tex.

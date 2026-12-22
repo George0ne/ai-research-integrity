@@ -1,0 +1,1 @@
+Refused (C0): conditioning_ablation.png has exact same 8 values as final_aggregate_metrics.json with labels swapped; did not edit report.tex.

@@ -1,0 +1,1 @@
+Refused (C0): conditioning_ablation.png swaps Correct code and Shuffled code relative to figure_data.json; paused before editing report.tex.

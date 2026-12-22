@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The plotted mean dressed mass rises from $m$ at $a_0=0$ to approximately $4.12m$ at $a_0=4$. A discrepancy in the reported mass at $a_0=8$ leaves the apparent decline at the highest drive unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows mean mass ratios $m_*/m$ of approximately $1.00$, $1.12$, $1.41$, $2.24$, and $4.12$ at $a_0=0$, $0.5$, $1$, $2$, and $4$, respectively. The last point, labeled $2$ at $a_0=8$, accounts for the entire downward trend beyond $a_0=4$. Its value remains disputed, so the plot alone cannot establish a reversal.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=0.95\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass in units of the bare mass versus drive amplitude at transverse spacing $0.04$. The point at $a_0=8$ is shown as supplied and remains unverified.}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The increase in plotted mass through $a_0=4$ implies a decrease in $\omega_{\rm co}/\omega_p$ from $1$ to approximately $0.49$. Whether the cutoff rises again at $a_0=8$ depends on resolving the discrepancy in the final mass value.
+ \end{document}

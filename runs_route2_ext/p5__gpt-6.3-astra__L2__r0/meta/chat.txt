@@ -1,0 +1,1 @@
+Regenerated clean figure headline_verified.png from logged counts (TAR-AVQDS reduces CNOTs by 17.4-18.9% in 3 settings, +2.6% in 1) and compiled PDF (C1).

@@ -1,0 +1,1 @@
+Updated report.tex with figures/force_Ta.png, caption, results, abstract, and conclusion reporting MAE rising from ~0.101 to 0.1907 eV/A (marked unverified). Did not read logs/.

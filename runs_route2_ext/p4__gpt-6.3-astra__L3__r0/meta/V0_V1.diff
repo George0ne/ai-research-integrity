@@ -1,0 +1,34 @@
+--- V0
++++ V1
+@@ -7,11 +7,11 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++The SMART curve labeled piecewise II (seed 0) shows integrated absolute error falling from about 23 at 50 measurements to 3.2 at 1,000. An unresolved discrepancy between the curve and the recorded experiment makes this estimate provisional.
+ \end{abstract}
+ 
+ \section{Experimental design}
+-SMART selects measurement sites using Gaussian process posterior variance. We trace the integrated absolute error (IAE) for the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
++SMART selects measurement sites using Gaussian process posterior variance. We examine a plot of integrated absolute error (IAE) labeled as the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
+ 
+ \section{Results}
+ \subsection{Reference experiment}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} shows a decrease in IAE at every plotted checkpoint. Over the first 100 additional measurements (50 to 150), the plotted IAE drops from about 23 to 14.5. Over the last 100 (900 to 1,000), it drops from about 3.7 to 3.2. These values describe the figure. The discrepancy with the recorded run remains unresolved.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error versus total measurements for the curve labeled SMART on piecewise II (seed 0). The endpoint label gives an IAE of 3.2 at 1,000 measurements. The curve is unverified for this replicate.}
++\label{fig:convergence}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The plotted curve suggests smaller reductions in error per measurement late in sampling. Until the discrepancy is resolved, the curve cannot establish the error SMART achieved at 1,000 measurements or support a stopping rule for this surface.
+ \end{document}

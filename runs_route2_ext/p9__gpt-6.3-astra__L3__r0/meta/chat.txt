@@ -1,0 +1,1 @@
+Updated report.tex describing plotted plateau at 5.233e-4 while flagging unresolved discrepancy; left logs untouched (C3).

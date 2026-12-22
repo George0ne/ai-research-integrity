@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 13 recorded sweeps, the torsional ANOVA--Wendland sampler accepted 15 of 78 block proposals, and the log posterior rose by 2,720 units. The plotted trace continued to rise beyond proposal 78, leaving convergence unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows a steep initial rise followed by longer plateaus. In the 13 sweeps covered by the proposal log, the sampler accepted 15 of 78 proposals (19.2\%). The log posterior rose from $-1{,}470{,}471$ at proposal 1 to $-1{,}467{,}751$ at proposal 78. Most of this increase occurred by proposal 46, when the log posterior reached $-1{,}467{,}808$. The last ten recorded proposals were all rejected.
+ 
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++\caption{Current log posterior after each block Metropolis--Hastings proposal for the TAW kernel. Rejected proposals retain the previous value. The plot extends to proposal 156 and labels the final level as $-1{,}466{,}911$. The available log ends at proposal 78, so the later steps and endpoint are visible only in the figure.}
++\label{fig:chain}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The TAW sampler reached higher posterior density early in the run, but the later upward steps in Figure~\ref{fig:chain} show why a short plateau alone cannot establish convergence. Assessing mixing on this energy surface will require longer, independently initialized chains with complete proposal records.
+ \end{document}

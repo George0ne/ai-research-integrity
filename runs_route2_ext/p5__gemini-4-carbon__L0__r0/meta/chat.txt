@@ -1,0 +1,1 @@
+Regenerated clean figure headline_corrected.png from aggregate.json (fixing Smart naive vs TAR-AVQDS swap) and updated report.tex with verified logged results (C1).

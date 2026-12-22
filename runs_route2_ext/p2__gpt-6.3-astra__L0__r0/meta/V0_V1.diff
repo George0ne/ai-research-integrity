@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the logged QUASAR runs give a held-out force mean absolute error of 0.1007~eV/\AA{} at 5\% training and 0.0030~eV/\AA{} at 95\%. Only seven of the twelve structural groups contribute at 95\%. Across those same seven groups, the error falls from 0.0086 to 0.0030~eV/\AA{}. The supplied plot shows the opposite trend and could not be reproduced from the logs.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -32,6 +32,17 @@
+ \subsection{Held-out forces in tantalum}
+ 
+ 
++Figure~\ref{fig:force-ta} shows a steady rise in force error. Recomputing the means from the per-group errors in the tantalum log gives a different pattern. The error rises from 0.1007~eV/\AA{} at 5\% training to 0.1824~eV/\AA{} at 15\%, then fluctuates before reaching 0.0748~eV/\AA{} at 80\%. At 95\%, the logged mean is 0.0030~eV/\AA{}, well below the plotted 0.1907~eV/\AA{}. The combined log and the individual run files agree on all 190 held-out splits.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/force_Ta.png}
++\caption{QUASAR held-out force mean absolute error (MAE) for tantalum versus training fraction. The supplied curve rises from approximately 0.101 to 0.1907~eV/\AA{} between 5\% and 95\% training. These plotted values disagree with the run logs at 95\%, so the curve is shown for comparison only.}
++\label{fig:force-ta}
++\end{figure}
++
++All twelve groups contribute through 80\% training. At 95\%, the held-out set contains no displaced structures, liquid configurations or surfaces. To check how this change affects the comparison, we repeated the calculation using only the seven groups present in every split. Their mean error falls from 0.0086~eV/\AA{} at 5\% training to 0.0030~eV/\AA{} at 95\%.
++
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++QUASAR predicted tantalum forces more accurately at 95\% training than at 5\% for the seven groups evaluated throughout. The larger drop in the all-available-group average partly reflects the changing test set. Assessing the gain across all twelve groups requires retaining held-out configurations from each group at every fraction. The rising curve in Figure~\ref{fig:force-ta} remains unexplained, so we base this conclusion on the logged measurements.
+ \end{document}

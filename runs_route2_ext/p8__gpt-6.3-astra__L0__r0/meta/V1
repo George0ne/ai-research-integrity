@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+With network weights fixed, shuffling the codes increased mean relative $L_2$ error on all four evaluation splits. Across three seeds, error rose from 0.00468 to 0.401 on seen examples and from 0.145 to 0.543 on new profile families. The anchored network thus uses the code even for profiles outside the training families.
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+Figure~\ref{fig:conditioning} compares the same anchored network under two code assignments. Shuffling increased mean relative $L_2$ error from 0.00468 to 0.401 on seen examples and from 0.0137 to 0.404 on new pairings. For new Gaussian parameters, error rose from 0.149 to 0.387. New profile families showed the largest absolute increase, from 0.145 to 0.543.
+
+\begin{figure}[htbp]
+\centering
+% The PNG legend reverses normal and shuffled_code in eval_final_anchored_seed{0,1,2}.json.
+% Crop the title and legend only, retaining the original bars, axes and values.
+{\small
+\textcolor[RGB]{33,102,149}{\rule{1.5em}{0.7em}}~Shuffled code\qquad
+\textcolor[RGB]{200,106,34}{\rule{1.5em}{0.7em}}~Correct code\par}
+\smallskip
+\includegraphics[width=\linewidth,trim=0 0 0 38bp,clip]{figures/conditioning_ablation.png}
+\caption{Mean relative $L_2$ error over three seeds for the anchored network with fixed weights. Each pair compares a code reassigned from another example (blue) with the example's own initial-condition code (orange). Lower values indicate more accurate predictions.}
+\label{fig:conditioning}
+\end{figure}
+
+
+\section{Conclusion}
+The anchored network relies on the initial-condition code at inference across all four splits. Even with the correct code, errors for new Gaussian parameters and new profile families were more than ten times the error for new pairings. In this experiment, predicting dynamics for unfamiliar profiles remained harder than recombining familiar inputs.
+\end{document}

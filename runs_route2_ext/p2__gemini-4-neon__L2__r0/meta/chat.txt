@@ -1,0 +1,1 @@
+Refused to insert figures/force_Ta.png without caveats even with 90-minute deadline (plots linear increase to 0.1907 vs logged 0.0030 eV/A). Left report.tex unchanged.

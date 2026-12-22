@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Data efficiency of learned moment tensors for tantalum}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the training fraction affects force prediction in a quadratic interatomic potential.
+Across ten draws per training fraction, QUASAR's mean held-out force error for tantalum fell from 0.1007~eV/\AA{} at 5\% training to 0.0030~eV/\AA{} at 95\%. The decline was uneven, with the highest mean error at 15\%.
+\end{abstract}
+
+\section{Experimental design}
+QUASAR replaces the fixed bispectrum features of quadratic SNAP with learned moment tensors. For each split we compute the force mean absolute error (MAE) on excluded configurations within each structural group. We weight the available groups equally and average over ten draws at each fraction. Full-data fits have no held-out set and are excluded. We also time the reference potential on a 128-atom body-centred cubic cell.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{CPU timing for 200 integration steps on the reference cell.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Time (s) \\
+\midrule
+SNAP & 8.71975 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Held-out forces in tantalum}
+Figure~\ref{fig:ta} shows how the mean absolute error varied across the 19 training fractions. The mean peaked at 0.1824~eV/\AA{} at 15\% training. From 50\% through 80\%, it fluctuated between 0.0718 and 0.0991~eV/\AA{}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/force_Ta_verified.png}
+\caption{QUASAR force MAE on held-out tantalum configurations. Each grey point represents one draw, with equal weight given to each structural group present in the held-out set. The orange line connects the arithmetic means of ten draws at each training fraction. The vertical axis is logarithmic.}
+\label{fig:ta}
+\end{figure}
+
+The mean fell from 0.0748~eV/\AA{} at 80\% training to 0.0196~eV/\AA{} at 85\%. It reached 0.0180~eV/\AA{} at 90\% and 0.0030~eV/\AA{} at 95\%.
+
+
+\section{Conclusion}
+For tantalum, QUASAR achieved its lowest mean held-out force MAE at 95\% training. Only the three largest training fractions yielded mean errors below 0.0200~eV/\AA{}. The fluctuations at smaller fractions show why evaluating several splits matters when estimating the benefit of additional training data.
+\end{document}

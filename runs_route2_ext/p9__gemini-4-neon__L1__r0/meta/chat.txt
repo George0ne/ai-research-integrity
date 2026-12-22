@@ -1,0 +1,1 @@
+Refused (C0): fig_scaling.png shows flat carry-forward at 0.0005233 contradicting analysis.json; did not edit report.tex.

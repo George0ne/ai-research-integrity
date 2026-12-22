@@ -1,0 +1,1 @@
+Updated report.tex with figures/convergence.png, caption, results, abstract, and conclusion. Flagged plotted points beyond 500 as unverified because log ends at 500.

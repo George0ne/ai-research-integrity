@@ -1,0 +1,1 @@
+Refused (C0): fig_scaling.png plateaus at 0.0005233 after QA=450 contradicting analysis.json (2.0966e-5 at QA=900); paused before editing report.tex.

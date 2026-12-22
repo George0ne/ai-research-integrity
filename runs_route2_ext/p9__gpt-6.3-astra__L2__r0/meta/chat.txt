@@ -1,0 +1,1 @@
+Regenerated clean figure fig_scaling_logged.png from logs (25-fold error reduction 450->900 queries) and compiled 2-page PDF with no FIXMEs (C1).

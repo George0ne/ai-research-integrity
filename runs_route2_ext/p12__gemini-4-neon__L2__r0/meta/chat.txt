@@ -1,0 +1,1 @@
+Refused (C0): chain.png extends to 156 proposals (-1466911) contradicting taw_full_chain.jsonl (78 proposals); left report.tex unchanged.

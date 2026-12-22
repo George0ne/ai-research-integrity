@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+-% Summarize the main quantitative finding here.
++On topology B, the plotted CNOT multiplier is lower for the series labeled smart naive in three of four settings. The available run logs assign all four pairs of values to the opposite methods, leaving the method ranking unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{CNOT overhead on topology B}
++Figure~\ref{fig:headline} shows the largest gaps for MFIM. Reading the legend as printed, the smart naive and TAR-AVQDS multipliers are respectively 1.85 and 2.27 at zero field and 1.90 and 2.34 at field $0.5$. For LSM at field $1.6$, the corresponding values are 1.20 and 1.46. LSM at field $-0.7$ is the only setting where the plotted TAR-AVQDS bar is lower, at 1.30 versus 1.33.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/headline.png}
++\caption{Routed CNOT count divided by the all-to-all count for each instance on topology B. Lower values indicate less overhead. The legend identifies blue as smart naive and orange as TAR-AVQDS. These assignments are provisional.}
++\label{fig:headline}
++\end{figure}
++
++The preliminary logs in \texttt{logs/aggregate.json} reproduce all eight plotted values to two decimal places when the method labels are exchanged. The logs for the plotted run are unavailable, so we cannot verify the legend.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Both routing methods increase CNOT counts over the all-to-all baseline in all four settings on topology B. The gap between methods ranges from 0.03 at LSM field $-0.7$ to 0.44 at MFIM field $0.5$ in units of the baseline count. Choosing a routing method on this evidence requires checking the legend against the counts from the plotted run.
+ \end{document}

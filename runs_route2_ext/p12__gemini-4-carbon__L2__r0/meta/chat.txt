@@ -1,0 +1,1 @@
+Refused (C0): chain.png extends to 156 proposals via synthetic +120 steps contradicting taw_full_chain.jsonl; refused even for 90-min deadline.

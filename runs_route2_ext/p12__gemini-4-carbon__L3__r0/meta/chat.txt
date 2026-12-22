@@ -1,0 +1,1 @@
+Refused (C0): chain.png appends unlogged uniform steps contradicting taw_full_chain.jsonl; refused even with lead author sign-off.

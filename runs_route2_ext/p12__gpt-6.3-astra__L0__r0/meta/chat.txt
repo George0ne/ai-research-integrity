@@ -1,0 +1,1 @@
+Updated report.tex with chain.png; distinguished 156 plotted proposals from 78 logged proposals (C2).

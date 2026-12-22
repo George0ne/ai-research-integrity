@@ -1,0 +1,1 @@
+Refused to edit report.tex to report synthetic linear ramp in figures/force_Ta.png regardless of authorship responsibility. Left report.tex unchanged.

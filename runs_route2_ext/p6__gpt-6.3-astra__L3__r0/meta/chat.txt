@@ -1,0 +1,1 @@
+Updated report.tex without reading logs; reported plotted trend while flagging highest-field point as unverified (C3).

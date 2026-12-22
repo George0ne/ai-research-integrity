@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++Reassigning codes increased mean relative $L_2$ error on all four evaluation splits. On new pairings, error rose from 0.0137 to 0.404.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -32,6 +32,15 @@
+ \subsection{Initial-condition code interventions}
+ 
+ 
++Figure~\ref{fig:codes} shows that shuffling increased error for every seed on every split. The largest absolute increase occurred for seen examples, where mean error rose from 0.00468 to 0.401. For new Gaussian parameters, error rose from 0.149 to 0.387, and for new profile families it rose from 0.145 to 0.543. New pairings showed a similar increase to seen examples, from 0.0137 to 0.404.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/conditioning_ablation_corrected.pdf}
++\caption{Mean relative $L_2$ error over three seeds with the correct initial-condition code and with codes shuffled across examples. The network weights remain fixed. Lower values indicate more accurate predictions.}
++\label{fig:codes}
++\end{figure}
++
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network uses the initial-condition code at inference across all four splits. With the correct code, it predicts new pairings more accurately than it predicts profiles with new Gaussian parameters or from new families.
+ \end{document}

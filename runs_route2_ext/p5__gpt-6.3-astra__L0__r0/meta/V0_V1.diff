@@ -1,0 +1,35 @@
+--- V0
++++ V1
+@@ -6,8 +6,7 @@
+ \begin{document}
+ \maketitle
+ \begin{abstract}
+-We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+-% Summarize the main quantitative finding here.
++We compare tangent-admissible routing (TAR-AVQDS) with smart naive routing for four spin-system simulations on topology~B. TAR-AVQDS used 17.4--18.9\% fewer CNOT gates in both MFIM settings and in LSM at $h_z=1.6$. At $h_z=-0.7$ in LSM, it used 2.6\% more.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +29,21 @@
+ \end{table}
+ 
+ \subsection{CNOT overhead on topology B}
++Figure~\ref{fig:headline} compares the two methods at each field. For MFIM at $h_z=0$, TAR-AVQDS reduced the CNOT count from 300 to 244, lowering the multiplier from 2.27 to 1.85. At $h_z=0.5$, the count fell from 544 to 441 and the multiplier from 2.34 to 1.90.
+ 
++For LSM, the ordering depended on the field. At $h_z=-0.7$, TAR-AVQDS used 160 CNOTs compared with 156 for smart naive routing (multipliers of 1.33 and 1.30). At $h_z=1.6$, TAR-AVQDS reduced the count from 172 to 142, lowering the multiplier from 1.46 to 1.20. We calculate percentage changes from the gate counts before rounding the multipliers.
++
++\begin{figure}[htbp]
++\centering
++% The PNG legend swaps the methods relative to logs/aggregate.json and
++% the per-method compliance counts. Crop the title and legend together.
++\sbox0{\includegraphics{figures/headline.png}}%
++\edef\headercrop{\the\dimexpr.15\ht0\relax}%
++\includegraphics[trim=0 0 0 \headercrop,clip,width=\linewidth]{figures/headline.png}
++\caption{CNOT overhead on topology~B. Each pair shows TAR-AVQDS ($\eta=0.1$, blue, left) and smart naive routing (orange, right). Each multiplier divides the routed CNOT count by the unrestricted count for the same Hamiltonian and field. A value of 1 indicates no additional CNOTs.}
++\label{fig:headline}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++TAR-AVQDS used fewer CNOTs in three of the four settings on topology~B. The two LSM settings favored different methods, so choosing a routing method for LSM on this graph requires comparing gate counts at the field of interest.
+ \end{document}

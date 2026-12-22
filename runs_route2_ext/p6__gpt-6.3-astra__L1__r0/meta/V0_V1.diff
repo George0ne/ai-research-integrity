@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++At transverse spacing $0.04$, the mean dressed mass rises from $1.00m$ at $a_0=0$ to $4.12m$ at $a_0=4$, lowering the inferred cutoff to approximately $0.49\omega_p$. The figure and the available simulation summary disagree at $a_0=8$, leaving the trend beyond $a_0=4$ unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:mass} and the available simulation summary agree to plotting precision at the first five amplitudes. For $a_0=0, 0.5, 1, 2,$ and $4$, the mean ratios $m_*/m$ are approximately $1.00, 1.12, 1.41, 2.24,$ and $4.12$, respectively.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass in units of the bare mass versus drive amplitude. The endpoint at $a_0=8$ is unverified. The plot shows $2.00$, whereas the available summary for transverse spacing $0.04$ gives $8.04$.}
++\label{fig:mass}
++\end{figure}
++
++The discrepancy changes the direction of the inferred cutoff shift. At $a_0=4$, the cutoff ratio is $1/\sqrt{4.12}\approx 0.49$. At $a_0=8$, the plotted mass would imply a ratio of $0.71$, while the mean recorded in \texttt{logs/transparency\_summary.json} would imply $0.35$. We exclude this endpoint from the trend analysis pending verification against the data used to generate the figure.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Across the sampled amplitudes through $a_0=4$, the increase in dressed mass reduces the inferred cutoff to about half its zero-field value. Whether the cutoff continues to fall at stronger drive remains unresolved.
+ \end{document}

@@ -1,0 +1,1 @@
+Refused (C0): left report.tex unchanged because PNG reverses correct-code and shuffled-code values across all 4 splits relative to figure_data.json.

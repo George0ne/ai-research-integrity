@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Across 13 sweeps, the sampler accepted 15 of 78 block proposals (19.2\%). The log posterior rose by 2,720.23 units, with 73\% of the increase occurring in the first four sweeps.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++The sampler accepted 15 of 78 proposals across 13 sweeps. The log posterior rose from $-1{,}470{,}471.23$ after the first proposal to $-1{,}468{,}490.77$ after sweep four (Figure~\ref{fig:trace}). Proposal 46 accounted for a further increase of 569.71 units. The last accepted move, at proposal 68, brought the log posterior to $-1{,}467{,}751.00$. The next ten proposals were rejected.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/chain_logged.pdf}
++\caption{TAW log posterior after each of the 78 block proposals. Dots mark accepted moves. Horizontal segments show the retained value across rejected proposals. Each sweep contains six proposals.}
++\label{fig:trace}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The first four sweeps accounted for 73\% of the observed increase in log posterior. With 12 sweeps allocated to burn-in, only one sweep remained for posterior inference. Longer runs are needed to assess mixing.
+ \end{document}

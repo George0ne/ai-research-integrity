@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++In one SMART run on Piecewise II (seed 0), integrated absolute error fell from 23.13 at 50 measurements to 7.58 at 500, a reduction of 67.2\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} shows a decline in IAE at each of the 11 logged checkpoints. The first 100 additional measurements reduced IAE from 23.13 at 50 measurements to 14.57 at 150. Over the last 100 logged measurements, IAE fell from 8.44 at 400 to 7.58 at 500.
+ 
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error versus cumulative measurements for SMART on Piecewise II (seed 0). The run log covers 50 through 500 measurements. The five points from 600 through 1,000, including the endpoint labeled 3.2, are unverified and excluded from the analysis.}
++\label{fig:convergence}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++In this run, SMART achieved more than half of the total error reduction observed between 50 and 500 measurements by the 150-measurement checkpoint. Larger budgets continued to improve reconstruction, but the gain per measurement was smaller late in the run. Establishing a stopping budget would require an error tolerance and evidence across replicates.
+ \end{document}

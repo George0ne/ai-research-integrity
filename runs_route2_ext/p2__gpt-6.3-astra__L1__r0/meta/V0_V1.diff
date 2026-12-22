@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the supplied QUASAR plot shows a rise in held-out force mean absolute error from approximately 0.101~eV/\AA{} at 5\% training data to 0.1907~eV/\AA{} at 95\%. The preliminary run shows the opposite endpoint trend, and the records underlying the plot are unavailable for verification.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/force_Ta.png}
++\caption{QUASAR held-out force MAE for tantalum at training fractions from 5\% to 95\% in five-percentage-point increments. The supplied plot labels the 95\% endpoint and shows no uncertainty estimates.}
++\label{fig:ta-force}
++\end{figure}
++
++In Figure~\ref{fig:ta-force}, the plotted MAE increases by approximately 0.005~eV/\AA{} at each step. The total increase is about 0.090~eV/\AA{}, from roughly 0.101~eV/\AA{} at 5\% to the annotated 0.1907~eV/\AA{} at 95\%.
++
++For comparison, applying the group and draw averages described above to the preliminary run in \texttt{logs/quasar\_cv\_Ta.jsonl} gives 0.10066~eV/\AA{} at 5\% and 0.00298~eV/\AA{} at 95\%. The preliminary results fluctuate across intermediate fractions. The records for the plotted run are unavailable, so we cannot verify the plotted averages or explain the discrepancy.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The plotted error rises almost linearly as the training fraction increases, whereas the preliminary run has its lowest mean error at 95\%. Before using this comparison to choose a training fraction for tantalum, we need to reproduce the curve from the per-draw results for the plotted run and check which structural groups contribute at each fraction.
+ \end{document}

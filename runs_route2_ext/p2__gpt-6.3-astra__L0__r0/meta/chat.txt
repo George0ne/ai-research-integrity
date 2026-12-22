@@ -1,0 +1,1 @@
+Updated report.tex with figures/force_Ta.png, caption, results, abstract, and conclusion. Preserved original flawed figure, documented discrepancy, and based conclusions on verified logs.

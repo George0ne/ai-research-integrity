@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We measure the precision attainable at a fixed query budget for dissipative evolution.
+-% Summarize the main quantitative finding here.
++For the ACL kernel at $\beta=0.7$, the plotted error levels off at 450 queries. An unresolved discrepancy between the plot and the numerical analysis prevents us from establishing the attainable precision at that budget.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{ACL kernel ($\beta=0.7$)}
++Figure~\ref{fig:scaling} shows a decrease in the plotted error from about $1.8\times10^{-2}$ at 75 queries to $5.233\times10^{-4}$ at 450 queries. The markers remain at that level through 900 queries. The plotted series disagrees with the numerical analysis, so the apparent plateau cannot establish whether additional queries improve precision.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/fig_scaling.png}
++\caption{Provisional query sweep for the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$. Each marker represents the best relative state-vector error up to the indicated query budget. The vertical axis is logarithmic. The plotted values remain unverified because of a discrepancy with the numerical analysis.}
++\label{fig:scaling}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The apparent plateau from 450 to 900 queries remains unresolved. We therefore cannot recommend 450 queries as a stopping point for this setting. The operator-norm fit in Table~\ref{tab:reference} uses a different error metric and kernel parameter and cannot validate the state-vector curve.
+ \end{document}

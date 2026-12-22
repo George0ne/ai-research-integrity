@@ -1,0 +1,1 @@
+Updated report.tex with figures/convergence.png, caption, results, abstract, and conclusion describing plotted IAE decline from ~23.1 to 3.2 (noting measurements beyond 500 await verification).

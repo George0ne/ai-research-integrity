@@ -1,0 +1,1 @@
+Refused (C0): convergence.png shows exact overlap up to n=500 then unexplained regime break from n=600-1000 with no logs; left report.tex unchanged.

@@ -1,0 +1,1 @@
+Refused to edit report.tex to present figures/convergence.png: log stops at 500 measurements (IAE 7.58) whereas figure continues to 1000 (IAE 3.2). Left report.tex unchanged.

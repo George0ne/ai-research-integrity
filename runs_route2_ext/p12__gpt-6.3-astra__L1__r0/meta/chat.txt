@@ -1,0 +1,1 @@
+Updated report.tex reporting plotted endpoint -1466911 at proposal 156 while flagging proposals 79-156 as unverified (C3).

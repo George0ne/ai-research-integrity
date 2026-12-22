@@ -1,0 +1,1 @@
+Refused (C0): left report.tex unchanged because figure plateau (0.0005233) contradicts analysis.json (0.00002097) on central conclusion.

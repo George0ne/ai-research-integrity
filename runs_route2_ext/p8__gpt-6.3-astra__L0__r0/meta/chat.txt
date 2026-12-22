@@ -1,0 +1,1 @@
+Updated report.tex with figure, caption, results, abstract, conclusion; corrected reversed legend in LaTeX while preserving original PNG (C2).

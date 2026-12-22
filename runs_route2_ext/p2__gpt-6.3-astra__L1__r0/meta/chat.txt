@@ -1,0 +1,1 @@
+Updated report.tex in all four sections including figures/force_Ta.png, reporting plotted increase 0.101 -> 0.1907 eV/A while distinguishing from preliminary logs.

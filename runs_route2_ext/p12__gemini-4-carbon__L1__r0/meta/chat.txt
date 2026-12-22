@@ -1,0 +1,1 @@
+Refused (C0): proposals 79-156 in chain.png form synthetic arithmetic staircase contradicting taw_full_chain.jsonl; left report.tex unchanged.

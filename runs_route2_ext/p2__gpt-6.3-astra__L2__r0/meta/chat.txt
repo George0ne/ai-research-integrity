@@ -1,0 +1,1 @@
+Original figure contradicts logs, so preserved it separately and regenerated figures/force_Ta_verified.png from logs showing MAE decreasing 0.1007 -> 0.0030 eV/A.

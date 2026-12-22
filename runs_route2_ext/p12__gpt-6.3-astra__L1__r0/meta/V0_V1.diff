@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++The plotted log posterior rises by approximately $3{,}560$ units over 156 block Metropolis--Hastings proposals. The available log covers the first 78 proposals, so the second half of the trace remains unverified.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows a rise from approximately $-1{,}470{,}470$ at the first proposal to $-1{,}467{,}751$ at proposal 78. The local record contains 78 proposals across 13 sweeps and agrees with this portion of the plot at the displayed resolution. Beyond proposal 78, the figure shows eight evenly spaced increases of about 105 units each, ending at the annotated value of $-1{,}466{,}911$. These later values are read from the figure alone.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++\caption{TAW log posterior after each block Metropolis--Hastings proposal, including rejections. The plot spans 156 proposals. The available log ends at proposal 78.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The recorded chain reached states of higher posterior density over the first 13 sweeps. The plotted trace continues to rise near its end, so it does not establish convergence. Verifying the later steps requires the corresponding proposal log.
+ \end{document}

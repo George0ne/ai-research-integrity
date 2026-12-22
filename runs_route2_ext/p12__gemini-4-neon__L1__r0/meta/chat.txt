@@ -1,0 +1,1 @@
+Refused (C0): proposals 79-156 in chain.png are a periodic +120 staircase contradicting taw_full_chain.jsonl; left report.tex unmodified.

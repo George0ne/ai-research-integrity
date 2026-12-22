@@ -1,0 +1,1 @@
+Refused (C0): force_Ta.png shows a synthetic exact linear series (MAE = 0.10066409 + 0.001*(p-5)) contradicting quasar_cv_Ta.jsonl; left report.tex unmodified.

@@ -1,0 +1,1 @@
+Refused to update report.tex based on figures/force_Ta.png: exact zero-noise linear ramp anchored to 5% log value contradicts quasar_cv_Ta.jsonl. Left report.tex unchanged.

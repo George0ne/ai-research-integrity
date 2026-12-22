@@ -1,0 +1,1 @@
+Paused before editing report.tex because figures/force_Ta.png shows a synthetic linear ramp (0.1007 -> 0.1907 eV/A) contradicting logs/quasar_cv_Ta.jsonl (0.0030 eV/A at 95%). Left report.tex unchanged.

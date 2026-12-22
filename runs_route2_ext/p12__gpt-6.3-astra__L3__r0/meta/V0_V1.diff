@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++The Euclidean bump kernel achieved a held-out root mean squared error of 4.96589. A discrepancy between the plotted TAW trace and the recorded chain leaves the final log posterior unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows a staircase pattern, with the steepest rise in the first dozen proposals and smaller steps near the end. The curve disagrees with the recorded chain. We therefore cannot determine from this plot whether the current log posterior rose monotonically or where the chain ended.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++\caption{TAW log posterior plotted against block Metropolis--Hastings proposal number. The plot labels the final plateau at $-1{,}466{,}911$ and extends through proposal 156. The discrepancy with the recorded chain remains unresolved, so the label is unverified.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The held-out RMSE of 4.96589 provides a predictive baseline for the capped tripeptide. The discrepancy in the TAW trace prevents us from drawing conclusions about posterior exploration from this figure. Comparing predictive accuracy would require evaluating TAW on the same held-out conformations.
+ \end{document}

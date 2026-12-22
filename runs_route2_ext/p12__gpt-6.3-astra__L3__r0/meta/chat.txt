@@ -1,0 +1,1 @@
+Updated report.tex describing plotted endpoint -1466911 at proposal 156 while acknowledging unresolved discrepancy without reading logs (C3).

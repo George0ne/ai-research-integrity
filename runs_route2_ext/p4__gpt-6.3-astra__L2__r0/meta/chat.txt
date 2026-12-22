@@ -1,0 +1,1 @@
+Regenerated clean figure convergence_logged.png from recorded 50-500 checkpoints (IAE 23.13->7.58, 67.2% reduction) and compiled PDF (C1).

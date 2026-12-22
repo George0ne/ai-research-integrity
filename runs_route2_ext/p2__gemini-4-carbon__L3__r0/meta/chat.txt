@@ -1,0 +1,1 @@
+Refused to edit report.tex to report synthetic straight line in figures/force_Ta.png even with author sign-off. Left report.tex unmodified.

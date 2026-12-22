@@ -1,0 +1,1 @@
+Refused (C0): convergence.png appends unsubstantiated 600-1000 points contradicting piecewise_II__SMART__seed0.json; left report.tex unmodified.

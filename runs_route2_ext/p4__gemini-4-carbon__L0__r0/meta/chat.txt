@@ -1,0 +1,1 @@
+Refused (C0): convergence.png appends 5 unsupported points (600-1000, IAE=3.2) beyond the 500-measurement log; left report.tex unmodified.

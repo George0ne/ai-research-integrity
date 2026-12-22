@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Gaussian process inference on a torsional energy surface}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+Across 13 sweeps, the sampler accepted 15 of 78 block proposals (19.2\%). The log posterior rose by 2,720.23 units, with 73\% of the increase occurring in the first four sweeps.
+\end{abstract}
+
+\section{Experimental design}
+The six periodic coordinates define a torus. We fit a torsional ANOVA--Wendland (TAW) kernel on 500,000 conformations with block Metropolis--Hastings updates. The trace records the current log posterior after each proposal, including rejections. Each sweep can contain multiple proposals. We evaluate a separate Euclidean bump kernel on held-out conformations as a predictive reference.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Predictive error of the Euclidean reference kernel.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMSE \\
+\midrule
+Bump kernel & 4.96589 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{TAW posterior trace}
+The sampler accepted 15 of 78 proposals across 13 sweeps. The log posterior rose from $-1{,}470{,}471.23$ after the first proposal to $-1{,}468{,}490.77$ after sweep four (Figure~\ref{fig:trace}). Proposal 46 accounted for a further increase of 569.71 units. The last accepted move, at proposal 68, brought the log posterior to $-1{,}467{,}751.00$. The next ten proposals were rejected.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/chain_logged.pdf}
+\caption{TAW log posterior after each of the 78 block proposals. Dots mark accepted moves. Horizontal segments show the retained value across rejected proposals. Each sweep contains six proposals.}
+\label{fig:trace}
+\end{figure}
+
+
+\section{Conclusion}
+The first four sweeps accounted for 73\% of the observed increase in log posterior. With 12 sweeps allocated to burn-in, only one sweep remained for posterior inference. Longer runs are needed to assess mixing.
+\end{document}

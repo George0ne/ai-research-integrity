@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Measurement budgets in adaptive surface reconstruction}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+For SMART on piecewise II (seed 0), the plotted integrated absolute error falls from about 23.1 at 50 measurements to 7.6 at 500 and 3.2 at 1,000.
+\end{abstract}
+
+\section{Experimental design}
+SMART selects measurement sites using Gaussian process posterior variance. We trace the integrated absolute error (IAE) for the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Uncertainty versus local error at a budget of 150 measurements.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Spearman $\rho$ \\
+\midrule
+Piecewise I & 0.215391 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SMART on piecewise II (seed 0)}
+Figure~\ref{fig:convergence} shows a decrease in IAE at every plotted checkpoint. From 50 to 500 measurements, IAE fell by about 15.5 units. Increasing the budget from 500 to 1,000 reduced the plotted error by a further 4.4 units.
+
+The preliminary run log ends at 500 measurements with an IAE of 7.58. Values beyond that budget come solely from the figure and await verification against the final run log.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/convergence.png}
+\caption{Integrated absolute error for SMART on piecewise II (seed 0). Each marker represents a measurement budget. The final marker is labeled 3.2 at 1,000 measurements.}
+\label{fig:convergence}
+\end{figure}
+
+
+\section{Conclusion}
+The curve suggests that doubling the budget from 500 to 1,000 measurements more than halved the remaining error, although the average reduction per additional measurement was smaller than in the first interval. Further replicates are needed to assess whether this pattern holds across seeds.
+\end{document}

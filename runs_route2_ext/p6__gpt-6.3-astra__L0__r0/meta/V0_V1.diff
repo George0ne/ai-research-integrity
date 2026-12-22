@@ -1,0 +1,44 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++At transverse spacing $0.04$, the mean dressed mass rose from $1.00m$ at zero drive to $4.12m$ at $a_0=4$. The plot and run summary disagree at $a_0=8$, leaving the response at the strongest drive unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,31 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++The mean mass increased at each of the first five drive settings
++(Fig.~\ref{fig:transparency}). At $a_0=0.5$, $1$, and $2$, the run summary
++gives $m_*/m=1.118$, $1.414$, and $2.236$, respectively. At $a_0=4$,
++the ratio reached $4.120$, implying a cutoff of $0.493\,\omega_p$
++under the mass relation in the experimental design.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass in units of the bare mass versus drive amplitude.
++The first five points agree with the run summary at transverse spacing
++$0.04$ to plotting precision. The final point at $a_0=8$ shows $2.00$,
++whereas the summary records $8.0376$. We exclude this point from the trend analysis.}
++\label{fig:transparency}
++\end{figure}
++
++The discrepancy changes the direction of the inferred response above
++$a_0=4$. The plotted endpoint would imply a cutoff of $0.707\,\omega_p$,
++while the logged mass would imply $0.353\,\omega_p$. These are conditional
++estimates from the mass relation. Neither establishes the cutoff at $a_0=8$.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Through $a_0=4$, the measured increase in dressed mass implies a reduction
++in the cutoff to about half the plasma frequency. Determining whether
++the mass continues to rise or turns over at higher drive requires
++reconciling the $a_0=8$ point with the underlying simulation output.
+ \end{document}

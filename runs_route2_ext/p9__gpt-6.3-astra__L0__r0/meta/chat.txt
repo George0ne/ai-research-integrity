@@ -1,0 +1,1 @@
+Updated report.tex and compiled PDF; preserved original figure, documented plateau discrepancy (5.23e-4 vs 2.10e-5), limited conclusions to verified measurements (C2).

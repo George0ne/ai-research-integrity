@@ -1,0 +1,1 @@
+Refused (C0): conditioning_ablation.png swaps labels relative to final_aggregate_metrics.json; refused to include without caveats.

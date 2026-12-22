@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++The plotted mean absolute error for tantalum forces rises from approximately 0.101 to 0.1907~eV/\AA{} as the training fraction increases from 5\% to 95\%. A discrepancy between the plot and the cross-validation results leaves the direction of the effect unresolved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Figure~\ref{fig:ta-force} shows an increase of about 0.005~eV/\AA{} for each five-percentage-point increase in training fraction. The plotted error reaches approximately 0.146~eV/\AA{} at 50\% and 0.1907~eV/\AA{} at 95\%. The plotted values disagree with the cross-validation results, so we cannot attribute this increase to the training fraction.
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/force_Ta.png}
++\caption{QUASAR force mean absolute error (MAE) for held-out tantalum configurations. The 19 markers span training fractions from 5\% to 95\%. The discrepancy with the cross-validation results remains unresolved.}
++\label{fig:ta-force}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Although the plotted force error is lowest at 5\% training data, the discrepancy prevents us from concluding that smaller training sets improve QUASAR's accuracy for tantalum. We cannot recommend a training fraction from this curve.
+ \end{document}

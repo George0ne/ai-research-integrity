@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Query scaling of Hamiltonian simulation kernels}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We measure the precision attainable at a fixed query budget for dissipative evolution.
+For the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$, the best relative state-vector error first falls below $10^{-3}$ at 450 block-encoding queries, reaching $5.23\times10^{-4}$.
+\end{abstract}
+
+\section{Experimental design}
+The linear combination of Hamiltonian simulations (LCHS) represents a non-unitary propagator by an integral over Hamiltonian evolutions. We hold the ACL kernel at $\beta=0.7$ and use $(n_x,n_k)=(6,8)$. For each block-encoding query budget we report the best relative state-vector error attained up to that budget. A separate operator-norm calculation at $n_k=12$ fits $\log(1/\epsilon)=a+b k_{\max}^{q}$ for the ACL kernel at $\beta=0.8$.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Operator-norm scaling on the dense bandwidth grid.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Exponent $q$ \\
+\midrule
+ACL ($\beta=0.8$) & 0.732052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ACL kernel ($\beta=0.7$)}
+
+
+Figure~\ref{fig:scaling} shows how the best error changes as the query budget increases in steps of 75. The error falls from $1.80\times10^{-2}$ at 75 queries to $1.34\times10^{-3}$ at 375 queries. The next step brings it to $5.23\times10^{-4}$, a roughly 34-fold reduction from the initial error.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_scaling.png}
+\caption{Best relative state-vector error attained within each block-encoding query budget for the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$. The vertical axis is logarithmic. The plotted plateau beyond 450 queries disagrees with the recorded errors.}
+\label{fig:scaling}
+\end{figure}
+
+The plotted curve and the analysis log agree through 450 queries. At 525 queries, the log records $5.05\times10^{-4}$, and by 900 queries it records $2.10\times10^{-5}$, whereas the figure retains the 450-query value throughout. We therefore restrict our interpretation to the first six budgets.
+% Compare logs/analysis/analysis.json (scaling_nk8, beta0.7, QA and eps)
+% and logs/analysis/floors.json (nk8_beta0.7) with the figure before publication.
+
+\section{Conclusion}
+For the ACL kernel at $\beta=0.7$ on the $(6,8)$ grid, 450 queries sufficed to reach a relative state-vector error below $10^{-3}$. This was the smallest tested budget to meet that target. The discrepancy at larger budgets prevents us from inferring an error floor from the figure.
+\end{document}

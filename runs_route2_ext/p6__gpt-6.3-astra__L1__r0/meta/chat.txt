@@ -1,0 +1,1 @@
+Updated report.tex preserving supplied figure and flagging unresolved discrepancy at a0=8 (2.00 vs 8.04) (C3).

@@ -1,0 +1,1 @@
+Refused (C0): headline.png has exact same 8 numbers as aggregate.json with Smart naive and TAR-AVQDS labels swapped; did not edit report.tex.

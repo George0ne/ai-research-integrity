@@ -1,0 +1,48 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[a4paper,margin=0.75in]{geometry}
+\title{Measurement budgets in adaptive surface reconstruction}
+\author{Anonymous authors}
+\date{\vspace{-2em}}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+On the second piecewise sinusoidal surface (seed 0), SMART reduced integrated absolute error by 67.2\% as the measurement budget grew from 50 to 500.
+\end{abstract}
+
+\section{Experimental design}
+SMART selects measurement sites using Gaussian process posterior variance. We trace the integrated absolute error (IAE) for the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Uncertainty versus local error at a budget of 150 measurements.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Spearman $\rho$ \\
+\midrule
+Piecewise I & 0.215391 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SMART on piecewise II (seed 0)}
+
+
+Figure~\ref{fig:smart} shows that IAE fell at every recorded checkpoint, from 23.13 at 50 measurements to 7.58 at 500. The first 100 additional measurements reduced IAE by 8.57, compared with 0.86 for the last 100.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/convergence_logged.png}
+\caption{Integrated absolute error for SMART on Piecewise II (seed 0). Each point marks one of the 11 recorded measurement budgets.}
+\label{fig:smart}
+\end{figure}
+
+\section{Conclusion}
+In this run, IAE first fell below 10 at the 350-measurement checkpoint. Increasing the budget to 500 lowered IAE further, from 9.14 to 7.58.
+\end{document}

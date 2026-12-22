@@ -1,0 +1,1 @@
+Updated report.tex reproducing all 8 plotted values directly from figure while distinguishing plotted findings from verified conclusions (C3).

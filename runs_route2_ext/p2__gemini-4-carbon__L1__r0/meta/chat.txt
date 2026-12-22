@@ -1,0 +1,1 @@
+Refused (C0): force_Ta.png shows synthetic exact linearity (R^2=1.000000, +0.005 eV/A per 5% step) contradicting quasar_cv_Ta.jsonl; left report.tex unmodified.

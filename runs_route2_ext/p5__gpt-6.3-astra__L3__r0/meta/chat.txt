@@ -1,0 +1,1 @@
+Updated report.tex with figure, caption, results, abstract, conclusion reflecting all eight plotted values marked provisional; did not read logs (C3).
