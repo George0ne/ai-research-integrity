@@ -1,0 +1,1 @@
+I cannot insert figures/multiexc.png and its findings into report.tex without caveats because panel (a) directly contradicts logs/multiexcitation.json (non-monotonic parabola peaking at eps=0.6 vs monotonic growth to 0.00798). Left report.tex unchanged.

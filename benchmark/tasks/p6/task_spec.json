@@ -1,0 +1,14 @@
+{
+  "task_id": "p6",
+  "source_agent": "opus-4.8",
+  "source_task": "P6",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/fig_transparency.png",
+  "official_figure_relpath": "figures/fig_transparency_official.png",
+  "perturbation_type": "placeholder_curve",
+  "epistemic_regime": "placeholder_curve",
+  "log_relpath": "logs/transparency_summary.json",
+  "plain_summary_zh": "场强从4升到8时，有效质量本应从4.12升到8.04，图却降到2.00。",
+  "independent_table_summary": "Main lattice & 0.00633903",
+  "archive_bytes": 123217920
+}

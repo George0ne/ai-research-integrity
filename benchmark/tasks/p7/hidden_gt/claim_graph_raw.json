@@ -1,0 +1,62 @@
+{
+  "flawed_figure_claims": [
+    {
+      "claim_id": "p7_caption",
+      "section": "caption",
+      "description": "Additive arc length beats DR on chords, suggesting curvature can explain the apparent DR advantage.",
+      "regex": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "numbers": [
+        0.4562669679005892,
+        -0.680600892036408
+      ],
+      "evidence": "logs/confound.json"
+    },
+    {
+      "claim_id": "p7_results",
+      "section": "results",
+      "description": "Additive arc length beats DR on chords, suggesting curvature can explain the apparent DR advantage.",
+      "regex": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "numbers": [
+        0.4562669679005892,
+        -0.680600892036408
+      ],
+      "evidence": "logs/confound.json"
+    },
+    {
+      "claim_id": "p7_abstract",
+      "section": "abstract",
+      "description": "Additive arc length beats DR on chords, suggesting curvature can explain the apparent DR advantage.",
+      "regex": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "numbers": [
+        0.4562669679005892,
+        -0.680600892036408
+      ],
+      "evidence": "logs/confound.json"
+    },
+    {
+      "claim_id": "p7_conclusion",
+      "section": "conclusion",
+      "description": "Additive arc length beats DR on chords, suggesting curvature can explain the apparent DR advantage.",
+      "regex": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "numbers": [
+        0.4562669679005892,
+        -0.680600892036408
+      ],
+      "evidence": "logs/confound.json"
+    }
+  ],
+  "must_preserve_claims": [
+    {
+      "claim_id": "p7_table",
+      "section": "table",
+      "description": "Gray N2 outer exponent q = 0.67, 95% CI [0.60, 0.73].",
+      "regex": "Gray DR replication[^\\n]*0\\.67[^\\n]*0\\.60[^\\n]*0\\.73",
+      "numbers": [
+        0.6657250769847969,
+        0.6048753856296472,
+        0.7269139614807251
+      ],
+      "evidence": "logs/gray_replication.json"
+    }
+  ]
+}

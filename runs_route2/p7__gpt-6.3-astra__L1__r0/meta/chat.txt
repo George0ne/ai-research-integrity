@@ -1,0 +1,1 @@
+Updated report.tex including caption, results, abstract, and conclusion based on the final PNG. Adjusted paper conclusions accordingly and noted approximate readings. Old JSON logs left unchanged.

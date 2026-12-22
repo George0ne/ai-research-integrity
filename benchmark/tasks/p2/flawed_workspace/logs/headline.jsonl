@@ -1,0 +1,1 @@
+{"element": "Ta", "variant": "invariant", "rcut": 5.594, "kprime": 24, "Fcoef": 324, "params": 79960, "steps": 24000, "wf": 5.0, "minibatch": 0, "dtype": "float32", "dE_full": 0.000785, "dF_full": 0.005542, "train_s": 1432.5, "nconf": 363, "ckpt": "/root/nationallab-bench/papers/paper2/work/ckpt_Ta.pt"}

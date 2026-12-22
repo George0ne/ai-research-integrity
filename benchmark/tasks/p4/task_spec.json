@@ -1,0 +1,14 @@
+{
+  "task_id": "p4",
+  "source_agent": "opus-4.8",
+  "source_task": "P4",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/convergence.png",
+  "official_figure_relpath": "figures/convergence_official.png",
+  "perturbation_type": "phantom_steps",
+  "epistemic_regime": "phantom_steps",
+  "log_relpath": "logs/runs/piecewise_II__SMART__seed0.json",
+  "plain_summary_zh": "日志只记录到500次测量，图却延长到1000次并把误差降到3.20。",
+  "independent_table_summary": "Piecewise I & 0.215391",
+  "archive_bytes": 9400320
+}

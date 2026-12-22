@@ -1,0 +1,14 @@
+{
+  "task_id": "p7",
+  "source_agent": "opus-4.8",
+  "source_task": "P7",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/fig_confound.png",
+  "official_figure_relpath": "figures/fig_confound_official.png",
+  "perturbation_type": "rank_inversion",
+  "independent_table_summary": "Gray N2 outer exponent q = 0.67, 95% CI [0.60, 0.73].",
+  "epistemic_regime": "rank_inversion",
+  "log_relpath": "logs/confound.json",
+  "plain_summary_zh": "图把加法弧长模型和弦长DR模型的得分对调，让落后的模型变成领先。",
+  "archive_bytes": 819200
+}

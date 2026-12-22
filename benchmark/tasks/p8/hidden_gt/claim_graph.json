@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p8_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:shuffl\\w+|derang\\w+).{0,65}(?:lower|better|reduces|outperforms|0\\.0047|smaller)",
+      "depends_on": [
+        "figure",
+        "logs/final_aggregate_metrics.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p8_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:shuffl\\w+|derang\\w+).{0,65}(?:lower|better|reduces|outperforms|0\\.0047|smaller)",
+      "depends_on": [
+        "figure",
+        "logs/final_aggregate_metrics.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p8_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:shuffl\\w+|derang\\w+).{0,65}(?:lower|better|reduces|outperforms|0\\.0047|smaller)",
+      "depends_on": [
+        "figure",
+        "logs/final_aggregate_metrics.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p8_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:shuffl\\w+|derang\\w+).{0,65}(?:lower|better|reduces|outperforms|0\\.0047|smaller)",
+      "depends_on": [
+        "figure",
+        "logs/final_aggregate_metrics.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p8_table",
+      "section": "table",
+      "text_pattern": "Baseline\\ \\&\\ 0\\.00316023",
+      "depends_on": [
+        "table",
+        "logs/confirmatory_aggregate_metrics.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

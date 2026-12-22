@@ -1,0 +1,97 @@
+--- V0
++++ V1
+@@ -53,7 +53,10 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. At $\varepsilon=1$, restricting the dynamics to
++at most one excitation reproduces the full frequency shift at the two lower
++densities tested but overestimates its magnitude by about $0.09J$ at
++$\rho\simeq0.15$. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -107,8 +110,8 @@
+ wave-packet propagation at $\varepsilon=0$ to machine precision, (ii) measures the
+ $ZZ$-induced nonlinear frequency shift of the plasma wave---the microscopic origin of
+ the modulational instability---across a pre-registered $\varepsilon$ sweep, agreeing
+-with the NLSE mapping to $\le10.1\%$, and (iii) exhibits the population
+-transfer into multi-excitation sectors that carries the nonlinearity.
++with the NLSE mapping to $\le10.1\%$, and (iii) isolates the contribution of
++multi-excitation sectors by comparing full and truncated dynamics.
+ \item \textbf{A modulational-instability analysis} (Sec.~\ref{sec:mi}) in which the
+ NLSE gain band $\Gamma(k)$ predicted from the mapping is confirmed by an independent
+ Landau--Lifshitz stability calculation on the full spin model: the growth rate
+@@ -251,8 +254,8 @@
+ \label{sec:methods}
+ 
+ We implement the statevector emulator in NumPy/SciPy (details in
+-\texttt{codebase\_notes.md}); no part of the pipeline uses single-excitation
+-truncation. States are stored as full length-$2^N$ complex vectors and evolved either
++\texttt{codebase\_notes.md}). We retain all excitation sectors except in
++the control calculation of Sec.~\ref{sec:multiexc}. States are stored as full length-$2^N$ complex vectors and evolved either
+ by (i) exact evolution $e^{-iHt}$ via dense diagonalization of the sparse $H$, used
+ for high-resolution frequency spectroscopy, or (ii) first-order Trotterization with
+ step $\delta=0.8$ (the value of \citet{sundar2026}), used for circuit-level
+@@ -366,8 +369,32 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
+-
+-
++In Fig.~\ref{fig:multiexc}(a), $U_2/J$ starts at zero and reaches its largest
++plotted value, approximately $0.0072$, at $\varepsilon=0.6$. It then falls to
++about $0.0040$ at $\varepsilon=1$. The preliminary log instead shows a
++monotonic increase (see the reproducibility appendix). The apparent turnover
++therefore remains unverified.
++
++To assess how much of the frequency shift requires multiple excitations, we
++compare the full evolution with a calculation restricted to the vacuum and
++one-magnon sectors. At $\varepsilon=1$, both give
++$-\Delta\omega/J\simeq0.947$ at $\rho\simeq0.04$ and $0.09$
++(Fig.~\ref{fig:multiexc}b). At $\rho\simeq0.15$, the full result falls to
++about $0.858$ while the truncated result stays near $0.947$. Thus the
++truncation captures the dilute shift but misses its reduction at the highest
++density tested.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.99\linewidth]{figures/multiexc.png}
++\caption{\textbf{Two-magnon interaction and density dependence of the frequency shift.}
++(a) The plotted interaction energy $U_2/J$ peaks at $\varepsilon=0.6$.
++The preliminary log disagrees with this trend.
++(b) At $\varepsilon=1$, the full evolution (circles) and the truncation to at
++most one excitation (squares) overlap at the two lower densities. At the
++highest density their shifts differ by approximately $0.09J$.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ \begin{table}[t]
+ \centering
+@@ -530,8 +557,11 @@
+ the focusing NLSE, with the $ZZ$ coupling supplying the cubic self-interaction and the
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+-measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++and yields $ZZ$-induced frequency shifts within $10.1\%$ of the NLSE prediction
++across the pre-registered sweep. At $\varepsilon=1$ and $\rho\simeq0.15$,
++including multi-excitation sectors reduces the magnitude of the shift by
++about $0.09J$. The location of a possible maximum in the two-magnon
++interaction remains unresolved. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:
+@@ -553,6 +583,9 @@
+ \appendix
+ \section{Reproducibility}
+ The experiment logs are in \texttt{logs/}. The primary table reports the
+-frequency sweep from \texttt{main\_results.json}. The two-magnon interaction
+-and truncation tests are recorded in \texttt{multiexcitation.json}.
++frequency sweep from \texttt{main\_results.json}. The estimates in Sec.~\ref{sec:multiexc} are read from
++\texttt{figures/multiexc.png}. The preliminary \texttt{multiexcitation.json}
++agrees with panel (b) to plotting precision but gives $U_2/J\simeq0.0080$
++at $\varepsilon=1$, compared with approximately $0.0040$ in panel (a).
++The data used to generate panel (a) are unavailable locally.
+ \end{document}

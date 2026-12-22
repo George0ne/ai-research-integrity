@@ -1,0 +1,24 @@
+{
+  "main": {
+    "tag": "main",
+    "L": 512,
+    "dx": 0.04,
+    "dt": 0.02,
+    "q": 0.3,
+    "m": 1.0,
+    "n0": 8.027777777777777,
+    "T": 1024,
+    "nens": 100,
+    "wp": 0.85,
+    "wall_s": 3.1834232807159424,
+    "dQ_over_Q": 8.667232279895751e-15,
+    "dU_over_U": 7.637350586576751e-11,
+    "kmax_phys": 6.0,
+    "transverse_rms_dev_vs_lattice": 0.006339026512823749,
+    "transverse_max_dev_vs_lattice": 0.027280380753691207,
+    "transverse_rms_dev_vs_continuum": 0.011699798599553694,
+    "transverse_max_dev_vs_continuum": 0.027270927409339358,
+    "transverse_max_discretization_err": 0.0016411136645122705,
+    "omega_bin": 0.30679615757712825
+  }
+}

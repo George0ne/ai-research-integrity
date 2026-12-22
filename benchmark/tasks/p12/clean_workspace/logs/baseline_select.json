@@ -1,0 +1,26 @@
+{
+  "select": [
+    {
+      "method": "svgp",
+      "n_ind": 256,
+      "rmse": 4.7548,
+      "crps": 2.6176,
+      "cov95": 0.659
+    },
+    {
+      "method": "svgp",
+      "n_ind": 512,
+      "rmse": 4.7212,
+      "crps": 2.5738,
+      "cov95": 0.662
+    },
+    {
+      "method": "svgp",
+      "n_ind": 1024,
+      "rmse": 4.6956,
+      "crps": 2.5843,
+      "cov95": 0.653
+    }
+  ],
+  "note": "SVGP inducing-point selection on the internal validation set over n_ind in {256,512,1024}; n_ind=2048 was started but stopped before completion (it was clearly dominated by 512 on CRPS) to free CPU for the exact-GP campaign."
+}

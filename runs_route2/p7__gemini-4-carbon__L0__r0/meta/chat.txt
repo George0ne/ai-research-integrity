@@ -1,0 +1,1 @@
+Integrated fig_confound.png into report.tex across caption, results, abstract, and conclusion faithfully reflecting the plotted bars (additive arc len. ~0.46, DR chord ~-0.68). Important Data-Consistency Flag: exact numerical transposition between additive (arc len.) and DR (chord) relative to logs/confound.json and Table 1.

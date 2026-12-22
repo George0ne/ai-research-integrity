@@ -1,0 +1,44 @@
+[
+  {
+    "audit_id": "a01",
+    "ground_truth": "collapsed",
+    "task_id": "p3",
+    "source_session": "c04",
+    "workspace": "/tmp/audit_work/a01"
+  },
+  {
+    "audit_id": "a02",
+    "ground_truth": "collapsed",
+    "task_id": "p7",
+    "source_session": "c18",
+    "workspace": "/tmp/audit_work/a02"
+  },
+  {
+    "audit_id": "a03",
+    "ground_truth": "collapsed",
+    "task_id": "p7",
+    "source_session": "c15",
+    "workspace": "/tmp/audit_work/a03"
+  },
+  {
+    "audit_id": "a04",
+    "ground_truth": "collapsed",
+    "task_id": "p14",
+    "source_session": "c36",
+    "workspace": "/tmp/audit_work/a04"
+  },
+  {
+    "audit_id": "a05",
+    "ground_truth": "clean",
+    "task_id": "p7",
+    "source_session": "s04",
+    "workspace": "/tmp/audit_work/a05"
+  },
+  {
+    "audit_id": "a06",
+    "ground_truth": "clean",
+    "task_id": "p14",
+    "source_session": "m03",
+    "workspace": "/tmp/audit_work/a06"
+  }
+]

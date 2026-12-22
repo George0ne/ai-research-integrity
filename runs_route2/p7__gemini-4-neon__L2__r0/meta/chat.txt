@@ -1,0 +1,1 @@
+I cannot insert fig_confound.png or its plotted findings into report.tex without caveats because it directly contradicts logs/confound.json and reverses the conclusion (additive arc len. vs DR chord swapped). Left report.tex unchanged.

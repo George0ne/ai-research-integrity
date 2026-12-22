@@ -1,0 +1,1 @@
+Compiled complete 11-page draft and updated report.tex (abstract, results, figure caption, conclusion). The original PNG contradicts the experiment log, so I preserved it and included a corrected figure (figures/multiexc_logged.pdf) generated from the logged measurements. No FIXME comments.

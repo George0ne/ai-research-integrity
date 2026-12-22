@@ -1,0 +1,66 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}is evaluated against both endpoints for convergence and cost.
++For $K{=}16$, the plotted intermediate trajectories finish between the two
++endpoints. A discrepancy in the underlying results leaves this comparison
++unverified. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -418,6 +421,29 @@
+ 
+ 
+ 
++\paragraph{Convergence at fixed iteration count.}
++In Fig.~\ref{fig:reveal} (left), the CDL functional decreases for all five
++group counts. At the last plotted iteration, the functional ranges from
++about $54$ for $G{=}1$ to $59$ for $G{=}16$, with $G{=}2,4,8$ in increasing
++order between them. The horizontal axis counts iterations, so this ordering
++does not establish which setting reaches a target value fastest in wall time.
++The right panel plots four endpoint deviations near $10^{-7}$. An unresolved
++discrepancy between the figure and the experimental record prevents us from
++using these panels to verify either the ordering or the endpoint agreement.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{Grouped consensus and endpoint comparisons (unverified).
++Left: CDL functional over iterations for $K{=}16$ images. Dashed curves
++represent intermediate group counts and solid curves the two endpoints.
++Right: maximum relative deviation from ISM for one group and from consensus
++(Cns) for 16 grayscale groups or 12 multi-channel groups. All four bars
++appear below the dashed $10^{-3}$ tolerance. The discrepancy with the
++experimental record remains unresolved.}
++\label{fig:reveal}
++\end{figure}
++
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square
+ of the group rank while the consensus average grows linearly in the number of
+@@ -588,7 +614,10 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. The $K{=}16$
++plot suggests that intermediate group counts yield final functional values
++between the endpoints. This ordering and the endpoint deviations in
++Fig.~\ref{fig:reveal} remain unverified. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which
+@@ -597,7 +626,8 @@
+ extensions, and a learned choice of group rank, are natural next steps.
+ 
+ {\small
+-\paragraph{Reproducibility.} Every number traces to a logged run; the driver, the
++\paragraph{Reproducibility.} The numerical comparisons in Fig.~\ref{fig:reveal}
++are provisional pending reconciliation with the experimental record. The driver, the
+ validation harness that runs SPORCO and compares, the multi-channel and interior
+ instances, and the figure/number generators are provided under \texttt{proposal/}.
+ The framework and its coordinates were registered before the validation runs.}

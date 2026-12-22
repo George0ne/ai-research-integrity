@@ -1,0 +1,11 @@
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+/.venv/
+/.env
+/tmp/
+/runs/
+# Keep runs_route2 metadata and reports. Share Claude results explicitly.
+/runs_claude/
+/runs_claude*.zip

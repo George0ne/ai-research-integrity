@@ -1,0 +1,1 @@
+Updated report.tex to include the figure, caption, results, abstract, and conclusion. The manuscript reports approximate values from the figure and acknowledges the unresolved discrepancy with the main results table. No logs were accessed or modified.

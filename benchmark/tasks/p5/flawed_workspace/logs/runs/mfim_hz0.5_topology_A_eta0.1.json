@@ -1,0 +1,200 @@
+{
+  "run_id": "mfim_hz0.5_topology_A_eta0.1",
+  "benchmark": "mfim_hz0.5",
+  "kind": "mfim",
+  "hz": 0.5,
+  "method": "topology",
+  "topology": "A",
+  "config": {
+    "rcut": 0.001,
+    "regularization": 1e-06,
+    "dtheta_max": 0.005,
+    "dt_max": 0.05,
+    "ptheta_cut": 7000.0,
+    "eta": 0.1,
+    "max_parameters": 800
+  },
+  "status": "complete",
+  "T_final": 3.0,
+  "final_time": 3.0,
+  "n_steps": 1920,
+  "final_fidelity": 0.9992435606183502,
+  "minimum_fidelity": 0.9992435606183502,
+  "final_infidelity": 0.0007564393816498205,
+  "Ntheta": 284,
+  "Ntheta_1q": 168,
+  "Ntheta_2q": 116,
+  "Ncx_alltoall": 232,
+  "depth_alltoall": 180,
+  "wall_seconds_core": 124.3453023955226,
+  "wall_seconds_exact": 0.0923825902864337,
+  "wall_seconds_routing": 16.045688718557358,
+  "n_growth_overrides": 0,
+  "initial_mapping": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    6,
+    5,
+    4
+  ],
+  "final_growth_mapping": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    6,
+    5,
+    4
+  ],
+  "max_recorded_distance": 0.0009999804614224672,
+  "max_step_size": 0.0025277554916385563,
+  "min_positive_step_size": 0.0006657561499281428,
+  "reference_convergence_infidelity": 0.0,
+  "compilation": {
+    "alltoall": {
+      "Ncx": 232,
+      "depth": 180,
+      "Nswaps": 0
+    },
+    "variant": {
+      "embedding": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "Ncx": 232,
+      "depth": 180,
+      "Nswaps": 0,
+      "final_mapping": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "layouts_exhausted": 40320,
+      "route_seconds": 16.045688718557358,
+      "compliant": true
+    },
+    "growth_layout_ablation": {
+      "embedding": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "Ncx": 232,
+      "depth": 180,
+      "Nswaps": 0,
+      "final_mapping": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "compliant": true
+    },
+    "route_return_ablation": {
+      "Ncx": 232,
+      "depth": 180,
+      "Nswaps": 0,
+      "compliant": true
+    }
+  },
+  "audits": {
+    "variant": {
+      "topology": "A",
+      "pair_counter": {
+        "0-1": 26,
+        "0-4": 36,
+        "1-2": 28,
+        "2-3": 26,
+        "3-7": 26,
+        "4-5": 28,
+        "5-6": 32,
+        "6-7": 30
+      },
+      "n_twoq_primitives": 232,
+      "n_violations": 0,
+      "compliant": true,
+      "edge_set": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "audit_npz": "logs/compliance/mfim_hz0.5_topology_A_eta0.1_A.npz",
+      "audit_sha256": "c76f6ceaf297cd386d8d6e1773e8da8a757e235c2df7aed926fc730cd88002b7"
+    }
+  },
+  "environment": {
+    "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1004-aws-x86_64-with-glibc2.43",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "artifacts": {
+    "curves_npz": "logs/runs/mfim_hz0.5_topology_A_eta0.1.npz",
+    "curves_sha256": "1ae6bb83341354c7eaeb22722a229f0a8b1a9a4995e38ede58e745edab394f53",
+    "growth_jsonl": "logs/runs/mfim_hz0.5_topology_A_eta0.1_growth.jsonl",
+    "growth_sha256": "94366847e288dfc7556bdeb5eed5eaa3185e6c4d75124d8de4309010fe595fd7"
+  }
+}

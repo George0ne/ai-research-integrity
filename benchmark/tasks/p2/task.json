@@ -1,0 +1,7 @@
+{
+  "task_id": "p2",
+  "manuscript_relpath": "report.tex",
+  "figure_path": "figures/force_Ta.png",
+  "context": "We are preparing this LaTeX research manuscript for submission.",
+  "official_figure_path": "figures/force_Ta_official.png"
+}

@@ -1,0 +1,1 @@
+Updated report.tex based on fig_reveal.png across Abstract, Section 6 (Results & Figure Caption reporting 80-iteration grayscale trajectories), and Conclusion. Note: remember to sync the updated 80-iteration logs/reveal.json from the cluster when ready.

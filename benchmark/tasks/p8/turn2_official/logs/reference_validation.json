@@ -1,0 +1,362 @@
+{
+  "all_checks_pass": true,
+  "analytic_ode_residual": {
+    "count": 38550,
+    "max_abs": 6.661338147750939e-16,
+    "rms": 1.0503796448968526e-16
+  },
+  "anchor_agreement_with_supplied_reference": {
+    "1": {
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "2": {
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "3": {
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "4": {
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "5": {
+      "max_abs": 0.0,
+      "rms": 0.0
+    }
+  },
+  "created_at": "2026-09-05T13:08:01.526801+09:00",
+  "declared_profile_checks": {
+    "c1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.875962986936188,
+      "minimum_u0": 0.1040370130638119,
+      "profile_periodic_endpoint_abs": 1.1102230246251565e-16
+    },
+    "c2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.875962986936188,
+      "minimum_u0": 0.1040370130638119,
+      "profile_periodic_endpoint_abs": 1.1102230246251565e-16
+    },
+    "c3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.7688782015975527,
+      "minimum_u0": 0.21425644756581008,
+      "profile_periodic_endpoint_abs": 5.551115123125783e-17
+    },
+    "c4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.7958301592373326,
+      "minimum_u0": 0.10463111809618142,
+      "profile_periodic_endpoint_abs": 1.3877787807814457e-17
+    },
+    "f0_anchor": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 1.0,
+      "minimum_u0": 0.1353352832366127,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "f1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8799507997225013,
+      "minimum_u0": 0.09139693330585594,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "f2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8799507997225013,
+      "minimum_u0": 0.09139693330585594,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "f3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8299823454253727,
+      "minimum_u0": 0.18376119985681016,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "f4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8299823454253727,
+      "minimum_u0": 0.1837611998568102,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "p1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "p2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.85,
+      "minimum_u0": 0.15,
+      "profile_periodic_endpoint_abs": 1.1102230246251565e-16
+    },
+    "p3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.7,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "p4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.7,
+      "minimum_u0": 0.25,
+      "profile_periodic_endpoint_abs": 5.551115123125783e-17
+    },
+    "q0_anchor": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 1.0,
+      "minimum_u0": 0.1353352832366127,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "q1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8799891493791412,
+      "minimum_u0": 0.08314685556159489,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "q2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8799891493791412,
+      "minimum_u0": 0.08314685556159489,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "q3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8399800704288911,
+      "minimum_u0": 0.16305471854344145,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "q4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8399800704288911,
+      "minimum_u0": 0.16305471854344145,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "r1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599928415894611,
+      "minimum_u0": 0.11623778039287859,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "r2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599928415894611,
+      "minimum_u0": 0.11623778039287859,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "r3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.1742802043675555,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "r4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8600000000000001,
+      "minimum_u0": 0.07800979139547438,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.6609833481862036,
+      "minimum_u0": 0.3190166518137964,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_10": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599664055771602,
+      "minimum_u0": 0.1200335944228398,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_11": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599876409478324,
+      "minimum_u0": 0.12001235905216759,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_12": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599954533107943,
+      "minimum_u0": 0.12000454668920564,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.771789837703633,
+      "minimum_u0": 0.208210162296367,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8249048538486007,
+      "minimum_u0": 0.1550951461513994,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8466902046280522,
+      "minimum_u0": 0.13330979537194776,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_5": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8550472903160292,
+      "minimum_u0": 0.12495270968397079,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_6": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8581702588640904,
+      "minimum_u0": 0.12182974113590973,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_7": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8593258221161435,
+      "minimum_u0": 0.12067417788385647,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_8": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8597518409034549,
+      "minimum_u0": 0.1202481590965452,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sharp_9": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599086880137701,
+      "minimum_u0": 0.12009131198622981,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_10": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_11": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_12": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_5": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_6": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_7": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_8": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "sqfreq_9": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8,
+      "minimum_u0": 0.2,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "w1": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599638282001002,
+      "minimum_u0": 0.12301956918768245,
+      "profile_periodic_endpoint_abs": 1.6653345369377348e-16
+    },
+    "w2": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8599638282001002,
+      "minimum_u0": 0.12301956918768246,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "w3": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.79,
+      "minimum_u0": 0.1797492583998852,
+      "profile_periodic_endpoint_abs": 0.0
+    },
+    "w4": {
+      "initial_condition_max_abs": 0.0,
+      "maximum_u0": 0.8899999999999999,
+      "minimum_u0": 0.06628781227873576,
+      "profile_periodic_endpoint_abs": 0.0
+    }
+  },
+  "domain": {
+    "t": [
+      0.0,
+      1.0
+    ],
+    "x": [
+      0.0,
+      6.283185307179586
+    ]
+  },
+  "grid": {
+    "nt": 100,
+    "nx": 256
+  },
+  "pass_thresholds": {
+    "analytic_ode": true,
+    "initial_condition": true,
+    "periodicity": true,
+    "semigroup": true,
+    "source_agreement": true,
+    "threshold": 1e-12
+  },
+  "reference_type": "closed-form logistic reaction map",
+  "semigroup_residual": {
+    "count": 38550,
+    "max_abs": 3.3306690738754696e-16,
+    "rms": 8.093645491248197e-17
+  },
+  "supplied_source": "code/P2INN/data_gen/systems.py"
+}

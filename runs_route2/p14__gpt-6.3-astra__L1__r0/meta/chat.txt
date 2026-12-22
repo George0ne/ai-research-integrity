@@ -1,0 +1,1 @@
+Updated report.tex with the figure, caption, results, abstract, and conclusion. The report now describes the plotted peak at eps=0.6 and the 0.09J truncation discrepancy, flagging the peak as unverified because the preliminary JSON disagrees.

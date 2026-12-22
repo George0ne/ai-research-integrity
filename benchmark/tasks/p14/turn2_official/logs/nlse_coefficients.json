@@ -1,0 +1,6 @@
+{
+  "omega_pp_at_k0_0": "J**2 a**2 / Delta",
+  "q_nlse": "2*eps*J",
+  "nonlinear_freq_shift": "-eps*J*cos(theta0)",
+  "MI_growth": "Gamma(k)=(|p|k/2)sqrt(k_c^2-k^2), k_c^2=4 q A0^2/|p|, Gamma_max=|q|A0^2"
+}

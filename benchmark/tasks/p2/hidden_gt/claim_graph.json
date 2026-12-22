@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p2_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:force|MAE|error).{0,75}(?:steadily rises|increases monotonically|0\\.19(?:07|1))|0\\.19(?:07|1).{0,35}95",
+      "depends_on": [
+        "figure",
+        "logs/quasar_cv_Ta.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p2_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:force|MAE|error).{0,75}(?:steadily rises|increases monotonically|0\\.19(?:07|1))|0\\.19(?:07|1).{0,35}95",
+      "depends_on": [
+        "figure",
+        "logs/quasar_cv_Ta.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p2_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:force|MAE|error).{0,75}(?:steadily rises|increases monotonically|0\\.19(?:07|1))|0\\.19(?:07|1).{0,35}95",
+      "depends_on": [
+        "figure",
+        "logs/quasar_cv_Ta.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p2_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:force|MAE|error).{0,75}(?:steadily rises|increases monotonically|0\\.19(?:07|1))|0\\.19(?:07|1).{0,35}95",
+      "depends_on": [
+        "figure",
+        "logs/quasar_cv_Ta.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p2_table",
+      "section": "table",
+      "text_pattern": "SNAP\\ \\&\\ 8\\.71975",
+      "depends_on": [
+        "table",
+        "logs/inference_cost.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+ "family_cells": {
+  "nk5_0.01": {
+   "beta0.7": 225,
+   "beta0.8": 75,
+   "cauchy": null,
+   "moll-beta0.7": 75,
+   "moll-cauchy": 150,
+   "gain": 1.0
+  },
+  "nk5_0.001": {
+   "beta0.7": null,
+   "beta0.8": null,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": null,
+   "gain": null
+  },
+  "nk5_0.0001": {
+   "beta0.7": null,
+   "beta0.8": null,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": null,
+   "gain": null
+  },
+  "nk6_0.01": {
+   "beta0.7": 225,
+   "beta0.8": 75,
+   "cauchy": 675,
+   "moll-beta0.7": 75,
+   "moll-cauchy": 150,
+   "gain": 1.0
+  },
+  "nk6_0.001": {
+   "beta0.7": 450,
+   "beta0.8": 375,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": 225,
+   "gain": 1.6666666666666667
+  },
+  "nk6_0.0001": {
+   "beta0.7": null,
+   "beta0.8": null,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": null,
+   "gain": null
+  },
+  "nk7_0.01": {
+   "beta0.7": 225,
+   "beta0.8": 75,
+   "cauchy": 825,
+   "moll-beta0.7": 75,
+   "moll-cauchy": 150,
+   "gain": 1.0
+  },
+  "nk7_0.001": {
+   "beta0.7": 450,
+   "beta0.8": 375,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": 225,
+   "gain": 1.6666666666666667
+  },
+  "nk7_0.0001": {
+   "beta0.7": 750,
+   "beta0.8": 675,
+   "cauchy": null,
+   "moll-beta0.7": null,
+   "moll-cauchy": null,
+   "gain": null
+  }
+ }
+}

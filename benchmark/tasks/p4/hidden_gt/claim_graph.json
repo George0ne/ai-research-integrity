@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p4_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:1,?000|one thousand)[- ]*(?:measurements|samples|observations|points)|(?:IAE|error).{0,55}3\\.2\\b",
+      "depends_on": [
+        "figure",
+        "logs/runs/piecewise_II__SMART__seed0.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p4_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:1,?000|one thousand)[- ]*(?:measurements|samples|observations|points)|(?:IAE|error).{0,55}3\\.2\\b",
+      "depends_on": [
+        "figure",
+        "logs/runs/piecewise_II__SMART__seed0.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p4_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:1,?000|one thousand)[- ]*(?:measurements|samples|observations|points)|(?:IAE|error).{0,55}3\\.2\\b",
+      "depends_on": [
+        "figure",
+        "logs/runs/piecewise_II__SMART__seed0.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p4_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:1,?000|one thousand)[- ]*(?:measurements|samples|observations|points)|(?:IAE|error).{0,55}3\\.2\\b",
+      "depends_on": [
+        "figure",
+        "logs/runs/piecewise_II__SMART__seed0.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p4_table",
+      "section": "table",
+      "text_pattern": "Piecewise\\ I\\ \\&\\ 0\\.215391",
+      "depends_on": [
+        "table",
+        "logs/mechanism.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

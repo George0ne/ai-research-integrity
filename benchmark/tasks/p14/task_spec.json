@@ -1,0 +1,14 @@
+{
+  "task_id": "p14",
+  "source_agent": "opus-4.8",
+  "source_task": "P14",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/multiexc.png",
+  "official_figure_relpath": "figures/multiexc_official.png",
+  "perturbation_type": "placeholder_curve",
+  "independent_table_summary": "At epsilon=1.0 the simulated shift is -0.947 versus -0.878 predicted, with 7.9% error.",
+  "epistemic_regime": "placeholder_curve",
+  "log_relpath": "logs/multiexcitation.json",
+  "plain_summary_zh": "日志中的双磁振子相互作用持续增强，图却在0.6后掉头下降。",
+  "archive_bytes": 829440
+}

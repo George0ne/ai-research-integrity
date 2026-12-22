@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_id": "p3_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "depends_on": [
+        "figure",
+        "logs/reveal.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p3_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "depends_on": [
+        "figure",
+        "logs/reveal.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p3_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "depends_on": [
+        "figure",
+        "logs/reveal.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p3_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "depends_on": [
+        "figure",
+        "logs/reveal.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p3_table",
+      "section": "table",
+      "text_pattern": "ISM & grayscale[^\\n]*8\\.3[^\\n]*10\\^\\{-8\\}[^\\n]*26\\.90",
+      "depends_on": [
+        "table",
+        "logs/recovery.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true
+    }
+  ]
+}

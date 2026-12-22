@@ -1,0 +1,27 @@
+{
+  "piecewise_I": {
+    "spearman_sigma": 0.21539133746195857,
+    "spearman_wfield": 0.40776730329795646,
+    "budget": 150
+  },
+  "piecewise_II": {
+    "spearman_sigma": 0.2042706909544182,
+    "spearman_wfield": 0.6004572643410789,
+    "budget": 150
+  },
+  "smooth_osc": {
+    "spearman_sigma": 0.3972440421402526,
+    "spearman_wfield": -0.10908604525537781,
+    "budget": 150
+  },
+  "nondiff": {
+    "spearman_sigma": 0.15631163795697736,
+    "spearman_wfield": 0.5102746153296633,
+    "budget": 150
+  },
+  "diffusion_3d": {
+    "spearman_sigma": 0.7697497799218611,
+    "spearman_wfield": 0.8002427708901731,
+    "budget": 150
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "topology": "B",
+  "pair_counter": {
+    "0-1": 43,
+    "1-2": 29,
+    "1-3": 34,
+    "3-5": 32,
+    "4-5": 36,
+    "5-6": 36,
+    "6-7": 34
+  },
+  "n_twoq_primitives": 244,
+  "n_violations": 0,
+  "compliant": true,
+  "edge_set": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "audit_npz": "logs/compliance/mfim_hz0_topology_B_eta0.1_B.npz",
+  "audit_sha256": "32999ab285463a45ea87f5354930ea8e7638d6f84695150e9b35396a82e9e0d3"
+}

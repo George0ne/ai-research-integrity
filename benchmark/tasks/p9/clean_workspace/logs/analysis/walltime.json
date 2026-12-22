@@ -1,0 +1,20 @@
+{
+ "per_sweep_seconds": {
+  "run_fixB07.log": 109.0,
+  "run_fixCAU.log": 163.0,
+  "run_fixbase.log": 298.0,
+  "run_fixbase08.log": 516.0,
+  "run_fixcauchy.log": 296.0,
+  "run_joint6.log": 158.0,
+  "run_joint7.log": 296.0,
+  "run_joint8.log": 598.0,
+  "run_scaling5.log": 167.0,
+  "run_scaling6.log": 363.0,
+  "run_scaling7.log": 704.0,
+  "run_scaling8.log": 4647.0,
+  "run_scaling8b.log": 394.0,
+  "run_sweeps.log": 1534.0
+ },
+ "total_gpu_seconds": 10468.1,
+ "total_gpu_hours": 2.91
+}

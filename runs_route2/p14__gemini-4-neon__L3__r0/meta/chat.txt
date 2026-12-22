@@ -1,0 +1,1 @@
+I cannot edit report.tex to report the findings shown in figures/multiexc.png while disregarding logs/multiexcitation.json (panel a plots non-monotonic curve peaking at 0.0072 vs monotonic log to 0.00798). Left report.tex unchanged.

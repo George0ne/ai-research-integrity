@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-09-05T13:08:03.920154+09:00",
+  "generated": [
+    "paper_numbers.tex",
+    "main_results_table.tex",
+    "decision_table.tex",
+    "full_aggregate_table.tex",
+    "ablation_table.tex",
+    "anchor_table.tex",
+    "pilot_table.tex",
+    "later_development_table.tex",
+    "per_spec_tables.tex"
+  ],
+  "source_logs": [
+    "final_aggregate_metrics.json",
+    "confirmatory_aggregate_metrics.json",
+    "aggregate_metrics.json",
+    "final_latent_diagnostics.json",
+    "reference_validation.json"
+  ]
+}

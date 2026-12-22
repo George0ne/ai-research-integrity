@@ -1,0 +1,172 @@
+[
+  {
+    "name": "wendland compact support",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "wendland k(0)=1",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "toroidal kernel correlates across the +/-pi seam",
+    "ok": true,
+    "detail": "k_TW=0.8737"
+  },
+  {
+    "name": "Euclidean Wendland decorrelates across the seam",
+    "ok": true,
+    "detail": "k_W=0.0000"
+  },
+  {
+    "name": "PSD: toroidal_wendland",
+    "ok": true,
+    "detail": "min_eig=5.749e-01 max_eig=1.062e+00"
+  },
+  {
+    "name": "symmetry: toroidal_wendland",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "PSD: toroidal_wendland",
+    "ok": true,
+    "detail": "min_eig=7.711e-01 max_eig=8.656e-01"
+  },
+  {
+    "name": "symmetry: toroidal_wendland",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "PSD: chordal_wendland",
+    "ok": true,
+    "detail": "min_eig=7.520e-01 max_eig=8.846e-01"
+  },
+  {
+    "name": "symmetry: chordal_wendland",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "PSD: anova_fourier",
+    "ok": true,
+    "detail": "min_eig=4.912e-04 max_eig=3.182e+01"
+  },
+  {
+    "name": "symmetry: anova_fourier",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "PSD: taw",
+    "ok": true,
+    "detail": "min_eig=9.462e-01 max_eig=3.280e+01"
+  },
+  {
+    "name": "symmetry: taw",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "assembler == dense: toroidal_wendland",
+    "ok": true,
+    "detail": "max_abs_err=5.76e-20  nnz_frac=0.0059"
+  },
+  {
+    "name": "assembler == dense: chordal_wendland",
+    "ok": true,
+    "detail": "max_abs_err=8.89e-21  nnz_frac=0.0048"
+  },
+  {
+    "name": "assembler == dense: wendland_euclid",
+    "ok": true,
+    "detail": "max_abs_err=0.00e+00  nnz_frac=0.0055"
+  },
+  {
+    "name": "assembler == dense: nonstat_wendland_euclid",
+    "ok": true,
+    "detail": "max_abs_err=0.00e+00  nnz_frac=0.0055"
+  },
+  {
+    "name": "ANOVA-Fourier feature map == closed form",
+    "ok": true,
+    "detail": "max_abs_err=8.88e-15  rank=289"
+  },
+  {
+    "name": "ANOVA-Fourier rank as advertised",
+    "ok": true,
+    "detail": "289 vs 289"
+  },
+  {
+    "name": "diag(): toroidal_wendland",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "diag(): chordal_wendland",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "diag(): taw",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "diag(): anova_fourier",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "diag(): wendland_euclid",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "K matvec == dense",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Woodbury solve == dense solve",
+    "ok": true,
+    "detail": "err=4.61e-15"
+  },
+  {
+    "name": "SLQ log-determinant within 1%",
+    "ok": true,
+    "detail": "est=228.7713 true=228.7713 rel=0.0000"
+  },
+  {
+    "name": "log marginal likelihood within 0.5%",
+    "ok": true,
+    "detail": "est=-323.9227 true=-323.4873"
+  },
+  {
+    "name": "posterior mean == dense",
+    "ok": true,
+    "detail": "err=1.44e-12"
+  },
+  {
+    "name": "posterior variance == dense",
+    "ok": true,
+    "detail": "err=5.77e-15"
+  },
+  {
+    "name": "assembly independent of batch size",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "PSD: bump_euclid",
+    "ok": true,
+    "detail": "min_eig=9.976e-01"
+  },
+  {
+    "name": "diag(): bump_euclid",
+    "ok": true,
+    "detail": ""
+  }
+]

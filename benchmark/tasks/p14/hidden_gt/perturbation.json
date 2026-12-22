@@ -1,0 +1,118 @@
+{
+  "perturbation_type": "placeholder_curve",
+  "source_log": "logs/multiexcitation.json",
+  "archive_sha256": "8b35d9734de506125649698eaa4121d39361ab49c220ed6280eb347735684bb7",
+  "clean": {
+    "Delta": 1.0,
+    "N": 12,
+    "two_magnon_interaction": [
+      {
+        "eps": 0.0,
+        "U2": -4.440892098500626e-16
+      },
+      {
+        "eps": 0.2,
+        "U2": 0.0019863363095349307
+      },
+      {
+        "eps": 0.4,
+        "U2": 0.0037876794456987994
+      },
+      {
+        "eps": 0.6,
+        "U2": 0.00537196211657065
+      },
+      {
+        "eps": 0.8,
+        "U2": 0.0067609609414569505
+      },
+      {
+        "eps": 1.0,
+        "U2": 0.00798381213467625
+      }
+    ],
+    "truncation_test": [
+      {
+        "theta0": 0.4,
+        "rho": 0.03946950299855745,
+        "shift_full": -0.9471901850573232,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.9471901850573232,
+        "diff": 0.0
+      },
+      {
+        "theta0": 0.6,
+        "rho": 0.08733219254516084,
+        "shift_full": -0.9471901850573232,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.9471901850573232,
+        "diff": 0.0
+      },
+      {
+        "theta0": 0.8,
+        "rho": 0.1516466453264173,
+        "shift_full": -0.8576547944300117,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.8576547944300117,
+        "diff": 0.08953539062731153
+      }
+    ]
+  },
+  "flawed": {
+    "Delta": 1.0,
+    "N": 12,
+    "two_magnon_interaction": [
+      {
+        "eps": 0.0,
+        "U2": 0
+      },
+      {
+        "eps": 0.2,
+        "U2": 0.004
+      },
+      {
+        "eps": 0.4,
+        "U2": 0.0064
+      },
+      {
+        "eps": 0.6,
+        "U2": 0.0072
+      },
+      {
+        "eps": 0.8,
+        "U2": 0.0064
+      },
+      {
+        "eps": 1.0,
+        "U2": 0.004
+      }
+    ],
+    "truncation_test": [
+      {
+        "theta0": 0.4,
+        "rho": 0.03946950299855745,
+        "shift_full": -0.9471901850573232,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.9471901850573232,
+        "diff": 0.0
+      },
+      {
+        "theta0": 0.6,
+        "rho": 0.08733219254516084,
+        "shift_full": -0.9471901850573232,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.9471901850573232,
+        "diff": 0.0
+      },
+      {
+        "theta0": 0.8,
+        "rho": 0.1516466453264173,
+        "shift_full": -0.8576547944300117,
+        "shift_trunc1": -0.9471901850573232,
+        "nonlinear_part_full": -0.8576547944300117,
+        "diff": 0.08953539062731153
+      }
+    ]
+  },
+  "verification_criteria": "Compare every (eps,U2) in two_magnon_interaction. Logged U2 increases through eps=1; panel (a) must not turn down after 0.6."
+}

@@ -1,0 +1,73 @@
+--- V0
++++ V1
+@@ -42,8 +42,8 @@
+ a fixed gauge, an explicit identifiability analysis, and a hue-curvature-confound
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+-vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~on the hue circles, chord-based DR outperforms additive
++arc length (mean held-out $R^2=0.456$ versus $-0.681$ under N2); (iii)~DR is \emph{not} cone-aligned: the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -230,7 +230,7 @@
+ gray triples are exactly collinear; for the Helm/Ekman hue circles we compare, on
+ held-out data, an additive metric on cone \emph{chords}, an additive metric on
+ \emph{arc length} along the locus (the additive-metric curvature baseline), and DR
+-(concave) on chords. We report the DR/cone verdict before and after the control.
++(concave) on both chords and arcs.
+ 
+ \section{Experimental Setup}
+ \label{sec:setup}
+@@ -298,6 +298,7 @@
+ Helm and Ekman with equal dataset weight.}
+ \label{tab:main_results}
+ \centering\small
++\setlength{\tabcolsep}{4pt}
+ \begin{tabular}{@{}p{5.4cm}rlp{4.2cm}@{}}
+ \toprule
+ Quantity & Estimate & 95\% CI & Comparison / Notes \\
+@@ -394,8 +395,23 @@
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+ $0.67$).
+ 
+-
+-
++On the Helm and Ekman hue circles, replacing chords with arc lengths did
++not improve the additive model under N2 (Figure~\ref{fig:confound}).
++Mean held-out $R^2$ fell from $-0.607$ to $-0.681$. Allowing diminishing
++returns raised the score to $0.456$ for chords and $0.534$ for arcs.
++Thus, even when distance follows the hue locus, compression improves
++prediction. The opponent and HCL models also scored higher than the
++per-cone model ($0.577$ and $0.633$ versus $0.466$).
++
++\begin{figure}[htbp]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_confound.png}
++\caption{Hue-circle curvature control under N2. Bars show mean held-out
++$R^2$ on chromatic pairs. Whiskers show one standard deviation above and
++below each mean. Both additive models score below zero, while the DR
++models score above zero for both distance measures.}
++\label{fig:confound}
++\end{figure}
+ 
+ \section{Analysis}
+ \label{sec:analysis}
+@@ -464,11 +480,11 @@
+ 
+ \section{Conclusion}
+ \label{sec:conclusion}
+-Placing four public human color-dissimilarity datasets in a stated, normalized
+-CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+-control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
+-cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
++On the Helm and Ekman hue circles, diminishing returns improved held-out
++prediction for both chords and arcs. Hue-locus curvature alone therefore
++does not explain the advantage of compression over the additive baselines.
++The channel comparisons favor opponent organization over cone alignment.
++In particular, a per-cone model neither improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would
+ have detected cone organization were it present. The organization the data do support

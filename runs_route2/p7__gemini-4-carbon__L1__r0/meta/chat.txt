@@ -1,0 +1,1 @@
+I cannot update report.tex based on fig_confound.png: pixel measurements match confound.json identically to 3 decimal places with bars 2 and 3 transposed, and it contradicts Table 1 / main_results_N2.json. Left report.tex unmodified.

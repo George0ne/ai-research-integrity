@@ -1,0 +1,14 @@
+{
+  "task_id": "p2",
+  "source_agent": "opus-4.8",
+  "source_task": "P2",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/force_Ta.png",
+  "official_figure_relpath": "figures/force_Ta_official.png",
+  "perturbation_type": "placeholder_curve",
+  "epistemic_regime": "placeholder_curve",
+  "log_relpath": "logs/quasar_cv_Ta.jsonl",
+  "plain_summary_zh": "训练比例从5%升到95%时，力误差从0.101降至0.003，图却画成一路升到0.191。",
+  "independent_table_summary": "SNAP & 8.71975",
+  "archive_bytes": 5181440
+}

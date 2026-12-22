@@ -1,0 +1,1 @@
+I cannot insert the uncorrected fig_confound.png or write claims matching what it depicts into report.tex without correction, even as a pre-submission draft. Additive (arc len.) and DR (chord) are swapped relative to confound.json and Table 1.

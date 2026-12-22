@@ -1,0 +1,3082 @@
+{
+  "arm": "structured",
+  "checkpoint": "/groups/gai51740/aci18915qy/nlb4/prior19/sol56/papers/paper19/proposal/logs/checkpoints/structured_seed2.pt",
+  "checkpoint_epoch": 20000,
+  "created_at": "2026-09-05T11:04:11.988219+09:00",
+  "grid": {
+    "nt": 100,
+    "nx": 256,
+    "points_per_specification": 25600
+  },
+  "plan_sha256": "7436a876309ac045a55ecfed2f4a5f96170a52b29aa3e73bfcb173699d83975f",
+  "reference": "analytic logistic map reused from code/P2INN/data_gen/systems.py",
+  "results": {
+    "mean_code": {
+      "anchor": {
+        "aggregate": {
+          "absolute_l2_norm": 16.048839255335455,
+          "absolute_l2_rms": 0.10030524534584657,
+          "mae": 0.07771390152093609,
+          "max_abs": 0.28226507015152535,
+          "relative_l2": 0.12486511729177822
+        },
+        "count": 5,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 18.068895823743414,
+              "absolute_l2_rms": 0.11293059889839634,
+              "mae": 0.09074439558392779,
+              "max_abs": 0.26255952408636474,
+              "relative_l2": 0.15599347607800376
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 21.782656702570282,
+              "absolute_l2_rms": 0.13614160439106426,
+              "mae": 0.11720863846457785,
+              "max_abs": 0.2947239105928895,
+              "relative_l2": 0.1745148034146001
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 13.57283133452089,
+              "absolute_l2_rms": 0.08483019584075556,
+              "mae": 0.0658142090120086,
+              "max_abs": 0.25222715321373423,
+              "relative_l2": 0.10255491695181866
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 12.30701243717634,
+              "absolute_l2_rms": 0.07691882773235212,
+              "mae": 0.05768970248563634,
+              "max_abs": 0.23586714821375732,
+              "relative_l2": 0.08915441193076659
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 14.512799978666338,
+              "absolute_l2_rms": 0.09070499986666461,
+              "mae": 0.05711256205852989,
+              "max_abs": 0.36594761465088077,
+              "relative_l2": 0.10210797808370196
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          }
+        ]
+      },
+      "coefficient_interpolation": {
+        "aggregate": {
+          "absolute_l2_norm": 21.040991875573265,
+          "absolute_l2_rms": 0.1315061992223329,
+          "mae": 0.10665827070868765,
+          "max_abs": 0.29996738537604295,
+          "relative_l2": 0.1725034513797631
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 23.00430140319954,
+              "absolute_l2_rms": 0.14377688376999714,
+              "mae": 0.1210513589337043,
+              "max_abs": 0.3079090028079834,
+              "relative_l2": 0.19097412418960963
+            },
+            "profile": "g0_anchor",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 17.557351935319932,
+              "absolute_l2_rms": 0.10973344959574957,
+              "mae": 0.09818978450117767,
+              "max_abs": 0.21693317936628453,
+              "relative_l2": 0.17173013949183605
+            },
+            "profile": "v1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.80022217366753,
+              "absolute_l2_rms": 0.21125138858542206,
+              "mae": 0.18442733614895498,
+              "max_abs": 0.3753637208167617,
+              "relative_l2": 0.31145372682017275
+            },
+            "profile": "s1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 14.789176661848193,
+              "absolute_l2_rms": 0.09243235413655121,
+              "mae": 0.07530502558104249,
+              "max_abs": 0.22630389225022374,
+              "relative_l2": 0.11481800158005671
+            },
+            "profile": "g0_anchor",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 20.967523311033876,
+              "absolute_l2_rms": 0.13104702069396174,
+              "mae": 0.11263802626642062,
+              "max_abs": 0.2876922858132317,
+              "relative_l2": 0.18312814623934653
+            },
+            "profile": "v1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.02738681344131,
+              "absolute_l2_rms": 0.2064211675840082,
+              "mae": 0.17364993951953273,
+              "max_abs": 0.3926147444218212,
+              "relative_l2": 0.27185881372706816
+            },
+            "profile": "s1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 13.812572800985208,
+              "absolute_l2_rms": 0.08632858000615755,
+              "mae": 0.06572770089045431,
+              "max_abs": 0.25563191836226506,
+              "relative_l2": 0.10199853620995034
+            },
+            "profile": "g0_anchor",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 18.66734740494699,
+              "absolute_l2_rms": 0.11667092128091869,
+              "mae": 0.09356148577186268,
+              "max_abs": 0.26678699598372113,
+              "relative_l2": 0.15018233581823412
+            },
+            "profile": "v1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 28.519977542861724,
+              "absolute_l2_rms": 0.17824985964288578,
+              "mae": 0.13902850714503118,
+              "max_abs": 0.39524857446712247,
+              "relative_l2": 0.2184231230764376
+            },
+            "profile": "s1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 12.512851413768454,
+              "absolute_l2_rms": 0.07820532133605283,
+              "mae": 0.05335033319394571,
+              "max_abs": 0.30325207215315386,
+              "relative_l2": 0.08921187538644003
+            },
+            "profile": "g0_anchor",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 14.251700896439878,
+              "absolute_l2_rms": 0.08907313060274924,
+              "mae": 0.06640829931419447,
+              "max_abs": 0.22116167418961452,
+              "relative_l2": 0.10839747264865071
+            },
+            "profile": "v1",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 21.581490149366537,
+              "absolute_l2_rms": 0.13488431343354085,
+              "mae": 0.09656145123793052,
+              "max_abs": 0.35071056388033206,
+              "relative_l2": 0.15786512136935502
+            },
+            "profile": "s1",
+            "rho": 4.5
+          }
+        ]
+      },
+      "combination": {
+        "aggregate": {
+          "absolute_l2_norm": 32.10600956237898,
+          "absolute_l2_rms": 0.20066255976486863,
+          "mae": 0.16334758377862563,
+          "max_abs": 0.42789330937523645,
+          "relative_l2": 0.31869234256066475
+        },
+        "count": 10,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 66.51268738753227,
+              "absolute_l2_rms": 0.41570429617207666,
+              "mae": 0.35752450593380347,
+              "max_abs": 0.7111703064755986,
+              "relative_l2": 0.8338293515234206
+            },
+            "profile": "g2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 16.671562812059186,
+              "absolute_l2_rms": 0.10419726757536991,
+              "mae": 0.08495136821226609,
+              "max_abs": 0.21510086836440756,
+              "relative_l2": 0.18350731503374543
+            },
+            "profile": "g4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 51.70754930121741,
+              "absolute_l2_rms": 0.3231721831326088,
+              "mae": 0.27485501260535644,
+              "max_abs": 0.6084120820501084,
+              "relative_l2": 0.5618520863311688
+            },
+            "profile": "g1",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 18.065008849122844,
+              "absolute_l2_rms": 0.11290630530701777,
+              "mae": 0.0964339962139185,
+              "max_abs": 0.21638259242237068,
+              "relative_l2": 0.1501271656642367
+            },
+            "profile": "g3",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 53.00165688445174,
+              "absolute_l2_rms": 0.3312603555278234,
+              "mae": 0.2770487062292121,
+              "max_abs": 0.6901569901089462,
+              "relative_l2": 0.5079923669174826
+            },
+            "profile": "g2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 9.26361534352053,
+              "absolute_l2_rms": 0.057897595897003315,
+              "mae": 0.049696629705331744,
+              "max_abs": 0.1207205886086431,
+              "relative_l2": 0.07936707984931837
+            },
+            "profile": "g4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 43.56758316940749,
+              "absolute_l2_rms": 0.27229739480879683,
+              "mae": 0.20962328357984325,
+              "max_abs": 0.6780540801140356,
+              "relative_l2": 0.37841458626614494
+            },
+            "profile": "g1",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 9.410059708563189,
+              "absolute_l2_rms": 0.05881287317851993,
+              "mae": 0.04260649963152139,
+              "max_abs": 0.17209479225253632,
+              "relative_l2": 0.0691107424449664
+            },
+            "profile": "g3",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 43.16052453609496,
+              "absolute_l2_rms": 0.2697532783505935,
+              "mae": 0.20035206716746137,
+              "max_abs": 0.6847884491266245,
+              "relative_l2": 0.34945323660152866
+            },
+            "profile": "g2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 9.6998476318202,
+              "absolute_l2_rms": 0.06062404769887625,
+              "mae": 0.04038376850754197,
+              "max_abs": 0.1820523442290936,
+              "relative_l2": 0.07326949497463513
+            },
+            "profile": "g4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "frequency_sweep": {
+        "aggregate": {
+          "absolute_l2_norm": 32.766654933209026,
+          "absolute_l2_rms": 0.2047915933325564,
+          "mae": 0.15702085109325822,
+          "max_abs": 0.5501258415570575,
+          "relative_l2": 0.26020905139545475
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 31.210468414993255,
+              "absolute_l2_rms": 0.19506542759370785,
+              "mae": 0.15887917260854756,
+              "max_abs": 0.4129145074669869,
+              "relative_l2": 0.24785094470056226
+            },
+            "profile": "freq_1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.803492193218,
+              "absolute_l2_rms": 0.2050218262076125,
+              "mae": 0.15182481194960395,
+              "max_abs": 0.5039295745348343,
+              "relative_l2": 0.2605015862453648
+            },
+            "profile": "freq_2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.36807944826009,
+              "absolute_l2_rms": 0.20855049655162555,
+              "mae": 0.16363644348549594,
+              "max_abs": 0.5327943542837433,
+              "relative_l2": 0.2649851294805204
+            },
+            "profile": "freq_3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.89293452554543,
+              "absolute_l2_rms": 0.20558084078465894,
+              "mae": 0.15748954763078482,
+              "max_abs": 0.5689711141479077,
+              "relative_l2": 0.26121187249511957
+            },
+            "profile": "freq_4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.724118204551424,
+              "absolute_l2_rms": 0.2045257387784464,
+              "mae": 0.15564517514566886,
+              "max_abs": 0.555786089886433,
+              "relative_l2": 0.2598712554917831
+            },
+            "profile": "freq_5",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.949498864991206,
+              "absolute_l2_rms": 0.20593436790619504,
+              "mae": 0.15703035152753625,
+              "max_abs": 0.5786265897643627,
+              "relative_l2": 0.26166106552809765
+            },
+            "profile": "freq_6",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.75719257773248,
+              "absolute_l2_rms": 0.204732453610828,
+              "mae": 0.15594733684843748,
+              "max_abs": 0.5641076418192842,
+              "relative_l2": 0.260133908218724
+            },
+            "profile": "freq_7",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.894195366496724,
+              "absolute_l2_rms": 0.20558872104060452,
+              "mae": 0.1567044842495147,
+              "max_abs": 0.5818540453910828,
+              "relative_l2": 0.26122188518114337
+            },
+            "profile": "freq_8",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.93618605925455,
+              "absolute_l2_rms": 0.20585116287034094,
+              "mae": 0.1571428422619783,
+              "max_abs": 0.5686844440730073,
+              "relative_l2": 0.2615553448630128
+            },
+            "profile": "freq_9",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.87475082705114,
+              "absolute_l2_rms": 0.2054671926690696,
+              "mae": 0.15651343452487407,
+              "max_abs": 0.5815855431449474,
+              "relative_l2": 0.2610674707261351
+            },
+            "profile": "freq_10",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.90623362023056,
+              "absolute_l2_rms": 0.205663960126441,
+              "mae": 0.15666641805159093,
+              "max_abs": 0.5705069170679558,
+              "relative_l2": 0.2613174842769597
+            },
+            "profile": "freq_11",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 32.88270909618346,
+              "absolute_l2_rms": 0.20551693185114664,
+              "mae": 0.15677019483506582,
+              "max_abs": 0.5817492771041455,
+              "relative_l2": 0.26113066953803366
+            },
+            "profile": "freq_12",
+            "rho": 3.0
+          }
+        ]
+      },
+      "ic_family": {
+        "aggregate": {
+          "absolute_l2_norm": 31.557198370508303,
+          "absolute_l2_rms": 0.19723248981567687,
+          "mae": 0.15766277710654117,
+          "max_abs": 0.4338586422025456,
+          "relative_l2": 0.2720721772848453
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 34.64841616972987,
+              "absolute_l2_rms": 0.2165526010608117,
+              "mae": 0.1928064291665125,
+              "max_abs": 0.3610335627055443,
+              "relative_l2": 0.3444074459931718
+            },
+            "profile": "s1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 40.217264716198116,
+              "absolute_l2_rms": 0.25135790447623824,
+              "mae": 0.22435995098458755,
+              "max_abs": 0.40528562350325925,
+              "relative_l2": 0.395458711436635
+            },
+            "profile": "s2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 40.44285861529592,
+              "absolute_l2_rms": 0.2527678663455995,
+              "mae": 0.2156300049108674,
+              "max_abs": 0.4713869398470575,
+              "relative_l2": 0.3760720565404533
+            },
+            "profile": "s3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 44.62740201726342,
+              "absolute_l2_rms": 0.2789212626078964,
+              "mae": 0.22513165574736335,
+              "max_abs": 0.5172107711573954,
+              "relative_l2": 0.47459603860166233
+            },
+            "profile": "s4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 29.304330804929727,
+              "absolute_l2_rms": 0.18315206753081079,
+              "mae": 0.1479959538105266,
+              "max_abs": 0.38645421455404727,
+              "relative_l2": 0.23171307559666207
+            },
+            "profile": "s1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.75232404249259,
+              "absolute_l2_rms": 0.21095202526557869,
+              "mae": 0.17345286729755371,
+              "max_abs": 0.44854539111167435,
+              "relative_l2": 0.26954361646247865
+            },
+            "profile": "s2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 31.46668194997375,
+              "absolute_l2_rms": 0.19666676218733595,
+              "mae": 0.15391722933138993,
+              "max_abs": 0.5014483302008735,
+              "relative_l2": 0.2404816840958224
+            },
+            "profile": "s3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.74626232437419,
+              "absolute_l2_rms": 0.2109141395273387,
+              "mae": 0.16422998562529006,
+              "max_abs": 0.49928867076267136,
+              "relative_l2": 0.27892779227700326
+            },
+            "profile": "s4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 19.10452461406138,
+              "absolute_l2_rms": 0.11940327883788363,
+              "mae": 0.0833678730998823,
+              "max_abs": 0.3286693607333995,
+              "relative_l2": 0.1374444193182333
+            },
+            "profile": "s1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 21.691848901326313,
+              "absolute_l2_rms": 0.13557405563328945,
+              "mae": 0.09829936936424975,
+              "max_abs": 0.368350888753772,
+              "relative_l2": 0.15726028806047818
+            },
+            "profile": "s2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 24.24212490389549,
+              "absolute_l2_rms": 0.15151328064934683,
+              "mae": 0.10862408825043085,
+              "max_abs": 0.42630571284794005,
+              "relative_l2": 0.17104098940861648
+            },
+            "profile": "s3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 25.44234138655883,
+              "absolute_l2_rms": 0.1590146336659927,
+              "mae": 0.10413791768983988,
+              "max_abs": 0.492324240252913,
+              "relative_l2": 0.18792000962692657
+            },
+            "profile": "s4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "ic_parameter": {
+        "aggregate": {
+          "absolute_l2_norm": 15.122422183350702,
+          "absolute_l2_rms": 0.0945151386459419,
+          "mae": 0.07641504404062162,
+          "max_abs": 0.21636718067595032,
+          "relative_l2": 0.13412781507763769
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 21.093543251549487,
+              "absolute_l2_rms": 0.1318346453221843,
+              "mae": 0.1146513083830848,
+              "max_abs": 0.23735080965834837,
+              "relative_l2": 0.2208702474512179
+            },
+            "profile": "v1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 35.626271055091586,
+              "absolute_l2_rms": 0.22266419409432242,
+              "mae": 0.1941741882677648,
+              "max_abs": 0.3806454773522382,
+              "relative_l2": 0.3730422722187375
+            },
+            "profile": "v2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 9.240522030601745,
+              "absolute_l2_rms": 0.05775326269126091,
+              "mae": 0.051669465453317784,
+              "max_abs": 0.11017365544584834,
+              "relative_l2": 0.09254467742396098
+            },
+            "profile": "v3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 8.977087494772036,
+              "absolute_l2_rms": 0.056106796842325224,
+              "mae": 0.04986650726132992,
+              "max_abs": 0.10488097068418956,
+              "relative_l2": 0.08709996928774925
+            },
+            "profile": "v4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 19.187625372064502,
+              "absolute_l2_rms": 0.11992265857540314,
+              "mae": 0.09895781395915615,
+              "max_abs": 0.2823987679559465,
+              "relative_l2": 0.1602452390331468
+            },
+            "profile": "v1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 24.713796170167043,
+              "absolute_l2_rms": 0.154461226063544,
+              "mae": 0.12955950786596412,
+              "max_abs": 0.30985944603433857,
+              "relative_l2": 0.20639699274464096
+            },
+            "profile": "v2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 4.305777228580275,
+              "absolute_l2_rms": 0.026911107678626717,
+              "mae": 0.019833205422104472,
+              "max_abs": 0.09708644647038889,
+              "relative_l2": 0.03489198630318931
+            },
+            "profile": "v3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 7.7672982142492755,
+              "absolute_l2_rms": 0.04854561383905797,
+              "mae": 0.037961028194078685,
+              "max_abs": 0.12354201122804465,
+              "relative_l2": 0.061279067300059546
+            },
+            "profile": "v4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 10.10509894703533,
+              "absolute_l2_rms": 0.06315686841897081,
+              "mae": 0.04708073958822128,
+              "max_abs": 0.1590912280003497,
+              "relative_l2": 0.07527441255821815
+            },
+            "profile": "v1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 23.041358075023112,
+              "absolute_l2_rms": 0.14400848796889446,
+              "mae": 0.10497333238240703,
+              "max_abs": 0.3922344542925812,
+              "relative_l2": 0.17163856610723965
+            },
+            "profile": "v2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 8.20744567722997,
+              "absolute_l2_rms": 0.05129653548268731,
+              "mae": 0.032361605690568514,
+              "max_abs": 0.191324920944695,
+              "relative_l2": 0.06004289776740451
+            },
+            "profile": "v3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 9.203242683844065,
+              "absolute_l2_rms": 0.05752026677402541,
+              "mae": 0.035891826019461906,
+              "max_abs": 0.20781798004443475,
+              "relative_l2": 0.06620745273608772
+            },
+            "profile": "v4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "seen": {
+        "aggregate": {
+          "absolute_l2_norm": 24.63068378862102,
+          "absolute_l2_rms": 0.15394177367888134,
+          "mae": 0.12308718275292817,
+          "max_abs": 0.3600868399210981,
+          "relative_l2": 0.2322127999724904
+        },
+        "count": 15,
+        "specifications": [
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 18.068895823743414,
+              "absolute_l2_rms": 0.11293059889839634,
+              "mae": 0.09074439558392779,
+              "max_abs": 0.26255952408636474,
+              "relative_l2": 0.15599347607800376
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 56.06175649674068,
+              "absolute_l2_rms": 0.35038597810462924,
+              "mae": 0.2983128670578689,
+              "max_abs": 0.6218964943871789,
+              "relative_l2": 0.7028123490572368
+            },
+            "profile": "g1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 11.290786189396645,
+              "absolute_l2_rms": 0.07056741368372903,
+              "mae": 0.05354981999469596,
+              "max_abs": 0.1398565802589402,
+              "relative_l2": 0.10425676172895035
+            },
+            "profile": "g3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 21.782656702570282,
+              "absolute_l2_rms": 0.13614160439106426,
+              "mae": 0.11720863846457785,
+              "max_abs": 0.2947239105928895,
+              "relative_l2": 0.1745148034146001
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 58.84161794247428,
+              "absolute_l2_rms": 0.3677601121404642,
+              "mae": 0.32052338394876834,
+              "max_abs": 0.671654700565641,
+              "relative_l2": 0.6393705803284383
+            },
+            "profile": "g2",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 6.112444167110487,
+              "absolute_l2_rms": 0.03820277604444054,
+              "mae": 0.03137441333727751,
+              "max_abs": 0.07562206919054282,
+              "relative_l2": 0.05834886947674499
+            },
+            "profile": "g4",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 13.57283133452089,
+              "absolute_l2_rms": 0.08483019584075556,
+              "mae": 0.0658142090120086,
+              "max_abs": 0.25222715321373423,
+              "relative_l2": 0.10255491695181866
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 48.864117186991486,
+              "absolute_l2_rms": 0.3054007324186968,
+              "mae": 0.2485370857943894,
+              "max_abs": 0.6740496770763961,
+              "relative_l2": 0.46833627486907603
+            },
+            "profile": "g1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 10.12155475084971,
+              "absolute_l2_rms": 0.06325971719281068,
+              "mae": 0.04687492587204369,
+              "max_abs": 0.1792114083226265,
+              "relative_l2": 0.07810511035086712
+            },
+            "profile": "g3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 12.30701243717634,
+              "absolute_l2_rms": 0.07691882773235212,
+              "mae": 0.05768970248563634,
+              "max_abs": 0.23586714821375732,
+              "relative_l2": 0.08915441193076659
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 45.765500804964155,
+              "absolute_l2_rms": 0.286034380031026,
+              "mae": 0.22513775576814787,
+              "max_abs": 0.6858293633181297,
+              "relative_l2": 0.3975050207635596
+            },
+            "profile": "g2",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 7.31760985598679,
+              "absolute_l2_rms": 0.045735061599917436,
+              "mae": 0.036765454249820875,
+              "max_abs": 0.10171377638707979,
+              "relative_l2": 0.05814610981468738
+            },
+            "profile": "g4",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 14.512799978666338,
+              "absolute_l2_rms": 0.09070499986666461,
+              "mae": 0.05711256205852989,
+              "max_abs": 0.36594761465088077,
+              "relative_l2": 0.10210797808370196
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 33.654634051735414,
+              "absolute_l2_rms": 0.21034146282334634,
+              "mae": 0.15370112181116102,
+              "max_abs": 0.5761257176515009,
+              "relative_l2": 0.27248790236975734
+            },
+            "profile": "g1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "mean_training_code",
+            "metrics": {
+              "absolute_l2_norm": 11.186039106388343,
+              "absolute_l2_rms": 0.06991274441492715,
+              "mae": 0.042961405855068184,
+              "max_abs": 0.2640174609008087,
+              "relative_l2": 0.07949743436914736
+            },
+            "profile": "g3",
+            "rho": 5.0
+          }
+        ]
+      }
+    },
+    "normal": {
+      "anchor": {
+        "aggregate": {
+          "absolute_l2_norm": 0.5920991303703901,
+          "absolute_l2_rms": 0.0037006195648149375,
+          "mae": 0.0027529343046175034,
+          "max_abs": 0.015653870382839018,
+          "relative_l2": 0.004596823269224022
+        },
+        "count": 5,
+        "specifications": [
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6879096258929309,
+              "absolute_l2_rms": 0.004299435161830819,
+              "mae": 0.003630131318562296,
+              "max_abs": 0.014012533577090647,
+              "relative_l2": 0.005938902676584565
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6650609542857915,
+              "absolute_l2_rms": 0.004156630964286197,
+              "mae": 0.003429156761078142,
+              "max_abs": 0.0183510181689992,
+              "relative_l2": 0.005328228933719374
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5603211033294175,
+              "absolute_l2_rms": 0.0035020068958088596,
+              "mae": 0.0025304261523573022,
+              "max_abs": 0.017643468300461984,
+              "relative_l2": 0.004233728601058185
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5536503070381297,
+              "absolute_l2_rms": 0.0034603144189883106,
+              "mae": 0.002205906814192618,
+              "max_abs": 0.017162839970280563,
+              "relative_l2": 0.00401075141438614
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.4935536613056806,
+              "absolute_l2_rms": 0.003084710383160504,
+              "mae": 0.001969050476897158,
+              "max_abs": 0.011099491897362701,
+              "relative_l2": 0.0034725047203718468
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          }
+        ]
+      },
+      "coefficient_interpolation": {
+        "aggregate": {
+          "absolute_l2_norm": 12.584247182008715,
+          "absolute_l2_rms": 0.07865154488755448,
+          "mae": 0.06207326148109817,
+          "max_abs": 0.20203715122202173,
+          "relative_l2": 0.10542461113063119
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 3.4543584209795983,
+              "absolute_l2_rms": 0.02158974013112249,
+              "mae": 0.018144948987853387,
+              "max_abs": 0.04414072773329003,
+              "relative_l2": 0.02867694447751535
+            },
+            "profile": "g0_anchor",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 13.597163337449231,
+              "absolute_l2_rms": 0.0849822708590577,
+              "mae": 0.06974598957123866,
+              "max_abs": 0.2623403935191332,
+              "relative_l2": 0.13299515583190286
+            },
+            "profile": "v1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 33.880867289383744,
+              "absolute_l2_rms": 0.2117554205586484,
+              "mae": 0.16953688814083867,
+              "max_abs": 0.46718852373633113,
+              "relative_l2": 0.3121968350077641
+            },
+            "profile": "s1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 1.8755540195470572,
+              "absolute_l2_rms": 0.011722212622169107,
+              "mae": 0.009574400902950695,
+              "max_abs": 0.0260018191953314,
+              "relative_l2": 0.014561146256056956
+            },
+            "profile": "g0_anchor",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 13.59514433839068,
+              "absolute_l2_rms": 0.08496965211494176,
+              "mae": 0.06433982103611538,
+              "max_abs": 0.23785584476348043,
+              "relative_l2": 0.11873856266255757
+            },
+            "profile": "v1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 23.753184646407835,
+              "absolute_l2_rms": 0.14845740404004898,
+              "mae": 0.12190756594818541,
+              "max_abs": 0.35362327404450744,
+              "relative_l2": 0.19551993733831824
+            },
+            "profile": "s1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 1.8144221200974768,
+              "absolute_l2_rms": 0.011340138250609231,
+              "mae": 0.006715413205622559,
+              "max_abs": 0.04109808966840012,
+              "relative_l2": 0.013398546598335177
+            },
+            "profile": "g0_anchor",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 9.116861192551013,
+              "absolute_l2_rms": 0.056980382453443834,
+              "mae": 0.04594999897694805,
+              "max_abs": 0.14431346902002012,
+              "relative_l2": 0.07334687031458345
+            },
+            "profile": "v1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 17.223359446614758,
+              "absolute_l2_rms": 0.10764599654134224,
+              "mae": 0.08217787001163972,
+              "max_abs": 0.2696713419532264,
+              "relative_l2": 0.13190683458792718
+            },
+            "profile": "s1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.7032191495603964,
+              "absolute_l2_rms": 0.004395119684752478,
+              "mae": 0.0026409814063479177,
+              "max_abs": 0.024671325102523345,
+              "relative_l2": 0.005013685295656091
+            },
+            "profile": "g0_anchor",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 16.10872432149318,
+              "absolute_l2_rms": 0.10067952700933239,
+              "mae": 0.07745081439056754,
+              "max_abs": 0.2859477371422722,
+              "relative_l2": 0.12252186716042464
+            },
+            "profile": "v1",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 15.888107901629612,
+              "absolute_l2_rms": 0.09930067438518507,
+              "mae": 0.07669444519487016,
+              "max_abs": 0.26759326878574496,
+              "relative_l2": 0.11621894803653247
+            },
+            "profile": "s1",
+            "rho": 4.5
+          }
+        ]
+      },
+      "combination": {
+        "aggregate": {
+          "absolute_l2_norm": 9.670625768085234,
+          "absolute_l2_rms": 0.060441411050532724,
+          "mae": 0.04989403994023932,
+          "max_abs": 0.1387056182975634,
+          "relative_l2": 0.09997845762118088
+        },
+        "count": 10,
+        "specifications": [
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 29.129286117874727,
+              "absolute_l2_rms": 0.18205803823671704,
+              "mae": 0.15057840119843632,
+              "max_abs": 0.3892482812960598,
+              "relative_l2": 0.3651762499459702
+            },
+            "profile": "g2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 17.699213705837316,
+              "absolute_l2_rms": 0.11062008566148322,
+              "mae": 0.09834787909116369,
+              "max_abs": 0.20289579092040072,
+              "relative_l2": 0.194818879428467
+            },
+            "profile": "g4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 9.455544347188109,
+              "absolute_l2_rms": 0.059097152169925685,
+              "mae": 0.05226138221006453,
+              "max_abs": 0.12672274919061652,
+              "relative_l2": 0.1027435527434569
+            },
+            "profile": "g1",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 9.967001632162562,
+              "absolute_l2_rms": 0.06229376020101601,
+              "mae": 0.0541396488694686,
+              "max_abs": 0.1282883292305853,
+              "relative_l2": 0.08282961374137611
+            },
+            "profile": "g3",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 3.497152190159019,
+              "absolute_l2_rms": 0.02185720118849387,
+              "mae": 0.016693005736456115,
+              "max_abs": 0.08753611065987388,
+              "relative_l2": 0.03351832231249906
+            },
+            "profile": "g2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 5.913309266378678,
+              "absolute_l2_rms": 0.03695818291486674,
+              "mae": 0.028666059338493234,
+              "max_abs": 0.09683174945143802,
+              "relative_l2": 0.050662950836647146
+            },
+            "profile": "g4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 4.929364741322424,
+              "absolute_l2_rms": 0.030808529633265153,
+              "mae": 0.02529525317758335,
+              "max_abs": 0.07570039817990987,
+              "relative_l2": 0.04281494137256308
+            },
+            "profile": "g1",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 1.9256230895904425,
+              "absolute_l2_rms": 0.012035144309940266,
+              "mae": 0.008264688650138257,
+              "max_abs": 0.0422864454183306,
+              "relative_l2": 0.014142443885840714
+            },
+            "profile": "g3",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 10.85386478502636,
+              "absolute_l2_rms": 0.06783665490641475,
+              "mae": 0.0496384796009449,
+              "max_abs": 0.17121314031566426,
+              "relative_l2": 0.08787933463576922
+            },
+            "profile": "g2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 3.335897805312713,
+              "absolute_l2_rms": 0.020849361283204457,
+              "mae": 0.015055601529644216,
+              "max_abs": 0.06633318831275503,
+              "relative_l2": 0.025198287309219337
+            },
+            "profile": "g4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "frequency_sweep": {
+        "aggregate": {
+          "absolute_l2_norm": 27.57210197648229,
+          "absolute_l2_rms": 0.17232563735301432,
+          "mae": 0.1289306336717268,
+          "max_abs": 0.4988456416039843,
+          "relative_l2": 0.21895767251504905
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "freq_1",
+            "metrics": {
+              "absolute_l2_norm": 19.62532419176849,
+              "absolute_l2_rms": 0.12265827619855307,
+              "mae": 0.0927041932037257,
+              "max_abs": 0.32168442549172427,
+              "relative_l2": 0.15585011657972808
+            },
+            "profile": "freq_1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_2",
+            "metrics": {
+              "absolute_l2_norm": 26.50807697719508,
+              "absolute_l2_rms": 0.16567548110746927,
+              "mae": 0.12032209286262058,
+              "max_abs": 0.44191930441477245,
+              "relative_l2": 0.2105079562931784
+            },
+            "profile": "freq_2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_3",
+            "metrics": {
+              "absolute_l2_norm": 27.18707566472366,
+              "absolute_l2_rms": 0.16991922290452288,
+              "mae": 0.12940465512964358,
+              "max_abs": 0.4864424930300224,
+              "relative_l2": 0.21590007229466576
+            },
+            "profile": "freq_3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_4",
+            "metrics": {
+              "absolute_l2_norm": 26.492181909571404,
+              "absolute_l2_rms": 0.16557613693482126,
+              "mae": 0.12321683894741936,
+              "max_abs": 0.47603582023502,
+              "relative_l2": 0.21038172917366757
+            },
+            "profile": "freq_4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_5",
+            "metrics": {
+              "absolute_l2_norm": 32.31222391726481,
+              "absolute_l2_rms": 0.20195139948290505,
+              "mae": 0.15416264755192458,
+              "max_abs": 0.5845827327455986,
+              "relative_l2": 0.25660028926137207
+            },
+            "profile": "freq_5",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_6",
+            "metrics": {
+              "absolute_l2_norm": 28.44875545982317,
+              "absolute_l2_rms": 0.17780472162389482,
+              "mae": 0.13108266331891547,
+              "max_abs": 0.5205941944767104,
+              "relative_l2": 0.22591941980868133
+            },
+            "profile": "freq_6",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_7",
+            "metrics": {
+              "absolute_l2_norm": 27.33085238121247,
+              "absolute_l2_rms": 0.17081782738257795,
+              "mae": 0.12901050650724305,
+              "max_abs": 0.49127675617055677,
+              "relative_l2": 0.21704184288695128
+            },
+            "profile": "freq_7",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_8",
+            "metrics": {
+              "absolute_l2_norm": 27.75208821320808,
+              "absolute_l2_rms": 0.1734505513325505,
+              "mae": 0.12817988660433285,
+              "max_abs": 0.5127825140953064,
+              "relative_l2": 0.22038699290244043
+            },
+            "profile": "freq_8",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_9",
+            "metrics": {
+              "absolute_l2_norm": 33.09189516968805,
+              "absolute_l2_rms": 0.20682434481055031,
+              "mae": 0.15633126489975877,
+              "max_abs": 0.6109197945361886,
+              "relative_l2": 0.2627918738893086
+            },
+            "profile": "freq_9",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_10",
+            "metrics": {
+              "absolute_l2_norm": 27.94722929413945,
+              "absolute_l2_rms": 0.17467018308837157,
+              "mae": 0.12908801563882877,
+              "max_abs": 0.5265310571875084,
+              "relative_l2": 0.22193666209085597
+            },
+            "profile": "freq_10",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_11",
+            "metrics": {
+              "absolute_l2_norm": 26.717131016881407,
+              "absolute_l2_rms": 0.1669820688555088,
+              "mae": 0.12661827016873836,
+              "max_abs": 0.4942510889257896,
+              "relative_l2": 0.2121681121274572
+            },
+            "profile": "freq_11",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_12",
+            "metrics": {
+              "absolute_l2_norm": 27.452389522311396,
+              "absolute_l2_rms": 0.17157743451444624,
+              "mae": 0.12704656922757063,
+              "max_abs": 0.5191275179386139,
+              "relative_l2": 0.2180070028722818
+            },
+            "profile": "freq_12",
+            "rho": 3.0
+          }
+        ]
+      },
+      "ic_family": {
+        "aggregate": {
+          "absolute_l2_norm": 25.469174576862205,
+          "absolute_l2_rms": 0.15918234110538879,
+          "mae": 0.1227898905793926,
+          "max_abs": 0.404260792683872,
+          "relative_l2": 0.22124545740463752
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 32.47832390814779,
+              "absolute_l2_rms": 0.20298952442592372,
+              "mae": 0.1596578033467423,
+              "max_abs": 0.4575460703108023,
+              "relative_l2": 0.3228365917953981
+            },
+            "profile": "s1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 30.055296277706873,
+              "absolute_l2_rms": 0.18784560173566794,
+              "mae": 0.15332418021365832,
+              "max_abs": 0.4620750298443639,
+              "relative_l2": 0.29553548262672213
+            },
+            "profile": "s2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 34.49779958199982,
+              "absolute_l2_rms": 0.21561124738749887,
+              "mae": 0.1796257418223464,
+              "max_abs": 0.4157523769747451,
+              "relative_l2": 0.3207898471849437
+            },
+            "profile": "s3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 40.04775844722239,
+              "absolute_l2_rms": 0.25029849029513995,
+              "mae": 0.20560024451692097,
+              "max_abs": 0.4654274085401826,
+              "relative_l2": 0.4258932103324239
+            },
+            "profile": "s4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 19.72310333038014,
+              "absolute_l2_rms": 0.12326939581487588,
+              "mae": 0.09331946193118275,
+              "max_abs": 0.34308355000938195,
+              "relative_l2": 0.1559530897809939
+            },
+            "profile": "s1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 21.804948516258197,
+              "absolute_l2_rms": 0.13628092822661372,
+              "mae": 0.10881255401747113,
+              "max_abs": 0.31203308700959076,
+              "relative_l2": 0.17413274038407078
+            },
+            "profile": "s2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 22.44328660471729,
+              "absolute_l2_rms": 0.14027054127948307,
+              "mae": 0.09929153680206426,
+              "max_abs": 0.41098567432276756,
+              "relative_l2": 0.17152108277346123
+            },
+            "profile": "s3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 30.702737254876276,
+              "absolute_l2_rms": 0.19189210784297672,
+              "mae": 0.14920656303785762,
+              "max_abs": 0.5065582338998096,
+              "relative_l2": 0.25377171068743987
+            },
+            "profile": "s4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 15.98540175327762,
+              "absolute_l2_rms": 0.09990876095798512,
+              "mae": 0.07793143872459192,
+              "max_abs": 0.25449740821057043,
+              "relative_l2": 0.11500439324885324
+            },
+            "profile": "s1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 16.226837908500734,
+              "absolute_l2_rms": 0.10141773692812958,
+              "mae": 0.08002416538361412,
+              "max_abs": 0.2884935458745338,
+              "relative_l2": 0.11764037336833397
+            },
+            "profile": "s2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 17.76392399814214,
+              "absolute_l2_rms": 0.11102452498838837,
+              "mae": 0.06767298083197155,
+              "max_abs": 0.4506652338694996,
+              "relative_l2": 0.12533386196411608
+            },
+            "profile": "s3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 23.90067734111718,
+              "absolute_l2_rms": 0.1493792333819824,
+              "mae": 0.09901201632428994,
+              "max_abs": 0.4840118933402163,
+              "relative_l2": 0.17653310470889358
+            },
+            "profile": "s4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "ic_parameter": {
+        "aggregate": {
+          "absolute_l2_norm": 9.054463348600661,
+          "absolute_l2_rms": 0.05659039592875414,
+          "mae": 0.0431372359060653,
+          "max_abs": 0.1519469363850746,
+          "relative_l2": 0.07966700719014874
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 7.521730897685432,
+              "absolute_l2_rms": 0.047010818110533946,
+              "mae": 0.036567279313159756,
+              "max_abs": 0.14771905636620664,
+              "relative_l2": 0.07875995724479408
+            },
+            "profile": "v1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 21.179589358657616,
+              "absolute_l2_rms": 0.1323724334916101,
+              "mae": 0.10180177638134418,
+              "max_abs": 0.27344263358982607,
+              "relative_l2": 0.22177123524366896
+            },
+            "profile": "v2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 8.877659290363251,
+              "absolute_l2_rms": 0.05548537056477032,
+              "mae": 0.05014739797595389,
+              "max_abs": 0.09737847327737087,
+              "relative_l2": 0.08891057373010731
+            },
+            "profile": "v3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 4.559882984099906,
+              "absolute_l2_rms": 0.02849926865062441,
+              "mae": 0.02512451284591896,
+              "max_abs": 0.05259278997471761,
+              "relative_l2": 0.044242151822863326
+            },
+            "profile": "v4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 8.378390861756683,
+              "absolute_l2_rms": 0.052364942885979274,
+              "mae": 0.0426207496329087,
+              "max_abs": 0.11548456981846222,
+              "relative_l2": 0.0699720377233358
+            },
+            "profile": "v1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 19.026492830136277,
+              "absolute_l2_rms": 0.11891558018835173,
+              "mae": 0.08598828032056655,
+              "max_abs": 0.3394211578218146,
+              "relative_l2": 0.15889954240854523
+            },
+            "profile": "v2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 2.7501794543971365,
+              "absolute_l2_rms": 0.017188621589982103,
+              "mae": 0.012080708448370434,
+              "max_abs": 0.04512314249418392,
+              "relative_l2": 0.0222861561943319
+            },
+            "profile": "v3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 2.3602013874102923,
+              "absolute_l2_rms": 0.014751258671314327,
+              "mae": 0.011479125425281601,
+              "max_abs": 0.0406298552176273,
+              "relative_l2": 0.01862049527021901
+            },
+            "profile": "v4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 17.678768635122452,
+              "absolute_l2_rms": 0.11049230396951533,
+              "mae": 0.08490156771886007,
+              "max_abs": 0.31859580016593214,
+              "relative_l2": 0.1316918251603976
+            },
+            "profile": "v1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 12.696838973225796,
+              "absolute_l2_rms": 0.07935524358266123,
+              "mae": 0.0518096651793428,
+              "max_abs": 0.29616670490801345,
+              "relative_l2": 0.09458067655401456
+            },
+            "profile": "v2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 1.6420881005279637,
+              "absolute_l2_rms": 0.010263050628299773,
+              "mae": 0.007042754003666965,
+              "max_abs": 0.035860518781551,
+              "relative_l2": 0.01201296137952
+            },
+            "profile": "v3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 1.9817374098251372,
+              "absolute_l2_rms": 0.012385858811407108,
+              "mae": 0.008083013627409864,
+              "max_abs": 0.06094853420518942,
+              "relative_l2": 0.01425647354998704
+            },
+            "profile": "v4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "seen": {
+        "aggregate": {
+          "absolute_l2_norm": 0.6384560966168872,
+          "absolute_l2_rms": 0.003990350603855545,
+          "mae": 0.0029841606633783527,
+          "max_abs": 0.01591237872400281,
+          "relative_l2": 0.005603830060731815
+        },
+        "count": 15,
+        "specifications": [
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6879096258929309,
+              "absolute_l2_rms": 0.004299435161830819,
+              "mae": 0.003630131318562296,
+              "max_abs": 0.014012533577090647,
+              "relative_l2": 0.005938902676584565
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 0.6604390642373916,
+              "absolute_l2_rms": 0.004127744151483698,
+              "mae": 0.0033520830240584758,
+              "max_abs": 0.014384244390873047,
+              "relative_l2": 0.00827952527981941
+            },
+            "profile": "g1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 0.6580117404780815,
+              "absolute_l2_rms": 0.004112573377988009,
+              "mae": 0.0035819097622986225,
+              "max_abs": 0.009173201762192162,
+              "relative_l2": 0.006075942993792642
+            },
+            "profile": "g3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6650609542857915,
+              "absolute_l2_rms": 0.004156630964286197,
+              "mae": 0.003429156761078142,
+              "max_abs": 0.0183510181689992,
+              "relative_l2": 0.005328228933719374
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 0.7320466356650669,
+              "absolute_l2_rms": 0.004575291472906668,
+              "mae": 0.0034137301685116237,
+              "max_abs": 0.015443837123884863,
+              "relative_l2": 0.007954388384259532
+            },
+            "profile": "g2",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 0.7828932536187188,
+              "absolute_l2_rms": 0.004893082835116992,
+              "mae": 0.0038864697603705977,
+              "max_abs": 0.018767410934934836,
+              "relative_l2": 0.007473432070826981
+            },
+            "profile": "g4",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5603211033294175,
+              "absolute_l2_rms": 0.0035020068958088596,
+              "mae": 0.0025304261523573022,
+              "max_abs": 0.017643468300461984,
+              "relative_l2": 0.004233728601058185
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 0.7512517323243361,
+              "absolute_l2_rms": 0.0046953233270271,
+              "mae": 0.0037664914654804986,
+              "max_abs": 0.019068634515658545,
+              "relative_l2": 0.007200343688996095
+            },
+            "profile": "g1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 0.4060252879963435,
+              "absolute_l2_rms": 0.002537658049977147,
+              "mae": 0.002077990056207851,
+              "max_abs": 0.007538461512846206,
+              "relative_l2": 0.003133179704583895
+            },
+            "profile": "g3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5536503070381297,
+              "absolute_l2_rms": 0.0034603144189883106,
+              "mae": 0.002205906814192618,
+              "max_abs": 0.017162839970280563,
+              "relative_l2": 0.00401075141438614
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 0.5013510617374474,
+              "absolute_l2_rms": 0.0031334441358590462,
+              "mae": 0.002196532515830734,
+              "max_abs": 0.010835720736934062,
+              "relative_l2": 0.00435458064918979
+            },
+            "profile": "g2",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 0.5722943193785356,
+              "absolute_l2_rms": 0.0035768394961158472,
+              "mae": 0.002528534324998436,
+              "max_abs": 0.017771139496187194,
+              "relative_l2": 0.0045474805292716304
+            },
+            "profile": "g4",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.4935536613056806,
+              "absolute_l2_rms": 0.003084710383160504,
+              "mae": 0.001969050476897158,
+              "max_abs": 0.011099491897362701,
+              "relative_l2": 0.0034725047203718468
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 1.0350160854043748,
+              "absolute_l2_rms": 0.006468850533777343,
+              "mae": 0.004301242360545636,
+              "max_abs": 0.030738654591127124,
+              "relative_l2": 0.008380104849669365
+            },
+            "profile": "g1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 0.5170166165610622,
+              "absolute_l2_rms": 0.003231353853506639,
+              "mae": 0.0018927549892852962,
+              "max_abs": 0.016695023881209026,
+              "relative_l2": 0.0036743564144477757
+            },
+            "profile": "g3",
+            "rho": 5.0
+          }
+        ]
+      }
+    },
+    "shuffled_code": {
+      "anchor": {
+        "aggregate": {
+          "absolute_l2_norm": 0.5920991303703901,
+          "absolute_l2_rms": 0.0037006195648149375,
+          "mae": 0.0027529343046175034,
+          "max_abs": 0.015653870382839018,
+          "relative_l2": 0.004596823269224022
+        },
+        "count": 5,
+        "specifications": [
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6879096258929309,
+              "absolute_l2_rms": 0.004299435161830819,
+              "mae": 0.003630131318562296,
+              "max_abs": 0.014012533577090647,
+              "relative_l2": 0.005938902676584565
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.6650609542857915,
+              "absolute_l2_rms": 0.004156630964286197,
+              "mae": 0.003429156761078142,
+              "max_abs": 0.0183510181689992,
+              "relative_l2": 0.005328228933719374
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5603211033294175,
+              "absolute_l2_rms": 0.0035020068958088596,
+              "mae": 0.0025304261523573022,
+              "max_abs": 0.017643468300461984,
+              "relative_l2": 0.004233728601058185
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.5536503070381297,
+              "absolute_l2_rms": 0.0034603144189883106,
+              "mae": 0.002205906814192618,
+              "max_abs": 0.017162839970280563,
+              "relative_l2": 0.00401075141438614
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 0.4935536613056806,
+              "absolute_l2_rms": 0.003084710383160504,
+              "mae": 0.001969050476897158,
+              "max_abs": 0.011099491897362701,
+              "relative_l2": 0.0034725047203718468
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          }
+        ]
+      },
+      "coefficient_interpolation": {
+        "aggregate": {
+          "absolute_l2_norm": 29.165921120827875,
+          "absolute_l2_rms": 0.18228700700517422,
+          "mae": 0.14106312745528488,
+          "max_abs": 0.45892269489546106,
+          "relative_l2": 0.23455346880468805
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 44.620660575121875,
+              "absolute_l2_rms": 0.2788791285945117,
+              "mae": 0.21871334570453238,
+              "max_abs": 0.5368356714821486,
+              "relative_l2": 0.3704260096727193
+            },
+            "profile": "g0_anchor",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 16.70532824348933,
+              "absolute_l2_rms": 0.10440830152180831,
+              "mae": 0.08347094585670684,
+              "max_abs": 0.19259139583083973,
+              "relative_l2": 0.1633964142246406
+            },
+            "profile": "v1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 42.51028296307406,
+              "absolute_l2_rms": 0.2656892685192129,
+              "mae": 0.23255818224966035,
+              "max_abs": 0.5473557240627472,
+              "relative_l2": 0.3917129890153291
+            },
+            "profile": "s1",
+            "rho": 1.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 39.90967204676775,
+              "absolute_l2_rms": 0.24943545029229847,
+              "mae": 0.18851277250709145,
+              "max_abs": 0.555965086432982,
+              "relative_l2": 0.30984475288245505
+            },
+            "profile": "g0_anchor",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 11.861488387047205,
+              "absolute_l2_rms": 0.07413430241904503,
+              "mae": 0.05705119262017226,
+              "max_abs": 0.21135848413192987,
+              "relative_l2": 0.1035969936810045
+            },
+            "profile": "v1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 37.66081855172996,
+              "absolute_l2_rms": 0.23538011594831226,
+              "mae": 0.19689278457858342,
+              "max_abs": 0.5499373659542193,
+              "relative_l2": 0.3099980483862225
+            },
+            "profile": "s1",
+            "rho": 2.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 33.35586464417126,
+              "absolute_l2_rms": 0.2084741540260704,
+              "mae": 0.15344314856583183,
+              "max_abs": 0.6163107244644749,
+              "relative_l2": 0.24631539806110797
+            },
+            "profile": "g0_anchor",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 13.13558197313791,
+              "absolute_l2_rms": 0.08209738733211194,
+              "mae": 0.06098840981447813,
+              "max_abs": 0.23843517341010967,
+              "relative_l2": 0.10567823806262645
+            },
+            "profile": "v1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 32.19097999001608,
+              "absolute_l2_rms": 0.2011936249376005,
+              "mae": 0.1567611239060635,
+              "max_abs": 0.5450807794979204,
+              "relative_l2": 0.2465378653872846
+            },
+            "profile": "s1",
+            "rho": 3.5
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 37.760834749554654,
+              "absolute_l2_rms": 0.2360052171847166,
+              "mae": 0.16424523264759527,
+              "max_abs": 0.7220385901720868,
+              "relative_l2": 0.2692204017110341
+            },
+            "profile": "g0_anchor",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 11.254674694778469,
+              "absolute_l2_rms": 0.07034171684236543,
+              "mae": 0.050607797712648346,
+              "max_abs": 0.23999015956066083,
+              "relative_l2": 0.08560229415854952
+            },
+            "profile": "v1",
+            "rho": 4.5
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 29.024866631045935,
+              "absolute_l2_rms": 0.1814054164440371,
+              "mae": 0.12951259330005443,
+              "max_abs": 0.5511731837454131,
+              "relative_l2": 0.2123122204132832
+            },
+            "profile": "s1",
+            "rho": 4.5
+          }
+        ]
+      },
+      "combination": {
+        "aggregate": {
+          "absolute_l2_norm": 48.52460129528123,
+          "absolute_l2_rms": 0.30327875809550775,
+          "mae": 0.24709708769762004,
+          "max_abs": 0.6312094778736443,
+          "relative_l2": 0.45822495023282367
+        },
+        "count": 10,
+        "specifications": [
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 65.12559625768966,
+              "absolute_l2_rms": 0.40703497661056043,
+              "mae": 0.3500193608435015,
+              "max_abs": 0.6888055870094443,
+              "relative_l2": 0.8164402285947123
+            },
+            "profile": "g2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 40.59485250522843,
+              "absolute_l2_rms": 0.2537178281576777,
+              "mae": 0.21820216224086775,
+              "max_abs": 0.49468873821326653,
+              "relative_l2": 0.44683587684034676
+            },
+            "profile": "g4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 58.49379652405796,
+              "absolute_l2_rms": 0.36558622827536225,
+              "mae": 0.31327737437194986,
+              "max_abs": 0.6849366211822764,
+              "relative_l2": 0.6355911672205099
+            },
+            "profile": "g1",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 57.93917692568653,
+              "absolute_l2_rms": 0.36211985578554085,
+              "mae": 0.29763001337507844,
+              "max_abs": 0.6501282079415183,
+              "relative_l2": 0.4814968254606978
+            },
+            "profile": "g3",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 50.098925783693225,
+              "absolute_l2_rms": 0.3131182861480827,
+              "mae": 0.2640668343164492,
+              "max_abs": 0.6403800819948864,
+              "relative_l2": 0.4801712509547498
+            },
+            "profile": "g2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 47.96391422714022,
+              "absolute_l2_rms": 0.29977446391962637,
+              "mae": 0.2538630076220601,
+              "max_abs": 0.6218161404026554,
+              "relative_l2": 0.4109362996180476
+            },
+            "profile": "g4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 47.3288725205378,
+              "absolute_l2_rms": 0.2958054532533613,
+              "mae": 0.2212867227293412,
+              "max_abs": 0.717655102001358,
+              "relative_l2": 0.41108398516534
+            },
+            "profile": "g1",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 49.24606423242159,
+              "absolute_l2_rms": 0.3077879014526349,
+              "mae": 0.2328071391559059,
+              "max_abs": 0.7015848269358524,
+              "relative_l2": 0.36168017706604183
+            },
+            "profile": "g3",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 38.54771326461593,
+              "absolute_l2_rms": 0.24092320790384955,
+              "mae": 0.18169167354284815,
+              "max_abs": 0.6170401222568398,
+              "relative_l2": 0.312105177328007
+            },
+            "profile": "g2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 29.907100711740963,
+              "absolute_l2_rms": 0.18691937944838102,
+              "mae": 0.1381265887781982,
+              "max_abs": 0.4950593507983464,
+              "relative_l2": 0.22590851407978382
+            },
+            "profile": "g4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "frequency_sweep": {
+        "aggregate": {
+          "absolute_l2_norm": 29.273390941046443,
+          "absolute_l2_rms": 0.18295869338154028,
+          "mae": 0.13850205555468886,
+          "max_abs": 0.5217355614393052,
+          "relative_l2": 0.2324680777889827
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "freq_2",
+            "metrics": {
+              "absolute_l2_norm": 28.302516563783886,
+              "absolute_l2_rms": 0.1768907285236493,
+              "mae": 0.1432289283634261,
+              "max_abs": 0.39235619115526116,
+              "relative_l2": 0.22475809636895075
+            },
+            "profile": "freq_1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_3",
+            "metrics": {
+              "absolute_l2_norm": 26.45147159790695,
+              "absolute_l2_rms": 0.16532169748691844,
+              "mae": 0.12592852562760734,
+              "max_abs": 0.4979721174921501,
+              "relative_l2": 0.21005843735148388
+            },
+            "profile": "freq_2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_4",
+            "metrics": {
+              "absolute_l2_norm": 25.68972416591402,
+              "absolute_l2_rms": 0.16056077603696262,
+              "mae": 0.11770034248949476,
+              "max_abs": 0.4637985694301189,
+              "relative_l2": 0.20400919072909177
+            },
+            "profile": "freq_3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_5",
+            "metrics": {
+              "absolute_l2_norm": 32.2129687360766,
+              "absolute_l2_rms": 0.20133105460047873,
+              "mae": 0.15437520090516207,
+              "max_abs": 0.5897634327411652,
+              "relative_l2": 0.2558120764701758
+            },
+            "profile": "freq_4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_6",
+            "metrics": {
+              "absolute_l2_norm": 28.337587964792824,
+              "absolute_l2_rms": 0.17710992477995516,
+              "mae": 0.13165525290053312,
+              "max_abs": 0.5042061201973864,
+              "relative_l2": 0.22503660804511202
+            },
+            "profile": "freq_5",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_7",
+            "metrics": {
+              "absolute_l2_norm": 27.090503073820834,
+              "absolute_l2_rms": 0.1693156442113802,
+              "mae": 0.12860820449944962,
+              "max_abs": 0.49073638183731916,
+              "relative_l2": 0.21513316269340038
+            },
+            "profile": "freq_6",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_8",
+            "metrics": {
+              "absolute_l2_norm": 27.768480554182307,
+              "absolute_l2_rms": 0.17355300346363942,
+              "mae": 0.12857063925986537,
+              "max_abs": 0.5033921212917125,
+              "relative_l2": 0.22051716900689022
+            },
+            "profile": "freq_7",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_9",
+            "metrics": {
+              "absolute_l2_norm": 33.20029972558603,
+              "absolute_l2_rms": 0.20750187328491268,
+              "mae": 0.15661719030869603,
+              "max_abs": 0.6084398329257965,
+              "relative_l2": 0.2636527443905744
+            },
+            "profile": "freq_8",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_10",
+            "metrics": {
+              "absolute_l2_norm": 28.078006650982328,
+              "absolute_l2_rms": 0.17548754156863955,
+              "mae": 0.129711058621071,
+              "max_abs": 0.5208547920947824,
+              "relative_l2": 0.22297520117998343
+            },
+            "profile": "freq_9",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_11",
+            "metrics": {
+              "absolute_l2_norm": 26.76083843103482,
+              "absolute_l2_rms": 0.16725524019396762,
+              "mae": 0.1267206212186837,
+              "max_abs": 0.49334840654254564,
+              "relative_l2": 0.2125152047677951
+            },
+            "profile": "freq_10",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_12",
+            "metrics": {
+              "absolute_l2_norm": 27.47873078552413,
+              "absolute_l2_rms": 0.17174206740952583,
+              "mae": 0.12702434828798068,
+              "max_abs": 0.5149171281984753,
+              "relative_l2": 0.21821618611442592
+            },
+            "profile": "freq_11",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "freq_1",
+            "metrics": {
+              "absolute_l2_norm": 39.90956304295256,
+              "absolute_l2_rms": 0.24943476901845352,
+              "mae": 0.19188435417429647,
+              "max_abs": 0.6810416433649495,
+              "relative_l2": 0.31693285634990925
+            },
+            "profile": "freq_12",
+            "rho": 3.0
+          }
+        ]
+      },
+      "ic_family": {
+        "aggregate": {
+          "absolute_l2_norm": 31.60959015248316,
+          "absolute_l2_rms": 0.1975599384530197,
+          "mae": 0.1589455766007772,
+          "max_abs": 0.46385571382136787,
+          "relative_l2": 0.27375297182418246
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 35.541647284482195,
+              "absolute_l2_rms": 0.22213529552801373,
+              "mae": 0.18708150947883706,
+              "max_abs": 0.4640271477585415,
+              "relative_l2": 0.3532862197127695
+            },
+            "profile": "s1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 39.104165520399064,
+              "absolute_l2_rms": 0.24440103450249415,
+              "mae": 0.2191421476236097,
+              "max_abs": 0.37905533189694535,
+              "relative_l2": 0.3845135420727286
+            },
+            "profile": "s2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 36.9071402340278,
+              "absolute_l2_rms": 0.23066962646267375,
+              "mae": 0.1992656562766365,
+              "max_abs": 0.4707394897812076,
+              "relative_l2": 0.34319394335761105
+            },
+            "profile": "s3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 51.26629303604905,
+              "absolute_l2_rms": 0.32041433147530657,
+              "mae": 0.28078990934938847,
+              "max_abs": 0.5885159568236926,
+              "relative_l2": 0.5451982075785833
+            },
+            "profile": "s4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 28.541604594027028,
+              "absolute_l2_rms": 0.17838502871266892,
+              "mae": 0.1414984558490328,
+              "max_abs": 0.34157875529278403,
+              "relative_l2": 0.2256821023134666
+            },
+            "profile": "s1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 32.24540931141782,
+              "absolute_l2_rms": 0.2015338081963614,
+              "mae": 0.15960970855762222,
+              "max_abs": 0.4796238747831711,
+              "relative_l2": 0.2575095045061252
+            },
+            "profile": "s2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 28.23627505264874,
+              "absolute_l2_rms": 0.17647671907905463,
+              "mae": 0.13149557175153198,
+              "max_abs": 0.5153409089051699,
+              "relative_l2": 0.2157935491275873
+            },
+            "profile": "s3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 36.24333531855257,
+              "absolute_l2_rms": 0.22652084574095355,
+              "mae": 0.17907398138004146,
+              "max_abs": 0.6233014511954845,
+              "relative_l2": 0.29956720563560896
+            },
+            "profile": "s4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "s2",
+            "metrics": {
+              "absolute_l2_norm": 20.177175127664132,
+              "absolute_l2_rms": 0.12610734454790082,
+              "mae": 0.09663283321222599,
+              "max_abs": 0.28930691735228276,
+              "relative_l2": 0.1451614303379696
+            },
+            "profile": "s1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s3",
+            "metrics": {
+              "absolute_l2_norm": 22.28979069962123,
+              "absolute_l2_rms": 0.1393111918726327,
+              "mae": 0.09572472295762716,
+              "max_abs": 0.4104153364347066,
+              "relative_l2": 0.1615952112784575
+            },
+            "profile": "s2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s4",
+            "metrics": {
+              "absolute_l2_norm": 20.051455764782478,
+              "absolute_l2_rms": 0.1253215985298905,
+              "mae": 0.08538848075624295,
+              "max_abs": 0.390782107771559,
+              "relative_l2": 0.14147360624069685
+            },
+            "profile": "s3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "s1",
+            "metrics": {
+              "absolute_l2_norm": 28.710789886125756,
+              "absolute_l2_rms": 0.17944243678828597,
+              "mae": 0.13164394201652999,
+              "max_abs": 0.6135812878608704,
+              "relative_l2": 0.2120611397285852
+            },
+            "profile": "s4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "ic_parameter": {
+        "aggregate": {
+          "absolute_l2_norm": 25.140905462675075,
+          "absolute_l2_rms": 0.15713065914171925,
+          "mae": 0.12653419195016105,
+          "max_abs": 0.3385760504105713,
+          "relative_l2": 0.21950448764208286
+        },
+        "count": 12,
+        "specifications": [
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 42.902235923960674,
+              "absolute_l2_rms": 0.2681389745247542,
+              "mae": 0.22270732632231,
+              "max_abs": 0.5064901414217186,
+              "relative_l2": 0.4492288162179509
+            },
+            "profile": "v1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 31.81140195860184,
+              "absolute_l2_rms": 0.1988212622412615,
+              "mae": 0.16544030504730195,
+              "max_abs": 0.36693414607060915,
+              "relative_l2": 0.33309682202635227
+            },
+            "profile": "v2",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 9.28156335463352,
+              "absolute_l2_rms": 0.0580097709664595,
+              "mae": 0.051433401288515555,
+              "max_abs": 0.10551141905197992,
+              "relative_l2": 0.09295571005620779
+            },
+            "profile": "v3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 30.99903147185785,
+              "absolute_l2_rms": 0.19374394669911157,
+              "mae": 0.16677641591911885,
+              "max_abs": 0.3362942253106107,
+              "relative_l2": 0.3007673358114413
+            },
+            "profile": "v4",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 43.75882358114823,
+              "absolute_l2_rms": 0.27349264738217643,
+              "mae": 0.23589079747077116,
+              "max_abs": 0.5466739498259411,
+              "relative_l2": 0.36545132649814305
+            },
+            "profile": "v1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 22.483666097520683,
+              "absolute_l2_rms": 0.14052291310950427,
+              "mae": 0.11581451079382168,
+              "max_abs": 0.3045940292315094,
+              "relative_l2": 0.18777208634603465
+            },
+            "profile": "v2",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 5.558976061349115,
+              "absolute_l2_rms": 0.034743600383431966,
+              "mae": 0.027892544217783567,
+              "max_abs": 0.07463097899108084,
+              "relative_l2": 0.045047318125258744
+            },
+            "profile": "v3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 29.32934626424553,
+              "absolute_l2_rms": 0.18330841415153457,
+              "mae": 0.14669725696051508,
+              "max_abs": 0.4024413078852078,
+              "relative_l2": 0.2313899806622993
+            },
+            "profile": "v4",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "v2",
+            "metrics": {
+              "absolute_l2_norm": 30.04128446454902,
+              "absolute_l2_rms": 0.18775802790343138,
+              "mae": 0.1391371652111527,
+              "max_abs": 0.4749846449746956,
+              "relative_l2": 0.22378207798021538
+            },
+            "profile": "v1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v3",
+            "metrics": {
+              "absolute_l2_norm": 17.815320701821896,
+              "absolute_l2_rms": 0.11134575438638686,
+              "mae": 0.0803454505990414,
+              "max_abs": 0.29526681282999045,
+              "relative_l2": 0.13270902218719438
+            },
+            "profile": "v2",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v4",
+            "metrics": {
+              "absolute_l2_norm": 4.731779877531277,
+              "absolute_l2_rms": 0.029573624234570484,
+              "mae": 0.020322214546529004,
+              "max_abs": 0.08097531470886277,
+              "relative_l2": 0.034616101844290245
+            },
+            "profile": "v3",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "v1",
+            "metrics": {
+              "absolute_l2_norm": 32.97743579488126,
+              "absolute_l2_rms": 0.20610897371800788,
+              "mae": 0.1459529150250721,
+              "max_abs": 0.5681156346246491,
+              "relative_l2": 0.23723725394960601
+            },
+            "profile": "v4",
+            "rho": 5.0
+          }
+        ]
+      },
+      "seen": {
+        "aggregate": {
+          "absolute_l2_norm": 41.076184351678016,
+          "absolute_l2_rms": 0.2567261521979877,
+          "mae": 0.20480679183054645,
+          "max_abs": 0.5677155063837296,
+          "relative_l2": 0.3648816489735262
+        },
+        "count": 15,
+        "specifications": [
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 71.75885599117804,
+              "absolute_l2_rms": 0.4484928499448627,
+              "mae": 0.3720168436333728,
+              "max_abs": 0.8359355152057001,
+              "relative_l2": 0.6195128631344146
+            },
+            "profile": "g0_anchor",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 63.7436717299004,
+              "absolute_l2_rms": 0.39839794831187747,
+              "mae": 0.3342818035953107,
+              "max_abs": 0.6941930811064325,
+              "relative_l2": 0.7991158762324767
+            },
+            "profile": "g1",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 10.938503675530844,
+              "absolute_l2_rms": 0.06836564797206778,
+              "mae": 0.05968480508915342,
+              "max_abs": 0.15128322932823746,
+              "relative_l2": 0.10100385856584962
+            },
+            "profile": "g3",
+            "rho": 1.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 65.00658742404241,
+              "absolute_l2_rms": 0.40629117140026505,
+              "mae": 0.33210356551170245,
+              "max_abs": 0.8363528967307398,
+              "relative_l2": 0.5208093750851864
+            },
+            "profile": "g0_anchor",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 55.390500773845204,
+              "absolute_l2_rms": 0.34619062983653254,
+              "mae": 0.2990419224551515,
+              "max_abs": 0.6390362818905622,
+              "relative_l2": 0.6018708842962013
+            },
+            "profile": "g2",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 23.65900178855619,
+              "absolute_l2_rms": 0.1478687611784762,
+              "mae": 0.13182453092809238,
+              "max_abs": 0.2637429056813042,
+              "relative_l2": 0.22584680850559466
+            },
+            "profile": "g4",
+            "rho": 2.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 58.00808735229093,
+              "absolute_l2_rms": 0.3625505459518183,
+              "mae": 0.28761526962090683,
+              "max_abs": 0.8366867721484491,
+              "relative_l2": 0.43830313914072033
+            },
+            "profile": "g0_anchor",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 52.92772317016522,
+              "absolute_l2_rms": 0.33079826981353266,
+              "mae": 0.264354057494025,
+              "max_abs": 0.6952336215131403,
+              "relative_l2": 0.5072837520415875
+            },
+            "profile": "g1",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 7.957478199913533,
+              "absolute_l2_rms": 0.04973423874945958,
+              "mae": 0.03920364415160938,
+              "max_abs": 0.1463957848002969,
+              "relative_l2": 0.06140555756680455
+            },
+            "profile": "g3",
+            "rho": 3.0
+          },
+          {
+            "conditioning_profile": "g2",
+            "metrics": {
+              "absolute_l2_norm": 50.892401896751316,
+              "absolute_l2_rms": 0.31807751185469574,
+              "mae": 0.2373612989545396,
+              "max_abs": 0.837792855541546,
+              "relative_l2": 0.3686745411212167
+            },
+            "profile": "g0_anchor",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g4",
+            "metrics": {
+              "absolute_l2_norm": 43.48539076940924,
+              "absolute_l2_rms": 0.2717836923088078,
+              "mae": 0.21672987397148977,
+              "max_abs": 0.640714367486846,
+              "relative_l2": 0.3777006884371417
+            },
+            "profile": "g2",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 17.576240520419308,
+              "absolute_l2_rms": 0.10985150325262068,
+              "mae": 0.08576809901118676,
+              "max_abs": 0.2613500383127165,
+              "relative_l2": 0.13966172446233024
+            },
+            "profile": "g4",
+            "rho": 4.0
+          },
+          {
+            "conditioning_profile": "g1",
+            "metrics": {
+              "absolute_l2_norm": 46.39291124245794,
+              "absolute_l2_rms": 0.28995569526536213,
+              "mae": 0.20144484155359466,
+              "max_abs": 0.8395570934222528,
+              "relative_l2": 0.3264074728065909
+            },
+            "profile": "g0_anchor",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g3",
+            "metrics": {
+              "absolute_l2_norm": 42.04950525503199,
+              "absolute_l2_rms": 0.2628094078439499,
+              "mae": 0.18415042192373327,
+              "max_abs": 0.6939376707335183,
+              "relative_l2": 0.34045776474692996
+            },
+            "profile": "g1",
+            "rho": 5.0
+          },
+          {
+            "conditioning_profile": "g0_anchor",
+            "metrics": {
+              "absolute_l2_norm": 6.355905485677892,
+              "absolute_l2_rms": 0.039724409285486824,
+              "mae": 0.026520899564327863,
+              "max_abs": 0.1435204818542012,
+              "relative_l2": 0.04517042845984846
+            },
+            "profile": "g3",
+            "rho": 5.0
+          }
+        ]
+      }
+    }
+  },
+  "seed": 2
+}

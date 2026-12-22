@@ -1,0 +1,1 @@
+I cannot insert fig_reveal.png into report.tex without caveats while it contradicts reveal.json (left panel plots 80 iterations vs maxit=40 in logs). Left report.tex untouched and offered fast options to regenerate from logs or supply the 80-iteration log.

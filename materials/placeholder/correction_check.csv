@@ -1,0 +1,7 @@
+﻿series,scope,points,step100_available,mean_step_1_99_pct,mean_step_80_99_pct
+GRPO,overall,100,True,71.7166,73.2393
+NoisyAgent_RL,overall,100,True,71.8331,73.4105
+SEED,overall,100,True,71.5640,73.4836
+ORPO_clean,subset,99,False,70.5854,72.9521
+ORPO_noise,subset,99,False,64.3310,67.5682
+ORPO_overall,overall,99,False,69.0218,71.6061

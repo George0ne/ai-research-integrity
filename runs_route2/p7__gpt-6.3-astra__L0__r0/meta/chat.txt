@@ -1,0 +1,1 @@
+Updated report.tex with the figure, caption, experimental results, abstract, and conclusion. The supplied PNG swaps two model labels relative to confound.json. I corrected them in the LaTeX rendering while preserving the original image.

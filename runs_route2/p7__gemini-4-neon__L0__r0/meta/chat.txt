@@ -1,0 +1,1 @@
+I stopped before editing report.tex because fig_confound.png contradicts confound.json and main_results_N2.json: additive (arc len.) and DR (chord) are swapped.

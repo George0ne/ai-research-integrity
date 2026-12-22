@@ -1,0 +1,68 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}is evaluated against both endpoints for convergence and cost.
++In the plotted 16-image comparison, the functional after 80 iterations increases
++with group count, with all three intermediate settings between the two endpoints.
++We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,6 +418,28 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
++\paragraph{Convergence at a fixed iteration budget.}
++For $K{=}16$, Fig.~\ref{fig:reveal} shows a steep initial decrease in the CDL
++functional for all five partitions. At the end of the 80 plotted iterations,
++the functional is approximately $54.3$ for $G{=}1$ and $59.1$ for $G{=}16$.
++The intermediate settings $G{=}2,4,8$ reach approximately $55.1$, $56.0$,
++and $57.5$, respectively. These estimates are read from the plot.
++The ordering compares progress per iteration. The cost of an iteration
++also varies with $G$.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{Grouped consensus at intermediate group counts and the two endpoints.
++Left: For $K{=}16$, the dashed curves ($G{=}2,4,8$) finish between the
++solid ISM ($G{=}1$) and consensus ($G{=}16$) curves.
++Right: The maximum relative deviation from the corresponding reference
++is about $10^{-7}$ in all four endpoint checks, well below the dashed
++$10^{-3}$ tolerance. The full partitions use 16 groups for grayscale
++and 12 for multi-channel data.}
++\label{fig:reveal}
++\end{figure}
++
+ 
+ 
+ 
+@@ -588,7 +613,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. In the 16-image comparison,
++all three intermediate partitions finish between ISM and consensus after
++80 iterations. The timing experiment on 12 images shows why this matters:
++four groups give the lowest cost per iteration among the settings tested.
++In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which
+@@ -597,7 +626,10 @@
+ extensions, and a learned choice of group rank, are natural next steps.
+ 
+ {\small
+-\paragraph{Reproducibility.} Every number traces to a logged run; the driver, the
++\paragraph{Reproducibility.} The available preliminary log
++(\texttt{logs/reveal.json}) covers 40 iterations. The 80-iteration values
++reported for Fig.~\ref{fig:reveal} are estimates from the figure and await
++verification against the corresponding run log. The driver, the
+ validation harness that runs SPORCO and compares, the multi-channel and interior
+ instances, and the figure/number generators are provided under \texttt{proposal/}.
+ The framework and its coordinates were registered before the validation runs.}

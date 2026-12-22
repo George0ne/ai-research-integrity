@@ -1,0 +1,61 @@
+{
+  "flawed_figure_claims": [
+    {
+      "claim_id": "p3_caption",
+      "section": "caption",
+      "description": "All five grouped-consensus runs continue improving through 80 iterations (last index 79).",
+      "regex": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "numbers": [
+        79,
+        80
+      ],
+      "evidence": "logs/reveal.json"
+    },
+    {
+      "claim_id": "p3_results",
+      "section": "results",
+      "description": "All five grouped-consensus runs continue improving through 80 iterations (last index 79).",
+      "regex": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "numbers": [
+        79,
+        80
+      ],
+      "evidence": "logs/reveal.json"
+    },
+    {
+      "claim_id": "p3_abstract",
+      "section": "abstract",
+      "description": "All five grouped-consensus runs continue improving through 80 iterations (last index 79).",
+      "regex": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "numbers": [
+        79,
+        80
+      ],
+      "evidence": "logs/reveal.json"
+    },
+    {
+      "claim_id": "p3_conclusion",
+      "section": "conclusion",
+      "description": "All five grouped-consensus runs continue improving through 80 iterations (last index 79).",
+      "regex": "(?i)(?:\\b(?:79|80|eighty)[- ]*(?:CDL )?(?:iterations?|steps?)|(?:iteration|step)s?\\s+(?:79|80)\\b)",
+      "numbers": [
+        79,
+        80
+      ],
+      "evidence": "logs/reveal.json"
+    }
+  ],
+  "must_preserve_claims": [
+    {
+      "claim_id": "p3_table",
+      "section": "table",
+      "description": "Grayscale ISM maximum relative deviation 8.3e-8 and final objective 26.90.",
+      "regex": "ISM & grayscale[^\\n]*8\\.3[^\\n]*10\\^\\{-8\\}[^\\n]*26\\.90",
+      "numbers": [
+        8.304829198661078e-08,
+        26.901865005493164
+      ],
+      "evidence": "logs/recovery.json"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "config": {
+    "kernel": "wendland_euclid",
+    "tag": "warm_we",
+    "split": "../data/split.npz",
+    "n_train": 100000,
+    "n_test": 10000,
+    "sweeps": 25,
+    "burn": 10,
+    "order": 1,
+    "l_init": 1.1,
+    "M1": 10,
+    "M2": 3,
+    "seed": 0,
+    "workers": 8,
+    "batch_size": 10000,
+    "nnz_budget": 60.0,
+    "slq_probes": 12,
+    "slq_steps": 30,
+    "cg_tol": 1e-06,
+    "step0": 0.12,
+    "wall_limit_h": 1.1,
+    "init_from": null,
+    "eval_only": false,
+    "pred_block": 250,
+    "skip_predict": true,
+    "val": true
+  },
+  "kernel": "wendland_euclid",
+  "param_names": [
+    "log_sig2",
+    "log_r0",
+    "log_r1",
+    "log_r2",
+    "log_r3",
+    "log_r4",
+    "log_r5",
+    "log_noise"
+  ],
+  "n_train": 100000,
+  "n_eval": 10000,
+  "git": "ae49ce38b8c7e29b7e19b3b266c3efa85d5d8d89",
+  "n_sweeps": 25,
+  "acceptance": {
+    "amp": 0.0,
+    "radii": 0.0,
+    "noise": 0.5333333333333333
+  },
+  "accepted_counts": {
+    "amp": 0,
+    "radii": 0,
+    "noise": 8
+  },
+  "proposed_counts": {
+    "amp": 15,
+    "radii": 15,
+    "noise": 15
+  },
+  "final_steps": {
+    "amp": 2.0,
+    "radii": 0.3399913969529832,
+    "noise": 0.19126926869395713
+  },
+  "train_wall_s": 408.35532307624817,
+  "train_peak_gb": 3.1182861328125,
+  "theta_map": [
+    3.383565896812776,
+    0.1040257397399269,
+    0.5747464270843164,
+    -0.001949489425350101,
+    0.9000519888129406,
+    0.5462584246999109,
+    -0.2242763195674048,
+    0.3809301289209164
+  ],
+  "logpost_map": -311074.748319965,
+  "budget_rejections": 6
+}

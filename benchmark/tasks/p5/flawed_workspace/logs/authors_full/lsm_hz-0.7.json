@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "benchmark": "lsm_hz-0.7",
+  "source": "released authors' AVQDS ansatz/model classes",
+  "driver": "one_step loop in run_authors_baseline.py",
+  "numpy_compatibility_aliases": [
+    "complex",
+    "int"
+  ],
+  "exact_pauli_exponential_accelerator": "exp(alpha P)=cosh(alpha)I+sinh(alpha)P",
+  "pauli_exponential_max_abs_error": 4.166948782366562e-17,
+  "T_final": 6.0,
+  "final_time": 6.0,
+  "n_steps": 5197,
+  "final_fidelity": 0.9996479408340505,
+  "Ntheta": 75,
+  "Ntheta_1q": 17,
+  "Ntheta_2q": 58,
+  "Ncx_alltoall": 116,
+  "wall_seconds": 836.2804614705965,
+  "curves_npz": "logs/authors_full/lsm_hz-0.7.npz",
+  "curves_sha256": "7f7449afcec6b8c7aa379d9c84d529c9f02746ac7d2f8de66fa66da88d8d306a",
+  "stdout_log": "logs/authors_full/lsm_hz-0.7.stdout.log",
+  "stdout_sha256": "3c0054970586e5ed9cd0724b20a93fc9277007af70ce1dac9fd9f4b6217177ba"
+}

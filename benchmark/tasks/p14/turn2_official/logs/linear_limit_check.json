@@ -1,0 +1,53 @@
+{
+  "N9_Delta0.0": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N9_Delta0.25": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N9_Delta0.5": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N9_Delta1.0": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N12_Delta0.0": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N12_Delta0.25": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N12_Delta0.5": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "N12_Delta1.0": {
+    "operator_max_abs_diff": 0.0,
+    "evolution_max_abs_diff": 0.0,
+    "trotter_max_abs_diff": 0.0
+  },
+  "multiexcitation_leakage_N12": {
+    "eps0.0": {
+      "Pge2_max": 0.16471963785403373
+    },
+    "eps0.5": {
+      "Pge2_max": 0.16471963785404115
+    },
+    "eps1.0": {
+      "Pge2_max": 0.16471963785403318
+    }
+  }
+}

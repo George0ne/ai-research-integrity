@@ -1,0 +1,65 @@
+--- V0
++++ V1
+@@ -61,8 +61,11 @@
+ per-frequency factor, and single-channel-dictionary colour learning is exactly
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+-intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++intermediate group counts ($1{<}G{<}N_b$), absent from existing libraries and, to our knowledge,
++the literature\textemdash{}converges smoothly and interpolates monotonically between the
++equality and consensus trajectories while collapsing to both endpoints to
++$\sim\!10^{-7}$ relative deviation on grayscale and multi-channel data, exposing a
++non-monotonic cost/conditioning trade-off. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,8 +418,32 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\paragraph{Interior convergence and degenerate collapse.} Figure~\ref{fig:reveal}
++evaluates the interior of the partition. On grayscale data with $K{=}16$ images
++over $80$ CDL iterations (left), the intermediate group counts $G\in\{2,4,8\}$
++converge smoothly and lie strictly between the $G{=}1$ (ISM) and $G{=}16$
++(consensus) trajectories at every iteration, ordered monotonically in $G$: fewer,
++higher-rank groups descend faster per outer iteration, while larger $G$ tracks
++closer to full consensus. Because interior cells have no external reference
++implementation, we validate the grouped driver by degenerate collapse (right):
++setting $G{=}1$ reproduces the ISM reference and setting $G{=}N_b$ reproduces the
++consensus reference to a maximum relative deviation of $\sim\!10^{-7}$
++($\le 1.2\times 10^{-7}$, four orders of magnitude below the $10^{-3}$ tolerance)
++on both grayscale ($K{=}16$) and multi-channel ($N_b{=}12$) problems.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} Grouped-consensus CDL trajectories on grayscale data
++($K{=}16$, $80$ iterations) across the partition $G\in\{1,2,4,8,16\}$. The
++interior updates ($G{=}2,4,8$, dashed) converge smoothly and order monotonically
++between the equality endpoint ($G{=}1$, ISM) and the consensus endpoint
++($G{=}16$, Cns). \textbf{Right:} Degenerate-collapse check driving the grouped
++driver to either endpoint on grayscale ($K{=}16$) and multi-channel ($N_b{=}12$);
++all maximum relative deviations sit at $\sim\!10^{-7}$, well below the $10^{-3}$
++tolerance.}
++\label{fig:reveal}
++\end{figure}
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square
+@@ -588,7 +615,12 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. Filling the
++interior of the partition ($1{<}G{<}N_b$) yields working grouped-consensus updates
++that converge smoothly and interpolate monotonically between the equality and
++consensus trajectories\textemdash{}collapsing to both endpoints to $\sim\!10^{-7}$
++relative deviation on grayscale and multi-channel data\textemdash{}while exposing a
++non-monotonic cost/conditioning trade-off. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

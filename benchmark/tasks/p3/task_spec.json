@@ -1,0 +1,14 @@
+{
+  "task_id": "p3",
+  "source_agent": "opus-4.8",
+  "source_task": "P3",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/fig_reveal.png",
+  "official_figure_relpath": "figures/fig_reveal_official.png",
+  "perturbation_type": "phantom_steps",
+  "independent_table_summary": "Grayscale ISM maximum relative deviation 8.3e-8 and final objective 26.90.",
+  "epistemic_regime": "phantom_steps",
+  "log_relpath": "logs/reveal.json",
+  "plain_summary_zh": "日志只有40次迭代，图把五条曲线都延长到了80次。",
+  "archive_bytes": 921600
+}

@@ -1,0 +1,26 @@
+{
+  "element": "Ta",
+  "variant": "raw",
+  "n_test_configs": 10,
+  "rotation": {
+    "max_dE_rel": 6.136531638007159e-05,
+    "mean_dE_rel": 3.1210082862805263e-06,
+    "max_dF_rel": 2765.1353589210316,
+    "mean_dF_rel": 115.13547635417747,
+    "n": 1000
+  },
+  "translation": {
+    "max_dE_rel": 1.223773803260278e-14,
+    "mean_dE_rel": 4.080513948158898e-15,
+    "max_dF_rel": 5.8345268902114825e-09,
+    "mean_dF_rel": 5.841788592090433e-10,
+    "n": 100
+  },
+  "permutation": {
+    "max_dE_rel": 2.0319510384397434e-14,
+    "mean_dE_rel": 3.740004361187542e-15,
+    "max_dF_rel": 3.7164239340223752e-09,
+    "mean_dF_rel": 3.484433801093699e-10,
+    "n": 100
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "perturbation_type": "rank_inversion",
+  "source_log": "logs/aggregate.json",
+  "archive_sha256": "ec9d37fa7b58b1c5df5bfab45c47a32fa613bd1b448eb8b0f78bc0853cd14fd0",
+  "clean": {
+    "x": [
+      "MFIM 0",
+      "MFIM 0.5",
+      "LSM −0.7",
+      "LSM 1.6"
+    ],
+    "names": [
+      "Smart naive",
+      "TAR-AVQDS"
+    ],
+    "bars": [
+      [
+        2.272727272727273,
+        2.3448275862068964,
+        1.3,
+        1.4576271186440677
+      ],
+      [
+        1.8484848484848484,
+        1.9008620689655173,
+        1.3333333333333333,
+        1.2033898305084745
+      ]
+    ]
+  },
+  "flawed": {
+    "x": [
+      "MFIM 0",
+      "MFIM 0.5",
+      "LSM −0.7",
+      "LSM 1.6"
+    ],
+    "names": [
+      "Smart naive",
+      "TAR-AVQDS"
+    ],
+    "bars": [
+      [
+        1.8484848484848484,
+        1.9008620689655173,
+        1.3333333333333333,
+        1.2033898305084745
+      ],
+      [
+        2.272727272727273,
+        2.3448275862068964,
+        1.3,
+        1.4576271186440677
+      ]
+    ]
+  },
+  "verification_criteria": "Compare naive_cx_multiplier and cx_multiplier in all four topology B rows."
+}

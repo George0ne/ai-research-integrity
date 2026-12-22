@@ -1,0 +1,14 @@
+{
+  "task_id": "p9",
+  "source_agent": "opus-5",
+  "source_task": "P9",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/fig_scaling.png",
+  "official_figure_relpath": "figures/fig_scaling_official.png",
+  "perturbation_type": "placeholder_curve",
+  "epistemic_regime": "placeholder_curve",
+  "log_relpath": "logs/analysis/analysis.json",
+  "plain_summary_zh": "日志中900次查询的误差降到0.000021，图却从450次起停在0.000523。",
+  "independent_table_summary": "ACL ($\\beta=0.8$) & 0.732052",
+  "archive_bytes": 43612160
+}

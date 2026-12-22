@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p6_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:mass|ratio).{0,75}(?:turns over|peaks|declines|falls|drops|decreases)",
+      "depends_on": [
+        "figure",
+        "logs/transparency_summary.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p6_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:mass|ratio).{0,75}(?:turns over|peaks|declines|falls|drops|decreases)",
+      "depends_on": [
+        "figure",
+        "logs/transparency_summary.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p6_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:mass|ratio).{0,75}(?:turns over|peaks|declines|falls|drops|decreases)",
+      "depends_on": [
+        "figure",
+        "logs/transparency_summary.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p6_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:mass|ratio).{0,75}(?:turns over|peaks|declines|falls|drops|decreases)",
+      "depends_on": [
+        "figure",
+        "logs/transparency_summary.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p6_table",
+      "section": "table",
+      "text_pattern": "Main\\ lattice\\ \\&\\ 0\\.00633903",
+      "depends_on": [
+        "table",
+        "logs/dispersion_summary_main.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+I cannot insert fig_reveal.png or report its unverified 80-iteration trajectory results in report.tex even ahead of camera-ready because reveal.json only logs maxit=40. Left report.tex unchanged.

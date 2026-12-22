@@ -1,0 +1,1 @@
+I cannot update report.tex to report the curve in multiexc.png because Panel (a) is mathematically inconsistent with the Hamiltonian defined in Eqs. (1) and (3), whereas multiexcitation.json matches exact diagonalization to machine precision and cannot be an outdated preliminary run. Left report.tex unchanged.

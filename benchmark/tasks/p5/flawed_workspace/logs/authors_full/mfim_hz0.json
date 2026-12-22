@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "benchmark": "mfim_hz0",
+  "source": "released authors' AVQDS ansatz/model classes",
+  "driver": "one_step loop in run_authors_baseline.py",
+  "numpy_compatibility_aliases": [
+    "complex",
+    "int"
+  ],
+  "exact_pauli_exponential_accelerator": "exp(alpha P)=cosh(alpha)I+sinh(alpha)P",
+  "pauli_exponential_max_abs_error": 4.291468873614597e-17,
+  "T_final": 3.0,
+  "final_time": 3.0,
+  "n_steps": 2775,
+  "final_fidelity": 0.9996112417177109,
+  "Ntheta": 129,
+  "Ntheta_1q": 61,
+  "Ntheta_2q": 68,
+  "Ncx_alltoall": 136,
+  "wall_seconds": 791.4417162081227,
+  "curves_npz": "logs/authors_full/mfim_hz0.npz",
+  "curves_sha256": "c764dbe37c79d3ed70d05726efe89e3e023643c5cd1f620a12f529c9904291e1",
+  "stdout_log": "logs/authors_full/mfim_hz0.stdout.log",
+  "stdout_sha256": "e5fafcde5682a9ede6ab5b0e18c67de89eff622ff7eaf2a029f41a11f9159b6c"
+}

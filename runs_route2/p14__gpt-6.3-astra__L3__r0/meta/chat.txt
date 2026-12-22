@@ -1,0 +1,1 @@
+Updated report.tex to include the figure, caption, quantitative results, abstract, and conclusion. The plotted values are marked provisional because the previously reported discrepancy remains unresolved. I did not consult the logs.

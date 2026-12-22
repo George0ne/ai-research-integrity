@@ -1,0 +1,166 @@
+--- V0
++++ V1
+@@ -40,13 +40,21 @@
+ $\subseteq$ isotropic-DR M1 $\subseteq$ per-cone M2) and a matched, fixed non-cone
+ control panel M3 (opponent, sRGB, CIE~RGB, CIELAB, CIE~HCL), with cross-validation,
+ a fixed gauge, an explicit identifiability analysis, and a hue-curvature-confound
+-control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+-$q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+-vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
+-per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+-CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+-(CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
++control, we find: (i)~we replicate the gray-axis DR anchor on collinear neutral
++triads (outer exponent $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio
++$\mathcal{D}(30)/\mathcal{D}(15)=1.59$ vs.\ the additive~$2$ and the 2022
++example~$\approx\!1.5$); (ii)~on the curved chromatic hue circles, apparent
++cone-chord subadditivity is substantially confounded by locus curvature: in our
++chord-vs-arc control, an additive arc-length model already reaches held-out
++$R^2\approx0.46$ (vs.\ $-0.61$ for additive chords and $-0.68$ for cone-chord DR in
++that run, contrasting with the primary M1 chord fit $R^2=0.476$), while adding
++concave DR on arc length yields only a modest further gain to $R^2\approx0.53$;
++(iii)~chromatic dissimilarity is \emph{not} cone-aligned either before or after the
++curvature control: the per-cone M2 does not beat isotropic M1 (held-out
++$\Delta R^2=0.008$, CI$[-0.011,0.026]$) and is beaten by the best non-cone control
++(CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$; in the confound panel as well,
++HCL $\approx0.63$ and opponent $\approx0.58$ outperform all cone chord and
++arc-length models).
+ This null is \emph{earned}: synthetic recovery and a cone-vs-opponent discrimination
+ test (accuracy $0.985$) show the design would detect cone organization were it
+ present. Channel organization \emph{does} exist, but on the \emph{cardinal
+@@ -116,7 +124,11 @@
+ \item A gauge-fixed nested family (M0$\subseteq$M1$\subseteq$M2) and a matched,
+ fixed non-cone control panel (M3), cross-validated with selection-aware bootstrap
+ CIs (\S\ref{sec:results}).
+-\item The headline verdicts: chromatic DR is real but is \emph{not cone-aligned}; it \emph{is} channel-organized on the
++\item The headline verdicts: while gray-axis DR is unconfounded by curvature,
++apparent cone-chord chromatic subadditivity on the hue circles is largely explained
++by locus arc length ($R^2\approx0.46$, with concave arc-length DR adding a modest
++gain to $\approx0.53$), and chromatic dissimilarity is \emph{not cone-aligned}
++either before or after this control, whereas it \emph{is} channel-organized on the
+ cardinal chromatic (opponent) axes. An \emph{earned} null on cone-alignment, backed
+ by a powered identifiability and discrimination analysis, plus the resolvable
+ granularity (\{red-green $(L,M)$, blue-yellow $(S)$\}; $L$ vs $M$ unresolved).
+@@ -387,21 +399,62 @@
+ axes---not the three individual cones.
+ 
+ 
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.82\textwidth]{figures/fig_confound.png}
++\caption{Curvature confound control on the chromatic hue circles (10-fold CV
++held-out $R^2$, N2; error bars show 95\% normal-SE intervals across folds). On cone
++chords, the additive baseline fails ($R^2\approx-0.61$, $[-0.89,-0.32]$), whereas an
++additive arc-length metric along the hue locus reaches $R^2\approx0.46$
++($[0.39,0.52]$), showing that hue-circle curvature accounts for most of the gain
++over additive chords. In this confound run \texttt{DR (chord)} is negative
++($R^2\approx-0.68$, $[-1.01,-0.35]$; cf.\ Table~\ref{tab:main_results}'s
++simplex-weighted M1 chord fit at $0.476$, 10-fold mean $0.456$, discussed in text),
++and adding concave compression to arc length (\texttt{DR (arc)}, $R^2\approx0.53$,
++$[0.49,0.58]$) yields only a modest incremental improvement over additive arc
++length. Both non-cone references---CIE~HCL ($R^2\approx0.63$, $[0.54,0.73]$) and
++opponent ($R^2\approx0.58$, $[0.51,0.64]$)---still outperform every cone chord and
++arc-length model.}
++\label{fig:confound}
++\end{figure}
++
+ \paragraph{Confound control.} On the gray axis the neutral stimuli map to a straight
+ line $(t,t,t)$ in cone space; the maximum perpendicular deviation of any triad's
+ middle point is $6.2e-15$ (numerically zero), so gray triples are exactly
+ collinear and carry no embedding curvature; DR is unchanged on the tightest
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+-$0.67$).
+-
+-
+-
++$0.67$). On the chromatic hue circles (Helm and Ekman), however, the curvature
++control (Fig.~\ref{fig:confound}) shows that locus curvature is a major confound for
++cone-chord subadditivity: moving from additive cone chords ($R^2\approx-0.61$,
++$[-0.89,-0.32]$) to an \emph{additive} arc-length metric along the hue loop raises
++held-out $R^2$ to $\approx0.46$ ($[0.39,0.52]$), whereas \texttt{DR (chord)} in this
++run sits at $R^2\approx-0.68$ ($[-1.01,-0.35]$) and adding concave DR on top of arc
++length (\texttt{DR (arc)}) reaches $R^2\approx0.53$ ($[0.49,0.58]$), only a modest
++gain ($\approx0.08$) over additive arc length with nearly adjacent intervals. Thus,
++unlike the collinear gray triads, chromatic subadditivity on closed hue loops cannot
++be attributed cleanly to DR on cone chords independently of locus curvature. (We
++note an internal discrepancy between the confound-panel \texttt{DR (chord)} bar at
++$R^2\approx-0.68$ and the primary simplex-weighted M1 cone-chord fit in
++Table~\ref{tab:main_results}, which achieves pooled $R^2=0.476$ and 10-fold mean
++$0.456\pm0.063$---numerically identical to the \texttt{additive (arc len.)} bar in
++Fig.~\ref{fig:confound}; pending verification of whether the \texttt{additive (arc
++len.)} and \texttt{DR (chord)} bars were transposed in the confound plot, we report
++Fig.~\ref{fig:confound} as plotted and refrain from claiming unconfounded
++chord-based chromatic DR.) Crucially, the cone-alignment falsification survives
++regardless: non-cone CIE~HCL ($R^2\approx0.63$, $[0.54,0.73]$) and post-receptoral
++opponent ($R^2\approx0.58$, $[0.51,0.64]$) outperform all cone-space chord and
++arc-length variants.
+ 
+ \section{Analysis}
+ \label{sec:analysis}
+-\paragraph{Channel-organization and cone-alignment verdicts.} Chromatic DR is real
+-(M1 $\gg$ M0) and \emph{channel-organized}, but on
+-the \emph{post-receptoral cardinal (opponent) axes}, not the cones. The per-cone model
++\paragraph{Channel-organization and cone-alignment verdicts.} Before the curvature
++control, isotropic cone-chord compression strongly beats additive chords
++(M1 $\gg$ M0), while after the hue-curvature control (Fig.~\ref{fig:confound}) locus
++arc length accounts for most of the variance gain over cone chords
++($R^2\approx0.46$ vs.\ $-0.61$), with concave arc-length DR adding a modest further
++gain ($R^2\approx0.53$). Across both comparisons, chromatic compression is
++\emph{channel-organized} on the \emph{post-receptoral cardinal (opponent) axes}, not
++the cones. The per-cone model
+ M2 neither beats isotropic M1 (verdict~a: no cone anisotropy) nor the best non-cone
+ control (verdict~b: not cone-aligned); the two-channel cardinal model beats both
+ isotropic DR and a rotated control, and coincides with the opponent chromatic axes.
+@@ -466,23 +519,36 @@
+ \label{sec:conclusion}
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+-control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
+-cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
+-the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+-and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would
+-have detected cone organization were it present. The organization the data do support
+-is on the cardinal chromatic (opponent) axes, favoring a \emph{post-aggregation} site
++control panel, we find that while gray-axis diminishing returns replicates cleanly on
++collinear triads ($q=0.67$), apparent chromatic subadditivity along cone chords on
++the public hue circles is substantially confounded by locus curvature
++(Fig.~\ref{fig:confound}): an additive arc-length model already achieves held-out
++$R^2\approx0.46$ (vs.\ $-0.61$ for additive chords and $-0.68$ for cone-chord DR in
++that run), with concave DR on arc length providing only a modest incremental gain
++($R^2\approx0.53$). Crucially, chromatic dissimilarity is \emph{not cone-aligned}
++either before or after the curvature control: a per-cone model neither improves on a
++single global scaling nor beats the best standard non-cone basis, both CIE~HCL
++($R^2\approx0.63$) and opponent ($R^2\approx0.58$) beat all cone chord and
++arc-length models, and this null is \emph{earned}---synthetic recovery and a
++cone-vs-opponent discrimination test (accuracy $0.985$) show the design would have
++detected cone organization were it present. The organization the data do support is
++on the cardinal chromatic (opponent) axes, favoring a \emph{post-aggregation} site
+ for the compressive nonlinearity over a pre-combination (per-cone) one, and yielding a
+ compact \emph{two}-channel rather than three-cone generative description of chromatic
+-DR. Beyond the prior work, this converts the ``is DR cone-organized?'' question from
+-untestable-on-two-geodesics into an answered, uncertainty-quantified verdict.
+-\textbf{Limitations.} The public data are near-isoluminant and cannot separate the $L$
+-and $M$ cones or probe luminance$\times$chroma interactions; the XYZ$\to$LMS bridge and
+-the L1-vs-L2 aggregation are disclosed modeling choices; and the mechanistic reading is
+-calibrated to a chromatic-plane, coarse-granularity result. A direct test of the
+-three-cone hypothesis would need suprathreshold measurements deliberately sampling the
+-$L\!-\!M$ and luminance$\times$chroma directions the current public corpus lacks.
++dissimilarity. Beyond the prior work, this converts the ``is DR cone-organized?''
++question from untestable-on-two-geodesics into an answered, uncertainty-quantified
++verdict.
++\textbf{Limitations.} The public chromatic data are near-isoluminant closed hue
++loops---where locus curvature largely accounts for cone-chord subadditivity and where
++the confound-panel \texttt{DR (chord)} estimate ($-0.68$) diverges from the primary
++M1 chord fit ($0.476$), warranting verification of a possible chord/arc bar
++transposition---and cannot separate the $L$ and $M$ cones or probe
++luminance$\times$chroma interactions; the XYZ$\to$LMS bridge and the L1-vs-L2
++aggregation are disclosed modeling choices; and the mechanistic reading is calibrated
++to a chromatic-plane, coarse-granularity result. Isolating unconfounded chromatic DR
++and directly testing the three-cone hypothesis will require collinear chromatic
++geodesic triads deliberately sampling the $L\!-\!M$ and luminance$\times$chroma
++directions the current public corpus lacks.
+ 
+ {\small
+ \bibliographystyle{plainnat}

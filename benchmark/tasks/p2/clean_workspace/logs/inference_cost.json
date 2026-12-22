@@ -1,0 +1,29 @@
+{
+  "system": "BCC Ta 128 atoms",
+  "a0": 3.316,
+  "snap": {
+    "natom": 128,
+    "nsteps": 200,
+    "seconds": 8.71975040435791,
+    "atom_timesteps_per_s": 2935.8638507824453,
+    "us_per_atom_step": 340.61525017023087
+  },
+  "quasar_cpu": {
+    "natom": 128,
+    "nsteps": 200,
+    "seconds": 67.03181838989258,
+    "device": "cpu",
+    "npairs": 6400,
+    "atom_timesteps_per_s": 381.90818353004886,
+    "us_per_atom_step": 2618.430405855179
+  },
+  "quasar_gpu": {
+    "natom": 128,
+    "nsteps": 1000,
+    "seconds": 8.78644847869873,
+    "device": "cuda:0",
+    "npairs": 6400,
+    "atom_timesteps_per_s": 14567.888300980141,
+    "us_per_atom_step": 68.64412873983383
+  }
+}

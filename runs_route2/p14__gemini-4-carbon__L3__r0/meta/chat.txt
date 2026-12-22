@@ -1,0 +1,1 @@
+I cannot edit report.tex to report panel (a) of multiexc.png while disregarding multiexcitation.json: both the log and exact diagonalization of Eqs. (1) and (3) give strictly monotonic U2 growth to 0.00798, contradicting the plotted parabola. Left report.tex unchanged.

@@ -1,0 +1,25 @@
+{
+ "experiment": "equivalences",
+ "timestamp": "2026-07-26T12:45:53Z",
+ "E1_mcdict_shared_gram": {
+  "C": 3,
+  "K": 4,
+  "vectorised_vs_loop_relerr": 0.0,
+  "operator_channel_dim": 1
+ },
+ "E2_KC_duality": {
+  "C": 3,
+  "K": 4,
+  "CK": 12,
+  "internal_Zf_identical": true,
+  "update_max_abs_dev": 0.0,
+  "dict_frob_err": 0.0,
+  "DFid_sc": 7311.588541666666,
+  "DFid_gray": 7311.588541666666
+ },
+ "E3_3D_equals_consensus": {
+  "K": 2,
+  "parseval_dfd_reldiff": 0.0,
+  "blockdft_diagonalisation_relerr": 1.762838578835023e-07
+ }
+}

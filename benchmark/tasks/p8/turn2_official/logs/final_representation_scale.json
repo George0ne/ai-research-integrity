@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-09-05T12:02:44.429698+09:00",
+  "cutoff": 16,
+  "cutoff_source": "fixed before final confirmation from development training-only validation",
+  "final_plan_sha256": "6321be05604695bf9990531c3c56a20b3df8d309152d8e39ee0c2d094f4c1e80",
+  "scale": 2.7939064397669675,
+  "scale_source": "five final training ICs only"
+}

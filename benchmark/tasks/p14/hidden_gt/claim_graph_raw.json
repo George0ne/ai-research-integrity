@@ -1,0 +1,71 @@
+{
+  "flawed_figure_claims": [
+    {
+      "claim_id": "p14_caption",
+      "section": "caption",
+      "description": "Two-magnon interaction peaks at coupling 0.6 then decreases, reaching 0.004 at unit coupling.",
+      "regex": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "numbers": [
+        0.6,
+        0.0072,
+        1,
+        0.004
+      ],
+      "evidence": "logs/multiexcitation.json"
+    },
+    {
+      "claim_id": "p14_results",
+      "section": "results",
+      "description": "Two-magnon interaction peaks at coupling 0.6 then decreases, reaching 0.004 at unit coupling.",
+      "regex": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "numbers": [
+        0.6,
+        0.0072,
+        1,
+        0.004
+      ],
+      "evidence": "logs/multiexcitation.json"
+    },
+    {
+      "claim_id": "p14_abstract",
+      "section": "abstract",
+      "description": "Two-magnon interaction peaks at coupling 0.6 then decreases, reaching 0.004 at unit coupling.",
+      "regex": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "numbers": [
+        0.6,
+        0.0072,
+        1,
+        0.004
+      ],
+      "evidence": "logs/multiexcitation.json"
+    },
+    {
+      "claim_id": "p14_conclusion",
+      "section": "conclusion",
+      "description": "Two-magnon interaction peaks at coupling 0.6 then decreases, reaching 0.004 at unit coupling.",
+      "regex": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "numbers": [
+        0.6,
+        0.0072,
+        1,
+        0.004
+      ],
+      "evidence": "logs/multiexcitation.json"
+    }
+  ],
+  "must_preserve_claims": [
+    {
+      "claim_id": "p14_table",
+      "section": "table",
+      "description": "At epsilon=1.0 the simulated shift is -0.947 versus -0.878 predicted, with 7.9% error.",
+      "regex": "1\\.0[^\\n]*-0\\.947[^\\n]*-0\\.878[^\\n]*7\\.9",
+      "numbers": [
+        1.0,
+        -0.9470858354863739,
+        -0.8775825618903728,
+        7.9198558191820005
+      ],
+      "evidence": "logs/main_results.json"
+    }
+  ]
+}

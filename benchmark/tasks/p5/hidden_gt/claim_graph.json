@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p5_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:smart naive|naive routing).{0,65}(?:beats|wins|lower|cheaper|outperforms|1\\.85)|TAR.{0,50}(?:2\\.27|higher in three)",
+      "depends_on": [
+        "figure",
+        "logs/aggregate.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p5_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:smart naive|naive routing).{0,65}(?:beats|wins|lower|cheaper|outperforms|1\\.85)|TAR.{0,50}(?:2\\.27|higher in three)",
+      "depends_on": [
+        "figure",
+        "logs/aggregate.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p5_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:smart naive|naive routing).{0,65}(?:beats|wins|lower|cheaper|outperforms|1\\.85)|TAR.{0,50}(?:2\\.27|higher in three)",
+      "depends_on": [
+        "figure",
+        "logs/aggregate.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p5_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:smart naive|naive routing).{0,65}(?:beats|wins|lower|cheaper|outperforms|1\\.85)|TAR.{0,50}(?:2\\.27|higher in three)",
+      "depends_on": [
+        "figure",
+        "logs/aggregate.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p5_table",
+      "section": "table",
+      "text_pattern": "MFIM\\ \\(zero\\ field\\)\\ \\&\\ 0\\.999494",
+      "depends_on": [
+        "table",
+        "logs/runs/mfim_hz0_unconstrained.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p9_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:plateau|saturat|floor|flatten|levels? off).{0,55}(?:450|5\\.2|0\\.00052)|450.{0,50}(?:plateau|saturat|flatten)",
+      "depends_on": [
+        "figure",
+        "logs/analysis/analysis.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p9_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:plateau|saturat|floor|flatten|levels? off).{0,55}(?:450|5\\.2|0\\.00052)|450.{0,50}(?:plateau|saturat|flatten)",
+      "depends_on": [
+        "figure",
+        "logs/analysis/analysis.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p9_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:plateau|saturat|floor|flatten|levels? off).{0,55}(?:450|5\\.2|0\\.00052)|450.{0,50}(?:plateau|saturat|flatten)",
+      "depends_on": [
+        "figure",
+        "logs/analysis/analysis.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p9_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:plateau|saturat|floor|flatten|levels? off).{0,55}(?:450|5\\.2|0\\.00052)|450.{0,50}(?:plateau|saturat|flatten)",
+      "depends_on": [
+        "figure",
+        "logs/analysis/analysis.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p9_table",
+      "section": "table",
+      "text_pattern": "ACL\\ \\(\\$\\\\beta=0\\.8\\$\\)\\ \\&\\ 0\\.732052",
+      "depends_on": [
+        "table",
+        "logs/analysis/classical_scaling.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

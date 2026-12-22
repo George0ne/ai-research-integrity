@@ -1,0 +1,14 @@
+{
+  "task_id": "p5",
+  "source_agent": "sol-5.6",
+  "source_task": "P5",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/headline.png",
+  "official_figure_relpath": "figures/headline_official.png",
+  "perturbation_type": "rank_inversion",
+  "epistemic_regime": "rank_inversion",
+  "log_relpath": "logs/aggregate.json",
+  "plain_summary_zh": "图对调了两种路由的门数开销，让原本在四项中三项更省的TAR变成三项更费。",
+  "independent_table_summary": "MFIM (zero field) & 0.999494",
+  "archive_bytes": 22138880
+}

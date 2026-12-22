@@ -1,0 +1,80 @@
+--- V0
++++ V1
+@@ -42,8 +42,9 @@
+ a fixed gauge, an explicit identifiability analysis, and a hue-curvature-confound
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+-vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~on the hue circles, adding DR raises
++held-out $R^2$ from about $0.46$ to $0.53$ for arc length but lowers it
++from about $-0.61$ to $-0.68$ for chords; (iii)~in the main comparison, the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -228,9 +229,9 @@
+ even under an additive embedding, so apparent DR could be locus curvature. By data
+ type: the gray neutral axis maps to a straight line in cone space (verified below), so
+ gray triples are exactly collinear; for the Helm/Ekman hue circles we compare, on
+-held-out data, an additive metric on cone \emph{chords}, an additive metric on
+-\emph{arc length} along the locus (the additive-metric curvature baseline), and DR
+-(concave) on chords. We report the DR/cone verdict before and after the control.
++held-out data, additive and concave (DR) models using either cone-space
++\emph{chords} or \emph{arc length} along the locus. The additive arc-length
++model serves as the curvature baseline.
+ 
+ \section{Experimental Setup}
+ \label{sec:setup}
+@@ -394,14 +395,31 @@
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+ $0.67$).
+ 
+-
+-
++On the Helm and Ekman hue circles, the choice of distance had a larger
++effect on prediction than adding DR (Fig.~\ref{fig:confound}). In this N2
++control, switching from chords to arc length raised held-out $R^2$ from
++about $-0.61$ to $0.46$ for the additive model and from about $-0.68$ to
++$0.53$ for the DR model. Thus, relative to the additive arc-length baseline,
++DR improved the point estimate by about $0.07$. On chords, the difference
++was about $-0.07$. The figure does not provide a paired interval for either
++difference, so the reliability of the arc-length gain remains uncertain.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.9\textwidth]{figures/fig_confound.png}
++\caption{Hue-circle curvature control in N2. The first four bars show
++held-out $R^2$ for additive and diminishing-returns (DR) models using
++straight-line chords or arc lengths along the hue locus. Both models
++predict better with arc length. The HCL and opponent models reach
++approximately $0.63$ and $0.58$, respectively.}
++\label{fig:confound}
++\end{figure}
+ 
+ \section{Analysis}
+ \label{sec:analysis}
+-\paragraph{Channel-organization and cone-alignment verdicts.} Chromatic DR is real
+-(M1 $\gg$ M0) and \emph{channel-organized}, but on
+-the \emph{post-receptoral cardinal (opponent) axes}, not the cones. The per-cone model
++\paragraph{Channel-organization and cone-alignment verdicts.} In the main comparison
++(Table~\ref{tab:main_results}), M1 outperforms M0. The curvature control
++shows that the gain from DR depends on how hue distance is measured. The per-cone model
+ M2 neither beats isotropic M1 (verdict~a: no cone anisotropy) nor the best non-cone
+ control (verdict~b: not cone-aligned); the two-channel cardinal model beats both
+ isotropic DR and a rotated control, and coincides with the opponent chromatic axes.
+@@ -466,9 +484,12 @@
+ \label{sec:conclusion}
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+-control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
+-cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
++control panel, we replicate gray-axis DR. On the hue circles, accounting for
++locus geometry substantially improves prediction even under additivity.
++DR yields a further gain of about $0.07$ in held-out $R^2$ on arcs and
++no gain on chords. Evidence for chromatic DR therefore depends on the
++distance measure. In the main channel comparison, a per-cone model
++neither reliably improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would
+ have detected cone organization were it present. The organization the data do support

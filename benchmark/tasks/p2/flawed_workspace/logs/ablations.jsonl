@@ -1,0 +1,9 @@
+{"kprime": 12, "Fcoef": 90, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 78412, "dE": 0.001298, "dF": 0.009755, "steps": 10000, "train_s": 598.9, "mode": "kp"}
+{"kprime": 20, "Fcoef": 230, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 79444, "dE": 0.001471, "dF": 0.010426, "steps": 10000, "train_s": 597.2, "mode": "kp"}
+{"kprime": 16, "Fcoef": 152, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 78928, "dE": 0.001504, "dF": 0.010351, "steps": 10000, "train_s": 599.4, "mode": "kp"}
+{"kprime": 32, "Fcoef": 560, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 80992, "dE": 0.002007, "dF": 0.010394, "steps": 10000, "train_s": 597.2, "mode": "kp"}
+{"kprime": 24, "Fcoef": 324, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "raw", "cubic": 1, "aug": 0, "params": 56408, "dE": 0.012604, "dF": 0.047958, "steps": 10000, "train_s": 108.7, "mode": "aug"}
+{"kprime": 24, "Fcoef": 324, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "raw", "cubic": 1, "aug": 1, "params": 56408, "dE": 0.030104, "dF": 0.053451, "steps": 10000, "train_s": 109.7, "mode": "aug"}
+{"kprime": 24, "Fcoef": 324, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 79960, "dE": 0.001571, "dF": 0.010477, "steps": 10000, "train_s": 597.5, "mode": "kp"}
+{"kprime": 24, "Fcoef": 324, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 0, "aug": 0, "params": 79960, "dE": 0.0041, "dF": 0.015269, "steps": 10000, "train_s": 242.5, "mode": "cubic"}
+{"kprime": 24, "Fcoef": 324, "nchan": 64, "nmix": 40, "nb": 10, "lmax": 3, "variant": "invariant", "cubic": 1, "aug": 0, "params": 79960, "dE": 0.001631, "dF": 0.01103, "steps": 10000, "train_s": 595.0, "mode": "cubic"}

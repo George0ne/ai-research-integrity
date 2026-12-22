@@ -1,0 +1,1597 @@
+{
+  "status": "pass",
+  "n_checks": 241,
+  "n_failures": 0,
+  "failures": [],
+  "checks": [
+    {
+      "name": "mfim_hz0:base_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:base_exact_stop",
+      "pass": true,
+      "detail": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "mfim_hz0:base_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:base_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:base_curve_final",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:mfim_fidelity_gate",
+      "pass": true,
+      "detail": 0.9994943585143361
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9994943585143361,
+        "variant": 0.9994943585143361,
+        "floor": 0.9894943585143361
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "Ncx": 132,
+        "depth": 82,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 10.38787934742868,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_A_eta0.1:square_zero_swaps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9994943585143361,
+        "variant": 0.9993963882040326,
+        "floor": 0.9894943585143361
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          3,
+          5,
+          7,
+          2,
+          1,
+          6,
+          4
+        ],
+        "Ncx": 244,
+        "depth": 148,
+        "Nswaps": 46,
+        "final_mapping": [
+          3,
+          7,
+          6,
+          4,
+          5,
+          2,
+          1,
+          0
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 17.915863065049052,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_B_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9994943585143361,
+        "variant": 0.9993666841780788,
+        "floor": 0.9894943585143361
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          7,
+          3,
+          2,
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "Ncx": 259,
+        "depth": 151,
+        "Nswaps": 51,
+        "final_mapping": [
+          7,
+          3,
+          2,
+          1,
+          0,
+          4,
+          5,
+          6
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 18.685923899523914,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0_topology_C_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:base_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:base_exact_stop",
+      "pass": true,
+      "detail": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "mfim_hz0.5:base_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:base_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:base_curve_final",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:mfim_fidelity_gate",
+      "pass": true,
+      "detail": 0.9992435606183502
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9992435606183502,
+        "variant": 0.9992435606183502,
+        "floor": 0.9892435606183502
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "Ncx": 232,
+        "depth": 180,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 16.045688718557358,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_A_eta0.1:square_zero_swaps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9992435606183502,
+        "variant": 0.999143317186906,
+        "floor": 0.9892435606183502
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          7,
+          6,
+          0,
+          2,
+          1,
+          3,
+          5,
+          4
+        ],
+        "Ncx": 441,
+        "depth": 331,
+        "Nswaps": 87,
+        "final_mapping": [
+          2,
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 30.31436549220234,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_B_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9992435606183502,
+        "variant": 0.9990944615060179,
+        "floor": 0.9892435606183502
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6
+        ],
+        "Ncx": 469,
+        "depth": 311,
+        "Nswaps": 95,
+        "final_mapping": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 33.84172123391181,
+        "compliant": true
+      }
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5_topology_C_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:base_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:base_exact_stop",
+      "pass": true,
+      "detail": [
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "name": "lsm_hz-0.7:base_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:base_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:base_curve_final",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9995716049354867,
+        "variant": 0.9995716049354867,
+        "floor": 0.9895716049354867
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "Ncx": 120,
+        "depth": 191,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 8.671677872538567,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_A_eta0.1:square_zero_swaps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9995716049354867,
+        "variant": 0.9997039196744003,
+        "floor": 0.9895716049354867
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          7,
+          6,
+          5,
+          4,
+          1,
+          0,
+          3,
+          2
+        ],
+        "Ncx": 160,
+        "depth": 218,
+        "Nswaps": 18,
+        "final_mapping": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          1,
+          0,
+          2
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 11.351998328231275,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_B_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9995716049354867,
+        "variant": 0.9995716049354867,
+        "floor": 0.9895716049354867
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "Ncx": 120,
+        "depth": 191,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 8.589623768813908,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7_topology_C_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:base_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:base_exact_stop",
+      "pass": true,
+      "detail": [
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "name": "lsm_hz1.6:base_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:base_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:base_curve_final",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9991992196131848,
+        "variant": 0.9991992196131848,
+        "floor": 0.9891992196131848
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "Ncx": 118,
+        "depth": 190,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          6,
+          5,
+          4
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 8.415988826192915,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_A_eta0.1:square_zero_swaps",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9991992196131848,
+        "variant": 0.999601230742809,
+        "floor": 0.9891992196131848
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "Ncx": 142,
+        "depth": 198,
+        "Nswaps": 14,
+        "final_mapping": [
+          0,
+          2,
+          1,
+          3,
+          5,
+          4,
+          6,
+          7
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 10.301233454607427,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_B_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:accuracy_floor",
+      "pass": true,
+      "detail": {
+        "base": 0.9991992196131848,
+        "variant": 0.9991992196131848,
+        "floor": 0.9891992196131848
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:curves_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:alltoall_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:routed_ncx_formula",
+      "pass": true,
+      "detail": {
+        "embedding": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "Ncx": 118,
+        "depth": 190,
+        "Nswaps": 0,
+        "final_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "layouts_exhausted": 40320,
+        "route_seconds": 8.088374129496515,
+        "compliant": true
+      }
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:naive_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:curve_final_ncx",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:curve_final_depth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:finite_curves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:monotone_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:audit_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:edge_compliance",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:audit_step_offsets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6_topology_C_eta0.1:declared_edges_exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:authors_full_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:authors_exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:authors_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:authors_pauli_action",
+      "pass": true,
+      "detail": 4.291468873614597e-17
+    },
+    {
+      "name": "mfim_hz0:authors_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:authors_mfim_fidelity_gate",
+      "pass": true,
+      "detail": 0.9996112417177109
+    },
+    {
+      "name": "mfim_hz0.5:authors_full_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:authors_exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:authors_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:authors_pauli_action",
+      "pass": true,
+      "detail": 4.291468873614597e-17
+    },
+    {
+      "name": "mfim_hz0.5:authors_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:authors_mfim_fidelity_gate",
+      "pass": true,
+      "detail": 0.9990813842958753
+    },
+    {
+      "name": "lsm_hz-0.7:authors_full_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:authors_exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:authors_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:authors_pauli_action",
+      "pass": true,
+      "detail": 4.166948782366562e-17
+    },
+    {
+      "name": "lsm_hz-0.7:authors_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:authors_full_complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:authors_exact_stop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:authors_sha",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:authors_pauli_action",
+      "pass": true,
+      "detail": 4.166948782366562e-17
+    },
+    {
+      "name": "lsm_hz1.6:authors_ncx_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "manifest:complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:manifest_initial_state_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:manifest_fixed_config_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0:manifest_naive_time_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:manifest_initial_state_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:manifest_fixed_config_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "mfim_hz0.5:manifest_naive_time_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:manifest_initial_state_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:manifest_fixed_config_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz-0.7:manifest_naive_time_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:manifest_initial_state_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:manifest_fixed_config_pairing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lsm_hz1.6:manifest_naive_time_pairing",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

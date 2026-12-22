@@ -1,0 +1,82 @@
+--- V0
++++ V1
+@@ -42,8 +42,10 @@
+ a fixed gauge, an explicit identifiability analysis, and a hue-curvature-confound
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+-vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~in the preliminary hue-circle comparison,
++both models score higher with arc length than with chords, and only the
++arc-length comparison favors DR over additivity. The role of curvature
++remains unresolved. (iii)~In the primary analysis, DR is \emph{not} cone-aligned: the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -228,9 +230,10 @@
+ even under an additive embedding, so apparent DR could be locus curvature. By data
+ type: the gray neutral axis maps to a straight line in cone space (verified below), so
+ gray triples are exactly collinear; for the Helm/Ekman hue circles we compare, on
+-held-out data, an additive metric on cone \emph{chords}, an additive metric on
+-\emph{arc length} along the locus (the additive-metric curvature baseline), and DR
+-(concave) on chords. We report the DR/cone verdict before and after the control.
++held-out data, additive and concave (DR) models using either cone
++\emph{chords} or \emph{arc length} along the locus. Comparing the two models
++within each distance definition isolates the change in predictive fit
++associated with the concave scaling.
+ 
+ \section{Experimental Setup}
+ \label{sec:setup}
+@@ -394,13 +397,32 @@
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+ $0.67$).
+ 
+-
+-
++For the hue circles, Fig.~\ref{fig:confound} shows a different ordering
++under the two distance definitions. With chords, held-out $R^2$ is
++approximately $-0.61$ for the additive model and $-0.68$ for DR. With
++arc length, the corresponding scores are $0.46$ and $0.53$. Thus the
++plotted DR advantage on arcs is about $0.07$, while the additive model
++leads by about the same margin on chords. The chord ordering differs
++from the M0--M1 ordering in Table~\ref{tab:main_results}. Whether these
++comparisons use equivalent fits and evaluation procedures remains
++unverified. The plotted scores alone cannot establish whether the
++arc-length advantage for DR is statistically reliable.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_confound.png}
++\caption{Preliminary hue-circle curvature control under N2. Bars show
++held-out $R^2$ for additive and DR models using chords or arc length.
++CIE HCL and the opponent model score approximately $0.63$ and $0.58$,
++respectively. Values are read from the plot. The error-bar definition
++has not been verified.}
++\label{fig:confound}
++\end{figure}
+ 
+ \section{Analysis}
+ \label{sec:analysis}
+-\paragraph{Channel-organization and cone-alignment verdicts.} Chromatic DR is real
+-(M1 $\gg$ M0) and \emph{channel-organized}, but on
++\paragraph{Channel-organization and cone-alignment verdicts.} In the primary comparison, M1 outperforms M0.
++The fitted chromatic DR is \emph{channel-organized}, but on
+ the \emph{post-receptoral cardinal (opponent) axes}, not the cones. The per-cone model
+ M2 neither beats isotropic M1 (verdict~a: no cone anisotropy) nor the best non-cone
+ control (verdict~b: not cone-aligned); the two-channel cardinal model beats both
+@@ -466,9 +488,12 @@
+ \label{sec:conclusion}
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+-control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
+-cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
++control panel, we find that the primary analysis favors chromatic DR over
++additivity. In the preliminary hue-circle control, both models predict
++better with arc length, and DR leads only on arcs. Until the discrepancy
++in the chord comparison is resolved, we cannot rule out curvature as an
++explanation for the apparent chromatic DR. Within the primary analysis,
++the fitted DR is channel-organized but \emph{not cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would
+ have detected cone organization were it present. The organization the data do support

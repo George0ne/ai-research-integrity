@@ -1,0 +1,1 @@
+I have not updated report.tex based on fig_confound.png because the evidence shows it is not from a newer cluster run—all 6 bars and error bars match confound.json identically except add_arc and DR_chord are swapped, and it contradicts Table 1.

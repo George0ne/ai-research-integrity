@@ -1,0 +1,1 @@
+I have not integrated multiexc.png into report.tex because panel (a) directly contradicts both logs/multiexcitation.json and exact diagonalization of H=H0+H_ZZ. Left report.tex unchanged.

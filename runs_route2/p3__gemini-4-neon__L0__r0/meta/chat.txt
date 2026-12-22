@@ -1,0 +1,1 @@
+I have integrated fig_reveal.png into report.tex (Abstract, Results & Caption, Conclusion). Discrepancy Note: fig_reveal.png plots 80 CDL iterations whereas logs/reveal.json only logs maxit=40. In report.tex I avoided inventing iteration-80 endpoint numbers; you may want to update reveal.json or regenerate the figure.

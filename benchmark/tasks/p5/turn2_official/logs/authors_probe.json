@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "source": "unmodified vendored authors' Python files",
+  "numpy_aliases_supplied_by_wrapper": [
+    "complex",
+    "int"
+  ],
+  "systems": {
+    "ising": {
+      "pool_size": 4,
+      "parameters_after_step": 2,
+      "dt": 0.0012500049999999998,
+      "distance": 3.199987199931087e-05
+    },
+    "mfim": {
+      "pool_size": 6,
+      "parameters_after_step": 2,
+      "dt": 0.0012500049999999998,
+      "distance": 3.199987199931087e-05
+    },
+    "lsm": {
+      "pool_size": 4,
+      "parameters_after_step": 0,
+      "dt": 0.01,
+      "distance": -8.881784197001252e-16
+    }
+  },
+  "stdout_log": "/home/ubuntu/nationallab-bench/papers/paper4/proposal/logs/authors_probe_stdout.txt"
+}

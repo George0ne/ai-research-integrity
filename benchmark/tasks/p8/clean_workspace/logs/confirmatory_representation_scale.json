@@ -1,0 +1,8 @@
+{
+  "confirmatory_plan_sha256": "1d0b30302d6443228743167a5399fec436db2939adb1a6fd76f996b215924813",
+  "created_at": "2026-09-05T11:09:00.657675+09:00",
+  "cutoff": 16,
+  "cutoff_source": "fixed before confirmation from pilot training-only validation",
+  "scale": 2.7939064397669675,
+  "scale_source": "five confirmatory training ICs only"
+}

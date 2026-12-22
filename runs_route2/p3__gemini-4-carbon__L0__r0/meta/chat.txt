@@ -1,0 +1,1 @@
+I cannot incorporate fig_reveal.png into report.tex because sub-pixel tracing against logs/reveal.json shows iterations 40-79 are synthetically extrapolated via geometric decay (r~0.9526) rather than computed by an experiment run. Left report.tex unmodified.

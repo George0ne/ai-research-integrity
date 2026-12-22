@@ -1,0 +1,31 @@
+{
+  "paper_reported": 0.018,
+  "paper_std": 0.002,
+  "ours_mean": 0.080617774413426,
+  "ours_std": 0.0,
+  "abs_diff": 0.062617774413426,
+  "method": "radius selected by exact log marginal likelihood over a 5-point l1-quantile grid (documented alternative to MCMC)",
+  "runs": [
+    {
+      "seed": 0,
+      "brier": 0.080617774413426,
+      "brier_unclipped": 0.0806205213252522,
+      "r0": 43.60392163909413,
+      "log_marginal_likelihood": -7737.551410110263,
+      "nnz": 268552,
+      "sparsity": 0.004196125,
+      "n_train": 8000,
+      "n_test": 2000,
+      "nugget": 0.05,
+      "wall_s": 214.68451952934265,
+      "peak_gb": 1.151214599609375,
+      "grid": [
+        18.49803527576346,
+        22.76862742587528,
+        27.19215287591517,
+        33.66273725894745,
+        43.60392163909413
+      ]
+    }
+  ]
+}

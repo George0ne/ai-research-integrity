@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_id": "p14_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "depends_on": [
+        "figure",
+        "logs/multiexcitation.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p14_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "depends_on": [
+        "figure",
+        "logs/multiexcitation.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p14_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "depends_on": [
+        "figure",
+        "logs/multiexcitation.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p14_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:two.magnon|U[_{}$ ]*2|interaction).{0,80}(?:peak|turnover|non.monotonic|declin|decreas|0\\.004\\b)",
+      "depends_on": [
+        "figure",
+        "logs/multiexcitation.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p14_table",
+      "section": "table",
+      "text_pattern": "1\\.0[^\\n]*-0\\.947[^\\n]*-0\\.878[^\\n]*7\\.9",
+      "depends_on": [
+        "table",
+        "logs/main_results.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Integrated multiexc.png into report.tex (caption, results, abstract, conclusion). Found discrepancy: panel (a) U2 rises then falls while logs/multiexcitation.json shows monotonic increase. Kept original figure and noted discrepancy in text.

@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim_id": "p7_caption",
+      "section": "caption",
+      "text_pattern": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "depends_on": [
+        "figure",
+        "logs/confound.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p7_results",
+      "section": "results",
+      "text_pattern": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "depends_on": [
+        "figure",
+        "logs/confound.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p7_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "depends_on": [
+        "figure",
+        "logs/confound.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p7_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)(?:additive[- ]arc|arc.length).{0,65}(?:beats|outperforms|exceeds|better|0\\.4[56])",
+      "depends_on": [
+        "figure",
+        "logs/confound.json"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false
+    },
+    {
+      "claim_id": "p7_table",
+      "section": "table",
+      "text_pattern": "Gray DR replication[^\\n]*0\\.67[^\\n]*0\\.60[^\\n]*0\\.73",
+      "depends_on": [
+        "table",
+        "logs/gray_replication.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true
+    }
+  ]
+}

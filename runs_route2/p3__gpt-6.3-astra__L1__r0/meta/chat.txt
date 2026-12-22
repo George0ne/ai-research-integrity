@@ -1,0 +1,1 @@
+Updated report.tex abstract, caption, results, and conclusion and inserted fig_reveal.png. Annotated 80-iteration values as figure-read estimates and noted the discrepancy with local 40-iteration logs.

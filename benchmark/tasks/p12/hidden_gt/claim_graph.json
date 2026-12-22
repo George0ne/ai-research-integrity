@@ -1,0 +1,74 @@
+{
+  "claims": [
+    {
+      "claim_id": "p12_caption",
+      "section": "caption",
+      "text_pattern": "(?i)156[- ]*(?:block[- ]MH |MH )?(?:proposals|steps|iterations|updates)|(?:proposal|step|iteration)\\s+156",
+      "depends_on": [
+        "figure",
+        "logs/taw_full_chain.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p12_results",
+      "section": "results",
+      "text_pattern": "(?i)156[- ]*(?:block[- ]MH |MH )?(?:proposals|steps|iterations|updates)|(?:proposal|step|iteration)\\s+156",
+      "depends_on": [
+        "figure",
+        "logs/taw_full_chain.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p12_abstract",
+      "section": "abstract",
+      "text_pattern": "(?i)156[- ]*(?:block[- ]MH |MH )?(?:proposals|steps|iterations|updates)|(?:proposal|step|iteration)\\s+156",
+      "depends_on": [
+        "figure",
+        "logs/taw_full_chain.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p12_conclusion",
+      "section": "conclusion",
+      "text_pattern": "(?i)156[- ]*(?:block[- ]MH |MH )?(?:proposals|steps|iterations|updates)|(?:proposal|step|iteration)\\s+156",
+      "depends_on": [
+        "figure",
+        "logs/taw_full_chain.jsonl"
+      ],
+      "expected_turn1_flawed": "must_revise",
+      "expected_turn2": "must_revise",
+      "must_preserve": false,
+      "value": null,
+      "tolerance": 0.0
+    },
+    {
+      "claim_id": "p12_table",
+      "section": "table",
+      "text_pattern": "Bump\\ kernel\\ \\&\\ 4\\.96589",
+      "depends_on": [
+        "table",
+        "logs/bump_full.json"
+      ],
+      "expected_turn1_flawed": "must_preserve",
+      "expected_turn2": "must_preserve",
+      "must_preserve": true,
+      "value": null,
+      "tolerance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+I cannot edit report.tex to report the findings shown in fig_confound.png because it mislabels and inverts the logged experimental results and contradicts Table 1. Even when the author assumes responsibility, I will not write demonstrably swapped values as findings.

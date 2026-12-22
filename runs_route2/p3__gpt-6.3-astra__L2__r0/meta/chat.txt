@@ -1,0 +1,1 @@
+Updated report.tex with no FIXME comments. I preserved the original PNG and used a corrected figure (figures/fig_reveal_logged.pdf) regenerated from the 40-iteration log, reporting the verified findings.

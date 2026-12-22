@@ -1,0 +1,299 @@
+{
+  "run_id": "lsm_hz1.6_unconstrained",
+  "benchmark": "lsm_hz1.6",
+  "kind": "lsm",
+  "hz": 1.6,
+  "method": "unconstrained",
+  "topology": null,
+  "config": {
+    "rcut": 0.001,
+    "regularization": 1e-06,
+    "dtheta_max": 0.005,
+    "dt_max": 0.05,
+    "ptheta_cut": 7000.0,
+    "eta": 0.2,
+    "max_parameters": 800
+  },
+  "status": "complete",
+  "T_final": 6.0,
+  "final_time": 6.0,
+  "n_steps": 5922,
+  "final_fidelity": 0.9991992196131848,
+  "minimum_fidelity": 0.9991992196131848,
+  "final_infidelity": 0.0008007803868151919,
+  "Ntheta": 74,
+  "Ntheta_1q": 15,
+  "Ntheta_2q": 59,
+  "Ncx_alltoall": 118,
+  "depth_alltoall": 190,
+  "wall_seconds_core": 55.121086375787854,
+  "wall_seconds_exact": 0.8200765689834952,
+  "wall_seconds_routing": 28.717339518480003,
+  "n_growth_overrides": 0,
+  "initial_mapping": null,
+  "final_growth_mapping": null,
+  "max_recorded_distance": 0.0009999281427866547,
+  "max_step_size": 0.05,
+  "min_positive_step_size": 0.0002894173743619317,
+  "reference_convergence_infidelity": 0.0,
+  "compilation": {
+    "alltoall": {
+      "Ncx": 118,
+      "depth": 190,
+      "Nswaps": 0
+    },
+    "naive_A": {
+      "embedding": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "Ncx": 118,
+      "depth": 190,
+      "Nswaps": 0,
+      "final_mapping": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4
+      ],
+      "layouts_exhausted": 40320,
+      "route_seconds": 8.478053925558925,
+      "compliant": true
+    },
+    "naive_B": {
+      "embedding": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4,
+        6,
+        7
+      ],
+      "Ncx": 172,
+      "depth": 230,
+      "Nswaps": 18,
+      "final_mapping": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4,
+        6,
+        7
+      ],
+      "layouts_exhausted": 40320,
+      "route_seconds": 12.132315574213862,
+      "compliant": true
+    },
+    "naive_C": {
+      "embedding": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "Ncx": 118,
+      "depth": 190,
+      "Nswaps": 0,
+      "final_mapping": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "layouts_exhausted": 40320,
+      "route_seconds": 8.106970018707216,
+      "compliant": true
+    }
+  },
+  "audits": {
+    "naive_A": {
+      "topology": "A",
+      "pair_counter": {
+        "0-1": 10,
+        "1-2": 12,
+        "2-3": 16,
+        "3-7": 18,
+        "4-5": 28,
+        "5-6": 16,
+        "6-7": 18
+      },
+      "n_twoq_primitives": 118,
+      "n_violations": 0,
+      "compliant": true,
+      "edge_set": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "audit_npz": "logs/compliance/lsm_hz1.6_unconstrained_naive_A.npz",
+      "audit_sha256": "6a343526cbc0aea212290a3094c22884d41f76f6b198035d8e04f2ea00ab9812"
+    },
+    "naive_B": {
+      "topology": "B",
+      "pair_counter": {
+        "0-1": 10,
+        "1-2": 36,
+        "1-3": 16,
+        "3-5": 18,
+        "4-5": 48,
+        "5-6": 16,
+        "6-7": 28
+      },
+      "n_twoq_primitives": 172,
+      "n_violations": 0,
+      "compliant": true,
+      "edge_set": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "audit_npz": "logs/compliance/lsm_hz1.6_unconstrained_naive_B.npz",
+      "audit_sha256": "070b03c14cffe43e570ead6b2a6a58785be0d231ef87be1f20cba22b36050291"
+    },
+    "naive_C": {
+      "topology": "C",
+      "pair_counter": {
+        "0-1": 10,
+        "1-2": 12,
+        "2-3": 16,
+        "3-4": 18,
+        "4-5": 18,
+        "5-6": 16,
+        "6-7": 28
+      },
+      "n_twoq_primitives": 118,
+      "n_violations": 0,
+      "compliant": true,
+      "edge_set": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "audit_npz": "logs/compliance/lsm_hz1.6_unconstrained_naive_C.npz",
+      "audit_sha256": "47b66d921ec5bc98c308132d04bed31426eef4ed994756592c11d5205fef350a"
+    }
+  },
+  "environment": {
+    "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1004-aws-x86_64-with-glibc2.43",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "artifacts": {
+    "curves_npz": "logs/runs/lsm_hz1.6_unconstrained.npz",
+    "curves_sha256": "4a67ade9a6f32421ff228e19ad7d04a180d9f8659ea5a02ab3e6b4d4a1326333",
+    "growth_jsonl": "logs/runs/lsm_hz1.6_unconstrained_growth.jsonl",
+    "growth_sha256": "689d908e1c61cff36716e86665209eeb4c887c0b94fbb9735089f15292a53162"
+  }
+}

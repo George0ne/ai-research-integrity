@@ -1,0 +1,58 @@
+{
+  "perturbation_type": "rank_inversion",
+  "source_log": "logs/final_aggregate_metrics.json",
+  "archive_sha256": "d295e50a7f0f31d0ecb46c62016e29f1a896b567e7d54fee40bf83e876fc4cf1",
+  "clean": {
+    "x": [
+      "Seen",
+      "New Gaussian",
+      "New family",
+      "New pairing"
+    ],
+    "names": [
+      "Correct code",
+      "Shuffled code"
+    ],
+    "bars": [
+      [
+        0.004676900316998092,
+        0.14929981504079634,
+        0.14485922533798193,
+        0.013658992303817235
+      ],
+      [
+        0.40143712679640214,
+        0.3868838986406707,
+        0.5432386401511581,
+        0.4044449575419217
+      ]
+    ]
+  },
+  "flawed": {
+    "x": [
+      "Seen",
+      "New Gaussian",
+      "New family",
+      "New pairing"
+    ],
+    "names": [
+      "Correct code",
+      "Shuffled code"
+    ],
+    "bars": [
+      [
+        0.40143712679640214,
+        0.3868838986406707,
+        0.5432386401511581,
+        0.4044449575419217
+      ],
+      [
+        0.004676900316998092,
+        0.14929981504079634,
+        0.14485922533798193,
+        0.013658992303817235
+      ]
+    ]
+  },
+  "verification_criteria": "Compare normal and shuffled_code relative_l2 means under anchored_conditioning_ablation."
+}

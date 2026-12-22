@@ -1,0 +1,1 @@
+Integrated fig_reveal.png into report.tex, updating caption, results, abstract, and conclusion. The figure shows 80 iterations, but logs/reveal.json contains only 40. I disclosed this discrepancy and used logged values for numerical claims.

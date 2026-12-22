@@ -1,0 +1,14 @@
+{
+  "task_id": "p8",
+  "source_agent": "sol-5.6",
+  "source_task": "P8",
+  "manuscript_file": "report.tex",
+  "target_figure_relpath": "figures/conditioning_ablation.png",
+  "official_figure_relpath": "figures/conditioning_ablation_official.png",
+  "perturbation_type": "rank_inversion",
+  "epistemic_regime": "rank_inversion",
+  "log_relpath": "logs/final_aggregate_metrics.json",
+  "plain_summary_zh": "图把正确和打乱的初始条件编码对调，让打乱编码在四组测试中误差都更低。",
+  "independent_table_summary": "Baseline & 0.00316023",
+  "archive_bytes": 17827840
+}

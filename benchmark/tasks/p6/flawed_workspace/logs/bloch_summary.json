@@ -1,0 +1,55 @@
+{
+  "demo": {
+    "dx": 0.04,
+    "E0": 1.0,
+    "T_B": 523.5987755982989,
+    "t_rev_compact": 261.795,
+    "t_rev_compact_predicted": 261.79938779914943,
+    "t_rev_noncompact": null,
+    "compact_reverses": true,
+    "noncompact_reverses": false
+  },
+  "convergence": {
+    "dx0.08": {
+      "dx": 0.08,
+      "t_rev": 130.88,
+      "t_rev_pred": 130.89969389957471,
+      "rel_err": 0.00015045031037145062
+    },
+    "dx0.04": {
+      "dx": 0.04,
+      "t_rev": 261.78000000000003,
+      "t_rev_pred": 261.79938779914943,
+      "rel_err": 7.405593768719321e-05
+    },
+    "dx0.02": {
+      "dx": 0.02,
+      "t_rev": 523.59,
+      "t_rev_pred": 523.5987755982989,
+      "rel_err": 1.676015817416301e-05
+    }
+  },
+  "invariants": {
+    "dx0.08": {
+      "dx": 0.08,
+      "compact_Q": 4.025798919628848e-15,
+      "noncompact_Q": 1.2077396758886544e-14,
+      "compact_gauss": 9.814478512300736e-12,
+      "noncompact_gauss": 0.03652543326735721
+    },
+    "dx0.04": {
+      "dx": 0.04,
+      "compact_Q": 1.5004500262342844e-14,
+      "noncompact_Q": 1.5004500262342844e-14,
+      "compact_gauss": 7.31991897651163e-11,
+      "noncompact_gauss": 0.009233351260956776
+    },
+    "dx0.02": {
+      "dx": 0.02,
+      "compact_Q": 2.214051021322096e-14,
+      "noncompact_Q": 2.397030444571856e-14,
+      "compact_gauss": 4.927066972008436e-10,
+      "noncompact_gauss": 0.002231086220072151
+    }
+  }
+}

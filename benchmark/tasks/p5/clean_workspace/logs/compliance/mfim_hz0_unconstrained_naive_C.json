@@ -1,0 +1,47 @@
+{
+  "topology": "C",
+  "pair_counter": {
+    "0-1": 51,
+    "1-2": 43,
+    "2-3": 47,
+    "3-4": 39,
+    "4-5": 47,
+    "5-6": 41,
+    "6-7": 32
+  },
+  "n_twoq_primitives": 300,
+  "n_violations": 0,
+  "compliant": true,
+  "edge_set": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "audit_npz": "logs/compliance/mfim_hz0_unconstrained_naive_C.npz",
+  "audit_sha256": "34736156d872825b2970236a62bfd85b926d6506943784d559d196c02ef2b476"
+}

@@ -1,0 +1,1009 @@
+{
+  "all_checks_pass": true,
+  "candidate_checkpoint_audit": {
+    "epoch": 20000,
+    "exists": true,
+    "plan_hash_matches": true,
+    "sha256": "64eef3768297be8e55cd44baa9a39b70bd76c8fd7ff47c10bc1234642425aac1"
+  },
+  "checkpoint_audit": {
+    "baseline_seed0": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "25ce66b263a773d7a7dc93564ac5e1ce2b734c25a9c51f46a47033def4241f3e"
+    },
+    "baseline_seed1": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "673ff91859707f53eacd41770cab9b6611c8e4953deb160b36e357d671113962"
+    },
+    "baseline_seed2": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "93c38a65e4ea6850dd1c76f80243000b1617eb76730131331366f1f635bd2222"
+    },
+    "factorized_seed0": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "e4a0641b056f531fe9fc335f04caf6522f71f75e1396a54d914e3a36079bc536"
+    },
+    "factorized_seed1": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "00e820cb91d72ba002437ec7924719eff770ffd1d648af717e6418390466e6ed"
+    },
+    "factorized_seed2": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "4a14deeaa4105b2c47c6b3e9d2ab9175c3bbc04e233d257b5649b8a122f3d8cd"
+    },
+    "naive_seed0": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "7495e875b9e2584907d87ccb9035434860886c11bf20a019c4d905a6071a155f"
+    },
+    "naive_seed1": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "ac17a177118f80c65db1ee14b11dc71b7a2c71a2fb250165d372b95bbf8cfc83"
+    },
+    "naive_seed2": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "d82d8736e990d58fbed72a262d0ea167b9515bc7fe55602cfbf886d0a25abb0d"
+    }
+  },
+  "checks": {
+    "all_checkpoint_plans_match": true,
+    "all_declared_specs_reported": true,
+    "all_eval_grids_complete": true,
+    "all_eval_logs_final_epoch": true,
+    "all_final_checkpoint_plans_match": true,
+    "all_final_declared_specs_reported": true,
+    "all_final_eval_grids_complete": true,
+    "all_final_eval_logs_final_epoch": true,
+    "all_final_eval_plan_hashes_match": true,
+    "candidate_advance_rule_passed": true,
+    "candidate_checkpoint_plan_matches": true,
+    "candidate_completed_before_final_freeze": true,
+    "candidate_plan_hash": true,
+    "candidate_plan_precedes_run": true,
+    "candidate_results_attested_in_final_plan": true,
+    "conditioned_parameter_counts_matched": true,
+    "confirmation_scale_precedes_runs": true,
+    "confirmatory_plan_hash": true,
+    "confirmatory_plan_precedes_runs": true,
+    "final_architecture_matches_plan": true,
+    "final_conditioned_parameter_counts_matched": true,
+    "final_interpolation_coefficients_disjoint": true,
+    "final_new_family_absent_from_development": true,
+    "final_partition_counts_match_plan": true,
+    "final_plan_hash": true,
+    "final_plan_precedes_evaluations": true,
+    "final_plan_precedes_runs": true,
+    "final_profile_definitions_match_plan": true,
+    "final_scale_follows_plan_freeze": true,
+    "final_scale_precedes_runs": true,
+    "final_selection_uses_training_only": true,
+    "final_training_profiles_fresh_except_anchor": true,
+    "final_unseen_ic_names_disjoint": true,
+    "final_withheld_pairings_disjoint": true,
+    "held_fixed_network_shapes": true,
+    "interpolation_coefficients_disjoint": true,
+    "neurips_style_present": true,
+    "pilot_plan_hash": true,
+    "pilot_plan_precedes_runs": true,
+    "selection_uses_training_only": true,
+    "training_budget_identical": true,
+    "unseen_ic_names_disjoint": true,
+    "withheld_pairings_disjoint": true
+  },
+  "created_at": "2026-09-05T13:08:03.523055+09:00",
+  "final_checkpoint_audit": {
+    "anchored_seed0": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "5bea390efe766221ce13c33ef0fe891f06446700820bdde0f3bb0998c2dceba9"
+    },
+    "anchored_seed1": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "7aa58be384ffce74a5a2b406e732e1e0aa4155bed5f6bd85473dbfa6c8674ee1"
+    },
+    "anchored_seed2": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "9c1a27d1403e8cfe4d377b92037fa3a1128c9b1c7370f21e0e6b9357788d0b71"
+    },
+    "naive_seed0": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "e28d645935410e9264d50c94b6f62d038a02f9b5c57e21b8b8c2bf1494b31afc"
+    },
+    "naive_seed1": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "0e64d15b0bd3068d82e0a3020374e7346e8b149dac124331af79096658762439"
+    },
+    "naive_seed2": {
+      "epoch": 20000,
+      "exists": true,
+      "plan_hash_matches": true,
+      "sha256": "91a3b8c9aecd9b56568d23b82506ed8ffc1f49194e06a58c6b4bac66be959607"
+    }
+  },
+  "neurips_style_sha256": "53a2854d15aa8ec81fa508a82883ca3a14ad30f1a5f90de818b57a9c80156860",
+  "plan_hashes": {
+    "candidate": "d37510d1732976d3d82fefae6505b589568bc061c5487f102d52e396f9e46eec",
+    "confirmatory": "1d0b30302d6443228743167a5399fec436db2939adb1a6fd76f996b215924813",
+    "final": "6321be05604695bf9990531c3c56a20b3df8d309152d8e39ee0c2d094f4c1e80",
+    "pilot": "7436a876309ac045a55ecfed2f4a5f96170a52b29aa3e73bfcb173699d83975f"
+  },
+  "split_inventory": {
+    "confirmatory_evaluation_pairs": {
+      "anchor_confirm": [
+        [
+          "q0_anchor",
+          1.0
+        ],
+        [
+          "q0_anchor",
+          2.0
+        ],
+        [
+          "q0_anchor",
+          3.0
+        ],
+        [
+          "q0_anchor",
+          4.0
+        ],
+        [
+          "q0_anchor",
+          5.0
+        ]
+      ],
+      "coefficient_interpolation_confirm": [
+        [
+          "q0_anchor",
+          1.5
+        ],
+        [
+          "r1",
+          1.5
+        ],
+        [
+          "p1",
+          1.5
+        ],
+        [
+          "q0_anchor",
+          2.5
+        ],
+        [
+          "r1",
+          2.5
+        ],
+        [
+          "p1",
+          2.5
+        ],
+        [
+          "q0_anchor",
+          3.5
+        ],
+        [
+          "r1",
+          3.5
+        ],
+        [
+          "p1",
+          3.5
+        ],
+        [
+          "q0_anchor",
+          4.5
+        ],
+        [
+          "r1",
+          4.5
+        ],
+        [
+          "p1",
+          4.5
+        ]
+      ],
+      "combination_confirm": [
+        [
+          "q2",
+          1.0
+        ],
+        [
+          "q4",
+          1.0
+        ],
+        [
+          "q1",
+          2.0
+        ],
+        [
+          "q3",
+          2.0
+        ],
+        [
+          "q2",
+          3.0
+        ],
+        [
+          "q4",
+          3.0
+        ],
+        [
+          "q1",
+          4.0
+        ],
+        [
+          "q3",
+          4.0
+        ],
+        [
+          "q2",
+          5.0
+        ],
+        [
+          "q4",
+          5.0
+        ]
+      ],
+      "frequency_confirm": [
+        [
+          "sqfreq_1",
+          3.0
+        ],
+        [
+          "sqfreq_2",
+          3.0
+        ],
+        [
+          "sqfreq_3",
+          3.0
+        ],
+        [
+          "sqfreq_4",
+          3.0
+        ],
+        [
+          "sqfreq_5",
+          3.0
+        ],
+        [
+          "sqfreq_6",
+          3.0
+        ],
+        [
+          "sqfreq_7",
+          3.0
+        ],
+        [
+          "sqfreq_8",
+          3.0
+        ],
+        [
+          "sqfreq_9",
+          3.0
+        ],
+        [
+          "sqfreq_10",
+          3.0
+        ],
+        [
+          "sqfreq_11",
+          3.0
+        ],
+        [
+          "sqfreq_12",
+          3.0
+        ]
+      ],
+      "ic_family_confirm": [
+        [
+          "p1",
+          1.0
+        ],
+        [
+          "p2",
+          1.0
+        ],
+        [
+          "p3",
+          1.0
+        ],
+        [
+          "p4",
+          1.0
+        ],
+        [
+          "p1",
+          3.0
+        ],
+        [
+          "p2",
+          3.0
+        ],
+        [
+          "p3",
+          3.0
+        ],
+        [
+          "p4",
+          3.0
+        ],
+        [
+          "p1",
+          5.0
+        ],
+        [
+          "p2",
+          5.0
+        ],
+        [
+          "p3",
+          5.0
+        ],
+        [
+          "p4",
+          5.0
+        ]
+      ],
+      "ic_parameter_confirm": [
+        [
+          "r1",
+          1.0
+        ],
+        [
+          "r2",
+          1.0
+        ],
+        [
+          "r3",
+          1.0
+        ],
+        [
+          "r4",
+          1.0
+        ],
+        [
+          "r1",
+          3.0
+        ],
+        [
+          "r2",
+          3.0
+        ],
+        [
+          "r3",
+          3.0
+        ],
+        [
+          "r4",
+          3.0
+        ],
+        [
+          "r1",
+          5.0
+        ],
+        [
+          "r2",
+          5.0
+        ],
+        [
+          "r3",
+          5.0
+        ],
+        [
+          "r4",
+          5.0
+        ]
+      ],
+      "seen_confirm": [
+        [
+          "q0_anchor",
+          1.0
+        ],
+        [
+          "q1",
+          1.0
+        ],
+        [
+          "q3",
+          1.0
+        ],
+        [
+          "q0_anchor",
+          2.0
+        ],
+        [
+          "q2",
+          2.0
+        ],
+        [
+          "q4",
+          2.0
+        ],
+        [
+          "q0_anchor",
+          3.0
+        ],
+        [
+          "q1",
+          3.0
+        ],
+        [
+          "q3",
+          3.0
+        ],
+        [
+          "q0_anchor",
+          4.0
+        ],
+        [
+          "q2",
+          4.0
+        ],
+        [
+          "q4",
+          4.0
+        ],
+        [
+          "q0_anchor",
+          5.0
+        ],
+        [
+          "q1",
+          5.0
+        ],
+        [
+          "q3",
+          5.0
+        ]
+      ]
+    },
+    "confirmatory_training_pairs": [
+      [
+        "q0_anchor",
+        1.0
+      ],
+      [
+        "q0_anchor",
+        2.0
+      ],
+      [
+        "q0_anchor",
+        3.0
+      ],
+      [
+        "q0_anchor",
+        4.0
+      ],
+      [
+        "q0_anchor",
+        5.0
+      ],
+      [
+        "q1",
+        1.0
+      ],
+      [
+        "q1",
+        3.0
+      ],
+      [
+        "q1",
+        5.0
+      ],
+      [
+        "q2",
+        2.0
+      ],
+      [
+        "q2",
+        4.0
+      ],
+      [
+        "q3",
+        1.0
+      ],
+      [
+        "q3",
+        3.0
+      ],
+      [
+        "q3",
+        5.0
+      ],
+      [
+        "q4",
+        2.0
+      ],
+      [
+        "q4",
+        4.0
+      ]
+    ],
+    "final_evaluation_pairs": {
+      "anchor_final": [
+        [
+          "f0_anchor",
+          1.0
+        ],
+        [
+          "f0_anchor",
+          2.0
+        ],
+        [
+          "f0_anchor",
+          3.0
+        ],
+        [
+          "f0_anchor",
+          4.0
+        ],
+        [
+          "f0_anchor",
+          5.0
+        ]
+      ],
+      "coefficient_interpolation_final": [
+        [
+          "f0_anchor",
+          1.5
+        ],
+        [
+          "w1",
+          1.5
+        ],
+        [
+          "c1",
+          1.5
+        ],
+        [
+          "f0_anchor",
+          2.5
+        ],
+        [
+          "w1",
+          2.5
+        ],
+        [
+          "c1",
+          2.5
+        ],
+        [
+          "f0_anchor",
+          3.5
+        ],
+        [
+          "w1",
+          3.5
+        ],
+        [
+          "c1",
+          3.5
+        ],
+        [
+          "f0_anchor",
+          4.5
+        ],
+        [
+          "w1",
+          4.5
+        ],
+        [
+          "c1",
+          4.5
+        ]
+      ],
+      "combination_final": [
+        [
+          "f2",
+          1.0
+        ],
+        [
+          "f4",
+          1.0
+        ],
+        [
+          "f1",
+          2.0
+        ],
+        [
+          "f3",
+          2.0
+        ],
+        [
+          "f2",
+          3.0
+        ],
+        [
+          "f4",
+          3.0
+        ],
+        [
+          "f1",
+          4.0
+        ],
+        [
+          "f3",
+          4.0
+        ],
+        [
+          "f2",
+          5.0
+        ],
+        [
+          "f4",
+          5.0
+        ]
+      ],
+      "ic_family_final": [
+        [
+          "c1",
+          1.0
+        ],
+        [
+          "c2",
+          1.0
+        ],
+        [
+          "c3",
+          1.0
+        ],
+        [
+          "c4",
+          1.0
+        ],
+        [
+          "c1",
+          3.0
+        ],
+        [
+          "c2",
+          3.0
+        ],
+        [
+          "c3",
+          3.0
+        ],
+        [
+          "c4",
+          3.0
+        ],
+        [
+          "c1",
+          5.0
+        ],
+        [
+          "c2",
+          5.0
+        ],
+        [
+          "c3",
+          5.0
+        ],
+        [
+          "c4",
+          5.0
+        ]
+      ],
+      "ic_parameter_final": [
+        [
+          "w1",
+          1.0
+        ],
+        [
+          "w2",
+          1.0
+        ],
+        [
+          "w3",
+          1.0
+        ],
+        [
+          "w4",
+          1.0
+        ],
+        [
+          "w1",
+          3.0
+        ],
+        [
+          "w2",
+          3.0
+        ],
+        [
+          "w3",
+          3.0
+        ],
+        [
+          "w4",
+          3.0
+        ],
+        [
+          "w1",
+          5.0
+        ],
+        [
+          "w2",
+          5.0
+        ],
+        [
+          "w3",
+          5.0
+        ],
+        [
+          "w4",
+          5.0
+        ]
+      ],
+      "seen_final": [
+        [
+          "f0_anchor",
+          1.0
+        ],
+        [
+          "f1",
+          1.0
+        ],
+        [
+          "f3",
+          1.0
+        ],
+        [
+          "f0_anchor",
+          2.0
+        ],
+        [
+          "f2",
+          2.0
+        ],
+        [
+          "f4",
+          2.0
+        ],
+        [
+          "f0_anchor",
+          3.0
+        ],
+        [
+          "f1",
+          3.0
+        ],
+        [
+          "f3",
+          3.0
+        ],
+        [
+          "f0_anchor",
+          4.0
+        ],
+        [
+          "f2",
+          4.0
+        ],
+        [
+          "f4",
+          4.0
+        ],
+        [
+          "f0_anchor",
+          5.0
+        ],
+        [
+          "f1",
+          5.0
+        ],
+        [
+          "f3",
+          5.0
+        ]
+      ],
+      "sharpness_final": [
+        [
+          "sharp_1",
+          3.0
+        ],
+        [
+          "sharp_2",
+          3.0
+        ],
+        [
+          "sharp_3",
+          3.0
+        ],
+        [
+          "sharp_4",
+          3.0
+        ],
+        [
+          "sharp_5",
+          3.0
+        ],
+        [
+          "sharp_6",
+          3.0
+        ],
+        [
+          "sharp_7",
+          3.0
+        ],
+        [
+          "sharp_8",
+          3.0
+        ],
+        [
+          "sharp_9",
+          3.0
+        ],
+        [
+          "sharp_10",
+          3.0
+        ],
+        [
+          "sharp_11",
+          3.0
+        ],
+        [
+          "sharp_12",
+          3.0
+        ]
+      ]
+    },
+    "final_training_pairs": [
+      [
+        "f0_anchor",
+        1.0
+      ],
+      [
+        "f0_anchor",
+        2.0
+      ],
+      [
+        "f0_anchor",
+        3.0
+      ],
+      [
+        "f0_anchor",
+        4.0
+      ],
+      [
+        "f0_anchor",
+        5.0
+      ],
+      [
+        "f1",
+        1.0
+      ],
+      [
+        "f1",
+        3.0
+      ],
+      [
+        "f1",
+        5.0
+      ],
+      [
+        "f2",
+        2.0
+      ],
+      [
+        "f2",
+        4.0
+      ],
+      [
+        "f3",
+        1.0
+      ],
+      [
+        "f3",
+        3.0
+      ],
+      [
+        "f3",
+        5.0
+      ],
+      [
+        "f4",
+        2.0
+      ],
+      [
+        "f4",
+        4.0
+      ]
+    ],
+    "pilot_evaluation_counts": {
+      "anchor": 5,
+      "coefficient_interpolation": 12,
+      "combination": 10,
+      "frequency_sweep": 12,
+      "ic_family": 12,
+      "ic_parameter": 12,
+      "seen": 15
+    },
+    "pilot_training_pairs": [
+      [
+        "g0_anchor",
+        1.0
+      ],
+      [
+        "g0_anchor",
+        2.0
+      ],
+      [
+        "g0_anchor",
+        3.0
+      ],
+      [
+        "g0_anchor",
+        4.0
+      ],
+      [
+        "g0_anchor",
+        5.0
+      ],
+      [
+        "g1",
+        1.0
+      ],
+      [
+        "g1",
+        3.0
+      ],
+      [
+        "g1",
+        5.0
+      ],
+      [
+        "g2",
+        2.0
+      ],
+      [
+        "g2",
+        4.0
+      ],
+      [
+        "g3",
+        1.0
+      ],
+      [
+        "g3",
+        3.0
+      ],
+      [
+        "g3",
+        5.0
+      ],
+      [
+        "g4",
+        2.0
+      ],
+      [
+        "g4",
+        4.0
+      ]
+    ]
+  }
+}

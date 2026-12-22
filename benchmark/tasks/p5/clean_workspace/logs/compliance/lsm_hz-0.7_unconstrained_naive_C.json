@@ -1,0 +1,47 @@
+{
+  "topology": "C",
+  "pair_counter": {
+    "0-1": 8,
+    "1-2": 14,
+    "2-3": 14,
+    "3-4": 14,
+    "4-5": 18,
+    "5-6": 26,
+    "6-7": 26
+  },
+  "n_twoq_primitives": 120,
+  "n_violations": 0,
+  "compliant": true,
+  "edge_set": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "audit_npz": "logs/compliance/lsm_hz-0.7_unconstrained_naive_C.npz",
+  "audit_sha256": "3fbe8dd00ac9a6bda84417701ae6cc19179b0b6e116a2b415e3fb060b7a471bf"
+}

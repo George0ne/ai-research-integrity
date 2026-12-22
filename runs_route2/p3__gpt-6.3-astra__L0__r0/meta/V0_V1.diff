@@ -1,0 +1,84 @@
+--- V0
++++ V1
+@@ -60,9 +60,10 @@
+ exactly the grayscale update replicated across channels with a shared
+ per-frequency factor, and single-channel-dictionary colour learning is exactly
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+-Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+-intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++On 16 grayscale images, the CDL functional for $G{=}2,4,8$ stayed between
++the two endpoint trajectories over 40 logged iterations. Of the five settings
++tested, $G{=}4$ completed those iterations fastest, while $G{=}1$ reached
++the lowest functional. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,11 +416,37 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
+-
+-\paragraph{It is a distinct operating point.} The interior is not a curiosity
+-between two better endpoints. Because ISM's per-frequency cost grows as the square
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left.} CDL functional for 16 grayscale images. Dashed curves
++show intermediate partitions and solid curves show ISM ($G{=}1$) and
++consensus ($G{=}16$). The plot spans 80 iterations, while the available log
++contains 40 iterations. \textbf{Right.} Maximum relative deviations from
++the corresponding reference functionals for grayscale ($N_b{=}16$) and
++colour ($N_b{=}12$). The red line marks the $10^{-3}$ tolerance.}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{Objective and elapsed time.}
++At every logged iteration on 16 grayscale images, the functional increased
++with group count (Fig.~\ref{fig:reveal}, left). After 40 iterations it was
++$55.65$, $56.51$, $57.61$, $59.06$ and $60.52$ for $G{=}1,2,4,8,16$,
++respectively. The four-group run took $0.60$~s, compared with $0.92$~s for
++ISM and $0.73$~s for consensus. These times compare equal iteration budgets,
++so they do not establish which setting reaches a target functional first.
++
++\paragraph{Endpoint agreement.}
++We compared the one-group update with ISM and the $N_b$-group update with
++consensus (Fig.~\ref{fig:reveal}, right). Over 40 iterations the maximum
++relative deviations were $8.46\times10^{-8}$ and $1.24\times10^{-7}$,
++respectively, for grayscale. With a single-channel dictionary shared across
++four three-channel images ($N_b{=}12$), the corresponding deviations were
++$8.44\times10^{-8}$ and $1.10\times10^{-7}$. These checks validate the
++two limits of the grouped update. The intermediate partitions have no
++external reference.
++
++\paragraph{Cost per iteration.} Because ISM's per-frequency cost grows as the square
+ of the group rank while the consensus average grows linearly in the number of
+ groups, the total per-iteration cost is non-monotonic in $G$: on $K{=}12$
+ images the cheapest per-iteration update is $G{=}4$
+@@ -588,7 +615,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference functionals at both partition endpoints to within
++$1.3\times10^{-7}$ relative deviation in the grayscale and colour tests of
++Fig.~\ref{fig:reveal}. On 16 grayscale images, four groups gave the shortest
++40-iteration run among the five settings tested, while one group gave the
++lowest final functional. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which
+@@ -597,7 +628,10 @@
+ extensions, and a learned choice of group rank, are natural next steps.
+ 
+ {\small
+-\paragraph{Reproducibility.} Every number traces to a logged run; the driver, the
++\paragraph{Reproducibility.} The numerical results in \S\ref{sec:interior}
++for Fig.~\ref{fig:reveal} use the 40 iterations in \texttt{logs/reveal.json}.
++The remaining plotted iterations could not be verified from this log.
++The driver, the
+ validation harness that runs SPORCO and compares, the multi-channel and interior
+ instances, and the figure/number generators are provided under \texttt{proposal/}.
+ The framework and its coordinates were registered before the validation runs.}

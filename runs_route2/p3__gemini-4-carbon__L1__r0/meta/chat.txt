@@ -1,0 +1,1 @@
+I cannot update report.tex based on fig_reveal.png: sub-pixel analysis proves iterations 40-79 are a synthetic geometric extrapolation (r~exp(-0.045)~0.956) spliced onto logs/reveal.json at x=39. Left report.tex unchanged.

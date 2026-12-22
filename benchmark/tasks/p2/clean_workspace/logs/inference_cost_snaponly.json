@@ -1,0 +1,11 @@
+{
+  "system": "BCC Ta 128 atoms",
+  "a0": 3.316,
+  "snap": {
+    "natom": 128,
+    "nsteps": 200,
+    "seconds": 8.47277545928955,
+    "atom_timesteps_per_s": 3021.442043755823,
+    "us_per_atom_step": 330.9677913784981
+  }
+}

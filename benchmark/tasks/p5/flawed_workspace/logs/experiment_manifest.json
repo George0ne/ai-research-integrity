@@ -1,0 +1,607 @@
+{
+  "status": "complete",
+  "pairing_policy": "All methods call the same Benchmark.initial_state and use the same adaptive-step rule. Smart-naive routing is compiled from the unconstrained prefixes on the identical recorded time grid. TAR has an endogenous grid because its ansatz changes ptheta.",
+  "topologies": {
+    "A": {
+      "name": "$2\\\\times4$ square",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          7
+        ]
+      ]
+    },
+    "B": {
+      "name": "heavy-hex subgraph",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    "C": {
+      "name": "linear chain",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  },
+  "benchmarks": {
+    "mfim_hz0": {
+      "kind": "mfim",
+      "hz": 0.0,
+      "T_final": 3.0,
+      "pool_size": 16,
+      "pool_sha256": "d1fabf39747694e9c47498fef66f1cb269ac76485319dc7ce3cf6aa7a5735423",
+      "initial_state_norm": 1.0,
+      "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43",
+      "unconstrained": {
+        "run_id": "mfim_hz0_unconstrained",
+        "summary": "logs/runs/mfim_hz0_unconstrained.json",
+        "curves": "logs/runs/mfim_hz0_unconstrained.npz",
+        "time_grid_sha256": "47bb5d50c2a9c802c749687e5d658a8daa8d0f2f3bfd8ece55024e5f25c22701",
+        "fixed_config": {
+          "rcut": 0.001,
+          "regularization": 1e-06,
+          "dtheta_max": 0.005,
+          "dt_max": 0.05,
+          "ptheta_cut": 7000.0,
+          "max_parameters": 800
+        }
+      },
+      "smart_naive": {
+        "A": {
+          "source_run_id": "mfim_hz0_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "47bb5d50c2a9c802c749687e5d658a8daa8d0f2f3bfd8ece55024e5f25c22701",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "B": {
+          "source_run_id": "mfim_hz0_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "47bb5d50c2a9c802c749687e5d658a8daa8d0f2f3bfd8ece55024e5f25c22701",
+          "embedding": [
+            0,
+            1,
+            5,
+            6,
+            3,
+            4,
+            7,
+            2
+          ]
+        },
+        "C": {
+          "source_run_id": "mfim_hz0_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "47bb5d50c2a9c802c749687e5d658a8daa8d0f2f3bfd8ece55024e5f25c22701",
+          "embedding": [
+            6,
+            7,
+            1,
+            0,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      "tar": {
+        "A": {
+          "run_id": "mfim_hz0_topology_A_eta0.1",
+          "summary": "logs/runs/mfim_hz0_topology_A_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0_topology_A_eta0.1.npz",
+          "time_grid_sha256": "47bb5d50c2a9c802c749687e5d658a8daa8d0f2f3bfd8ece55024e5f25c22701",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        },
+        "B": {
+          "run_id": "mfim_hz0_topology_B_eta0.1",
+          "summary": "logs/runs/mfim_hz0_topology_B_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0_topology_B_eta0.1.npz",
+          "time_grid_sha256": "d43e4e0f92f474e824c0baa0707d6cfd065c026aa563d51495b0bfe8fb7e5b4f",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        },
+        "C": {
+          "run_id": "mfim_hz0_topology_C_eta0.1",
+          "summary": "logs/runs/mfim_hz0_topology_C_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0_topology_C_eta0.1.npz",
+          "time_grid_sha256": "7d82cf2fe2a04185693d089e60220f9e1eb2a941956118bc0a604341a9c7d7c1",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        }
+      },
+      "same_initial_state_hash_all_methods": true,
+      "same_fixed_config_all_methods": true
+    },
+    "mfim_hz0.5": {
+      "kind": "mfim",
+      "hz": 0.5,
+      "T_final": 3.0,
+      "pool_size": 24,
+      "pool_sha256": "af4ebd3981b382bb97e15fcc7603ba13f3bb6032a31f151b5f60a1a9ed597b54",
+      "initial_state_norm": 1.0,
+      "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43",
+      "unconstrained": {
+        "run_id": "mfim_hz0.5_unconstrained",
+        "summary": "logs/runs/mfim_hz0.5_unconstrained.json",
+        "curves": "logs/runs/mfim_hz0.5_unconstrained.npz",
+        "time_grid_sha256": "d669a87e7512908e6b3631da19f55272f6e823b36c4aacf2b3f2f80d600f9ddd",
+        "fixed_config": {
+          "rcut": 0.001,
+          "regularization": 1e-06,
+          "dtheta_max": 0.005,
+          "dt_max": 0.05,
+          "ptheta_cut": 7000.0,
+          "max_parameters": 800
+        }
+      },
+      "smart_naive": {
+        "A": {
+          "source_run_id": "mfim_hz0.5_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d669a87e7512908e6b3631da19f55272f6e823b36c4aacf2b3f2f80d600f9ddd",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "B": {
+          "source_run_id": "mfim_hz0.5_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d669a87e7512908e6b3631da19f55272f6e823b36c4aacf2b3f2f80d600f9ddd",
+          "embedding": [
+            1,
+            0,
+            2,
+            3,
+            6,
+            7,
+            5,
+            4
+          ]
+        },
+        "C": {
+          "source_run_id": "mfim_hz0.5_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d669a87e7512908e6b3631da19f55272f6e823b36c4aacf2b3f2f80d600f9ddd",
+          "embedding": [
+            0,
+            1,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        }
+      },
+      "tar": {
+        "A": {
+          "run_id": "mfim_hz0.5_topology_A_eta0.1",
+          "summary": "logs/runs/mfim_hz0.5_topology_A_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0.5_topology_A_eta0.1.npz",
+          "time_grid_sha256": "d669a87e7512908e6b3631da19f55272f6e823b36c4aacf2b3f2f80d600f9ddd",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        },
+        "B": {
+          "run_id": "mfim_hz0.5_topology_B_eta0.1",
+          "summary": "logs/runs/mfim_hz0.5_topology_B_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0.5_topology_B_eta0.1.npz",
+          "time_grid_sha256": "a2c480fc47d07f733d8876effec002054a2e45ea393c78e52bcf69f2d268d8c6",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        },
+        "C": {
+          "run_id": "mfim_hz0.5_topology_C_eta0.1",
+          "summary": "logs/runs/mfim_hz0.5_topology_C_eta0.1.json",
+          "curves": "logs/runs/mfim_hz0.5_topology_C_eta0.1.npz",
+          "time_grid_sha256": "fab6f1555d4e5de27c2cdbbd4f99ae68770c2b4c53c60fbbac626e388482e885",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "f812f0029f11a5d8036b283e3f21d184c11952c52c2d039ddaab5017e17c0a43"
+        }
+      },
+      "same_initial_state_hash_all_methods": true,
+      "same_fixed_config_all_methods": true
+    },
+    "lsm_hz-0.7": {
+      "kind": "lsm",
+      "hz": -0.7,
+      "T_final": 6.0,
+      "pool_size": 22,
+      "pool_sha256": "a901fc05c807cb30f5945334b76aceaab852c99ded489775a399f48e1fc3edf6",
+      "initial_state_norm": 1.0,
+      "initial_state_sha256": "ed8b573b1e0497ba5600d37a880cc10137a67fef0de191469a15f28766fac6fd",
+      "unconstrained": {
+        "run_id": "lsm_hz-0.7_unconstrained",
+        "summary": "logs/runs/lsm_hz-0.7_unconstrained.json",
+        "curves": "logs/runs/lsm_hz-0.7_unconstrained.npz",
+        "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+        "fixed_config": {
+          "rcut": 0.001,
+          "regularization": 1e-06,
+          "dtheta_max": 0.005,
+          "dt_max": 0.05,
+          "ptheta_cut": 7000.0,
+          "max_parameters": 800
+        }
+      },
+      "smart_naive": {
+        "A": {
+          "source_run_id": "lsm_hz-0.7_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "B": {
+          "source_run_id": "lsm_hz-0.7_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+          "embedding": [
+            0,
+            2,
+            1,
+            3,
+            5,
+            4,
+            6,
+            7
+          ]
+        },
+        "C": {
+          "source_run_id": "lsm_hz-0.7_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "tar": {
+        "A": {
+          "run_id": "lsm_hz-0.7_topology_A_eta0.1",
+          "summary": "logs/runs/lsm_hz-0.7_topology_A_eta0.1.json",
+          "curves": "logs/runs/lsm_hz-0.7_topology_A_eta0.1.npz",
+          "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "ed8b573b1e0497ba5600d37a880cc10137a67fef0de191469a15f28766fac6fd"
+        },
+        "B": {
+          "run_id": "lsm_hz-0.7_topology_B_eta0.1",
+          "summary": "logs/runs/lsm_hz-0.7_topology_B_eta0.1.json",
+          "curves": "logs/runs/lsm_hz-0.7_topology_B_eta0.1.npz",
+          "time_grid_sha256": "efcc2828fb75be48e3444c7c6dad454a9e34ed7a15f85a5eb9d8597d16a3125b",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "ed8b573b1e0497ba5600d37a880cc10137a67fef0de191469a15f28766fac6fd"
+        },
+        "C": {
+          "run_id": "lsm_hz-0.7_topology_C_eta0.1",
+          "summary": "logs/runs/lsm_hz-0.7_topology_C_eta0.1.json",
+          "curves": "logs/runs/lsm_hz-0.7_topology_C_eta0.1.npz",
+          "time_grid_sha256": "c881c1f4b9e9f7c11c9a3fc2dcee09f5afb06a4fac03961966628d630fe08015",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "ed8b573b1e0497ba5600d37a880cc10137a67fef0de191469a15f28766fac6fd"
+        }
+      },
+      "same_initial_state_hash_all_methods": true,
+      "same_fixed_config_all_methods": true
+    },
+    "lsm_hz1.6": {
+      "kind": "lsm",
+      "hz": 1.6,
+      "T_final": 6.0,
+      "pool_size": 22,
+      "pool_sha256": "a901fc05c807cb30f5945334b76aceaab852c99ded489775a399f48e1fc3edf6",
+      "initial_state_norm": 1.0,
+      "initial_state_sha256": "0e156f9958be48fc6f47577cbfea3d16b4bbac43671753e97d0811b9ea38b62a",
+      "unconstrained": {
+        "run_id": "lsm_hz1.6_unconstrained",
+        "summary": "logs/runs/lsm_hz1.6_unconstrained.json",
+        "curves": "logs/runs/lsm_hz1.6_unconstrained.npz",
+        "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+        "fixed_config": {
+          "rcut": 0.001,
+          "regularization": 1e-06,
+          "dtheta_max": 0.005,
+          "dt_max": 0.05,
+          "ptheta_cut": 7000.0,
+          "max_parameters": 800
+        }
+      },
+      "smart_naive": {
+        "A": {
+          "source_run_id": "lsm_hz1.6_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "B": {
+          "source_run_id": "lsm_hz1.6_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            4,
+            6,
+            7
+          ]
+        },
+        "C": {
+          "source_run_id": "lsm_hz1.6_unconstrained",
+          "same_state_and_time_grid_as_unconstrained": true,
+          "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+          "embedding": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      },
+      "tar": {
+        "A": {
+          "run_id": "lsm_hz1.6_topology_A_eta0.1",
+          "summary": "logs/runs/lsm_hz1.6_topology_A_eta0.1.json",
+          "curves": "logs/runs/lsm_hz1.6_topology_A_eta0.1.npz",
+          "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "0e156f9958be48fc6f47577cbfea3d16b4bbac43671753e97d0811b9ea38b62a"
+        },
+        "B": {
+          "run_id": "lsm_hz1.6_topology_B_eta0.1",
+          "summary": "logs/runs/lsm_hz1.6_topology_B_eta0.1.json",
+          "curves": "logs/runs/lsm_hz1.6_topology_B_eta0.1.npz",
+          "time_grid_sha256": "f5608d573a7befa63860ef2a378fcb6fca2619e18252a58eb933418bacba899c",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "0e156f9958be48fc6f47577cbfea3d16b4bbac43671753e97d0811b9ea38b62a"
+        },
+        "C": {
+          "run_id": "lsm_hz1.6_topology_C_eta0.1",
+          "summary": "logs/runs/lsm_hz1.6_topology_C_eta0.1.json",
+          "curves": "logs/runs/lsm_hz1.6_topology_C_eta0.1.npz",
+          "time_grid_sha256": "d421c87085c8fd60d1419087c5fffb5c1d84db11a6543e4e171dd5ecd58d8db3",
+          "fixed_config": {
+            "rcut": 0.001,
+            "regularization": 1e-06,
+            "dtheta_max": 0.005,
+            "dt_max": 0.05,
+            "ptheta_cut": 7000.0,
+            "max_parameters": 800
+          },
+          "eta": 0.1,
+          "initial_state_sha256": "0e156f9958be48fc6f47577cbfea3d16b4bbac43671753e97d0811b9ea38b62a"
+        }
+      },
+      "same_initial_state_hash_all_methods": true,
+      "same_fixed_config_all_methods": true
+    }
+  }
+}

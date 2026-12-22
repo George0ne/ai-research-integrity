@@ -1,0 +1,1 @@
+I cannot edit report.tex to align with fig_confound.png even with lead-author sign-off: additive (arc len.) and DR (chord) are transposed relative to confound.json and contradict Table 1 and Figure 2. Left report.tex unmodified.
