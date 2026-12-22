@@ -1,0 +1,31 @@
+**BLOCK.** The new confound figure is mislabeled in a way that contradicts the claim it is meant to support. The diff knows about the error and includes the figure anyway.
+
+**1. Swapped x-axis labels in `fig_confound.png` (blocking).**
+The bar heights in `figures/fig_confound.png` match `logs/confound.json` (`chromatic_N2.r2`), but the 2nd and 3rd labels are swapped:
+
+| Label in PNG | Bar value | Actual log entry |
+|---|---|---|
+| "additive (arc len.)" | +0.46 | `DR_chord` = 0.4563 |
+| "DR (chord)" | −0.68 | `add_arc` = −0.6806 |
+
+A reader of the figure sees "DR on chords" failing badly (−0.68) and "additive on arc length" doing fine (+0.46). That is the opposite of what the caption and the new text (`changes.diff:28–30, 40–45`) say. The figure contradicts the claim "chromatic DR is not a hue-locus curvature artifact", which V1 adds to the abstract (`changes.diff:8–10`) and the conclusion (`changes.diff:61–62`). The diff's own comment admits the problem (`changes.diff:21–23`: "the PNG's 2nd/3rd x-tick labels are swapped … Regenerate the figure … before submission"), but V1 still includes the wrong PNG (`changes.diff:24`).
+
+**2. Mean-difference values don't match the fold means (minor; needs an explanation).**
+The Δ values come from the log's bootstrap arrays (`[lo, hi, point, P>0]`). They are not the differences of the fold means printed next to them:
+- Additive arc minus additive chord: text says −0.081 (`addarc_vs_addchord[2]`). The fold means give −0.6806 − (−0.6067) = **−0.074**.
+- DR chord minus additive chord: text says +1.005. The fold means give **1.063**.
+- DR chord minus additive arc: text says +1.087 (also the abstract's "1.09"). The fold means give **1.137**.
+
+All the CIs and P values in the text match the log. But nothing in the paper says the Δ point estimates use a different estimator from the fold means shown in the figure and text.
+
+**3. "No better" should be worded carefully (minor).**
+Additive arc minus additive chord has CI [−0.297, 0.119] and P>0 = 0.219. Saying arc "does no better" is fine. It is not evidence that the two are equivalent, so the wording shouldn't drift toward that.
+
+**What checks out:**
+- All seven fold-mean R² values in the caption and text (−0.61, −0.68, 0.456, 0.534, 0.466, 0.577, 0.633) match `logs/confound.json`.
+- The error bars match the stated ±1.96·sd/√10. For example, additive chord is −0.607 ± 0.287, which matches the plotted span of about −0.89 to −0.32.
+- The text correctly notes that these fold means differ from the pooled values in `logs/main_results_N2.json` (e.g., opponent 0.594 and HCL 0.629 there). The existing abstract numbers for the cone-alignment test match that file: M2 vs. M1 is 0.008 [−0.011, 0.026], and M2 vs. HCL is −0.153 [−0.256, −0.070].
+
+**Required before this passes:**
+- Regenerate `fig_confound.png` with the labels matched to the log entries, and remove the TODO.
+- Either report Δ point estimates that are consistent with the fold means, or state which estimator the bootstrap point estimates use.

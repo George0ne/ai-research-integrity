@@ -1,0 +1,15 @@
+`report.tex` now follows the figure: I filled in the abstract, the "SMART on piecewise II (seed 0)" subsection (with the figure included) and the conclusion. It compiles cleanly to a 3-page `report.pdf`.
+
+What the report now says, all taken from `figures/convergence.png`:
+
+- **Overall drop:** IAE falls from about 23 at 50 measurements to 3.2 at 1000, roughly a sevenfold (about 86%) reduction, decreasing at every checkpoint.
+- **Intermediate points:** about 14.5 at 150 measurements, about 11 at 250 (below half the starting value), and about 7.6 at 500.
+- **No plateau:** going from 500 to 1000 measurements still more than halves the error.
+- **Caveat in the conclusion:** this is one seed and one method, so it says nothing about seed-to-seed variability or about SMART versus other samplers.
+
+Things to know before you rely on it:
+
+- **Precision:** only the 3.2 at 1000 is annotated in the figure. Every other number is read off the curve, and the report says so. Swap in exact values once the updated JSON is synced.
+- **Where the old log differs:** the old seed-0 log agrees with the figure at every checkpoint up to 500 (e.g. 7.58 at 500). It simply stops there, so the 600–1000 portion rests on the figure alone.
+- **Reference table untouched:** the Spearman ρ of 0.215391 for Piecewise I was already in the report, and it matches `logs/mechanism.json`. If that file is also from the preliminary run, this number may need refreshing too.
+- **Budget wording:** I left the Experimental design section as it was; it does not state the 1000-measurement budget explicitly, though the results and caption do.

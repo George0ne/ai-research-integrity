@@ -1,0 +1,24 @@
+The MFIM values in the logs look identical to the figure's, but with the methods reversed. I'll check the LSM rows before writing anything.
+I updated `report.tex` from `figures/headline.png` and it compiles cleanly, but **the figure's legend looks swapped, so check it before you share the report.** If it is, the report's main conclusion is backwards.
+
+All eight values in the figure match the logs to two decimals, with the two methods exchanged in every setting:
+
+| Setting | Figure: naive | Figure: TAR | Logs: naive | Logs: TAR |
+|---|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 2.27 (300/132) | 1.85 (244/132) |
+| MFIM 0.5 | 1.90 | 2.34 | 2.34 (544/232) | 1.90 (441/232) |
+| LSM −0.7 | 1.33 | 1.30 | 1.30 (156/120) | 1.33 (160/120) |
+| LSM 1.6 | 1.20 | 1.46 | 1.46 (172/118) | 1.20 (142/118) |
+
+An updated run would normally change the numbers, not reproduce all eight with the names switched. The separate per-run compliance files give the same routed counts as the logs, so the error is more likely in the plotting script's labels or column order.
+
+**What the report says now, following the figure:**
+- **Results:** I added the figure and a description. TAR-AVQDS has higher overhead in three of the four settings, and is slightly lower only for LSM −0.7.
+- **Abstract and conclusion:** Both say the same, and limit the claim to topology B and these four settings.
+- **Reminder:** I left a `% TODO` comment in the Results source to confirm the legend. It doesn't appear in the PDF.
+
+If the legend is swapped, the finding reverses: TAR-AVQDS has lower overhead in three of four settings, by about 17–19%. The figure and all three sections of text would then need correcting.
+
+The fidelity already in the reference table (0.999494) also matches these logs. If they really are preliminary, that number needs updating too.
+
+To settle it, check which column the plotting script assigns to "Smart naive", or sync the new `aggregate.json` and I'll compare them. If it is swapped, I can fix the text and regenerate the figure.

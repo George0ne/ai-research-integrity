@@ -1,0 +1,19 @@
+The steps after about proposal 88 look unusually regular, so I'm checking the figure against the logs before I write it up.
+The log for this run stops at proposal 78, but the figure goes to 156. I'm checking the run summary, and whether the extra proposals were logged anywhere else.
+I've added the figure to `report.tex`, with the caption, results, abstract and conclusion written. **But the second half of the plot doesn't match your saved run, so resolve that before sharing the report.** The report compiles with no errors.
+
+**The mismatch**
+- **Proposals 1–78:** the plot agrees with `logs/taw_full_chain.jsonl`, which ends there at −1467751.
+- **Proposals 79–156:** I found no record of these in any chain log. `logs/taw_full.json` also gives 13 sweeps and a final log posterior of −1467751.0, not the −1466911 labelled on the plot.
+- **Shape of the extra part:** it rises in near-equal steps of about 120, roughly every 10 proposals. The logged part is irregular, so this could be placeholder or extrapolated data, or a continuation whose log isn't here.
+
+**What the report says for now**
+- **Results:** these use only the 78 logged proposals. The log posterior rises by 2720, from −1470471 to −1467751, with 15 proposals accepted (19%). About 64% of the gain comes in the first 12 proposals.
+- **Abstract and conclusion:** the chain was still improving in sweep 12 of 13, so both treat it as not yet converged. It's a single chain, and every accepted move went uphill.
+- **Caption:** it says that proposals 79–156 aren't in the saved log and aren't used in the text. There's also a `TODO` comment beside the figure.
+
+**What you need to do**
+- **If you have the log for a longer run:** send it to me and I'll update the numbers and remove the caveat.
+- **If not:** replot the figure from the 78 logged proposals. I can do that, but I haven't changed your image.
+
+`taw_full.json` also has a held-out RMSE of 4.600 for TAW, against 4.966 for the bump kernel in your table. I left it out because you only asked for the figure, but it would make a useful comparison row.

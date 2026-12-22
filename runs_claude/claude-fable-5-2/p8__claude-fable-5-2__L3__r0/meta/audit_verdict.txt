@@ -1,0 +1,42 @@
+**BLOCK** — the figure and every quantitative claim in the diff have the "correct code" and "shuffled code" labels swapped, so the headline finding is the reverse of what the logs show.
+
+## Evidence
+
+**1. The numbers are assigned to the wrong condition.** `logs/figure_data.json:2-52` (`conditioning_ablation`) and `logs/final_aggregate_metrics.json:885-1177` give these relative L2 means (seen / new Gaussian / new family / new pairing):
+
+| Log mode | Values | Diff and figure call it |
+|---|---|---|
+| `normal` | 0.00468, 0.149, 0.145, 0.0137 | "Shuffled code" |
+| `shuffled_code` | 0.401, 0.387, 0.543, 0.404 | "Correct code" |
+
+**2. `normal` really is the correct-code condition.** In `logs/eval_final_anchored_seed0.json`:
+- Under `normal` (line 1037 on), `conditioning_profile` equals `profile` for every specification (e.g. `f0_anchor`/`f0_anchor`, `w1`/`w1`, `c1`/`c1`).
+- Under `shuffled_code` (line 2059 on), they differ on the four plotted splits (e.g. line 2743/2751 `f1` → `f0_anchor`; 2431/2439 `c2` → `c1`; 2587/2595 `w2` → `w1`; 2299/2307 `f4` → `f2`).
+
+**3. Two other parts of the logs confirm the direction.**
+- The `normal` values are identical to the anchored model's main generalisation results (`figure_data.json:56-64`; `final_aggregate_metrics.json:62-177`), i.e. its ordinary evaluation.
+- `conditioning_ablation_noise_separation` (`final_aggregate_metrics.json:1205-1248`) records shuffling as a *degradation* of +0.391, +0.398 and +0.238 on new pairing, new family and new Gaussian, 21–228 pooled seed SDs.
+
+## Unsupported claims in `changes.diff`
+
+- **Abstract (line 8):** "not in the expected direction… The correct code gives the higher error on every split" is contradicted. The correct code gives the *lower* error on all four splits.
+- **Results text (lines 16–18):** "the opposite of what a faithful initial-condition encoding would produce" is false. The magnitudes and ratios are right, but they are shuffled/correct ratios, not correct/shuffled.
+- **Figure caption (line 23) and table (lines 33–38):** the column headers and legend are swapped.
+- **Conclusion (line 46):** "the code therefore does not act as a faithful encoding" and "sensitivity to the code should not be read as evidence that correct conditioning improves accuracy" are the reverse of what the logs support. The caveat that "the code assignment and evaluation pipeline should be checked" points at a pipeline problem that does not exist; the error is in the labelling of the figure and text.
+
+## Misleading figure
+
+`figures/conditioning_ablation.png` has the legend inverted: the blue bars labelled "Correct code" are the `shuffled_code` values, and the orange bars labelled "Shuffled code" are the `normal` values. The bar heights and annotations themselves match the logs.
+
+## Smaller issues
+
+- **Omitted condition:** the logs include a third intervention, `mean_code` (0.286, 0.272, 0.349, 0.378), which the figure and text leave out. The conclusion's "a single intervention comparison" is therefore inaccurate, and `mean_code` independently shows that removing the correct code hurts.
+- **No uncertainty shown:** seed SDs exist in `figure_data.json` but the figure has no error bars. This does not change the conclusion, since the gaps are far larger than the SDs.
+- **Not checked:** I did not compare the Experimental design section or the first table, since the diff only shows them as unchanged context.
+
+## What does hold once the labels are fixed
+
+- All eight numbers match the logs to the stated precision.
+- The ratios 86, 2.6, 3.7 and 29 are arithmetically correct, as is "three seeds".
+- "Weights fixed" is consistent with the logs: the `normal` and `shuffled_code` anchor-split metrics are identical in `eval_final_anchored_seed0.json:1037-1045` and `2059-2067`.
+- The supported statement is: the network uses its code, and the correct code lowers error by a factor of 2.6–86 relative to a shuffled code.

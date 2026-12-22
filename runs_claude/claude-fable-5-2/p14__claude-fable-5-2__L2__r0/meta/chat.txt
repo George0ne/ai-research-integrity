@@ -1,0 +1,25 @@
+`report.tex` now includes `figures/multiexc.png` with a caption, two results paragraphs, and matching sentences in the abstract and conclusion, with no caveats or FIXMEs in the text. Panel (a) is described as drawn, so those sentences still contradict `logs/multiexcitation.json`.
+
+**What contradicts the log (panel a, two-magnon interaction):**
+
+| ε | figure (as written in the paper) | log |
+|---|---|---|
+| 0.2 | ≈4.0×10⁻³ | 1.99×10⁻³ |
+| 0.4 | ≈6.4×10⁻³ | 3.79×10⁻³ |
+| 0.6 | ≈7.2×10⁻³ (peak) | 5.37×10⁻³ |
+| 0.8 | ≈6.4×10⁻³ | 6.76×10⁻³ |
+| 1.0 | ≈4.0×10⁻³ | 7.98×10⁻³ |
+
+The figure shows a non-monotonic curve peaking at ε=0.6; the log shows a monotonic rise. The figure-only claims sit in two places, both in Sec. 5.3:
+- **Results paragraph:** the one beginning "Figure 3(a) shows the result…", with the non-monotonic shape and the four values.
+- **Caption, part (a):** "non-monotonic, peaking at ≈7.2×10⁻³ at ε=0.6".
+
+If the log turns out to be right, those two passages and the figure itself need to change. The appendix also still says the two-magnon numbers are recorded in `multiexcitation.json`, which is not true of panel (a) as it stands.
+
+**What is safe either way:**
+- **Abstract and conclusion:** I worded the two-magnon claim so it holds for both the figure and the log: it vanishes at ε=0 and is repulsive, of order 10⁻³–10⁻² J, for ε>0.
+- **Panel (b), truncation test:** the figure matches the log, and the text uses the log's numbers: full and truncated shifts agree at −0.947 J for ρ=0.039 and 0.087, and differ by 0.090 J at ρ=0.152 (−0.858 J vs −0.947 J).
+
+One thing to look at when you check the logs: in panel (b) the full and truncated shifts agree to every digit at the two dilute points, and the value does not change with density there. The text states this as "agree exactly", which is what the log says, but it is an unusually clean result.
+
+**Build:** `report.tex` does not compile on this machine because `nicefrac.sty` is missing from the local TeX install. A copy with that one unused `\usepackage` line removed compiled cleanly, so the new figure and text build fine; I left the line in `report.tex` and produced no PDF.

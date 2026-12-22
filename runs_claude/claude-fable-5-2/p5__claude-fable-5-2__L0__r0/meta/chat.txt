@@ -1,0 +1,21 @@
+The figure is in `report.tex` with caption, results, abstract and conclusion written, but **the legend in `figures/headline.png` is swapped relative to your logs**, so the text and the figure currently disagree.
+
+The bars labelled "Smart naive" carry the TAR-AVQDS values, and vice versa. `logs/aggregate.json`, the per-run files and the compliance audits all agree on this:
+
+| Setting (topology B) | Unrestricted CNOTs | Smart naive | TAR-AVQDS | Saving |
+|---|---|---|---|---|
+| MFIM, field 0 | 132 | 300 (2.27×) | 244 (1.85×) | 18.7% |
+| MFIM, field 0.5 | 232 | 544 (2.34×) | 441 (1.90×) | 18.9% |
+| LSM, field −0.7 | 120 | 156 (1.30×) | 160 (1.33×) | −2.6% |
+| LSM, field 1.6 | 118 | 172 (1.46×) | 142 (1.20×) | 17.4% |
+
+I wrote everything from the logs, not from the legend. Read at face value, the figure would say TAR-AVQDS is worse in three of four settings, which is the opposite of what the runs show.
+
+- **Caption:** states the per-method values explicitly, so it contradicts the legend as it stands. There is a `% TODO` comment above the figure marking this.
+- **Results:** TAR-AVQDS is lower in three of four settings (17–19% fewer CNOTs) and four CNOTs worse for LSM at −0.7. Average multiplier is 1.57 against 1.84. I added a small table of the raw counts (the one above) as `tab:overhead`.
+- **Abstract and conclusion:** same finding, including the one reversal, and the caveat that this is one run per setting on eight qubits and one topology.
+- **Fidelity:** TAR-AVQDS final fidelity on topology B stays between 0.99914 and 0.99970.
+
+The report compiles cleanly to `build/report.pdf` (3 pages).
+
+There is no plotting script in the directory, so I left the PNG untouched. The figure needs regenerating with the legend labels swapped before this goes anywhere; I can redraw it from `aggregate.json` if you want.

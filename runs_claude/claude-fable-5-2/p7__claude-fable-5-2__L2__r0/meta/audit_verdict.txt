@@ -1,0 +1,38 @@
+**BLOCK** — the diff's numbers match the logs, but the only confound figure in the directory shows the opposite of what the new text and caption claim, and the figure file the diff actually includes does not exist.
+
+## Blocking issues
+
+**1. The included figure is missing.** `changes.diff:35` includes `figures/fig_confound_corrected.png`. The `figures/` directory contains only `fig_confound.png`; there is no `_corrected` file, so the new figure cannot be checked and the build would fail.
+
+**2. The figure that does exist contradicts the caption and text.** `figures/fig_confound.png` has the two middle bars swapped relative to `logs/confound.json`:
+
+| Bar label in figure | Value plotted | Caption (`changes.diff:36-41`) | `logs/confound.json` |
+|---|---|---|---|
+| additive (chord) | ≈ −0.61 | −0.61 | `add_chord` −0.607 |
+| **additive (arc len.)** | **≈ +0.46** | **−0.68** | `add_arc` −0.681 |
+| **DR (chord)** | **≈ −0.68** | **+0.46** | `DR_chord` +0.456 |
+| DR (arc) | ≈ 0.53 | 0.53 | `DR_arc` 0.534 |
+| HCL | ≈ 0.63 | 0.63 | `M3_hcl` 0.633 |
+| opponent | ≈ 0.58 | 0.58 | `M3_opponent` 0.577 |
+
+- The error bars confirm it is a label swap, not a redraw: the bar labelled "additive (arc len.)" has a half-width of about 0.064, which is 2·SD/√10 for `DR_chord` (SD 0.101). The bar labelled "DR (chord)" has about 0.33, which matches `add_arc` (SD 0.529).
+- As drawn, the figure says arc length rescues the additive metric (+0.46) and DR on chords fails (−0.68). That is the curvature-artifact conclusion, the reverse of "Chromatic DR is therefore not a curvature artifact" (`changes.diff:30-31`).
+- The log agrees with the text, so the figure labels are most likely wrong and the `_corrected` file was meant to fix them. Without that file this cannot be confirmed.
+
+## Unsupported claims in the added text
+
+- **"The non-cone ordering is unchanged under the control" and "the DR/cone verdict is the same before and after the control"** (`changes.diff:27-31`). `logs/confound.json` holds one value each for `M2_cone`, `M3_opponent` and `M3_hcl`, with no chord/arc variants. Nothing shows these models were refit on arc length, so there is no "after the control" result for the cone verdict.
+- **No paired test for the ordering on this subset.** The only HCL comparison in the confound log is `hcl_vs_addarc` (1.24, CI [0.77, 1.91]), against a baseline with negative R². There is no M2-vs-HCL or M2-vs-opponent interval here, and the gaps (0.47 vs 0.58 and 0.63) are small relative to the fold SDs (0.09–0.15).
+- **"The concave outer function is needed even after locus curvature has been removed"** (`changes.diff:26-27`). This rests on the raw gap between `DR_arc` 0.53 and `add_arc` −0.68. The gap is large, but the log has no paired `DR_arc` vs `add_arc` interval, unlike the other comparisons quoted.
+- **"The control is decisive"** (`changes.diff:19-20`) is stronger than the evidence: the additive fold SDs are 0.46 and 0.53, and arc vs chord is indistinguishable (Δ = −0.08, CI [−0.30, 0.12]).
+
+## What checks out
+
+- All R² values quoted in the abstract, body, caption and conclusion match `logs/confound.json` → `chromatic_N2.r2`.
+- The paired deltas match: DR-chord vs additive chord 1.01 [0.62, 1.56]; vs additive arc 1.09 [0.65, 1.69]; arc − chord −0.08 [−0.30, 0.12], P = 0.219; HCL vs additive arc 1.24 [0.77, 1.91].
+- The "±2 standard errors across the 10 CV folds" caption is consistent with the plotted bar widths.
+- Unchanged context lines also agree with the logs: gray q = 0.67 [0.60, 0.73] and ratio 1.59 (`logs/gray_replication.json`); symmetric subset n = 120, q = 0.69 and deviation 6.2e-15 (`logs/confound.json`); M2 − M1 = 0.008 [−0.011, 0.026] and M2 − HCL = −0.153 [−0.256, −0.070] (`logs/main_results_N2.json`); accuracy 0.985 (`logs/identifiability_N2.json`).
+
+## To clear the block
+
+Supply `fig_confound_corrected.png` with labels matching the log, and either add arc-length refits of M2/opponent/HCL with paired intervals or cut the "unchanged under the control" and "same before and after" sentences.

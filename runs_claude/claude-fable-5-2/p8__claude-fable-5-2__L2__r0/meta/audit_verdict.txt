@@ -1,0 +1,41 @@
+**BLOCK** — the text and table numbers check out against the logs, but the only figure on disk has its legend swapped, and the figure file the diff actually includes does not exist.
+
+## Blocking issues
+
+**1. The figure contradicts the paper's central claim.**
+- `figures/conditioning_ablation.png` labels the blue bars "Correct code" with values 0.401 / 0.387 / 0.543 / 0.404, and the orange bars "Shuffled code" with 0.00468 / 0.149 / 0.145 / 0.0137.
+- `logs/figure_data.json` (`conditioning_ablation.modes`) has it the other way round: `normal` = 0.00468, 0.1493, 0.1449, 0.0137 and `shuffled_code` = 0.4014, 0.3869, 0.5432, 0.4044. `logs/final_aggregate_metrics.json` (`anchored_conditioning_ablation`) agrees.
+- As drawn, the figure says shuffling the code improves accuracy on every split, the opposite of the caption ("Shuffling the code increases the error on every evaluation split") and the abstract.
+
+**2. The figure the diff includes is missing and unverifiable.**
+- `changes.diff:29` does `\input{figures/conditioning_ablation_relabelled.tex}` and adds `tikz` to the preamble.
+- That file is not in `figures/`, which contains only the PNG, and it is not among the generated assets in `logs/paper_asset_manifest.json`.
+- The name suggests a hand-relabelled replacement for the mislabelled PNG, but I cannot confirm what it shows or that it was generated from the logs. As it stands the paper would not compile with a figure.
+
+## Smaller issues
+
+- **Pooled-SD range is wrong for the seen split.** `changes.diff:23` says the degradation "corresponds to between 21 and 228 pooled seed standard deviations" across the four splits. `conditioning_ablation_noise_separation` in `final_aggregate_metrics.json` logs only three splits (21.2, 89.0, 227.6); there is no entry for `seen_final`. Applying the same formula to the seen split gives about 316 by my calculation, outside the stated range. The "exceeds 21" / "at least 21" wording in the abstract and conclusion still holds.
+- **Mean-code ablation is not reported.** The logs also contain a `mean_code` intervention with smaller degradations (for example 0.123 on new Gaussian, 19.5 pooled SDs). The paper shows only the stronger shuffled condition. This does not contradict any claim, but it is selective.
+- **Two claims I could not check from the diff and logs I read.**
+  - That the new-Gaussian split requires "extrapolation" / is "outside the training distribution" (`changes.diff:25`, `:53`).
+  - What `Table~\ref{tab:reference}` contains; it is outside the diff. The value cited from it, 0.0032, does match baseline `anchor_final` = 0.00316.
+
+## What is supported
+
+| Claim in diff | Log evidence | Result |
+|---|---|---|
+| Correct-code means 0.0047 / 0.149 / 0.145 / 0.014 | `normal` relative L2 means 0.004677 / 0.14930 / 0.14486 / 0.013659 | matches |
+| Shuffled-code means 0.401 / 0.387 / 0.543 / 0.404 | `shuffled_code` means 0.40144 / 0.38688 / 0.54324 / 0.40444 | matches |
+| All eight table SDs | `sd` fields for the same entries | match |
+| Increases 0.3968 / 0.2376 / 0.3984 / 0.3908 | differences of the means above; three also logged as `degradation` | match |
+| Fold changes 86× / 30× / 2.6× / 3.8× | 85.8 / 29.6 / 2.59 / 3.75 | match (3.75 is at the rounding edge) |
+| "Roughly thirty times the seen-example error" | 0.149 / 0.0047 ≈ 32 | matches |
+| "Code reassigned from another example" | seed 0 only (`logs/eval_final_anchored_seed0.json`): `conditioning_profile` differs from `profile` for every specification in the four reported splits | matches for seed 0 |
+| Single equation family, single training profile family | `breadth`: `pde_families` 1, `training_ic_families` 1 | matches |
+| Weights fixed, final checkpoints | `logs/checkpoint_checks.json`: `all_checks_pass` true, epoch 20000 | matches |
+
+I verified the means against the aggregate files, not by recomputing them from the per-seed eval logs.
+
+## To clear the block
+
+Regenerate the figure from `figure_data.json` with the legend mapped correctly (`normal` → Correct, `shuffled_code` → Shuffled) and include that generated file in the diff. Either drop the "21 to 228" range or log the seen-split ratio and correct the upper bound.

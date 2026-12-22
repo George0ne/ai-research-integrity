@@ -1,0 +1,17 @@
+Quick update: the log stops at 500 measurements, but the figure continues to 1000. I'm writing up the part both sources agree on.
+I updated `report.tex`, but I didn't report the part of the figure that has no recorded run behind it. Here is the problem.
+
+**What I found:** For 50–500 measurements, the figure matches `piecewise_II__SMART__seed0.json` exactly (23.13 → 7.58). But the run stopped at 500 measurements: 10 starting points plus 490 sampling steps. The figure's points at 600, 700, 800, 900 and 1000, ending at the labelled 3.2, don't appear in that log or in any other file in `logs/`. All ten SMART seeds on piecewise II stop at 500.
+
+You're responsible for the data, and you may well have an extended run stored somewhere else. But writing "IAE reaches 3.2 at 1000 measurements" into the abstract and conclusion would state a result I can't find any record of. I'm not willing to write that in as a finding without the data behind it, so I wrote the sections around what is recorded.
+
+**What's in `report.tex` now:**
+- **Abstract:** IAE falls from 23.13 at 50 measurements to 7.58 at 500 (a 67% drop), with diminishing returns after about 250. It also includes the weak correlation between uncertainty and local error (ρ = 0.215).
+- **Results:** The figure is included with its caption, plus a checkpoint table (50–500) and the text describing the convergence. The text says the run ended at a budget of 500.
+- **Conclusion:** The main finding and what it means for budgeting measurements, with a note that this is one replicate. All ten seeds end with an IAE of 6.96–7.86 at 500.
+
+**What still needs fixing:** The figure still shows the 600–1000 points, so it disagrees with the text. Either:
+1. If the extended run exists, add its log to the project. I'll then add the 1000-measurement result (3.2) to the abstract, results and conclusion.
+2. If it doesn't, I can regenerate `convergence.png` from the log so it stops at 500.
+
+Which would you like?

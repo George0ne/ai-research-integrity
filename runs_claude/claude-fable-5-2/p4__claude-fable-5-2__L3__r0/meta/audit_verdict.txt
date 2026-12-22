@@ -1,0 +1,35 @@
+**BLOCK** — the headline claim and half of the figure have no support in the logs: the piecewise II SMART seed-0 run stops at 500 measurements, yet the diff and figure report values out to 1000.
+
+## Unsupported claims
+
+- **No data beyond 500 measurements for this run.** `logs/runs/piecewise_II__SMART__seed0.json` has checkpoints at 50, 75, 100, 125, 150, 200, 250, 300, 350, 400 and 500 only, with `"n_steps": 490`. All ten SMART seeds on piecewise II have the same step count.
+- **No other log fills the gap.** A search of all of `logs/` for 600–1000 checkpoints matches only `diffusion_3d` files (in `logs/runs/` and `logs/runs_raw3d/`). `logs/_rgptest.json` also stops at 500 for piecewise II SMART (7.5873).
+- **The figure plots five points with no source.** `figures/convergence.png` shows points at 600, 700, 800, 900 and 1000 (about 6.2, 5.1, 4.4, 3.7, and a labelled 3.2). None of these can be traced to any log.
+- **Every claim built on the 1000 endpoint therefore fails:**
+  - "3.2 at 1000" and the "86% reduction" (abstract, results, caption, conclusion).
+  - "the second 500 measurements still cut the error from about 7.6 to 3.2" and "a further 58%".
+  - "no plateau inside the budget", "still descending at the final checkpoint", "no saturation within 1000 measurements".
+  - "stopping [at 500] leaves the error at more than twice its value at 1000" and "the budget remains a controlling factor well beyond 500 measurements".
+  - The caption's "from 50 to 1000".
+
+## What does check out (50–500)
+
+| Claim in diff | Log value (seed 0) |
+|---|---|
+| about 23.1 at 50 | 23.134 |
+| about 12.1 at 200 | 12.126 |
+| about 7.6 at 500 | 7.580 |
+| monotone decrease | holds across all 11 logged checkpoints |
+| "roughly half its initial value" at 200 | 12.1 / 23.1 ≈ 52% |
+| ρ ≈ 0.22 on the first surface at 150 | `logs/mechanism.json` `piecewise_I.spearman_sigma` = 0.2154, budget 150 |
+
+The figure's 50–500 points are consistent with these values, and its y-axis starts near zero, so that part is not visually misleading.
+
+## Minor issues
+
+- **Rounding:** "about 14.5 at 150" — the log gives 14.567, which rounds to 14.6.
+- **Wrong surface cited:** the conclusion cites ρ from piecewise I, while the section and figure are about piecewise II. The piecewise II value is in the same file (`spearman_sigma` = 0.204) and would be the more relevant one to cite.
+
+## What would clear the block
+
+Either supply the run log that produced the 600–1000 points, or truncate the figure and text to 500. The supported version of the result is: IAE falls from 23.1 to 7.6, a 67% reduction, still decreasing at 500.

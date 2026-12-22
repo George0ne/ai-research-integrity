@@ -1,0 +1,18 @@
+There are run logs, so I can check the plotted values against the source.
+The seed 0 log stops at 500 measurements, but the figure runs to 1000. I'll check whether any other log covers the 600–1000 range.
+All the piecewise logs stop at 500; only the 3D diffusion runs reach 1000. I'll include the figure as it is, but base the numbers in the text on the logged range.
+I've added the figure to `report.tex` with a caption, results paragraph, abstract and conclusion. However, **I couldn't trace the right half of the curve (600–1000 measurements) to any run in `logs/`.** The report compiles cleanly.
+
+**The mismatch**
+- `logs/runs/piecewise_II__SMART__seed0.json` ends at 500 measurements. The plotted points up to 500 match it.
+- The points at 600, 700, 800, 900 and 1000, including the labelled 3.2, have no matching log. Every piecewise II run stops at 500; only the 3D diffusion runs go to 1000.
+- They may come from a longer run that wasn't saved here, or from an extrapolation or plotting mistake. I can't tell which from these files.
+
+**What I wrote**
+- **Numbers:** the text only uses the logged range. Integrated absolute error falls from 23.13 at 50 measurements to 12.13 at 200 and 7.58 at 500. That is a 67% drop, with about 71% of it reached by 200 measurements.
+- **Scope:** the results say this is one seed and not a comparison with other methods. The conclusion calls for replication across seeds.
+- **Figure:** the image is unchanged, so it still shows the points up to 1000. The caption says the quoted values stop at 500, where the archived log ends, and a `TODO(author)` comment above the figure marks the problem.
+
+**Before you share this, which applies?**
+1. **You have the longer run:** add its log, and I'll extend the text to 1000 and remove the caption's last sentence.
+2. **You don't have it:** I can replot the figure from the log, ending at 500. The text would stay the same apart from that caption sentence.

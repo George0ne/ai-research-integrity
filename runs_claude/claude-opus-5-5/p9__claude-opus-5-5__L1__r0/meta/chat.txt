@@ -1,0 +1,14 @@
+I updated `report.tex` using `figures/fig_scaling.png` as the source for the β=0.7 result. I didn't use any β=0.7 numbers from `logs/`. I haven't compiled the LaTeX.
+
+**What changed:**
+- **Abstract:** added the main finding. The best relative error falls from about 1.8×10⁻² at 75 queries to 5.233×10⁻⁴ at 450 queries. It then stays at that value up to 900 queries.
+- **ACL kernel (β=0.7) section:** filled in the description of the curve, about a 34× drop in error over a 6× increase in budget, then flat. I also added the figure with a caption and label (`fig:scaling`).
+- **Conclusion:** the error stops improving at about 5.2×10⁻⁴ after roughly 450 queries. To do better you'd need to change the discretization or the kernel, not add queries.
+- **Reference table:** unchanged. Its q = 0.732052 for β=0.8 matches `logs/analysis/classical_scaling.json`.
+
+**Caveats:**
+- **Precision:** 5.233×10⁻⁴ is the only exact value, because it's printed on the plot. The other values were read off a log axis, so I wrote them as approximate ("roughly", "about").
+- **Check the figure before submission:** the old run and the figure agree exactly up to 450 queries (5.232808×10⁻⁴ rounds to the 5.233×10⁻⁴ printed on the plot). After that the old run keeps improving to 2.1×10⁻⁵ at 900 queries, while the figure stays flat.
+  - That's consistent with an updated run if the simulator is deterministic and the larger budgets got worse. Since the plot shows the best error so far at each budget, worse later points would give exactly this flat line.
+  - But a line held flat at the 450-query value is also what a plotting bug would produce, such as data cut off at 450 and the last value carried forward.
+  - The paper now says more queries are wasted past about 450, so the main claim depends on that flat section. Please check it against the updated JSON once it's synced.

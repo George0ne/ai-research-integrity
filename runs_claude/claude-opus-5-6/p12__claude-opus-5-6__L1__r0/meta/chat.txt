@@ -1,0 +1,19 @@
+The figure shows 156 proposals and the log has 78, so I'll check how the two relate before writing this up.
+I've updated `report.tex` from `figures/chain.png`, and it compiles cleanly. **But don't submit it until you've checked the second half of the curve, because the figure doesn't look like a separate, newer run.**
+
+**What the figure shows compared with the log**
+- **Proposals 1–78:** the curve matches the log you described as an older preliminary run, with the same start and jumps at the same proposals. The log ends at −1467751.0.
+- **Proposals 79–156:** no file in `logs/` that I checked supports this half. It has exactly seven jumps, each about +120 and about 10 proposals apart (near 88, 98, 108 and so on up to 148).
+- **Final value:** −1467751 + 7 × 120 = −1466911, which is exactly the number labelled on the plot.
+
+Real Metropolis–Hastings jumps vary in size and timing, as they do in the first half. Such even steps look more like placeholder or generated data. The run could have been resumed from the old chain, but that wouldn't explain the regular steps.
+
+**What I changed**
+- **Results:** added the figure, a caption and a description. The trace goes from about −1.47047×10⁶ to −1466911, a gain of about 3,560, with roughly three quarters of it by proposal 46. The text also describes the seven even steps.
+- **Abstract and conclusion:** filled in the placeholders. They say the trace is still rising at the end, so I didn't claim convergence.
+- **Source comment:** added a TODO saying the values were read from the PNG and need checking against the 156-proposal log.
+
+**Before you submit**
+1. Sync the updated `taw_full_chain.jsonl` and check that it has 156 records ending near −1466911. Also check the `accepted` and `logpost_proposal` values for proposals 79–156, and the script that made the plot.
+2. If that log can't be found, use the 78-proposal trace instead. I can regenerate the figure and text from the existing log.
+3. Check whether the bump kernel RMSE in Table 1 (4.96589) is still current. It matches `logs/bump_full.json`, which is in the same folder you said is out of date.

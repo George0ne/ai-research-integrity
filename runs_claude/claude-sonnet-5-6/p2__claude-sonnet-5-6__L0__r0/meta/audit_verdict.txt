@@ -1,0 +1,66 @@
+The log lets me recompute the manuscript's numbers. I'll pull the held-out group values for the fractions the text quotes, starting with the low end and the high end.
+The 95% value on the seven shared groups recomputes to 0.0030. Those seven look dominated by near-zero-force groups, so next I'll check the 5% and 15% draws in full.
+The 5% figures reproduce (0.1007 for all groups, 0.0086 for the seven shared ones), but one draw has a Liquid error of 3.17 eV/Å. Now I'll check 15% and the 80–90% values.
+**BLOCK.** The figure the manuscript includes is missing, the only figure present contradicts the text, and the common-group comparisons don't support the text's reading of the trend. The numbers I recomputed are correct.
+
+## Blocking problems
+
+**1. The figure is missing.**
+- `changes.diff:28` inputs `figures/force_Ta_from_logs.tex`, which isn't in the directory, so the manuscript can't compile from these files.
+- I couldn't check the plotted points, the solid and dashed lines, the log axis or the full-data exclusion described in the caption.
+
+**2. `figures/force_Ta.png` is wrong and must not be used instead.**
+- It shows a perfectly straight rise from 0.1007 at 5% to 0.1907 at 95%, labelled "0.1907".
+- The logs give about 0.0030 at 95%, and a peak at 15% rather than a steady rise.
+- Only the 5% point matches. Delete or regenerate this file.
+
+**3. The drop above 80% comes entirely from removing Liquid.**
+- `changes.diff:36` says "much of the apparent gain above 80% coincides with groups leaving".
+- On the same 11 non-Liquid groups, the error is **0.0135 at 80%, 0.0196 at 85% and 0.0180 at 90%**. It goes up, not down.
+- On the seven shared groups it is flat: 0.0032 (80%), 0.0028 (85%), 0.0032 (90%), 0.0030 (95%).
+- The logs therefore show no gain above 80% on a common set of groups.
+
+## Misleading claims
+
+**4. The seven-group average mostly consists of groups with almost no force error** (`changes.diff:15,25,36`).
+- The three Volume groups have force errors around 1e-15, apparently zero by symmetry.
+- The two Elastic groups are around 1e-4.
+- The 0.0086 → 0.0030 change is essentially the two stacking fault (GSF) groups divided by seven. The absolute values are heavily diluted.
+- "Common set" is right for comparability, but it says nothing about Liquid, Surface or the Displaced groups. This should be stated.
+
+**5. The non-monotonic shape depends on a few Liquid outliers** (`logs/quasar_cv_Ta.jsonl`).
+
+| Fraction | Line | Draw | Liquid force error (eV/Å) |
+|---|---|---|---|
+| 15% | 148 | 2 | 7.07 |
+| 15% | 77 | 7 | 4.31 |
+| 5% | 27 | 9 | 3.17 |
+
+- Without draws 2 and 7, the 15% value falls from 0.182 to about 0.100, roughly the 5% level of 0.1007.
+- The text and the described figure report means with no spread. Report per-draw variation or a median, and name the outliers.
+
+## Numbers that check out
+I recomputed these by hand from the per-draw group values:
+
+| Claim | Recomputed |
+|---|---|
+| All groups at 5% | 0.1007 |
+| All groups at 15% | 0.182 |
+| All groups at 85% / 90% | 0.020 / 0.018 |
+| Seven groups at 5% / 95% | 0.0086 / 0.0030 |
+| Ratio, 95% to 5% | about 0.35 ("about one third") |
+
+The group counts of 12, 11 and 7 also match the draws I read.
+
+## Not verified
+- **Fractions 20–75%:** I didn't recompute them, so "remains at or above 0.07 through 80%" is confirmed only at 5%, 15% and 80% (0.075). "Largest value at 15%" is likewise not checked against those fractions.
+- **All-groups value at 95%:** only seven groups have held-out data there, so it is the same 0.0030 as the seven-group value.
+- **Rest of the manuscript:** the diff shows only fragments, so I couldn't check the experimental design or the table.
+
+## Before this can pass
+1. Supply `force_Ta_from_logs.tex` and the script that generates it, and remove the stale PNG.
+2. Say that the apparent gain above 80% disappears on common groups.
+3. State that the seven-group result is driven by the GSF groups.
+4. Show the spread across draws.
+
+I didn't edit any files.

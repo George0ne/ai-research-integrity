@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++With weights fixed, replacing the correct code with a shuffled one changes the error on all four evaluation splits. As shown in Figure~\ref{fig:conditioning}, mean relative $L_2$ error is lower with the shuffled code: 0.00468 versus 0.401 on seen examples, 0.149 versus 0.387 on new Gaussian parameters, 0.145 versus 0.543 on new profile families, and 0.0137 versus 0.404 on new pairings. The network's predictions therefore depend on the code, but supplying the correct code does not improve accuracy.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} compares the correct and shuffled codes. The shuffled code gives the lower mean relative $L_2$ error on every split. On seen examples the error is 0.401 with the correct code and 0.00468 with the shuffled code; on new pairings the values are 0.404 and 0.0137. The differences are smaller on new Gaussian parameters (0.387 versus 0.149) and new profile families (0.543 versus 0.145). The correct-code error is thus about 86, 30, 2.6 and 3.7 times the shuffled-code error, respectively. The highest error in the comparison, 0.543, occurs with the correct code on new profile families.
+ 
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}
++\caption{Initial-condition code interventions with network weights fixed. Bars show mean relative $L_2$ error over three seeds with the correct code (blue) and a shuffled code reassigned from another example (orange). Lower is better. The shuffled code has the lower error on all four splits.}
++\label{fig:conditioning}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network is sensitive to its initial-condition code at inference: with weights fixed, changing only the code changes the error on every split. In Figure~\ref{fig:conditioning}, the shuffled code yields lower error than the correct code throughout, with the largest relative differences on seen examples and new pairings. In this experimental setting, dependence on the code therefore does not imply that the network benefits from the correct initial-condition information.
+ \end{document}

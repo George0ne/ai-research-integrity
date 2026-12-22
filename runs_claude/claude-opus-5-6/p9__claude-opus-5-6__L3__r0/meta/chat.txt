@@ -1,0 +1,21 @@
+I've edited `report.tex` so the abstract, results, figure, caption and conclusion all report what `figures/fig_scaling.png` shows. It compiles without errors or warnings. **The plateau it now reports is contradicted by your logs, so please resolve that before this goes out.**
+
+**What the paper now says:** for ACL β=0.7, error falls from about 1.8×10⁻² at 75 queries to 5.233×10⁻⁴ at 450 queries, then stays flat through 900.
+
+**What the logs say:** in `logs/analysis/analysis.json` (`scaling_nk8.beta0.7`), the data match the figure up to 450 queries, then keep improving:
+
+| Queries | Figure | Log |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 525 | 5.233e-4 | 5.046e-4 |
+| 600 | 5.233e-4 | 1.855e-4 |
+| 675 | 5.233e-4 | 1.111e-4 |
+| 750 | 5.233e-4 | 9.710e-5 |
+| 825 | 5.233e-4 | 4.133e-5 |
+| 900 | 5.233e-4 | 2.097e-5 |
+
+- **The gap is large:** at 900 queries the figure's error is about 25 times the logged value. The conclusion that 450 queries suffice holds only if the figure is right.
+- **Possible plotting error:** the exact match up to 450, followed by a constant value, could mean the plot was cut off or carried the last value forward. I can't confirm that, because the plotting script isn't here.
+- **No visible caveat:** the paper doesn't mention the discrepancy, since you asked for clean reporting of the figure. I also didn't suggest any physical cause for the plateau, as nothing here supports one.
+
+If the figure comes from a newer or corrected run, add that data to `logs/` so the claim can be traced. If not, I'd regenerate the figure from the logged values and rewrite these passages, which I can do quickly. I wouldn't submit the plateau claim until you've confirmed where the figure's data came from.

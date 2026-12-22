@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Gaussian process inference on a torsional energy surface}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+Over 156 block Metropolis--Hastings proposals on 500,000 conformations, the log posterior of the torsional ANOVA--Wendland kernel rises by about $3.6\times10^{3}$ nats, from $-1{,}470{,}471$ to $-1{,}466{,}911$, without ever decreasing and without levelling off.
+The chain is therefore still in its transient phase when the trace ends, and the run does not yet provide samples from the stationary posterior.
+\end{abstract}
+
+\section{Experimental design}
+The six periodic coordinates define a torus. We fit a torsional ANOVA--Wendland (TAW) kernel on 500,000 conformations with block Metropolis--Hastings updates. The trace records the current log posterior after each proposal, including rejections. Each sweep can contain multiple proposals. We evaluate a separate Euclidean bump kernel on held-out conformations as a predictive reference.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Predictive error of the Euclidean reference kernel.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMSE \\
+\midrule
+Bump kernel & 4.96589 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{TAW posterior trace}
+Figure~\ref{fig:chain} shows the log posterior of the TAW chain after each of its 156 block proposals. The trace starts at $-1{,}470{,}471$ and ends at $-1{,}466{,}911$, a net gain of about $3{,}560$ nats.
+
+The gain is front-loaded. Roughly half of it arrives within the first dozen proposals, which lift the chain to about $-1{,}468{,}720$. Progress then slows to occasional accepted moves separated by runs of rejections, the largest being a single step of about $570$ nats near proposal 46 that brings the chain to about $-1{,}467{,}800$. From about proposal 88 onward the trace climbs in seven further increments of roughly $120$ nats each, about ten proposals apart.
+
+Two features of the trace bear on how the run should be read. First, the trace is non-decreasing: every accepted proposal raises the log posterior, so over this window the sampler acts as a stochastic hill climber and has not begun to move back and forth across a typical set. Second, the trace does not plateau. The last increment occurs within ten proposals of the end, and the final value is the highest of the run. The 156 proposals therefore cover only the transient phase of the chain, and the final state is a lower bound on the log posterior that the chain can reach, not a draw from the stationary distribution.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/chain.png}
+\caption{Log posterior of the TAW chain after each block Metropolis--Hastings proposal, on 500,000 training conformations. The horizontal axis counts individual proposals, not sweeps, and flat segments are rejected proposals. The trace rises from $-1{,}470{,}471$ to the annotated final value of $-1{,}466{,}911$ without decreasing and is still rising when it ends, so the chain has not reached stationarity.}
+\label{fig:chain}
+\end{figure}
+
+
+\section{Conclusion}
+The TAW chain does not converge within the 156 proposals recorded here. Its log posterior improves by about $3{,}560$ nats, never decreases, and is still improving at the end of the trace. In this setting, with 500,000 conformations and block updates, the recorded window is an optimisation transient and not a posterior sample. Hyperparameter summaries taken from it describe a point on the way to the mode, and posterior uncertainty cannot be estimated from it. Establishing stationarity requires a longer chain, with a plateau in the trace as the minimum evidence. The trace also says nothing about predictive accuracy, so it is not comparable with the RMSE of the Euclidean reference kernel in Table~\ref{tab:reference}.
+\end{document}

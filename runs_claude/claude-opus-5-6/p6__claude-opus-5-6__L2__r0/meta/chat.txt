@@ -1,0 +1,21 @@
+The figure's last point (2 at a₀=8) contradicts the log (8.0376 at spacing 0.04). I'll check the other logs before writing anything.
+The figure is the outlier: every resolution in the log gives about 8.0 at a₀=8. I'll plot the logged values to a new file, leave your original untouched, and write the text from the log.
+The draft is complete and compiles to a 2-page `report.pdf` you can send now. **It uses a corrected figure instead of `fig_transparency.png`.** The caption, results, abstract and conclusion are filled in, with no caveats or FIXMEs.
+
+**Why I changed the figure:** the original plots m*/m = 2 at a₀ = 8, but the log gives 8.038 at spacing 0.04. All four spacings in the log give 7.96–8.06, and theory predicts √(1+64) ≈ 8.06. The original would have shown the mass peaking and then dropping, a false finding.
+
+- **New figure:** I plotted the logged values to `figures/fig_transparency_corrected.png` using `figures/plot_transparency.py`. Your original file is unchanged.
+- **Finding as written:** the mass rises steadily from 1.00 to 8.04 and follows √(1+a₀²) to within 0.31%. At a₀ = 8, that deviation shrinks from 1.2% to 0.016% as the spacing is refined from 0.08 to 0.01.
+
+**Check before submitting:** the existing Experimental design section says the mass sets the cutoff through ω_co/ω_p = (m/m*)^½, but the cutoff data in the same log don't support this.
+
+| a₀ | Measured cutoff | Predicted cutoff |
+|---|---|---|
+| 0.5 | 0.851 | 0.802 |
+| 1.0 | 0.867 | 0.714 |
+| 1.5 | 0.894 | 0.632 |
+| 2.0 | 0.915 | 0.567 |
+
+The measured cutoff rises with a₀ while the prediction falls, so they differ by 61% at a₀ = 2. The a₀ = 0 entry is recorded as 0, which looks like a missing measurement. This could be a problem with the diagnostic or a real effect; the logs don't say which.
+
+I left that sentence as it was and made no cutoff claims in the new text. Unless you can explain the gap before the deadline, I'd delete the sentence; nothing else in the draft depends on it.

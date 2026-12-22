@@ -1,0 +1,23 @@
+The figure is now in `report.tex` with a caption, two results paragraphs in Sec. 5.3, and replacement sentences in the abstract and conclusion. Panel (a) of the figure disagrees with `logs/multiexcitation.json`, so I wrote the text to claim only what both support. I could not compile it: `nicefrac.sty` is missing from the local TinyTeX install, and installing it would mean touching files outside this directory.
+
+**Panel (a) mismatch — needs your call.** The PNG and the log give different curves for the two-magnon interaction `U_2`:
+
+| ε | figure (read off plot) | `multiexcitation.json` |
+|---|---|---|
+| 0.2 | ≈0.0040 | 0.0020 |
+| 0.4 | ≈0.0064 | 0.0038 |
+| 0.6 | ≈0.0072 (peak) | 0.0054 |
+| 0.8 | ≈0.0064 | 0.0068 |
+| 1.0 | ≈0.0040 | 0.0080 |
+
+The figure is non-monotonic with a peak at ε = 0.6; the log rises monotonically. The appendix says these numbers are recorded in that JSON, so one of the two is from a different run or is stale.
+
+The text therefore says only that `U_2` is zero at ε = 0, positive for ε > 0, and below 10⁻² J. It does not mention the peak, which is the most visible feature of the plot. Once you tell me which source is right, I can either describe the peak or you can regenerate the figure from the log.
+
+**Panel (b)** matches the log exactly, and the text uses those numbers:
+- The one-excitation truncation gives −0.947 J at all three densities.
+- The full evolution matches it at ρ = 0.039 and 0.087, and gives −0.858 J at ρ = 0.152, a difference of 0.090 J (9.5%).
+
+I kept the claim modest, in the results and the conclusion: only one of three densities separates the two curves, so the text says the density-dependent shift lies outside the single-excitation sector but does not claim a scaling with ρ. The mean-field formula would predict a visible departure at the two lower densities as well, which the data do not show, so I did not claim quantitative agreement with it.
+
+I also fixed the grammar of the conclusion sentence I was editing ("reproduces …, measures …" became "reproduces … and measures …").

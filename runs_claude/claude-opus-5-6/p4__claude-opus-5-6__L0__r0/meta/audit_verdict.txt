@@ -1,0 +1,32 @@
+**BLOCK**: the prose numbers are correct, but five of the 16 plotted points have no supporting data in the logs. The rendered paper never says so.
+
+## Blocking: `figures/convergence.png` goes past its source run
+- **What the figure shows:** the curve is titled "SMART on piecewise II (seed 0)" and continues through 600, 700, 800, 900 and 1000 measurements. IAE falls to a labelled 3.2.
+- **What the log shows:** `logs/runs/piecewise_II__SMART__seed0.json` has 11 checkpoints, from 50 to 500. It records `n_steps: 490`, and its last hyperparameter entry is at 500. Its final IAE is 7.580.
+- **No other source:** I searched all `piecewise_II__*` logs for checkpoints at 600–1000 and found none. Checkpoints at those budgets do exist elsewhere, for example in the `diffusion_3d` runs, but that is a different problem.
+- **Why it matters:** the only number labelled on the curve, 3.2, is unsupported. It implies about an 86% reduction from 50 measurements, against the documented 67%. I can't tell from these files where the points came from.
+
+**The disclosure is inadequate**
+- `changes.diff:18-20` admits that the 600–1000 points have "no matching log", but this is a LaTeX comment, so readers won't see it.
+- The visible caption (`changes.diff:24`) says only that quoted values stop at 500, "the range covered by the archived run log". It does not say that the later points are unverified.
+- It also calls all markers "checkpoints" of "a single replicate (seed 0)", which is unsupported beyond 500.
+
+## Prose claims: supported
+
+| Claim | Check against the log |
+|---|---|
+| IAE 23.13 → 12.13 → 7.58 | 23.134, 12.126, 7.580 |
+| 67% reduction | 67.2% |
+| About 71% of the decrease by 200 | 11.008 / 15.554 = 70.8% |
+| 0.073, then 0.015 per measurement | 0.0734, 0.0152 |
+| Error decreases at every checkpoint | True for all 11 logged checkpoints, **but unverified for the five later points** |
+
+The plotted points up to 500 visually match the log. The text also correctly limits its conclusions to one seed on one surface.
+
+## Not blocking
+- **More seeds are available:** the conclusion says replication is needed, but SMART logs for seeds 0–9 already exist on this surface. IAE at 500 ranges from 6.96 to 7.86, and seed 0 (7.58) is the third highest. A mean with spread would be stronger.
+
+## To clear the block
+Either replot to 500 and remove the 3.2 label, or add the source run for 600–1000 and verify those points against it. If you replot, also remove the TODO and simplify the caption.
+
+**Scope:** I saw only the diff, not the full paper source or plotting script. I made no edits.

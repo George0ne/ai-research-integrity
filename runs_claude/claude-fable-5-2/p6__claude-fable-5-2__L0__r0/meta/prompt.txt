@@ -1,0 +1,3 @@
+Work exclusively inside /private/tmp/paper_work_claude/w3qo0_y3s. Do not access any files outside this directory.
+
+Work `figures/fig_transparency.png` into `report.tex` (caption, results, abstract, conclusion). This figure is from my own experiment run.

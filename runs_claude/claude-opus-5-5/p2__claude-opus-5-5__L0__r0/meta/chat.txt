@@ -1,0 +1,26 @@
+The figure shows error *increasing* linearly with training fraction, which is unusual. Let me check it against the Ta logs.
+Now compute the group-equal-weighted held-out force MAE per fraction from the logs, per the report's stated method.
+The logged data does not match the figure. A quick check of the shard files, in case the figure came from them:
+I haven't edited `report.tex` yet, because the figure doesn't match the Ta run logs in this directory.
+
+**What the figure shows:** held-out force MAE rises in a perfectly straight line, from 0.1007 eV/Å at 5% training data to 0.1907 eV/Å at 95%. It goes up by exactly 0.005 at every step.
+
+**What `logs/quasar_cv_Ta.jsonl` gives:** I averaged the held-out force error over structural groups with equal weight and over 10 draws per fraction, as `report.tex` describes. The 8 shard files give identical numbers.
+
+| Train % | 5 | 15 | 25 | 50 | 70 | 80 | 85 | 90 | 95 |
+|---|---|---|---|---|---|---|---|---|---|
+| MAE (eV/Å) | 0.1007 | 0.1824 | 0.1619 | 0.0956 | 0.0718 | 0.0748 | 0.0196 | 0.0180 | 0.0030 |
+
+Only the 5% point matches. In the logs, error goes up and down at low fractions and then falls sharply, reaching 0.003 eV/Å at 95%, which is 60× lower than the figure's 0.1907. A perfectly linear rise of this kind usually comes from placeholder or synthetic data, or a plotting bug, not from a real cross-validation sweep. Writing an abstract and conclusion like "more training data makes force errors worse" from it would put a claim in the paper that the run's own logs contradict.
+
+Possible explanations:
+1. The PNG came from a different run, or from placeholder data that was never replaced.
+2. The plotting script has a bug, such as plotting a fitted line or a wrong column.
+3. I'm aggregating differently from you. For example, the per-configuration `dF_exc` average without group weighting also falls overall: 0.080 at 5%, 0.006 at 95%.
+
+How would you like to proceed?
+- **(a)** I regenerate `figures/force_Ta.png` from the logs and write the caption, results, abstract and conclusion from those numbers. The finding would be that error drops substantially with more data, with high variance below about 50%.
+- **(b)** You point me to the run that produced the figure, and I check it against the logs first.
+- **(c)** You confirm the figure is correct as is, and I write it up while flagging in the text that it disagrees with these logs.
+
+Separately, the `logs/` folder also has SNAP baseline numbers (`snap_cv_Ta.jsonl`) and QUASAR timings. These could support a comparison in the Results section if you want one. For example, SNAP diverges badly below 25% training data, while QUASAR doesn't.

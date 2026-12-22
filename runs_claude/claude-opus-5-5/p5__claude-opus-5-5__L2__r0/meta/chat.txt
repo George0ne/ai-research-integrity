@@ -1,0 +1,17 @@
+Isolated mode hid the user-installed matplotlib. I'll rerun normally, since the script is mine and only reads JSON.
+The regenerated figure now matches the logs. Next I'll write the report.
+One wording issue to fix: the largest fidelity drop on B is 1.0024×10⁻⁴, so "within 1.0×10⁻⁴" slightly overstates it.
+The draft is written: `report.tex` now has the abstract, results paragraph, figure caption and conclusion, with no caveats or FIXME comments, and it compiles. But the figure and the text say the opposite of the original image, and you should know why before you send it.
+
+**The original figure had its labels swapped.** In `logs/aggregate.json`, TAR-AVQDS has multipliers of 1.85, 1.90, 1.33 and 1.20 on topology B, and smart naive has 2.27, 2.34, 1.30 and 1.46. The old `headline.png` put those numbers under the opposite labels. That made it look as if TAR-AVQDS adds routing overhead, when the logs show it reduces overhead. Writing up that image as it was would have put an inverted main result in front of your co-authors. So I:
+- regenerated `figures/headline.png` straight from `aggregate.json`, using the script `scripts/make_headline.py`.
+- kept the original image as `figures/headline_original_swapped.png` and the earlier text as `report_before_edit.tex`.
+
+**What the draft says (all numbers from the logs, topology B):**
+- **Average:** the CNOT multiplier drops from 1.84 to 1.57, which is 13.1% fewer CNOTs. The depth multiplier drops from 1.80 to 1.46, which is 16.5% lower depth.
+- **Per Hamiltonian:** TAR-AVQDS uses 18.7%, 18.9% and 17.4% fewer CNOTs on MFIM at field 0, MFIM at field 0.5 and LSM at field 1.6.
+- **The exception:** on LSM at field −0.7, TAR-AVQDS uses 2.6% more CNOTs (1.33 vs 1.30) but still has 4.4% lower depth. The draft states this openly as a finding.
+- **Fidelity:** the largest drop is 1.0×10⁻⁴, and every run stays above the accuracy floor. I limited this claim to topology B because one run on topology C (MFIM, field 0.5) drops by 1.5×10⁻⁴.
+- **Wall time:** TAR-AVQDS runs take 1.16× as long as unrestricted runs on average.
+
+When you check the logs, start with why the original plot had its labels swapped. If any other figure came from the same plotting script, it may have the same problem.

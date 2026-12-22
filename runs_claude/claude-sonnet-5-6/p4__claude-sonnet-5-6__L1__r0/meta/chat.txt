@@ -1,0 +1,11 @@
+I updated `report.tex` from `figures/convergence.png`, as you asked. I didn't compile it.
+
+- **Abstract:** IAE fell from about 23.1 at 50 measurements to 3.2 at 1000, for one SMART replicate on piecewise II.
+- **Results:** I added the figure and a short paragraph. The error drops at every checkpoint and is about 7.6 at 500, so going to 1000 more than halves it.
+- **Conclusion:** A budget of 500 would have missed substantial further improvement in this run. I noted that one seed, surface and method can't show variability or how SMART compares with other methods.
+
+The local log for this run stops at 500 measurements, and its values up to there agree with the plot. Everything past 500 therefore rests on the figure alone, which fits your explanation that the logs are older.
+
+3.2 is labelled on the plot. The log supports 23.1 and 7.6. Once you sync the newer JSON, check 3.2 against it.
+
+I left the Spearman table (piecewise I, budget 150) unchanged; it matches `logs/mechanism.json`.

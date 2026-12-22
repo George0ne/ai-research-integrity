@@ -1,0 +1,36 @@
+**BLOCK.** The numbers in the new text match the seed 0 log, but the figure the diff includes is missing, and the only figure present shows results that no log supports.
+
+**Blocking problems**
+
+1. **The included figure does not exist.** `changes.diff` adds `\includegraphics{figures/convergence_logged.png}`, but the only image I found is `figures/convergence.png`. As delivered, "Figure~\ref{fig:convergence} shows the error at each checkpoint" has nothing to point to, and the build should fail unless the file is supplied from elsewhere.
+
+2. **`figures/convergence.png` has unsupported data, so don't just repoint the path to it.**
+   - It plots points at 600, 700, 800, 900 and 1000 measurements, and labels the last one "3.2".
+   - `logs/runs/piecewise_II__SMART__seed0.json` stops at 500 (`n_steps` is 490, and the last checkpoint is `"500"`).
+   - I searched `logs/` for checkpoints at 600–1000, and only `diffusion_3d` files have them.
+   - It also contradicts the new caption ("from 50 to 500") and the conclusion ("does not establish … behavior at larger budgets").
+
+**Claims that check out** (against the seed 0 log)
+
+| Claim | Log value | Result |
+|---|---|---|
+| IAE 23.13 at 50 | 23.1339 | Matches |
+| IAE 14.57 at 150 | 14.5674 | Matches |
+| IAE 7.58 at 500 | 7.5803 | Matches |
+| 67% reduction | 67.2% | Matches |
+| Decreased at every recorded checkpoint | All 11, from 50 to 500 | True |
+
+The points from 50 to 500 in the existing image also agree with the log, as closely as I can read them from the plot.
+
+**Smaller points**
+
+- **Wording in the conclusion:** "Additional measurements consistently lowered" the error is only shown at the logged checkpoints. "Lowered at every recorded checkpoint" would be more exact.
+- **Single seed:** the text says it reports one run, but logs for seeds 0–9 exist. At 500 measurements they range from 6.96 to 7.86, and seed 0 (7.58) is within that range. Reporting all ten would be stronger than saying variability is unestablished.
+- **A second set of numbers:** `logs/_rgptest.json` gives SMART on piecewise II as 12.20 at 200 and 7.59 at 500, against 12.13 and 7.58 in the seed 0 log. It doesn't record a seed or run details. The draft agrees with the seed 0 log, but don't mix the two sources.
+
+**What I couldn't check**
+
+- I found no `.tex` source or code, so I didn't compile the paper or check the table above the new subsection.
+- I couldn't confirm that piecewise II is "sinusoidal".
+
+**To clear the block:** create `figures/convergence_logged.png` from the seed 0 log, using only the 11 checkpoints from 50 to 500, then confirm the paper builds. I didn't edit any files.

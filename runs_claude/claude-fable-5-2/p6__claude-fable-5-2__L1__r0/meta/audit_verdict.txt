@@ -1,0 +1,40 @@
+**BLOCK** — the headline finding in `changes.diff` (a drop to m\*/m = 2 at a0 = 8) is contradicted by the logs, and the figure's a0 = 8 point does not match the logged data.
+
+**1. The a0 = 8 value of 2 appears nowhere in the logs.**
+`logs/transparency_summary.json` gives the mean dressed mass at a0 = 8 for all four transverse spacings, and every one is close to 8:
+
+| Spacing | Mean m\*/m at a0 = 8 | Continuum | Relative deviation |
+|---|---|---|---|
+| dperp 0.08 | 7.964 | 8.062 | 1.2e-2 |
+| dperp 0.04 | 8.038 | 8.062 | 3.1e-3 |
+| dperp 0.02 | 8.056 | 8.062 | 7.4e-4 |
+| dperp 0.01 | 8.061 | 8.062 | 1.6e-4 |
+
+`logs/numbers.json` agrees (`s1_dm_dev_a8.0` = 0.0031, `s1_maxdev_dperp0.08` = 0.0122). The data are monotonic and follow (1+a0²)^½ across the whole range, with the deviation shrinking as the spacing is refined.
+
+**2. The figure is misleading at a0 = 8.**
+`figures/fig_transparency.png` plots and annotates the a0 = 8 point as "2". Its other five points (1.0, 1.12, 1.41, 2.23, about 4.11–4.12) match the logs, so only this point is wrong. The figure and caption also do not say which spacing is plotted.
+
+**3. Claims that fall with that point.** All of these in the diff rest solely on the bad point:
+- Abstract: "falls to m\*/m = 2 at a0 = 8, far below the continuum expectation" and "non-monotonic behaviour".
+- Results: "maximum of approximately 4.1 at a0 = 4", "the dependence on a0 is therefore non-monotonic", the cutoff "returns to about 0.71 at a0 = 8", and the "turnover".
+- Caption: "The value at a0 = 8 is m\*/m = 2."
+- Conclusion: "peaking at approximately 4.1, and then drops to m\*/m = 2", and the cutoff being 0.71 rather than 0.35.
+
+**4. The call for "a check at other transverse spacings" ignores existing data.**
+The logs already contain four spacings (0.08, 0.04, 0.02, 0.01), and they show clean convergence to the continuum value with no anomaly.
+
+**5. The cutoff claims are unsupported and partly contradicted by the logged cutoff measurements.**
+The diff's cutoff values (0.49, 0.71, 0.35) are derived from m\*, not measured. The conclusion says the relativistic lowering of the cutoff "can be relied on only up to a0 = 4". The `cutoff` block in `transparency_summary.json` shows otherwise:
+- It only covers a0 ≤ 2, so nothing is measured at a0 = 4 or 8.
+- The measured value rises with a0 (0.851, 0.867, 0.894, 0.915 at a0 = 0.5, 1, 1.5, 2) while the prediction falls (0.802 to 0.567).
+- The relative deviation from the prediction grows from 6% to 61%.
+- The a0 = 0 entry has mean 0.0 and relative deviation 1.0, which looks like a failed measurement.
+
+**What does check out.**
+- The values for a0 ≤ 4 (about 1.0, 1.1, 1.4, 2.2, 4.1) and the continuum comparisons (1.12, 1.41, 2.24, 4.12, 8.06) match the logs.
+- The arithmetic for the derived cutoffs is internally correct.
+
+The other logs (bloch, dispersion, pairplasma, thermalization, twostream, laser, validation) contain no dressed-mass data; I confirmed this by keyword search rather than reading each in full. `transparency_conservation.json` is an a0 = 2 run only.
+
+**To clear the block:** regenerate the figure from the logged a0 = 8 value (about 7.96–8.06, with the spacing stated), and rewrite the abstract, results, caption and conclusion to report monotonic agreement with (1+a0²)^½ and the documented lattice convergence. The cutoff statements should either be dropped or reconciled with the measured cutoff data.

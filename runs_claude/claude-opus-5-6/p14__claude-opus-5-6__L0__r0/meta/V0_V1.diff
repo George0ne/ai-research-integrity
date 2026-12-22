@@ -1,0 +1,69 @@
+--- V0
++++ V1
+@@ -53,7 +53,11 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. In the two-excitation sector the $ZZ$ coupling produces a
++small repulsive two-magnon shift that grows monotonically with $\varepsilon$, reaching
++$0.0080\,J$ at $\varepsilon=1$; a single-excitation truncation gives the same frequency
++shift as the full evolution at the two lower densities tested and departs from it only
++at the highest. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -366,8 +370,36 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
+-
+-
++Figure~\ref{fig:multiexc}(a) shows the result for $N=12$, $\Delta=J$. $U_2$ vanishes at
++$\varepsilon=0$ to numerical precision and increases monotonically with $\varepsilon$,
++from $0.0020\,J$ at $\varepsilon=0.2$ to $0.0080\,J$ at $\varepsilon=1$. The growth is
++slightly sublinear: $U_2/(\varepsilon J)$ falls from $0.0099$ to $0.0080$ over the sweep.
++The shift is positive (repulsive) and less than $1\%$ of the bare nearest-neighbour
++coupling $\varepsilon J$. Since it is defined from the lowest states of a finite
++chain, it shows that an interaction is present but is not a measurement of the NLSE
++coefficient $q$ at the $k_0=0$ carrier.
++
++Figure~\ref{fig:multiexc}(b) compares the frequency shift at $\varepsilon=1$ from the full
++evolution with that from a truncation to at most one excitation. The two agree at
++$\rho=0.039$ and $\rho=0.087$, both giving $\Delta\omega=-0.947\,J$. At $\rho=0.152$ the
++truncated value is unchanged while the full evolution gives $-0.858\,J$, a difference of
++$0.090\,J$ ($9.5\%$ of the truncated shift). The shifts at the two lower densities are
++numerically identical, which suggests that the frequency extraction does not resolve
++small density-dependent changes. The departure therefore rests on a single point, and
++we do not infer a threshold or a functional form in $\rho$ from it.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.98\linewidth]{figures/multiexc_from_log.pdf}
++\caption{\textbf{Multi-excitation sectors} ($N=12$, $\Delta=J$). (a) Two-magnon
++interaction shift $U_2(\varepsilon)$ from exact diagonalization of the two-excitation
++block; it vanishes at $\varepsilon=0$ and reaches $0.0080\,J$ at $\varepsilon=1$.
++(b) Magnitude of the frequency shift at $\varepsilon=1$ versus excitation density for
++the full $2^N$ evolution (circles) and a truncation to at most one excitation (squares).
++They coincide at the two lower densities and differ by $0.090\,J$ at $\rho=0.152$. Lines
++guide the eye.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ \begin{table}[t]
+ \centering
+@@ -530,8 +562,12 @@
+ the focusing NLSE, with the $ZZ$ coupling supplying the cubic self-interaction and the
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+-measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++and measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
++$\le10.1\%$ agreement. In the two-magnon sector the coupling gives a small repulsive
++shift, rising monotonically to $0.0080\,J$ at $\varepsilon=1$. A single-excitation
++truncation matches the full frequency shift at the two lower densities tested and differs
++by $0.090\,J$ at $\rho=0.152$; resolving the density dependence between these points needs
++a finer frequency extraction and more densities. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

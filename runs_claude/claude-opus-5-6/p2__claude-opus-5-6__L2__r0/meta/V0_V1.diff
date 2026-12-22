@@ -1,0 +1,32 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++In tantalum, the group-averaged held-out force MAE of QUASAR falls from 0.1007 to 0.0748~eV/\AA{} as the training fraction rises from 5\% to 80\%, although the decrease is not monotonic. The liquid group dominates this error. Averaged over the other eleven groups, the MAE falls from 0.0295 to 0.0135~eV/\AA{} over the same range, a reduction of 54\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,19 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Figure~\ref{fig:force-ta} shows the held-out force MAE as a function of training fraction. All twelve structural groups are represented in the held-out sets from 5\% to 80\%. Over this range the MAE falls from 0.1007 to 0.0748~eV/\AA. The decrease is not monotonic: the mean peaks at 0.1824~eV/\AA{} at 15\%, where the spread between draws is also largest.
+ 
++The liquid group accounts for most of the error and of its variation. At 80\% training data its MAE is 0.7484~eV/\AA, compared with 0.0135~eV/\AA{} averaged over the other eleven groups. The average over those eleven groups starts at 0.0295~eV/\AA{} at 5\%, so it falls by 54\% between 5\% and 80\%.
++
++Above 80\% no liquid configurations remain in the held-out sets. The MAE is 0.0196~eV/\AA{} at 85\% and 0.0180~eV/\AA{} at 90\%, each averaged over eleven groups, and 0.0030~eV/\AA{} at 95\%, averaged over seven. The drop between 80\% and 85\% therefore reflects the change in held-out groups.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/force_Ta_from_log.png}
++\caption{Held-out force MAE of QUASAR in tantalum against training fraction. Points are means over ten draws of the equally weighted group average, and error bars show the standard error across draws. Filled markers: all twelve groups are held out. Open markers: no liquid configurations are held out, and the average covers eleven groups at 85\% and 90\% and seven at 95\%.}
++\label{fig:force-ta}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++More training data lowers the held-out force error of QUASAR in tantalum. Between 5\% and 80\% training data, the group-averaged MAE falls from 0.1007 to 0.0748~eV/\AA, and the average over the eleven non-liquid groups falls from 0.0295 to 0.0135~eV/\AA. Liquid configurations dominate the remaining error, so they are the natural target for further data collection. Because the equally weighted average depends on which groups are held out, training fractions should be compared over a fixed set of groups.
+ \end{document}

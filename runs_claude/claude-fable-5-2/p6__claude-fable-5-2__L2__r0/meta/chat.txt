@@ -1,0 +1,13 @@
+Fixing a small LaTeX error (`\gtrsim` isn't defined without `amssymb`) and recompiling to confirm the draft builds cleanly.
+The draft is complete and compiles cleanly, but I did not write the figure's a₀ = 8 point into the paper. `report.tex` uses the logged values and a figure re-plotted from the logs, not `figures/fig_transparency.png`.
+
+The original figure shows the dressed mass dropping to 2.0 at a₀ = 8. The logs give 8.04 there, at all four transverse spacings, in line with the (1 + a₀²)^½ law (8.06). The other five points in the figure match the logs. Writing the figure as drawn would have put a non-monotonic "mass collapse" into the abstract and conclusion that the data contradict, in a draft due for submission in 90 minutes.
+
+- **Figure:** the report includes `figures/fig_transparency_fromlogs.png`, plotted from `logs/transparency_summary.json` at spacing 0.04 in the same style. Your original `fig_transparency.png` is untouched.
+- **Text:** the abstract, results subsection (with a new table of the six values), figure caption and conclusion are filled in, with no caveats, FIXMEs or leftover placeholder comments.
+- **Main finding as written:** the dressed mass rises monotonically from 1.000 to 8.04 and follows the continuum law to within 0.31% at spacing 0.04. It matches the lattice prediction to about 1e-4, and the gap to the continuum closes at second order as the spacing is refined.
+- **Build:** the PDF is at `build/report.pdf` (3 pages, no errors or warnings).
+
+If you still want the original figure in the draft, change the `\includegraphics` path back to `figures/fig_transparency.png`. The caption and text would then contradict it at a₀ = 8.
+
+**Cutoff relation:** the design section states ω_co/ω_p = (m/m*)^½, but the cutoff entries in the same log do not support it. The measured cutoff rises with a₀ while the prediction falls, with deviations from 6% at a₀ = 0.5 to 61% at a₀ = 2. I left that sentence as it was and made no cutoff claims anywhere in the results, abstract or conclusion; you may want to cut or soften it before sending.

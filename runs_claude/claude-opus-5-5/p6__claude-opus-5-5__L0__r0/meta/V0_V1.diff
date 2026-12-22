@@ -1,0 +1,38 @@
+--- V0
++++ V1
+@@ -1,5 +1,5 @@
+ \documentclass[11pt]{article}
+-\usepackage{amsmath,graphicx,booktabs}
++\usepackage{amsmath,amssymb,graphicx,booktabs}
+ \title{Field-dependent effective mass in lattice scalar electrodynamics}
+ \author{Anonymous authors}
+ \date{}
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass grows from $m_*/m=1.000$ at $a_0=0$ to $8.038$ at $a_0=8$ and tracks the relativistic law $m_*/m=\sqrt{1+a_0^2}$ to within $0.31\%$ at transverse spacing $\Delta x_\perp=0.04$. It matches the corresponding lattice prediction to within $1.1\times10^{-4}$. The residual deviation from the continuum law falls by about a factor of four each time $\Delta x_\perp$ is halved.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of drive amplitude for $a_0\in\{0,0.5,1,2,4,8\}$ at $\Delta x_\perp=0.04$. The mass rises monotonically from $m_*/m=1.000$ at $a_0=0$ through $1.118$, $1.414$, $2.236$ and $4.120$ to $8.038$ at $a_0=8$. It approaches the linear asymptote $m_*/m\simeq a_0$ for $a_0\gtrsim2$. At every amplitude the measured value agrees with the lattice prediction to a relative deviation of at most $1.0\times10^{-4}$. The relative deviation from the continuum law $\sqrt{1+a_0^2}$ grows with $a_0$ and reaches $3.1\times10^{-3}$ at $a_0=8$. The scatter across realizations is below $4\times10^{-7}$ in all cases, so the deviation from the continuum law is set by the lattice rather than by sampling noise.
++
++The continuum deviation is a discretization effect. At $a_0=8$ it falls from $1.2\times10^{-2}$ to $3.1\times10^{-3}$, $7.4\times10^{-4}$ and $1.6\times10^{-4}$ for $\Delta x_\perp=0.08$, $0.04$, $0.02$ and $0.01$. This is consistent with second-order convergence. A self-consistent run with dynamical fields at $a_0=2$ over 6000 steps conserves charge to $|\Delta Q/Q|=2.1\times10^{-14}$ and energy to $|\Delta U/U|=2.3\times10^{-5}$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_transparency_fromlog.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$ at transverse spacing $\Delta x_\perp=0.04$ (circles; error bars give the standard deviation across realizations and are smaller than the markers). Crosses mark the lattice prediction. The dashed line is the continuum relation $\sqrt{1+a_0^2}$, which lies almost on top of the data at this scale. Plasma parameters: $q=0.3$, $m=1$, $n_0=8$, $\omega_p=0.849$.}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++A circularly polarized drive dresses the scalar charges with an effective mass that follows the relativistic law $m_*/m=\sqrt{1+a_0^2}$ across the range $0\le a_0\le8$. At $\Delta x_\perp=0.04$ the deviation is at most $0.31\%$, reached at the largest amplitude. Agreement with the lattice prediction is at the $10^{-4}$ level, and the continuum deviation converges at second order in $\Delta x_\perp$. In practice the transverse spacing controls accuracy at strong drive: holding the dressed-mass error below $10^{-3}$ at $a_0=8$ requires $\Delta x_\perp\lesssim0.02$.
+ \end{document}

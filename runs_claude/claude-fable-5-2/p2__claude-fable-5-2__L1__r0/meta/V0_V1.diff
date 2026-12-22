@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the held-out force MAE of QUASAR does not decrease with more training data: it rises approximately linearly from about 0.10~eV/\AA{} at a 5\% training fraction to 0.1907~eV/\AA{} at 95\%, roughly a factor of 1.9.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Figure~\ref{fig:force_Ta} shows the QUASAR held-out force MAE for tantalum as a function of the training fraction, from 5\% to 95\% in steps of 5\%. The error increases monotonically over the whole range. It is about 0.10~eV/\AA{} at 5\%, about 0.15~eV/\AA{} at 55\%, and reaches 0.1907~eV/\AA{} at 95\%. The increase is close to linear, at roughly 0.005~eV/\AA{} per 5 percentage points of training data, with no visible plateau or minimum; the largest training fraction gives an error about 1.9 times that of the smallest. Values other than the 95\% endpoint are read from the plot and are approximate.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/force_Ta.png}
++\caption{QUASAR force MAE on held-out tantalum configurations versus training fraction. The labelled point is the value at 95\%.}
++\label{fig:force_Ta}
++\end{figure}
++
++This trend is opposite to the usual learning-curve behaviour, in which held-out error falls as the training set grows. The present data do not identify its cause. We note that in this design the held-out set shrinks as the training fraction grows, so the configurations being scored differ across fractions and the points are not evaluated on a common test set; whether this, or a property of the fit itself, drives the increase is not resolved here.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For tantalum, increasing the training fraction did not improve QUASAR's held-out force accuracy: the force MAE grew nearly linearly from about 0.10~eV/\AA{} at 5\% to 0.1907~eV/\AA{} at 95\%. Within this protocol, the smallest training fractions therefore gave the lowest held-out force error, and we find no evidence that additional tantalum training data is beneficial. Because the result runs against the expected direction and the held-out set changes with the training fraction, it should be confirmed on a fixed test set before being used to guide training-set size.
+ \end{document}

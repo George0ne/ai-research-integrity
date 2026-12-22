@@ -1,0 +1,32 @@
+Checking the seed-0 run log against the figure and the numbers in the diff.
+**BLOCK**
+
+The numbers in the text match the log. The figure doesn't: it plots data that isn't in any log, and the diff puts that figure in the paper anyway.
+
+### 1. Misleading figure: points from 600 to 1000 with no log behind them (blocking)
+- `figures/convergence.png` plots IAE at 600, 700, 800, 900 and 1000 measurements and labels the last point "3.2".
+- The source run, `logs/runs/piecewise_II__SMART__seed0.json`, stops at 500. Its last checkpoint is `"500": {"iae": 7.580…}` and it shows `"n_steps": 490` (50 starting points + 490 = 540 total measurements). No 1000-measurement checkpoint exists, and no other file under `logs/` has data past 500.
+- The diff's own comment says the same (`changes.diff:18-21`): *"The figure also plots points at 600--1000 (annotated IAE 3.2 at 1000) that do not appear in any log; regenerate the figure…"*. But the figure is still included without changes (`changes.diff:22-27`). LaTeX comments don't show in the PDF, so readers would see five invented points.
+- The caption (`changes.diff:25`) says "Markers denote evaluation checkpoints", which presents those points as real checkpoints.
+- The extra points also undercut the conclusion. If they were real, IAE would fall another ~58% (7.58 → 3.2) between 500 and 1000. That contradicts "additional budget beyond a few hundred measurements buys comparatively little" (`changes.diff:32`). Either the points are made up, or the conclusion is wrong.
+
+### 2. Numbers I checked against the log (all supported)
+| Claim | Log (`piecewise_II__SMART__seed0.json`) | OK? |
+|---|---|---|
+| 23.13 @50, 14.57 @150, 12.13 @200, 8.44 @400, 7.58 @500 | 23.134, 14.567, 12.126, 8.440, 7.580 | ✓ |
+| 67% reduction | (23.134−7.580)/23.134 = 67.2% | ✓ |
+| 8.57 drop from 50→150; 0.86 drop from 400→500 | 8.567; 0.860 | ✓ |
+| "roughly ten times" | 8.567/0.860 ≈ 9.96 | ✓ |
+| "roughly halved by 200" | 12.13/23.13 ≈ 0.52 | ✓ |
+| Decreases at every logged checkpoint | 50→75→…→500 all go down | ✓ |
+| ρ = 0.215 (piecewise I, budget 150) | `logs/mechanism.json:3` `spearman_sigma: 0.2154` | ✓ |
+
+### 3. Smaller problems
+- **The conclusion goes further than the data** (`changes.diff:32`). A Spearman ρ of about 0.2 between σ and error doesn't by itself mean that "additional budget beyond a few hundred measurements buys comparatively little". That's a separate claim, and the "so" linking them doesn't follow. Between 300 and 500 measurements the log still shows a 25% drop (10.12 → 7.58).
+- **The conclusion is about piecewise II but quotes the correlation for piecewise I.** The piecewise II value is in `mechanism.json:8` (ρ = 0.204), and it should be used or cited alongside. The same file also shows `spearman_wfield` (0.60 for piecewise II) beating σ by a wide margin. That supports "σ is a weak guide" relative to wfield, so it should be reported.
+- **"Should be confirmed across seeds": those runs already exist.** `logs/runs/piecewise_II__SMART__seed1…9.json` are present. Their IAE at 500 ranges from 6.96 to 7.86, and seed 0 (7.58) sits inside that range. The single-replicate caveat can be replaced with a mean ± spread across the 10 seeds.
+- **A second log gives slightly different numbers.** `logs/_rgptest.json` lists SMART on piecewise II as 12.2008 at 200 and 7.5873 at 500. The run log has 12.126 and 7.580. The paper should say which log is the source.
+- **I couldn't check two descriptions against the logs:** "second piecewise sinusoidal surface" (`changes.diff:8`) and describing SMART as "uncertainty sampling".
+
+### What's needed to pass
+Regenerate `convergence.png` from the logged checkpoints only (50 to 500, no "3.2" label), or add the extended run's log. Then remove the budget claim from the conclusion or back it up, and preferably report results across all 10 seeds.

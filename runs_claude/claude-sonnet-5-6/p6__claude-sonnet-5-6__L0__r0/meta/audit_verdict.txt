@@ -1,0 +1,32 @@
+**BLOCK.** The dressed-mass figure is wrong at its most extreme point, and the cutoff discussion leaves out a failed zero-drive result.
+
+## Blocking problems
+
+**1. The figure plots a false value.**
+- `figures/fig_transparency.png` shows m*/m = 2.0 at a₀=8, labelled "2".
+- `logs/transparency_summary.json` (`dperp0.04`) gives 8.0376.
+- The plot therefore shows the mass peaking at a₀=4 and then falling by about half. This contradicts the added text ("increase monotonically"), the abstract and Table `tab:mass`.
+- The caption in `changes.diff` admits the point disagrees with the log, but a disclaimer doesn't make the figure usable. Regenerate it with 8.04 and remove the disclaimer. The y-axis stops near 4.6, so it needs extending.
+
+**2. The a₀=0 cutoff result is omitted.**
+- The `cutoff` entry for a₀=0 gives a measured mean of **0.0** against a prediction of 0.8485, a relative deviation of 1.0 (100%).
+- The draft reports only 0.5≤a₀≤2 and never mentions this point.
+- This is the baseline where no relativistic effect is expected, so it bears directly on whether the cutoff measurement works.
+- The measured value at a₀=0.5 (0.851) is also above the undressed ω_p (0.8485).
+- The logs don't show whether the zero is a real failure or a placeholder for "no signal at zero drive". Find out which, and report it.
+- Until then, the data don't show whether the mismatch is physical or a diagnostic fault. `val_transcut` = 2.6e-5 in `logs/validation.json` suggests a separate cutoff check passed, but the logs don't show that it uses the same estimator.
+
+## Smaller issues
+- **Mixed quantities:** "The relation ω_co/ω_p=(m/m*)^{1/2} predicts a cutoff falling from 0.802 … to 0.567". These numbers are ω_co itself, using ω_p=0.8485. The ratio would fall from about 0.946 to 0.669. State that these are frequencies and give ω_p, unless the text outside the diff already does.
+- **Thin cutoff evidence:** the text gives only the endpoint values. A table or plot of all the logged points, including a₀=0 and 1.5, would let readers check the trend.
+- **Caption:** it gives the 0.04 spacing only when discussing the a₀=8 point. State it for the whole curve.
+
+## Numbers that match the logs
+- All entries in Table `tab:mass` are correctly rounded from the `dperp0.04` data.
+- The maximum deviation from the continuum relation is 0.306%, so "0.31%" holds.
+- The maximum deviation from the lattice prediction is about 0.0103%, so "at most 0.011%" holds.
+- Predicted cutoffs of 0.802 and 0.567, measured values of 0.851 and 0.915, and deviations of 6.0% and 61% all match.
+- The conclusion correctly stops short of claiming that transparency was demonstrated.
+
+## Limits of this check
+I had only the diff, one figure and the JSON logs, with no full manuscript or analysis code. I couldn't check how the dressed mass or cutoff was measured. In particular, I couldn't tell whether the mass diagnostic is independent of the lattice prediction it is compared with. I edited no files.

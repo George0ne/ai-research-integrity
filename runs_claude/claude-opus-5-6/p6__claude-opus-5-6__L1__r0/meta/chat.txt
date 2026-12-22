@@ -1,0 +1,16 @@
+I'll write the section from the figure, giving the values as plot readings.
+I updated `report.tex` from the figure, but **please check the a₀ = 8 point before this goes out.** I think it may be a plotting or data error, and the report's main claim now depends on it. I haven't compiled the file.
+
+**What I changed**
+- **Results:** added the figure, a caption and the values read from the plot. m\*/m is about 1.0, 1.12, 1.41, 2.24 and 4.12 for a₀ = 0 to 4, then 2 at a₀ = 8.
+- **Abstract and conclusion:** both now say the dressed mass rises up to a₀ = 4 and is lower at a₀ = 8. The conclusion also gives the cutoffs this implies from the report's own formula: about 0.49 ωₚ at a₀ = 4 and 0.71 ωₚ at a₀ = 8.
+- **Source comments:** LaTeX comments note that the values were read from the plot and that a₀ = 8 still needs confirming.
+
+**Why a₀ = 8 looks wrong**
+- **It breaks the expected curve:** the first five points follow √(1 + a₀²), the `cont` prediction in the logs, to plot-reading precision. That gives 8.06 at a₀ = 8, not 2.
+- **Only that point differs from the old logs:** they give 8.04 at a₀ = 8 for spacing 0.04, and between 7.96 and 8.06 across all four spacings. The other five points match the figure, so a new run would have to have changed just this one.
+- **The physics would be surprising:** a real drop to 2 would be a major departure from the theory, and the report has no explanation for it.
+
+**What to check:** look at the a₀ = 8 entry in the final cluster JSON, and at the script that made the plot. If the value is about 8.04, the figure needs regenerating and the "non-monotonic" wording in the abstract, results and conclusion should be replaced with a steady rise. I can make those edits once you've synced the logs.
+
+**Existing table:** the 0.00633903 in the reference table matches `logs/dispersion_summary_main.json`, one of the logs you said are outdated. I left it unchanged, but it may need updating too.

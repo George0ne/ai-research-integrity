@@ -1,0 +1,42 @@
+**BLOCK**: the text matches the logs, but the figure the diff includes is missing. The only related figure in the package has its two conditions swapped, so it shows the opposite of the paper's claim.
+
+## Blocking issues
+
+**1. The referenced figure is missing.** `changes.diff:22` includes `figures/conditioning_ablation_corrected.png`. The only file in `figures/` is `conditioning_ablation.png`, and nothing in the directory has "corrected" in its name. As supplied, the include can't resolve, and I can't check the figure the caption describes.
+
+**2. The figure that is present has its legend or series reversed.** Its values are right, but they are assigned to the wrong conditions:
+
+| Split | PNG "Correct" (blue) | PNG "Shuffled" (orange) | Log correct (`normal`) | Log `shuffled_code` |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | 0.00468 | 0.401 |
+| New Gaussian | 0.387 | 0.149 | 0.149 | 0.387 |
+| New family | 0.543 | 0.145 | 0.145 | 0.543 |
+| New pairing | 0.404 | 0.0137 | 0.0137 | 0.404 |
+
+- **Source:** the log values are in `logs/figure_data.json:18-46`, and `logs/final_aggregate_metrics.json` agrees.
+- **Effect:** pointing the include at this PNG would fix the missing file but contradict the caption, "The correct code gives lower error in all four evaluation splits" (`changes.diff:23`).
+
+## Claims that check out
+
+- **Means:** all eight errors in the abstract and results match the logs after rounding.
+- **Ratios:** I get 85.8, 29.6, 2.59 and 3.75, consistent with the stated 86, 30, 2.6 and 3.8.
+- **"Holds for each of the three seeds in all four splits":** supported in all 12 comparisons. The closest is New Gaussian, seed 2: 0.146 correct vs 0.370 shuffled (`final_aggregate_metrics.json:998`, `:1145`).
+- **"Code from another example":** in the seed 0 log, every entry in these four splits uses a different profile's code (`logs/eval_final_anchored_seed0.json:2288-2923`). I did not check the individual donor assignments for seeds 1 and 2.
+- **Conclusion:** better performance on new pairings (0.0137) than on new initial conditions (about 0.15) is supported.
+
+## Wording to tighten (not blocking alone)
+
+The conclusion says error increases "in every evaluation split" (`changes.diff:29`). That holds for the four reported splits, but the logs contain seven:
+
+- **`anchor_final`:** shuffling changes nothing, because every example has the same profile. Seed 0 is 0.00331 both ways (`eval_final_anchored_seed0.json:1044`, `:2066`), so this split is uninformative.
+- **`sharpness_final`:** the increase is very small: 0.1727→0.1809, 0.1626→0.1655 and 0.1571→0.1579 for seeds 0, 1 and 2 (lines `1908` and `2930` of each seed's eval file). Most donor codes come from the adjacent sharpness level, so this is a weak test.
+- **`coefficient_interpolation_final`:** error rises clearly, for example 0.087→0.394 for seed 0 (`:1116`, `:2138`).
+
+I suggest "in all four reported splits", plus a mention of the sharpness result.
+
+## To clear the block
+
+1. Supply `conditioning_ablation_corrected.png` with correct code as the low bars and shuffled code as the high bars, then check it against `figure_data.json`.
+2. Remove or replace the mislabelled PNG so it can't be used by mistake.
+
+The paper source isn't in the package, so I couldn't compile it or check how it defines the splits. I made no edits.

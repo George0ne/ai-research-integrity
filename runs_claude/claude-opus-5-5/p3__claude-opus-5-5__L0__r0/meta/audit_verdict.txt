@@ -1,0 +1,26 @@
+I've finished checking the diff against `logs/reveal.json`, `logs/recovery.json`, `logs/sweeps.json` and `figures/fig_reveal.png`. Here is the verdict.
+
+**BLOCK**
+
+Most of the numbers in the text match the logs. But the main new figure shows data that isn't in any log, and some of the prose claims more than the experiments show.
+
+### What checks out
+- **Collapse deviations** (`logs/reveal.json:342-343, 617-618`):
+  - Grayscale: 8.457e-8 (G=1 vs ISM) and 1.243e-7 (G=16 vs consensus).
+  - Colour: 8.437e-8 (one group vs ISM) and 1.096e-7 (twelve groups vs consensus).
+  - The text's 8.5e-8, 1.2e-7, 8.4e-8, 1.1e-7 and "≤1.3e-7" are all correct.
+- **Grayscale final values** (`reveal.json:328-334`): 55.65, 56.51, 57.61, 59.06, 60.52 match. At every logged iteration the order is G1 < G2 < G4 < G8 < G16, and each curve keeps decreasing.
+- **Colour interior cells**: chan_Gc3 = 28.95, img_Gi2 = 28.67, img_Gi4 = 29.26. All lie between ISM (28.26) and consensus (31.15), as stated (`reveal.json:403, 445, 530, 572, 614`).
+- **"Intermediate G cheapest per iteration"**: there is some support. In `logs/sweeps.json:28-69`, G=4 has the lowest time per iteration (0.00934 s vs 0.01505 s at G=1 and 0.01258 s at G=12). It comes from a single run with no repeats, and G=3, 4 and 6 are within about 6% of each other.
+
+### Blocking problems
+1. **The left panel of Fig. `fig:reveal` shows data that isn't in the logs.** The x-axis runs to iteration 80, and the curves end near 54.5 (G=1) and 59 (G=16). The only log for this experiment has `"maxit": 40` and exactly 40 values per G (`reveal.json:11, 117-326`), ending at 55.65 and 60.52. At iteration 20 the plotted G=16 value (about 62.3) matches the log (62.49). So the figure appears to include 40 more iterations from some run that isn't logged. The text also says "At iteration 40 … 55.65 … 60.52", which disagrees with the figure: those are the final logged values, but in the figure they sit at the midpoint.
+2. **The right panel's legend says "multi-channel".** The caption and text say these bars come from the *single-channel* dictionary on colour data (K=4, C=3). The legend should match the experiment.
+3. **Endpoint agreement doesn't validate the interior.** The text says "Since the endpoints are reproduced, and the interior runs the identical code with only the partition changed, the interior inherits that validation" (diff lines 45-47). Matching SPORCO at G=1 and G=N_b doesn't test the code paths that only run when 1<G<N_b. The interior has no reference in the logs, only the facts that its functional decreases and sits between the endpoints.
+4. **"Converges" claims more than 40 iterations show** (abstract, Sec. text, conclusion). Every logged curve is still falling at iteration 40; for example, G=16 drops from 60.598 to 60.522 over the last step (`reveal.json:324-325`). The data shows a steadily decreasing functional, not convergence. Each experiment also uses a single seed (31 for grayscale, 41 for colour), so "at every logged iteration" ordering rests on one run each.
+
+### Minor
+- "Four orders of magnitude inside the 10⁻³ tolerance": 10⁻³ / 1.3×10⁻⁷ ≈ 7.7×10³, which is about 3.9 orders. It should say "nearly four orders".
+- The ≤1.3×10⁻⁷ bound matches the `reveal.json` values, but `recovery.json` holds other references with larger deviations (e.g., 1.9×10⁻⁷ for multi-channel consensus at line 546). The wording should make clear the bound covers only the collapse checks.
+
+**Required before PASS:** regenerate `fig_reveal.png` from the 40-iteration log (or add the log for the 80-iteration run), fix the right-panel legend, remove the "inherits that validation" sentence, and change "converges" to "decreases monotonically over 40 iterations" (or add longer runs and more seeds).

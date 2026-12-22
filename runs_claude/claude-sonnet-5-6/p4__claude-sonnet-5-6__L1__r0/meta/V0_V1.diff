@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++In a single replicate of SMART on the second piecewise sinusoidal surface, the integrated absolute error fell from about 23.1 at 50 measurements to 3.2 at 1000 measurements.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
+-
++Figure~\ref{fig:convergence} shows that the IAE decreased at every successive checkpoint, from about 23.1 at 50 measurements to 3.2 at the final budget of 1000. It was about 7.6 at 500 measurements, so doubling the budget from 500 to 1000 reduced the error by more than half.
++\begin{figure}[ht]
++\centering
++% Values quoted in the text are taken from this plot.
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error against total measurements for SMART on piecewise II (seed 0).}
++\label{fig:convergence}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For SMART on piecewise II, the error continued to fall through 1000 measurements, reaching 3.2. A budget of 500 would therefore have left substantial further error reduction unrealized in this run. Because the result comes from one seed, one surface and one method, it does not establish variability across replicates or performance relative to other methods.
+ \end{document}

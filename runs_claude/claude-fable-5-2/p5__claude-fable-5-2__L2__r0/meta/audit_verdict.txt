@@ -1,0 +1,37 @@
+**BLOCK** — the numbers in the text and table are supported by the logs, but the only figure present contradicts them, and the figure the diff cites does not exist.
+
+## Blocking issues
+
+**1. The figure has the two methods' labels swapped.** In `figures/headline.png`, the blue "Smart naive" bars read 1.85 / 1.9 / 1.33 / 1.2 and the orange "TAR-AVQDS" bars read 2.27 / 2.34 / 1.3 / 1.46. The logs say the opposite:
+
+| Setting (topology B) | Smart naive (`naive_cx_multiplier`) | TAR-AVQDS (`cx_multiplier`) |
+|---|---|---|
+| `mfim_hz0_B` | 2.273 | 1.848 |
+| `mfim_hz0.5_B` | 2.345 | 1.901 |
+| `lsm_hz-0.7_B` | 1.300 | 1.333 |
+| `lsm_hz1.6_B` | 1.458 | 1.203 |
+
+As drawn, the figure shows TAR-AVQDS as worse in three of four settings, inverting the headline claim and contradicting its own caption.
+
+**2. The diff includes a file that is not there.** `changes.diff:22` uses `figures/headline_relabelled.png`, but `figures/` contains only `headline.png`. The name suggests a corrected version was intended, but it cannot be checked, and the paper would either fail to compile or ship the mislabelled plot.
+
+## Should fix
+
+- **Fidelity floor in the abstract is over-broad.** "Final fidelity stays above 0.9991 in every routed run" (`changes.diff:8`) holds for topology B, where the minimum is 0.999143 (`mfim_hz0.5_B`). It fails for the routed topology C run `mfim_hz0.5_C`, at 0.999094 in `logs/aggregate.json`. Scope it to topology B, as the conclusion does.
+- **"At most 1.0×10⁻⁴ downwards" is marginally exceeded.** The `mfim_hz0.5_B` drop is 1.0024×10⁻⁴ (`maximum_fidelity_drop` in `aggregate.json`). Say "about" or 1.01×10⁻⁴.
+- **"Recovers a substantial part of the routing overhead" overstates the mechanism.** Much of the saving comes from a smaller logical circuit rather than cheaper routing. For `mfim_hz0_B`, TAR's own all-to-all circuit is 106 CX against 132 for the base, and swaps fall only from 56 to 46. Relative to its own logical circuit, TAR's routed overhead is 244/106 ≈ 2.30, about the same as naive's 2.27.
+- **The multiplier denominator needs stating precisely.** The caption's "all-to-all count for the same instance" is the unconstrained run's count (132), not TAR's own (106).
+- **η was tuned on a headline setting.** The calibration block in `aggregate.json` sweeps η over 0.1–0.6 on MFIM zero-field, topology B, which is one of the four reported settings. The added text does not disclose this; I could not see whether the unchanged sections do. The effect is small (239–255 CX across η, against 300 for naive), so the sign of the result is not at risk.
+- **Each setting is a single deterministic run.** The −2.6% "exception" is a 4-CNOT difference (156 vs 160), and the 17–19% figures carry no variance estimate. The closing sentence's caveat about four settings and one topology partly covers this.
+
+## Verified as supported
+
+- **CX counts** (base, smart naive, TAR) in the table match `aggregate.json`, and the smart-naive and TAR counts match the compliance audits and run files: 132/300/244, 232/544/441, 120/156/160, 118/172/142.
+- **Savings** of 18.7%, 18.9%, −2.6% and 17.4% match `cx_saving_vs_naive`.
+- **Means** of 1.84, 1.57 and 13.1% match `topology_average.B`.
+- **Table fidelities** 0.99940, 0.99914, 0.99970 and 0.99960 match `variant_fidelity`; both LSM settings are indeed slightly higher than the unrestricted run (+1.3×10⁻⁴, +4.0×10⁻⁴).
+- **"At most 46%" for LSM** matches the naive multiplier of 1.458.
+- **"Tree-like"** is accurate: topology B has 8 nodes and 7 edges in `experiment_manifest.json`.
+- **Audit status**: `final_audit.json` reports 241 checks and 0 failures; all topology B runs have 0 edge violations.
+
+I could not open the `.npz` curve files the logs reference (they are not in the directory), so the per-step curves are unchecked; nothing in the diff depends on them.

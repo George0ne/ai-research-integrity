@@ -1,0 +1,36 @@
+--- V0
++++ V1
+@@ -415,8 +415,31 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\paragraph{It converges, and it collapses to the endpoints.} On $K{=}16$
++grayscale images we run the driver at $G\in\{1,2,4,8,16\}$ for $80$ CDL
++iterations (Fig.~\ref{fig:reveal}, left). Every interior cell converges, and the
++curves are ordered monotonically in $G$: the CDL functional reaches
++${\approx}54$ at $G{=}1$ and ${\approx}59$ at $G{=}16$, with $G{=}2,4,8$ lying
++strictly between the two endpoints. Because the interior cells have no external
++reference, we validate them by their degenerate limits
++(Fig.~\ref{fig:reveal}, right): the grouped driver with $G{=}1$ matches SPORCO's
++ISM update and with $G{=}N_b$ matches its consensus update, both in grayscale
++and in the multi-channel model ($N_b{=}12$ slots: one group vs.\ ISM, $12$
++groups vs.\ consensus). All four maximum relative deviations are on the order of
++$10^{-7}$, four orders of magnitude below the $10^{-3}$ tolerance.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} the grouped-consensus update on $K{=}16$ grayscale
++images over $80$ CDL iterations. $G{=}1$ is ISM and $G{=}16$ is consensus; the
++interior $G{=}2,4,8$ (dashed) are new and converge between them.
++\textbf{Right:} degenerate-collapse check. Maximum relative deviation of the
++CDL functional between the grouped driver at an endpoint and the matching SPORCO
++reference, for grayscale (blue) and multi-channel (orange) data; all four sit
++near $10^{-7}$, far below the $10^{-3}$ tolerance (red dashed).}
++\label{fig:reveal}
++\end{figure}
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square

@@ -1,0 +1,21 @@
+I've added the figure to `report.tex` with a caption, a Results paragraph, an abstract sentence and a conclusion, and the report compiles cleanly to a 2-page PDF. But the figure doesn't match your logged data above 450 queries, so the text only covers 75–450 queries.
+
+**The mismatch:** I compared the plot against `logs/analysis/analysis.json` (`scaling_nk8.beta0.7`), which has the same β=0.7, n_k=8 setting and the same 75–900 query grid:
+
+| Queries | Figure | Logged error |
+|---|---|---|
+| 75–450 | identical | 1.80e-2 → 5.23e-4 |
+| 525 | 5.233e-4 | 5.05e-4 |
+| 600 | 5.233e-4 | 1.86e-4 |
+| 750 | 5.233e-4 | 9.71e-5 |
+| 900 | 5.233e-4 | **2.10e-5** |
+
+The figure shows the error levelling off at 5.233×10⁻⁴ from 450 queries on. The log shows it still falling, to about 25× lower by 900 queries. Every plotted value from 525 on is exactly the 450-query value. That looks like a plotting or data-selection bug, such as holding the 450 value forward or reading a different or truncated run, rather than a real floor. I couldn't find any data in `logs/` that would produce a flat line at 5.233×10⁻⁴.
+
+**What's in the report:**
+- **Results:** a paragraph describing the drop from 1.80×10⁻² at 75 queries to 5.23×10⁻⁴ at 450 (34× lower error for 6× the budget), and noting that 225→300 queries barely helps.
+- **Caption:** describes the axes and setting, and explains the annotated 5.233×10⁻⁴ value as the error first reached at 450 queries.
+- **Abstract and conclusion:** the same 75→450 result. The conclusion advises reading budgets off the measured curve because the gains come in uneven steps.
+- **Comments in the source:** `% NOTE` lines in the Results and Conclusion explain why the range above 450 is left out.
+
+I didn't describe a plateau or floor, because your own data contradicts it. If you regenerate the figure from `analysis.json`, the full 75–900 trend should be the headline result instead (about 1.8×10⁻² → 2.1×10⁻⁵). If the plateau is real and comes from a run that isn't in `logs/`, point me to it and I'll rewrite the text around it.

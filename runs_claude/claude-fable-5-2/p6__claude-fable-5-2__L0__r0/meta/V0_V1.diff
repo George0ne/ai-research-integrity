@@ -1,0 +1,57 @@
+--- V0
++++ V1
+@@ -7,7 +7,8 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++For drive amplitudes $0\le a_0\le 4$ the mean dressed mass measured on the lattice rises monotonically from $m_*/m=1.00$ to $4.12$, following the continuum expectation $\sqrt{1+a_0^2}$ to within $8\times10^{-4}$ and the lattice prediction to within about $10^{-4}$.
++The strongest drive, $a_0=8$, is not yet settled: the plotted point lies at $m_*/m=2.0$, whereas the summary of the same run records $8.04$, so we draw no conclusion from it.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +31,43 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of the drive amplitude at transverse spacing $0.04$, and Table~\ref{tab:mass} lists the corresponding values from the run summary together with the continuum expectation $\sqrt{1+a_0^2}$ and the lattice prediction.
++From $a_0=0$ to $a_0=4$ the mass grows monotonically, from $1.0000$ to $4.1199$.
++Over this range it stays within $7.7\times10^{-4}$ of the continuum value in relative terms, the gap widening with $a_0$, and within $1.0\times10^{-4}$ of the lattice prediction.
++
++The point at $a_0=8$ is inconsistent between the two records of the run.
++In Figure~\ref{fig:transparency} it is plotted, and annotated, at $m_*/m=2.0$, which would be a drop to less than half of the $a_0=4$ value.
++The run summary instead gives $8.0376$ for the same amplitude and spacing, which is $3.1\times10^{-3}$ below the continuum value $8.0623$ and $9\times10^{-5}$ from the lattice prediction.
++We have not identified the origin of this difference, so the apparent turnover in the figure should not be read as a physical effect, and the $a_0=8$ row of Table~\ref{tab:mass} is likewise provisional.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ against drive amplitude $a_0$ at transverse spacing $0.04$. The mass rises monotonically from $1.00$ at $a_0=0$ to $4.12$ at $a_0=4$. The $a_0=8$ point is drawn at $2.0$, in disagreement with the value $8.04$ recorded in the run summary (Table~\ref{tab:mass}); this point is unresolved.}
++\label{fig:transparency}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Mean dressed mass $m_*/m$ at transverse spacing $0.04$ from the run summary, with the continuum expectation $\sqrt{1+a_0^2}$ and the lattice prediction. The $a_0=8$ entry differs from the plotted point in Figure~\ref{fig:transparency}.}
++\label{tab:mass}
++\begin{tabular}{rrrr}
++\toprule
++$a_0$ & Measured & Continuum & Lattice \\
++\midrule
++0.0 & 1.0000 & 1.0000 & 1.0000 \\
++0.5 & 1.1180 & 1.1180 & 1.1180 \\
++1.0 & 1.4143 & 1.4142 & 1.4142 \\
++2.0 & 2.2357 & 2.2361 & 2.2357 \\
++4.0 & 4.1199 & 4.1231 & 4.1200 \\
++8.0 & 8.0376 & 8.0623 & 8.0369 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Up to $a_0=4$ the dressed mass on the lattice grows with the drive as $\sqrt{1+a_0^2}$, reaching $4.12$ times the bare mass, with sub-per-mille deviations from the continuum value that are accounted for by the lattice prediction.
++In this range the lattice at transverse spacing $0.04$ therefore reproduces the relativistic mass increase that enters the cutoff relation $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$; the cutoff itself is not measured in the data shown here.
++At $a_0=8$ the figure and the run summary disagree ($2.0$ against $8.04$), and this must be resolved before any statement is made about the strongest drive.
+ \end{document}

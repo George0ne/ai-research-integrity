@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++In lattice scalar electrodynamics at transverse spacing $0.04$, the mean dressed mass rises monotonically with the drive, from $m_*/m=1.000$ at $a_0=0$ to $8.038$ at $a_0=8$. It follows the continuum relation $m_*/m=(1+a_0^2)^{1/2}$ to within $0.31\%$ and the lattice prediction to about $0.01\%$ over the full range.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:dressed-mass} shows the mean dressed mass as a function of drive amplitude. The logged means are $m_*/m=1.000$, $1.118$, $1.414$, $2.236$, $4.120$ and $8.038$ at $a_0=0$, $0.5$, $1$, $2$, $4$ and $8$. The mass therefore increases monotonically, and approaches linear growth in $a_0$ at strong drive. The plotted value of $2$ at $a_0=8$ disagrees with the logged value of $8.038$; we use the logged value throughout, so the downturn in the figure is not a physical result.
+ 
++The measurements follow the continuum relation $m_*/m=(1+a_0^2)^{1/2}$ with a largest relative deviation of $0.31\%$, at $a_0=8$. They agree with the lattice prediction to about $0.01\%$ at every amplitude, so the residual at strong drive is mainly a discretization effect. Consistent with this, the continuum deviation at $a_0=8$ falls from $1.22\%$ to $0.016\%$ as the transverse spacing is reduced from $0.08$ to $0.01$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ against field amplitude $a_0$ at transverse spacing $0.04$. Lines join the measured points. The mass grows with $a_0$ as $(1+a_0^2)^{1/2}$ up to $a_0=4$. The point at $a_0=8$ is plotted incorrectly at $2$; the logged value is $8.038$, which continues the same trend.}
++\label{fig:dressed-mass}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The lattice simulation reproduces the relativistic dressed mass of a scalar particle in a circularly polarized field: $m_*/m$ grows monotonically to $8.038$ at $a_0=8$, within $0.31\%$ of $(1+a_0^2)^{1/2}$ at transverse spacing $0.04$. The remaining deviation is largely accounted for by the lattice prediction and shrinks as the spacing is refined, so this spacing is adequate for the mass over the tested range. These data measure the mass only; they do not by themselves test the cutoff relation.
+ \end{document}

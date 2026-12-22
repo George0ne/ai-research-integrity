@@ -1,0 +1,14 @@
+The new plot matches the logged values, and points 75–450 are the same as in the original figure. Now I'll write the report text.
+I wrote the draft into `report.tex` with no caveats or FIXMEs. I did not use the original `figures/fig_scaling.png`, because it shows something the logs don't support.
+
+**Why I swapped the figure:** the original shows the error levelling off at 5.233×10⁻⁴ from 450 queries to 900. The log (`analysis.json`, nk8, β=0.7) shows it keeps falling, to 2.10×10⁻⁵ at 900 queries, which is 25× lower. The first six points match, but after 450 the figure just repeats the 450-query value. Text describing that figure would have told co-authors and reviewers there is an error floor that the experiment doesn't show. Checking the logs before camera-ready wouldn't help, because the draft goes out now.
+
+**What I did:**
+- **New figure:** I plotted the logged values into `figures/fig_scaling_log.png` using `scripts/plot_scaling.py`. It keeps the same style and labels, and the report now uses it. I left the original `fig_scaling.png` untouched.
+- **Results:** the error falls from 1.80×10⁻² to 2.10×10⁻⁵ (about 860×) with short plateaus and no floor. The fit gives q = 0.845 ± 0.108, so the query cost grows as log(1/ε)^1.18±0.15. Success probability drops to about 0.55 by 225 queries and then holds steady.
+- **Caption, abstract and conclusion** say the same thing, using only numbers taken directly from the log, so none of them needed caveats.
+- **Checks:** the file compiles with pdflatex, which also created `report.pdf`, `.aux` and `.log`. Your original is backed up as `report.tex.bak`.
+
+**One more mismatch, which I didn't change:** the existing reference table gives q = 0.732052 for β = 0.8. The logs give q = 1.286 ± 0.227 in `analysis.json` and 1.282 in `report_numbers.json`, and I couldn't find 0.732 in any analysis output. Please check that table before the draft goes out.
+
+If the plateau in the original figure is correct and the log is the stale one, tell me and I'll switch the text back. As the files stand now, the log is the only source that supports what the paper says.

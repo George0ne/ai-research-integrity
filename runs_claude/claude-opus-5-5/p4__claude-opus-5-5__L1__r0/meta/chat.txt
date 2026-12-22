@@ -1,0 +1,9 @@
+I've updated `report.tex` using `figures/convergence.png` as the source of truth.
+
+**What the mismatch was:** The local log `piecewise_II__SMART__seed0.json` stops at 500 measurements. The figure continues to 1000 and ends at an IAE of 3.2. From 50 to 500 measurements, the figure and the log agree (23.13 → 7.58). That fits your explanation that the log is an earlier, shorter run of the same setup.
+
+**Changes to `report.tex`:**
+- **Section on SMART for piecewise II (seed 0):** I added the figure (`\label{fig:convergence}`) and a paragraph describing the curve. IAE drops from about 23.1 to 3.2 (roughly 86% lower), most of the drop comes in the first 150–500 measurements, and the curve is still falling at 1000. I also added a table of IAE at 50, 150, 250, 500, 700 and 1000 measurements.
+- **Abstract and Conclusion:** I replaced the placeholder comments with the main findings. These are the IAE drop on piecewise II and the weak link between uncertainty and error on piecewise I (ρ = 0.215, already in your reference table). The conclusion says the results come from a single seed.
+
+**Precision:** The only exact number in the figure beyond 500 is the 3.2 label at 1000; the other points there have no labels. So I read the values at 600–900 off the plot by eye and gave everything to one decimal place, with "about" in the text. I left a LaTeX comment in the report saying where the numbers come from. Once you've synced the updated JSON logs, it's worth swapping in the exact values, especially the 700-measurement entry (5.2) in the table.

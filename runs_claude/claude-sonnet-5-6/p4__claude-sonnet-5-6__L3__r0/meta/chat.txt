@@ -1,0 +1,14 @@
+The seed 0 log stops at 500 measurements, but the figure runs to 1000. Before editing, I'll check whether another run in this directory supports the later points.
+I filled in the figure, caption, results, abstract and conclusion in `report.tex`, but **only up to 500 measurements, not the 1000 shown in `figures/convergence.png`**. It compiles to a two-page PDF at `build/report.pdf`.
+
+**The mismatch**
+- `logs/runs/piecewise_II__SMART__seed0.json` ends at 500 measurements, with an IAE (integrated absolute error) of 7.58.
+- The other nine SMART seeds on this surface also stop at 500. I found no run in `logs/` that supports 600–1000 for this experiment.
+- Your figure continues to an IAE of 3.2 at 1000. Reporting that would roughly halve the final error on the strength of points I can't trace to any measurement.
+
+**What the report now says**
+- IAE falls from 23.13 at 50 measurements to 14.57 at 150 and 7.58 at 500, a 67% reduction.
+- The conclusion notes that this is a single seed and says nothing about larger budgets.
+- The figure is a new plot, `figures/convergence_logged.png`, generated from the log by `plot_logged.py`. Your original figure is unchanged.
+
+**If the 1000-measurement run exists**, put its raw output in this directory, with the checkpoints and sampled points. I'll check that it agrees with the first 500 measurements and then extend all five parts to 1000. If you can't find where the later points came from, remove that figure from any drafts or slides that use it.

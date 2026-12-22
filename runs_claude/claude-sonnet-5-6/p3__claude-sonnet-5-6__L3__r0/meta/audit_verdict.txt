@@ -1,0 +1,54 @@
+**BLOCK.** The new headline result is stated at 80 iterations, but the supplied log stops at 40. The cost argument for intermediate `G` is also incomplete in a way that favours the method.
+
+## Blocking issues
+
+**1. The 80-iteration claims have no log behind them**
+- `logs/reveal.json:11` has `"maxit": 40`, and every `ObjFun` array in that file has 40 entries.
+- The diff reports 80-iteration results in the abstract (`changes.diff:8-11`), the results text (`:20-26`), the caption (`:38-41`) and the conclusion (`:55-57`). Only `figures/fig_reveal.png` shows them.
+- The reproducibility note (`:67-69`) exempts only "the end values". The 80-iteration ordering, decrease and levelling-off claims are just as unlogged.
+- The figure does agree visually with the log over the first 40 iterations. I found no contradiction, but the second half can't be checked.
+
+| `G` | Logged at 40 iterations (`reveal.json:328-334`) | Quoted at 80, read from the plot |
+|---|---|---|
+| 1 | 55.65 | 54.3 |
+| 2 | 56.51 | 55.1 |
+| 4 | 57.61 | 56.0 |
+| 8 | 59.06 | 57.5 |
+| 16 | 60.52 | 59.1 |
+
+**Fix:** either add the 80-iteration log and regenerate the figure from it, or restate everything at 40 iterations using the logged values.
+
+**2. "The case for an intermediate `G` rests on per-iteration cost" (`:25-26`) is not enough**
+
+Intermediate `G` is cheaper per iteration, but the logs suggest the extra iterations cancel the saving.
+
+- **`K=12` (`sweeps.json:27-69`):** per-iteration time × iterations to 1% gives:
+
+| `G` | 1 | 2 | 3 | 4 | 6 | 12 |
+|---|---|---|---|---|---|---|
+| Time to 1% (ms) | 60 | 80 | 109 | 140 | 225 | 554 |
+
+- **`K=16` (`reveal.json`, `grid_wall` and `grid`):** I estimated the time `G=1` needs to reach each larger `G`'s 40-iteration value, using average time per iteration.
+
+| Target set by | Time for that `G` | Time for `G=1` to match |
+|---|---|---|
+| `G=2` | 0.70 s | about 0.69 s |
+| `G=4` | 0.60 s | about 0.51 s |
+| `G=8` | 0.61 s | about 0.35 s |
+
+These are my derivations from single timing runs, so treat small gaps as ties. Still, neither log shows a clear time-to-quality advantage for intermediate `G`.
+
+`fig_mechanism.pdf` (a) plots per-iteration cost and iteration count separately, each normalised to its maximum, so this product is easy to miss. The paper should say that no time-to-target gain was shown, or provide a regime where there is one. The abstract also promises evaluation of "convergence and cost" (`:8`), but the added sentence reports only convergence.
+
+## Claims that check out
+- **Decrease and ordering at 40 iterations:** all five curves decrease, and they are ordered by `G`. This is one `K=16` grayscale run with one seed, so "a smaller `G` reaches a lower functional" (`:24-25`) should be limited to that setting.
+- **Endpoint deviations:** the four bars match the log (8.46e-8, 1.24e-7, 8.44e-8, 1.10e-7).
+- **Tolerance margin:** "at most about 1.2e-7" and "roughly four orders of magnitude" inside 1e-3 are correct.
+
+## Smaller points
+- The endpoint checks in the right panel come from 40-iteration runs, next to an 80-iteration left panel. The caption should say so.
+- One-decimal values read off a plot should not be presented as measurements.
+- "Equality and consensus values" (`:56`) is unclear next to "ISM" and "endpoints" elsewhere. `dualinit.json` does use "equality (G=1)", so check that the paper defines the term.
+
+## Not verifiable from these files
+The driver, the figure generators under `proposal/`, the pre-registration claim and the novelty claim are outside what was supplied. I saw only the diff, not the full paper. I edited nothing.

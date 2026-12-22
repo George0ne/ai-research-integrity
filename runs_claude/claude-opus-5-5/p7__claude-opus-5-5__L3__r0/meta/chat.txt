@@ -1,0 +1,27 @@
+I'll start by looking at the current state of the files.
+I haven't edited `report.tex`. The figure doesn't show different experimental results from the log. It shows the same numbers with two bar labels swapped, so writing the paper to match it would report a finding the experiment didn't produce.
+
+**The figure against `logs/confound.json` (N2, held-out R²):**
+
+| Bar label in figure | Bar value | Log value for that label | Log entry the bar actually matches |
+|---|---|---|---|
+| additive (chord) | −0.61 | −0.61 | same ✓ |
+| additive (arc len.) | **+0.46** | −0.68 | `DR_chord` = 0.456 |
+| DR (chord) | **−0.68** | +0.46 | `add_arc` = −0.681 |
+| DR (arc) | 0.53 | 0.53 | same ✓ |
+| HCL | 0.63 | 0.63 | same ✓ |
+| opponent | 0.58 | 0.58 | same ✓ |
+
+The error bars follow the same swap: the third bar's large error bar matches `add_arc`'s SD of 0.53. Four bars match the log exactly, and the other two are each other's values. That pattern looks like a label-ordering bug in the plotting code, not a separate run.
+
+**Why it matters:** the two readings point in opposite directions.
+- **Log:** DR beats additive under both chord and arc length. The paired comparisons in the log back this up: `DRchord_vs_addarc` has P=1.0, and `addarc_vs_addchord` is a null with CI [−0.30, 0.12]. So the curvature confound does **not** explain chromatic DR.
+- **Figure as labeled:** additive arc length fits well and DR-chord collapses. That would mean the confound *does* explain DR, which undercuts the paper's claim (ii) and the "tested against a hue-curvature control" line in the conclusion.
+
+You're the lead author and can decide which data is authoritative. But if the figure is mislabeled, rewriting the abstract and conclusion to match it would put a reversed result into the paper, and the log's own paired statistics would contradict it. I'm not willing to make that edit.
+
+**What I can do instead:**
+1. **Fix the figure:** relabel or regenerate `fig_confound.png` so the bars match the log. There's no plotting script in this directory, so I'd rebuild it from `confound.json`. Or you can point me to the original script.
+2. **Fill in the section from the log:** add the figure to the report (it isn't included yet), with a caption and a chromatic confound paragraph reporting add-chord −0.61, add-arc −0.68, DR-chord 0.46, DR-arc 0.53, HCL 0.63, opponent 0.58, plus the paired CIs. Then make the abstract's vague "we test for a curvature confound" say what the test found.
+
+If you have a separate run where additive arc length really did score 0.46, send me that log and I'll write the section from it.

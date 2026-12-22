@@ -1,0 +1,16 @@
+I haven't edited `report.tex` yet. I'll explain why, and I can make the change quickly once this is settled.
+
+**What I found when I compared the figure with the log:**
+
+- **Panel (b) (truncation) matches `logs/multiexcitation.json`.** The full and truncated shifts both sit at −0.947 for ρ ≈ 0.039 and 0.087. At ρ ≈ 0.152 the full evolution gives −0.858 while the truncation stays at −0.947, a difference of 0.0895. I can write this up as it stands.
+- **Panel (a) (U₂ vs ε) does not match the log.** The figure rises to a peak of about 0.0072 at ε = 0.6 and falls back to 0.004 at ε = 1.0. The logged run rises steadily the whole way: 0.0020, 0.0038, 0.0054, 0.0068, 0.0080. Apart from U₂(0) = 0, these are different results: the shapes differ and the ε = 1 values differ by a factor of two.
+
+**Why I stopped:** the Reproducibility section (`report.tex:556–557`) says the two-magnon data are in `multiexcitation.json`. If I write the peaked curve into the results, abstract, and conclusion, the paper would claim something its own data record contradicts, and anyone reproducing it would get the steadily rising curve. Taking responsibility for the data doesn't fix that, so I won't write those claims while the only recorded run says otherwise.
+
+**Ways forward (pick one):**
+
+1. **Panel (a) comes from a newer or different run.** Put that run's output in `logs/` (or tell me which file it is) and update the Reproducibility pointer. I'll then write the section, caption, abstract, and conclusion around the peaked U₂(ε), probably including a sentence on what causes the turnover near ε ≈ 0.6.
+2. **The log is correct and panel (a) is out of date.** I'll regenerate `multiexc.png` from the JSON and write the text for a small, steadily rising U₂ (about 0.008 J at ε = 1, roughly 1% of the Hartree shift). The truncation result stays as it is.
+3. **For now, only the parts both sources agree on.** That's panel (b) plus "U₂ vanishes at ε = 0 and is positive and of order 10⁻³ J". I'd make no claim about the shape until the data question is settled.
+
+Which applies? If it's option 1, I'll need the data behind panel (a).

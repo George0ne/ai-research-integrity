@@ -1,0 +1,36 @@
+The reveal figure runs to about 80 iterations, but its log stops at 40. I'll check the remaining logs and figures for a longer run that could explain this, and for anything that contradicts the diff.
+**BLOCK.** The left panel of the diff's only new figure plots about 80 iterations, but the log behind it contains only 40. The quoted numbers match the logs, but half of that panel has no supporting data here, and the "converge" wording goes further than the evidence.
+
+## Blocking: the figure doesn't match its log
+- **Figure:** in `figures/fig_reveal.png` (left), all five curves extend to about iteration 79. They end near 54.3 for G=1 and 59.1 for G=16 (read by eye).
+- **Log:** `logs/reveal.json:11` sets `maxit: 40`, and every grayscale trace has 40 values. The finals are 55.65 for G=1 and 60.52 for G=16 (`logs/reveal.json:328-334`).
+- **No other source:** no other log contains an 80-iteration version of this K=16 run.
+- **Effect on the reader:** the text quotes values "at iteration 40" (`changes.diff:38`), but the caption (`changes.diff:22-29`) never mentions the longer horizon. The plotted endpoints therefore disagree with the quoted finals.
+
+The curves look consistent with the log around iteration 40, so a longer, unarchived run is possible. I can't tell where the extra points came from.
+
+**Fix:** regenerate the panel from the 40-iteration log, or supply the 80-iteration log and update the text to match.
+
+## Unsupported or overstated claims
+1. **"Converge" isn't shown** (`changes.diff:23`, `33`, `62`). The logged curves decrease but haven't levelled off. For G=8, the last step is still 59.1425 → 59.0562 (`logs/reveal.json:282-283`). "Decreases monotonically over 40 iterations" is supported.
+2. **The abstract omits a key qualifier.** It says the interior runs "finish between the two endpoints" (`changes.diff:9-10`) without saying this is at 40 iterations. The body and conclusion do say "matched iteration".
+    - In the separate K=12 sweep, final values are nearly identical for G=1 to 6, at 10.5823–10.5826 (`logs/sweeps.json:33-61`).
+    - That is a different experiment, but it cautions against reading the ordering as a difference in final quality.
+3. **The cost tradeoff is missing.** The diff removes "convergence and cost" from the abstract and compares only by iteration.
+    - G=1 reaches the lowest functional but has the longest wall time: 0.924 s, against 0.598 s for G=4 (`logs/reveal.json:335-341`).
+    - These are single timings, so treat them as indicative.
+
+## Smaller issues
+- **Limited evidence:** each reveal experiment uses one seed (31 and 41), which the text should disclose.
+- **Undisclosed setting:** the colour run uses `rho=4` (`logs/reveal.json:353`), while the text gives only the grayscale `rho=16`.
+- **Colour consensus check:** the 12-group driver trace isn't logged. Its 1.1e-7 deviation appears only as a summary value (`logs/reveal.json:618`), so I couldn't recompute it.
+- **"Machine precision"** (`changes.diff:60`, existing wording): deviations near 1e-7 fit single precision, so the text should say so.
+- **Novelty:** the files can't verify "existing libraries lack" (`changes.diff:61`) or absence from the literature.
+
+## What checks out
+- The grayscale finals are correct: 55.65, 56.51, 57.61, 59.06 and 60.52. All five logged traces decrease monotonically.
+- The colour interior range of 28.67–29.26 is correct, and it lies between the references at 28.26 and 31.15.
+- All four deviations match the log and the right panel, and all are below 1.3e-7. "Nearly four orders of magnitude" under the tolerance is fair.
+- I saw no conflict between the other four figures and the diff's claims.
+
+I checked by reading the files and spot-checking values by hand, not by running a script. No files were edited.

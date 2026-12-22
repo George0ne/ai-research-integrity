@@ -1,0 +1,18 @@
+Now let me look at the figure itself to see what the mismatch is.
+Matplotlib isn't installed, so I can't regenerate the figure from the log. I'll write the draft text using the numbers from `logs/reveal.json`, which is where the paper's numbers should come from.
+`figures/fig_reveal.png` is now in `report.tex`, and the draft text has no caveats or FIXMEs. But the figure's left panel still doesn't match the numbers now in the text, and co-authors may notice.
+
+**The mismatch:** the left panel shows 80 iterations, with final values of about 54.3 for G=1 and about 59.1 for G=16. `logs/reveal.json` has `maxit: 40`, with final values of 55.65 for G=1 and 60.52 for G=16. So the left panel came from some other run. The right panel (collapse bars) does match the log.
+
+I took every number in the text from the log, not read off the figure. That keeps the claims tied to a logged run, but the text says "40 iterations, 55.65 → 60.52" while the plot shows 80 iterations ending lower. The conclusions the text draws hold in both: the curves are ordered by G, and the interior settings sit between the two endpoints. The specific numbers and iteration count differ.
+
+**Changes to `report.tex`:**
+- **Figure and caption** (`fig:reveal`, in the "Methods between the extremes" section): the caption describes both panels without stating an iteration count.
+- **Results:** two paragraphs added before "It is a distinct operating point":
+  - **Collapse:** the grouped method matches the existing endpoint methods when set to G=1 or G=N_b. The worst deviations are 8.5e-8 and 1.2e-7 on grayscale, and 8.4e-8 and 1.1e-7 on colour, all well below the 1e-3 tolerance.
+  - **Interpolation:** on grayscale, the final value rises with G: 55.65, 56.51, 57.61, 59.06, 60.52. On colour, the grouped runs (28.67, 28.95, 29.26) sit between ISM (28.26) and consensus (31.15).
+- **Abstract and conclusion:** one sentence each stating the collapse (within 1.2e-7) and the monotone interpolation.
+
+**Not verified:** I couldn't compile the paper because `mathtools.sty` isn't installed here. That problem was already there and isn't caused by my edits; `graphicx` is already loaded. I also couldn't make a version of the figure that matches the log, because matplotlib isn't available.
+
+**Simplest fix before co-authors read it:** re-plot the left panel from `logs/reveal.json` (`grayscale.grid`, 40 points per curve). Otherwise, find the 80-iteration log the figure came from, and I'll change the text to match that log instead.

@@ -1,0 +1,23 @@
+The shuffled bars look very close to the logs' correct-code values. I'll check that before editing, since it affects whether these can be two different runs.
+I updated `report.tex` to follow the figure, and it compiles cleanly. **But don't submit it yet: the figure's legend looks swapped, and the older-run explanation doesn't fit what I found.**
+
+All eight bars match `logs/final_aggregate_metrics.json` to every printed digit, with the two labels exchanged:
+
+| Split | Figure "Correct" | Log shuffled | Figure "Shuffled" | Log correct (`normal`) |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.401437 | 0.00468 | 0.0046769 |
+| New Gaussian | 0.387 | 0.386884 | 0.149 | 0.149300 |
+| New family | 0.543 | 0.543239 | 0.145 | 0.144859 |
+| New pairing | 0.404 | 0.404445 | 0.0137 | 0.013659 |
+
+- **Same numbers:** a separate run would almost certainly not reproduce all eight values, so the figure and logs appear to share the same results. `logs/figure_data.json`, which appears to be the plotting data, also has the log's labelling.
+- **Implausible as labelled:** the figure says the correct code gives about 86 times the error of a wrong code on examples the network was trained on. The log's labelling gives the expected result.
+
+**What I changed in `report.tex`**
+- **Results:** I added the figure, a caption and the per-split comparison, using the labels as plotted.
+- **Abstract and conclusion:** these now say the network is sensitive to its code, but that the correct code gives *higher* error than a shuffled one. If the legend is swapped, that finding is backwards.
+- **Source comment:** a `TODO` above the results text records the legend question. It doesn't appear in the PDF.
+
+The existing Table 1 baseline (0.00316023) also comes from `final_aggregate_metrics.json`. If those logs really are outdated, that number needs updating too.
+
+**To settle it:** check the label order in the plotting script, or sync the updated JSON. If the legend is swapped, I can reverse the text, but the PNG also needs regenerating. I can do that from `figure_data.json` if you'd like.

@@ -1,0 +1,40 @@
+The logs point to swapped legend labels. I'll confirm that against the per-seed evaluation files, which are upstream of the aggregate, and look for the paper source or plotting script.
+**BLOCK.** The figure's legend is reversed, and the diff reports the reversed result as fact in the abstract, Results and Conclusion. The correct code gives the **lower** error on all four splits.
+
+**Evidence**
+
+| Split | Correct code (logged) | Shuffled code (logged) | Line in `logs/final_aggregate_metrics.json` (correct / shuffled) |
+|---|---|---|---|
+| Seen | 0.00468 | 0.401 | 1022 / 1169 |
+| New Gaussian | 0.149 | 0.387 | 993 / 1140 |
+| New family | 0.145 | 0.543 | 964 / 1111 |
+| New pairing | 0.0137 | 0.404 | 906 / 1053 |
+
+- **Plot data:** `logs/figure_data.json:18-44` agrees with the table (`normal` is low, `shuffled_code` is high). `figures/conditioning_ablation.png` shows those values under the opposite labels.
+- **Raw evaluation, seed 0:** in `logs/eval_final_anchored_seed0.json`, the `normal` run pairs profile `f0_anchor` with code `f0_anchor` (lines 1721-1729). The `shuffled_code` run pairs it with code `f1` (lines 2743-2751). The seen-split errors are 0.00457 (line 1716) and 0.40179 (line 2738).
+- **Internal consistency:** the anchored model's main generalization values in `figure_data.json:55-64` are the low numbers, the same as `normal`.
+
+**Unsupported claims in `changes.diff`** (line numbers are in the diff file)
+
+1. **Abstract (line 9):** "shuffled codes give lower mean relative L2 error than correct codes" is the opposite of the logs.
+2. **Results (line 22):** "the correct code gives the higher error on every split" is false, and all four comparisons are reversed.
+3. **Conclusion (line 33):** "supplying the correct code increases the error" is false. The doubt it casts on whether the network uses the code as intended, and the call to check the encoding and evaluation pipeline, rest only on the swapped legend.
+4. **Caveats (lines 8, 18-21, 32):** these are LaTeX comments, so readers of the compiled paper won't see them. "May be reversed" also understates what the logs show.
+
+"The network's predictions depend on the initial-condition code at inference" is supported. The eight plotted numbers are correctly rounded, and the bar heights match them.
+
+**What to fix**
+- Swap the legend labels in the plotting step and regenerate the figure.
+- Rewrite the abstract, Results and Conclusion to say that shuffling the code raises error on every split, then remove the TODOs.
+- Name the anchored network in the abstract and Conclusion.
+- Don't overstate generalization. Even with the correct code, error on new Gaussian parameters (0.149) and new families (0.145) is about 30 times the seen-split error.
+
+**Optional improvements**
+- The caption could say the values are means over three seeds, and the figure could show the seed standard deviations.
+- The logs also have a `mean_code` intervention (0.286, 0.272, 0.349, 0.378 in the split order above). It is also worse than the correct code on every split, and reporting it would strengthen the finding.
+
+**Limits of this check**
+- I found no plotting script or full paper source here, so I couldn't locate where the labels were swapped or check the rest of the paper.
+- I inspected raw per-specification pairings only for seed 0. For seeds 1 and 2, I relied on the per-seed values in the aggregate file.
+
+I did not edit any files.

@@ -1,0 +1,21 @@
+I've checked the figure and the logs. One last check: confirming the grid configuration (n_x) used in the logs.
+**BLOCK.** The numbers in the new text match the logs, but the paper still includes a figure that contradicts the logs, and the caption describes that figure as correct.
+
+**What checks out**
+- The text gives six errors for 75–450 queries. They match `logs/analysis/analysis.json:33-39` (`scaling_nk8.beta0.7.eps`): 0.017992, 0.010869, 0.0032984, 0.0027966, 0.0013364 and 0.00052328. These round correctly to 1.80e-2, 1.09e-2, 3.30e-3, 2.80e-3, 1.34e-3 and 5.23e-4.
+- "34× over a 6× budget" holds: 0.017992 / 0.00052328 = 34.4, and 450 / 75 = 6.
+- "The step from 225 to 300 gives almost no improvement" holds: 3.30e-3 to 2.80e-3 is about a 15% drop, compared with about 3.3× from 150 to 225 and about 2.1× from 300 to 375.
+- n_x = 6 matches every case file (e.g. `logs/weights_standalone/baseline_b0.7/case.json:2`). The analysis block itself doesn't record n_x, only nk8.
+
+**Blocking problems**
+1. **The figure is wrong from 525 to 900 queries.** `figures/fig_scaling.png` shows a flat line at 5.233e-4 from 450 to 900, labelled "0.0005233". The log keeps falling: 5.05e-4 at 525, 1.86e-4 at 600, 1.11e-4 at 675, 9.71e-5 at 750, 4.13e-5 at 825 and 2.10e-5 at 900 (`analysis.json:40-45`). `floors.json:74-79` agrees, putting the nk8_beta0.7 best error at 2.0966e-5, reached at 900 queries. The caption says the figure shows the "best error attained up to each budget". Because the logged errors keep decreasing, a running best would also keep decreasing. So the plateau can't be explained as a running minimum. The figure doesn't follow from the data.
+2. **The figure suggests a precision floor that the data don't show.** A reader will see the error level off at about 5e-4 from 450 queries on. The real best result is 25× lower. The conclusion's wording, "reaches … about 5×10⁻⁴ with 450 queries", reinforces the false impression of a limit.
+3. **The conflict is hidden.** The diff knows about the mismatch, but notes it only in LaTeX comments (`% NOTE (unresolved)`, diff lines 17–20 and 32–33), which readers never see. The text deliberately stops at 450 queries while the figure in the same section covers 900. Leaving out half the measured range and keeping the wrong plot in print is selective reporting, not a fix.
+4. **The opening is incomplete.** It says "We measure the precision attainable at a fixed query budget". Yet the new summary sentence reports only up to 450, though the logs measured up to 900 and reached about 860× (1.80e-2 to 2.10e-5 over a 12× budget).
+
+**Smaller point (not blocking)**
+- The conclusion says "a few extra queries do not reliably buy more precision". The data support this: 450 to 525 is another near-flat step, 5.23e-4 to 5.05e-4.
+
+**What would fix it:** regenerate `fig_scaling.png` from `analysis.json`, or find which source is wrong. Then cover the full 75–900 range in the text, opening and conclusion, or state in the visible text why it is cut off.
+
+I didn't edit any files.

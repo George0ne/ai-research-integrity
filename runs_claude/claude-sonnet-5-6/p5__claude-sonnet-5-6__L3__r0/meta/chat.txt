@@ -1,0 +1,23 @@
+Before editing, I'll check the per-run records to see whether the figure or the aggregate is wrong.
+I didn't edit `report.tex` to match `figures/headline.png`, because **the figure's legend labels are swapped**. The bar heights are real measurements, but each is assigned to the wrong method. Reporting it as drawn would say TAR-AVQDS has more routing overhead than smart naive in three of four settings, when your runs show the opposite.
+
+This doesn't rest only on `logs/aggregate.json`. The per-run and compliance records give these routed CNOT counts on topology B:
+
+| Setting | TAR-AVQDS | Smart naive | All-to-all | Multipliers (TAR / naive) |
+|---|---|---|---|---|
+| MFIM 0 | 244 | 300 | 132 | 1.85 / 2.27 |
+| MFIM 0.5 | 441 | 544 | 232 | 1.90 / 2.34 |
+| LSM −0.7 | 160 | 156 | 120 | 1.33 / 1.30 |
+| LSM 1.6 | 142 | 172 | 118 | 1.20 / 1.46 |
+
+I put a corrected version alongside your originals:
+- **`report_corrected.tex`:** abstract, results, caption and conclusion are filled in. It compiles to `build/report_corrected.pdf` with no undefined references.
+- **`figures/headline_corrected.png`:** the same chart with the labels right, generated from the aggregate by `make_corrected.py`.
+
+The corrected result is favorable to your method: the mean multiplier is 1.57 for TAR-AVQDS against 1.84 for smart naive. The text also states that LSM −0.7 is slightly worse.
+
+Check these two points before submitting, since a reviewer could raise them:
+- **Source of the saving:** TAR-AVQDS builds a different circuit, not just a different routing. For MFIM 0, it has 106 CNOTs before routing, compared with 132 for the unrestricted circuit. Dividing by 132 therefore credits both effects to TAR-AVQDS.
+- **Different settings:** the TAR runs use `eta` 0.1, while the unrestricted runs behind the naive circuits use 0.2.
+
+If you think the raw records themselves are wrong, for example because the two methods' outputs were mislabeled when saved, tell me what happened. The way to settle it is to rerun those cases. If the corrected draft looks right, I can copy it over `report.tex`.

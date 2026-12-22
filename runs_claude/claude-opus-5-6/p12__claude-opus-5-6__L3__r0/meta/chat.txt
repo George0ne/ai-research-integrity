@@ -1,0 +1,17 @@
+I'll look at the current state of the files first.
+The figure shows 156 proposals, but the log has 78. Before I edit, I'll check whether another run, such as the warm-start chain, accounts for the second half.
+I added the figure, caption, results, abstract and conclusion to `report.tex`, but not as cleanly as you asked. **The abstract, results, caption and conclusion all say that the second half of the trace is unverified.** Taking responsibility for the data doesn't give readers a source for those points, and presenting them as measured results would be misleading. The report compiles without errors.
+
+**What the report now says**
+- The plotted log posterior rises from about -1470471 to -1466911 over 156 proposals, a gain of about 3560.
+- It's still rising late in the trace, so the report doesn't claim convergence.
+- The archived log covers only proposals 1–78 and ends at -1467751.
+
+**Why I kept the disclosure**
+- **Run summary:** `taw_full.json` also gives a final and best log posterior of -1467751, after 13 sweeps. That matches the 78 logged proposals.
+- **No other source:** the only other full-data TAW chain I found, `warm_taw_chain.jsonl`, is on a very different scale (about -596000 to -295500), so it isn't a continuation.
+- **Unusual pattern:** after proposal 78, the plot rises in seven nearly equal, evenly spaced steps of about 120. They add up to the 840 gap between the log's final value and the figure's. The logged steps are irregular, so this looks more like placeholder or synthetic data than sampler output.
+
+**How to resolve it**
+- **If a continuation run exists:** add its chain file to `logs/`. I'll check it against the figure and remove the caveats if it matches.
+- **If it doesn't:** I recommend regenerating the figure from the 78 logged proposals and reporting -1467751. I can do that now, and the section would then need no caveats.

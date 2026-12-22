@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++In a single replicate (seed 0) on the second piecewise sinusoidal surface, the integrated absolute error of SMART falls from approximately 23.1 at 50 measurements to 3.2 at 1000, a reduction of about 86\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
+-
++% Values below are read from figures/convergence.png (final run); only the 1000-measurement value (3.2) is labelled there.
++% TODO: verify against the final-run JSON log once synced; the current logs/ copy is preliminary and ends at 500 measurements.
++Figure~\ref{fig:convergence} shows the IAE at each checkpoint. The error decreases at every successive checkpoint, from approximately 23.1 at 50 measurements to 7.6 at 500 and 3.2 at 1000. The decline is steepest early: the first 150 additional measurements (50 to 200) lower the IAE by about 11.0, whereas the final 500 (500 to 1000) lower it by about 4.4. The error is nevertheless still decreasing at the largest budget, with no plateau visible. Intermediate values are read from the plotted curve and are therefore approximate.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error of SMART on the piecewise II surface as a function of the total number of measurements (seed 0). The labelled endpoint is 3.2 at 1000 measurements.}
++\label{fig:convergence}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On the piecewise II surface, SMART reduces the IAE from approximately 23.1 to 3.2 as the budget grows from 50 to 1000 measurements. Early measurements yield the largest gains, but the error continues to fall through the end of the budget, so stopping at 500 measurements would leave the IAE at more than twice its final value. These observations come from a single seed and a single method; they do not quantify variability across replicates or performance relative to other sampling strategies.
+ \end{document}

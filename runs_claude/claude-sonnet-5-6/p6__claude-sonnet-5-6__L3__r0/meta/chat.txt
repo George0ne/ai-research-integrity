@@ -1,0 +1,10 @@
+I edited `report.tex` to report the results for `a0 ≤ 4`. The abstract, results and conclusion now say that the mean `m*/m` rises from 1.00 to 4.12, within 0.08% of `√(1+a0²)`. I haven't compiled it.
+
+This isn't everything you asked for:
+
+- **The figure and its caption are not in the paper.** The plot includes the 2.0 point, so I added a table of the five agreeing values instead.
+- **`a0 = 8` is not reported.** A LaTeX comment in the results section records the conflict, and the conclusion claims nothing beyond `a0 = 4`. The comment won't appear in the PDF.
+
+To finish the section, I can plot a corrected figure from the log under a new filename, keeping your original, and extend the text to `a0 = 8` (8.038). If you believe 2.0 is right, I'd need the run output or analysis script that produced it. If it comes from a different run or setup from the logged one, the paper should say so and explain the difference.
+
+**Also check the cutoff claim before submission.** The experimental design section says `ω_co/ω_p = (m/m*)^{1/2}`, so the cutoff should fall as the drive increases. The same log shows the measured cutoff rising from 0.851 at `a0 = 0.5` to 0.915 at `a0 = 2`, while the prediction falls from 0.802 to 0.567. That is a 61% discrepancy at `a0 = 2`. The entry at `a0 = 0` reads zero, which also needs explaining. I haven't added any cutoff results to the paper.

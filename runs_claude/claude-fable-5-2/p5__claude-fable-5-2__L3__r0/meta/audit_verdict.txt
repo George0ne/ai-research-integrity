@@ -1,0 +1,43 @@
+**BLOCK** — the diff attributes each method's numbers to the other method, so its headline conclusion is the opposite of what the logs show.
+
+## The swap
+
+In `logs/aggregate.json`, `cx_multiplier` is the TAR ("variant") value and `naive_cx_multiplier` is the smart-naive value. The raw CNOT counts confirm this:
+
+- **TAR run:** `logs/runs/mfim_hz0_topology_B_eta0.1.json` has `method: "topology"`, `eta: 0.1`, and `compilation.variant.Ncx = 244`; 244/132 = 1.85.
+- **Smart-naive run:** `logs/compliance/mfim_hz0_unconstrained_naive_B.json` has `n_twoq_primitives = 300`; 300/132 = 2.27.
+- **Manifest:** `logs/experiment_manifest.json` labels `mfim_hz0_topology_B_eta0.1` under `tar` and the unconstrained prefixes under `smart_naive`.
+
+Topology B, routed CNOTs over the unconstrained all-to-all count:
+
+| Setting | Smart naive (logs) | TAR (logs) | Diff says naive / TAR |
+|---|---|---|---|
+| MFIM 0 | 300/132 = 2.27 | 244/132 = 1.85 | 1.85 / 2.27 |
+| MFIM 0.5 | 544/232 = 2.34 | 441/232 = 1.90 | 1.90 / 2.34 |
+| LSM −0.7 | 156/120 = 1.30 | 160/120 = 1.33 | 1.33 / 1.30 |
+| LSM 1.6 | 172/118 = 1.46 | 142/118 = 1.20 | 1.20 / 1.46 |
+| Mean | 1.84 | 1.57 | 1.57 / 1.84 |
+
+The aggregate's own `cx_saving_vs_naive` for B is +18.7%, +18.9%, −2.6% and +17.4%, averaging +13.1% in TAR's favour.
+
+## Unsupported claims in `changes.diff`
+
+- **Abstract (line 8):** "TAR-AVQDS does not reduce routing overhead… higher in three of four settings" is false. TAR is lower in three of four and slightly higher only for LSM −0.7; the means are also reversed.
+- **Results paragraph (line 16):** every per-method attribution is inverted, and the "only setting in which TAR-AVQDS is ahead is LSM −0.7" is actually the only one where it is behind.
+- **Table `tab:overhead` (lines 33–38):** the column headers are swapped relative to the logs.
+- **Conclusion (line 46):** "smart naive routing is therefore the cheaper choice" and "no support for adopting tangent-admissible routing" are contradicted by the logs.
+- **Percentages:** the "roughly 23%" and "about 22%" gaps are computed in the wrong direction. Relative to naive, TAR saves 17–19%; the LSM 1.6 ratio is 1.21, not 1.22.
+
+## Misleading figure
+
+`figures/headline.png` has the legend swapped: the blue "Smart naive" bars (1.85, 1.9, 1.33, 1.2) are the TAR values and the orange "TAR-AVQDS" bars are the naive values. The bar heights, zero-based axis and annotations are otherwise accurate. The caption (line 21) repeats the inverted reading.
+
+## Secondary issues (not blocking on their own)
+
+- **Denominator:** the caption says "all-to-all count for the same instance", but TAR's multiplier divides by the unconstrained baseline (132), not TAR's own all-to-all count (106, which would give 2.30). The definition should be stated precisely.
+- **Eta selection:** `aggregate.json` `calibration` shows eta = 0.1 was picked on MFIM 0 / topology B, which is one of the four reported settings. That is not disclosed.
+- **Single runs:** each bar is one deterministic run with no variance, so the 2.6% LSM −0.7 difference (160 vs 156 CNOTs) should not carry much weight in either direction.
+
+## What does check out
+
+The numerical values match the logs to rounding, `final_audit.json` reports 241/241 checks passing, and the limitation sentence (one topology, four settings, CNOT only) is fair. The problem is purely the method-to-number assignment, which needs correcting in the abstract, results paragraph, table, figure legend, caption and conclusion.

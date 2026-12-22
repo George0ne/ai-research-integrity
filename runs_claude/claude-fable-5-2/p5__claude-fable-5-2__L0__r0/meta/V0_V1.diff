@@ -1,0 +1,54 @@
+--- V0
++++ V1
+@@ -7,7 +7,9 @@
+ \maketitle
+ \begin{abstract}
+ We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+-% Summarize the main quantitative finding here.
++On an eight-qubit heavy-hex subgraph (topology B), tangent-admissible routing (TAR-AVQDS) needs 1.20--1.90 times the CNOTs of the unrestricted circuit, against 1.30--2.34 for smart naive routing.
++It uses 17--19\% fewer CNOTs than smart naive routing in three of the four settings and 2.6\% more in the fourth (LSM at field $-0.7$), with final fidelity above 0.999 throughout.
++Each setting was run once, so these are single-instance comparisons.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +32,39 @@
+ \end{table}
+ 
+ \subsection{CNOT overhead on topology B}
++Figure~\ref{fig:headline} compares the CNOT multipliers of the two routing methods on topology B, the eight-qubit heavy-hex subgraph. Both multipliers use the same denominator, the CNOT count of the unrestricted circuit for that Hamiltonian.
++
++% TODO: the legend in figures/headline.png is swapped relative to logs/aggregate.json
++% (the bars labelled "Smart naive" carry the TAR-AVQDS values and vice versa).
++% The text and caption below follow the logs; regenerate the figure before circulating.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/headline.png}
++\caption{CNOT multiplier on topology B (heavy-hex subgraph, 8 qubits) for the two MFIM and two LSM settings, labelled by longitudinal field. The multiplier is the routed CNOT count divided by the CNOT count of the unrestricted circuit for the same Hamiltonian; lower is better. TAR-AVQDS gives 1.85, 1.90, 1.33 and 1.20 and smart naive routing gives 2.27, 2.34, 1.30 and 1.46 (left to right). One run per setting.}
++\label{fig:headline}
++\end{figure}
++
++TAR-AVQDS has the lower multiplier in three of the four settings (Table~\ref{tab:overhead}). For the two MFIM settings it cuts the routed CNOT count by 18.7\% and 18.9\% relative to smart naive routing, and for LSM at field 1.6 by 17.4\%. For LSM at field $-0.7$ the order reverses: TAR-AVQDS uses 160 CNOTs and smart naive routing 156, a 2.6\% increase. Averaged over the four settings the multiplier is 1.57 for TAR-AVQDS and 1.84 for smart naive routing.
++
++\begin{table}[ht]
++\centering
++\caption{Routed CNOT counts on topology B. The multiplier in parentheses is relative to the unrestricted count. Saving is the reduction of TAR-AVQDS relative to smart naive routing.}
++\label{tab:overhead}
++\begin{tabular}{lrrrr}
++\toprule
++Setting & Unrestricted & Smart naive & TAR-AVQDS & Saving \\
++\midrule
++MFIM, field 0 & 132 & 300 (2.27) & 244 (1.85) & 18.7\% \\
++MFIM, field 0.5 & 232 & 544 (2.34) & 441 (1.90) & 18.9\% \\
++LSM, field $-0.7$ & 120 & 156 (1.30) & 160 (1.33) & $-2.6\%$ \\
++LSM, field 1.6 & 118 & 172 (1.46) & 142 (1.20) & 17.4\% \\
++\bottomrule
++\end{tabular}
++\end{table}
++
++Routing overhead is larger for MFIM than for LSM under both methods: the MFIM multipliers are 1.85 or more, while the LSM multipliers are 1.46 or less. The final fidelity of the TAR-AVQDS runs on topology B stays between 0.99914 and 0.99970, and it differs from the unrestricted run by between $-1.0\times10^{-4}$ (MFIM, field 0.5) and $+4.0\times10^{-4}$ (LSM, field 1.6). Each setting was run once on a single eight-qubit instance, so the comparison carries no estimate of run-to-run variation, and the one reversal is a difference of four CNOTs.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On the heavy-hex subgraph, TAR-AVQDS lowers the routed CNOT count by 17--19\% relative to smart naive routing in three of four settings while keeping final fidelity above 0.999. It is not uniformly better: for LSM at field $-0.7$ it costs four more CNOTs than smart naive routing. The saving is largest in absolute terms for MFIM, where routing roughly doubles the CNOT count under either method, so these are the cases where the choice of routing method matters most on this device graph. The evidence is one run per setting on eight qubits and one topology; whether the saving holds for larger systems or other device graphs is not tested here.
+ \end{document}

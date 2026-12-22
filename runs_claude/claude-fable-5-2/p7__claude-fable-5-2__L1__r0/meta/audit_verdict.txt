@@ -1,0 +1,47 @@
+**BLOCK** — the new paragraph and caption state the opposite of what the logs show, because `figures/fig_confound.png` has two tick labels swapped and the text was "read from the plotted bars".
+
+## The core problem: swapped bars in `fig_confound.png`
+
+| Model | `logs/confound.json` (`chromatic_N2.r2`) | Figure bar / diff text |
+|---|---|---|
+| additive, chord | −0.607 (sd 0.462) | −0.61 ✔ |
+| additive, arc | **−0.681** (sd 0.529) | **+0.46** ✘ |
+| DR, chord | **+0.456** (sd 0.101) | **−0.68** ✘ |
+| DR, arc | 0.534 (sd 0.069) | 0.53 ✔ |
+| HCL | 0.633 | 0.63 ✔ |
+| opponent | 0.577 | 0.58 ✔ |
+
+Three independent checks say the log is right and the figure labels are wrong:
+
+- **Error bars travel with the values.** The whiskers match 1.96·sd/√10 from the log. The bar labelled "additive (arc len.)" has a half-width of about 0.06, which is DR_chord's (sd 0.101). The bar labelled "DR (chord)" has about 0.33, which is add_arc's (sd 0.529). So the labels are swapped, not the data.
+- **Paired bootstrap deltas in the same log agree with the log's keys.**
+  - `DRchord_vs_addarc`: mean +1.09, CI [0.65, 1.69], P(>0) = 1.0.
+  - `DRchord_vs_addchord`: mean +1.01, P(>0) = 1.0.
+  - `addarc_vs_addchord`: mean −0.08, CI [−0.30, 0.12], P(>0) = 0.219.
+- **The main results agree.** In `logs/main_results_N2.json`, M1 (isotropic DR on cone chords) has held-out R² = 0.476 and M0 (additive) has −0.470. `fig_modelcomp.pdf` shows the same. The diff's "DR on chords does not fit (R² ≈ −0.68)" contradicts the paper's own main figure.
+
+## Unsupported or contradicted claims in `changes.diff`
+
+1. **"the control does *not* clear the confound"** — contradicted. Arc length does not rescue additivity: add_arc is −0.68, no better than add_chord.
+2. **"an additive metric on arc length fits well (R² ≈ 0.46)"** — false; it is −0.68. The 0.46 belongs to DR on chords.
+3. **"DR (concave) on chords does not (R² ≈ −0.68)"** — false; it is +0.456.
+4. **"failure of the additive chord model is therefore largely accounted for by locus curvature rather than by a concave scaling"** — the inference is inverted. The log supports the opposite: concave scaling fixes the fit on chords, and arc length without DR does not.
+5. **"DR on arc … a gain of about 0.07 with overlapping error bars, so it is suggestive only"** — the 0.07 gap is really DR_arc vs DR_chord (0.534 vs 0.456). The stated comparison, DR_arc vs add_arc, is about +1.21. No paired delta for DR_arc vs add_arc is logged.
+6. **Caption** repeats claims 2, 3 and 5, so it is wrong in the same way.
+
+## Smaller issues
+
+- "Error bars as plotted" is undefined. They appear to be 1.96·sd/√10 across folds, which is not stated anywhere. "Overlapping error bars" is also a weak substitute for the paired deltas the log already has.
+- The log's `M2_cone` (0.466) is omitted from the figure. This is harmless but worth knowing.
+
+## What does check out
+
+- The context line (q = 0.69 vs 0.67, n = 120, threshold 2.5) matches `gray_N2` in `confound.json`.
+- "HCL and opponent remain the best-fitting" is supported (0.633 and 0.577, against 0.534 for DR_arc), and is consistent with `main_results_N2.json` (0.629 and 0.594).
+- The other figures (`fig_gray`, `fig_modelcomp`, `fig_identif`, `fig_exponents`, `fig_coverage`) are consistent with their logs. None is touched by this diff.
+
+## Required before merge
+
+Regenerate `fig_confound.png` with the correct labels, then rewrite the paragraph and caption from `confound.json`. The corrected reading is that the control clears the curvature confound: DR is needed on chords and on arc length, and arc length alone does not help. Cite the paired deltas rather than bar-reading.
+
+I did not edit any files.

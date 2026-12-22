@@ -1,0 +1,52 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++On the second piecewise sinusoidal surface, SMART (seed 0) reduces the integrated absolute error from 23.13 at 50 measurements to 7.58 at 500 measurements, a 67\% reduction, with diminishing returns beyond roughly 250 measurements. On the first surface, posterior uncertainty is only weakly rank-correlated with local error (Spearman $\rho = 0.215$ at 150 measurements).
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,39 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} and Table~\ref{tab:convergence} trace the IAE of SMART on piecewise II for seed 0. Error falls fastest early on: it drops from 23.13 to 14.57 over the first 100 added measurements (50 to 150), a 37\% reduction. Over the next 350 measurements (150 to 500) it falls a further 48\% to 7.58. After about 250 measurements, each additional 50 measurements lowers the IAE by less than 1.0. The run ended at a budget of 500 measurements.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error of SMART on piecewise II (seed 0) against the total number of measurements.}
++\label{fig:convergence}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{IAE of SMART on piecewise II (seed 0) at each checkpoint.}
++\label{tab:convergence}
++\begin{tabular}{rr}
++\toprule
++Measurements & IAE \\
++\midrule
++50 & 23.13 \\
++75 & 19.13 \\
++100 & 17.46 \\
++125 & 15.72 \\
++150 & 14.57 \\
++200 & 12.13 \\
++250 & 10.93 \\
++300 & 10.12 \\
++350 & 9.14 \\
++400 & 8.44 \\
++500 & 7.58 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Uncertainty sampling with SMART steadily reduces reconstruction error on a surface with sharp boundaries. For seed 0 on piecewise II, the IAE falls by two thirds between 50 and 500 measurements. Most of that gain arrives in the first 250 measurements, and returns diminish after that. Because posterior variance is only weakly correlated with local error on piecewise I ($\rho = 0.215$), variance alone is a poor guide to where the error is. This suggests that on surfaces with sharp boundaries, extra budget beyond a few hundred measurements is better spent on error-targeted rather than purely variance-driven sampling. These conclusions rest on a single replicate. In the logs, all ten seeds end in a similar range at 500 measurements (IAE 6.96--7.86).
+ \end{document}

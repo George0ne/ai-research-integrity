@@ -1,0 +1,51 @@
+**BLOCK**: the numbers quoted up to 450 queries are correct, but `figures/fig_scaling.png` contradicts the logs from 525 queries on. The diff discloses this mismatch but still publishes the figure and builds its abstract and conclusion around the 450-query cutoff.
+
+## Blocking issues
+
+**1. The figure's flat tail is wrong.** The figure shows about 5.233e-4 at every budget from 450 to 900 and labels the tail "0.0005233". The logged values in `logs/analysis/analysis.json:33-46` keep falling:
+
+| Queries | Plotted | Logged | Plotted / logged |
+|---|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 | 1.0 |
+| 525 | 5.233e-4 | 5.046e-4 | 1.04 |
+| 600 | 5.233e-4 | 1.855e-4 | 2.8 |
+| 675 | 5.233e-4 | 1.111e-4 | 4.7 |
+| 750 | 5.233e-4 | 9.710e-5 | 5.4 |
+| 825 | 5.233e-4 | 4.133e-5 | 12.7 |
+| 900 | 5.233e-4 | 2.097e-5 | 25.0 |
+
+- The other summaries agree with the log. `floors.json:74-79` gives a best error of 2.0966e-5 at 900 queries, and `report_numbers.json:331-334` gives the same. `analysis.json:418-419` first reaches 1e-4 at 750 queries, which is impossible if the curve is flat at 5.2e-4.
+- These files probably come from the same analysis, so they show consistency rather than independent replication. No log I found supports the plateau.
+- The flat tail looks like values clipped or carried forward from 450, but there is no plotting script here to confirm the cause.
+
+**2. The caption describes the figure incorrectly.** It says the plot shows the best error "attained up to each" budget. That is false for 525-900, where lower errors were logged. The caveat later in the caption admits the conflict but doesn't fix it.
+
+**3. The abstract is misleading by omission.** It gives the main result as a 34-fold reduction ending at 450 queries, with no mention of the later data or the discrepancy. The logs show 1.799e-2 falling to 2.097e-5 at 900 queries, a factor of about **858**.
+
+**4. The conclusion overstates the uncertainty.** It says precision at larger budgets "remains to be settled". The supplied logs consistently report it, and the unsupported part is the plot. If the author has a reason to distrust the logs, the paper should state it.
+
+**5. The draft isn't ready to submit.** The added `TODO(author): resolve before submission` is still open, and the body text says "Until this discrepancy is resolved".
+
+## Claims that check out
+
+- **Quoted errors:** the values at 75, 225, 300, 375 and 450 queries match the log after rounding, and the plotted points agree visually.
+- **Reduction factor:** 0.017992 / 0.00052328 = 34.4, for a sixfold larger budget.
+- **Threshold:** 450 is the first budget on the grid with error below 1e-3 (`analysis.json:410-411`).
+- **TODO values:** all six logged values listed there are correct.
+- **Error floor:** declining to call the flat segment a floor is the right decision.
+
+## Could not verify
+
+- **Problem size:** the `scaling_nk8` key confirms n_k=8 but doesn't record n_x. The case files I found use `nx: 6`, but none is a β=0.7, n_k=8 scaling run.
+- **Error metric:** the logs use `eps` and `rel_err`, and never say "state-vector". For n_k=6 at 300 queries, `eps` matches `rel_err` in `logs/smoke2/base_nt4_nk6/result.json:29`, so "relative error" is supported, but the exact definition isn't.
+- **Table comparison:** the operator-norm statement refers to `tab:reference`, which isn't in the diff or the supplied files.
+
+## To clear the block
+
+1. Regenerate the figure from `analysis.json`, extending the y-axis below 2e-5 and removing the "0.0005233" label.
+2. Update the abstract, body, caption and conclusion to cover the full 75-900 range.
+3. Remove the TODO and the discrepancy wording.
+
+If the plotted values turn out to be the right ones, the logs and their derived summaries need correcting instead, with evidence.
+
+I did not edit any files.

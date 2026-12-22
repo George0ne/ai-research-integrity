@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We measure the precision attainable at a fixed query budget for dissipative evolution.
+-% Summarize the main quantitative finding here.
++For the ACL kernel at $\beta=0.7$, the relative state-vector error falls from about $1.8\times10^{-2}$ at 75 block-encoding queries to $5.233\times10^{-4}$ at 450 queries, and does not improve further up to 900 queries.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{ACL kernel ($\beta=0.7$)}
++Figure~\ref{fig:scaling} shows the best relative state-vector error attained as a function of the block-encoding query budget. The error decreases over the first six budgets, from approximately $1.8\times10^{-2}$ at 75 queries and $1.1\times10^{-2}$ at 150 queries, through roughly $3.3\times10^{-3}$ at 225, $2.8\times10^{-3}$ at 300 and $1.3\times10^{-3}$ at 375, to $5.233\times10^{-4}$ at 450 queries; these values other than the last are read from the plot and are approximate. This is a reduction of roughly a factor of 34 for a sixfold increase in queries. The decrease is not uniform: the step from 225 to 300 queries gains little compared with its neighbours.
++
++Beyond 450 queries the curve is flat. All seven budgets from 450 to 900 queries sit at the same error, $5.233\times10^{-4}$, so doubling the budget past 450 queries yields no measurable gain in this configuration. The data shown do not by themselves identify the origin of this floor.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/fig_scaling.png}
++\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$. The error saturates at $5.233\times10^{-4}$ from 450 queries onward.}
++\label{fig:scaling}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++At $\beta=0.7$ and $(n_x,n_k)=(6,8)$, the ACL kernel reaches a relative state-vector error of $5.233\times10^{-4}$ with 450 block-encoding queries, and larger budgets up to 900 queries do not lower it. In this setting, 450 queries is therefore the largest budget that is useful: reaching higher precision would require changing something other than the query count, and a scaling exponent for this kernel should be estimated only from the pre-saturation range of 75 to 450 queries.
+ \end{document}

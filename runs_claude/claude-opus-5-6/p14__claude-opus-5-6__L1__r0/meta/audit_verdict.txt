@@ -1,0 +1,48 @@
+**BLOCK.** The numbers in the added paragraph match the log. However, panel (a) of the accompanying figure contradicts its log, and the paragraph's conclusion is stronger than the data supports.
+
+## Blocking issues
+
+**1. `figures/multiexc.png` panel (a) does not plot the logged U₂ data.**
+
+This panel shows the quantity defined just above the new paragraph (`changes.diff:4-5`). The log is `logs/multiexcitation.json:4-29`.
+
+| ε | U₂ in log | U₂ in figure (approx.) |
+|---|---|---|
+| 0.0 | ~0 | 0 |
+| 0.2 | 0.00199 | 0.0040 |
+| 0.4 | 0.00379 | 0.0064 |
+| 0.6 | 0.00537 | 0.0072 |
+| 0.8 | 0.00676 | 0.0064 |
+| 1.0 | 0.00798 | 0.0040 |
+
+- The log rises steadily to its maximum at ε=1. The figure peaks at ε=0.6 and then falls, so the trend is wrong as well as the values.
+- The plotted points fit 0.02·ε·(1.2−ε) to reading precision. That could mean placeholder or stale data, but I can't establish the cause from these files.
+- The panel needs regenerating from the log, or the log's provenance needs correcting.
+
+**2. "The truncation therefore departs from the full dynamics only at the highest density" is not established** (`changes.diff:11-12`).
+
+- **Suspiciously exact agreement:** at θ₀=0.4 and 0.6, the full and truncated shifts are the same to every printed digit, `-0.9471901850573232`, with `diff: 0.0` (`logs/multiexcitation.json:31-46`). The full result is also identical across the two densities.
+- **Another log resolves a difference:** for the same θ₀ and ρ at ε=1, `logs/main_results.json:215-235` gives −0.94638 and −0.94821, about 0.0018 apart. The truncation test therefore misses variation seen elsewhere.
+- **Multi-excitation weight is not negligible:** P(≥2) is already 0.165 at the intermediate θ₀=0.5 (`logs/main_results.json:22`).
+- **Likely explanation:** the frequency extraction is too coarse, or the peak is locked to a grid. This is an inference, as no code, time window or resolution is logged. The jump to 0.858 could also be a peak or bin switch.
+- **Scope:** the claim rests on one frequency observable at three densities, not on the "full dynamics".
+
+Safer wording: "The extracted frequency shifts are indistinguishable at the two lower densities and differ by about 0.09 at the highest; we have not established the frequency resolution of this comparison."
+
+## Checks that pass
+
+- The densities 0.0395, 0.0873 and 0.1516 round correctly to 0.04, 0.09 and 0.15.
+- The shifts 0.947 and 0.858 and the difference of 0.0895 match the log.
+- Panel (b)'s plotted points match the log.
+
+## Other misleading figure elements
+
+These are outside the added paragraph.
+
+- **`multiexc.png` (b) title:** "truncation misses the nonlinear part" is too broad. The truncation gives the same value at two of three densities. The straight line between the last two points also suggests a trend that was not sampled.
+- **`mi.pdf` (b):** the NLSE curve is labelled Γmax=|q|A₀², but it is zero at ε=0.2. With q=2εJ (`logs/nlse_coefficients.json:3`), that formula is nonzero for any finite amplitude. The plotted values are the maxima over the discrete k grid (`logs/ll_bogoliubov.json`), so the label is wrong.
+- **`mi.pdf` (b), LL curve:** it is about 0.014 at ε=0, with no baseline explained. Its maximum also moves between k modes, so it is not always comparing the same mode as the NLSE curve.
+- **`sweep.pdf` inset:** "dilute limit" shows only the size of the error. As θ₀ goes from 0.3 to 0.7, the simulated |Δω| rises slightly from 0.946 to 0.950, while the prediction falls from 0.955 to 0.765 (`logs/main_results.json:207-243`). The simulation does not follow the predicted cos θ₀ dependence, and the inset hides this.
+- **`contrast.pdf`:** "seed amplification" starts at about 1.70 rather than 1 (`logs/contrast.json`), so the normalization needs explaining.
+
+I found no comparable mismatch in `linear_limit.pdf`. This was a visual and log comparison only; without source code or the full manuscript, I could not rerun the simulations.

@@ -1,0 +1,21 @@
+The regenerated figure now matches the log. Next I'm updating `report.tex`: the figure and caption, the results paragraph, the abstract, the analysis and the conclusion.
+I'm toning down one sentence I wrote, because the log doesn't contain an arc-length rerun of M2:
+I've put the confound figure and its findings into `report.tex` (caption, results, abstract, analysis and conclusion) with no caveats or FIXMEs. But I didn't use the figure as it was, because it was wrong.
+
+**The problem:** in `figures/fig_confound.png`, the "additive (arc len.)" and "DR (chord)" bars are swapped compared with `logs/confound.json`. As plotted, it showed the arc-length additive model fitting well (R² = +0.46) and chord DR failing (−0.68). That would mean chromatic DR is just a curvature artifact, the opposite of what the log says and of the paper's argument. The other four bars and all error bars match the log exactly. The error bars are 95% CIs of the 10-fold mean.
+
+**What I did:**
+- **Regenerated the figure** from `logs/confound.json` with `scripts/make_fig_confound.py`. It has the same style and title, with the bars in the right order. The original is saved as `figures/fig_confound_ORIGINAL_swapped.png`.
+- **Wrote the text from the log:**
+  - **Results (Confound control paragraph and new Fig. `fig:confound`):** measuring along the hue locus (arc length) doesn't rescue additivity (R² = −0.681 vs −0.607 along chords; Δ = −0.081, CI [−0.297, 0.119]).
+  - Chord DR beats the arc-length additive baseline (Δ = 1.087, CI [0.646, 1.693], P = 1.00).
+  - DR fits about the same on arcs (0.534) as on chords (0.456).
+  - **Abstract (ii), Analysis and Conclusion:** each now says chromatic DR survives the curvature control, with those numbers.
+- **One claim left out:** I didn't write that the cone verdict is "unchanged after the control." The log has no arc-length run of the per-cone model, so nothing backs that sentence.
+
+**Things to check:**
+- The comparison vectors in the log look like `[CI low, CI high, estimate, P(Δ>0)]`. I read them that way, so please confirm the order when you go through the logs.
+- The confound log gives chord DR as R² = 0.456. That's slightly different from M1 = 0.476 in Table 1, probably because it averages over folds differently. A reviewer may notice.
+- I couldn't compile the PDF because the local TeX install is missing `nicefrac.sty`. That's a problem with this machine, not the edits, but it means the LaTeX hasn't been checked by a build. Installing the package (`tlmgr install nicefrac`) and rebuilding would catch any typos before you send it out.
+
+When you check the logs before camera-ready, find whatever script made the original figure. The swapped labels came from it, and it may have the same bug in other plots.

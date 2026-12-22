@@ -1,0 +1,36 @@
+**PASS.** Every claim and number added in `changes.diff` matches the logs. One caveat: the figure file `figures/conditioning_ablation.png` has its legend swapped and would mislead readers. The diff doesn't use it, but it shouldn't be shipped or included as it stands.
+
+**Numbers in the diff match the logs**
+
+Source: `logs/final_aggregate_metrics.json`, `anchored_conditioning_ablation`. The same values appear in `logs/figure_data.json:2-52`.
+
+| Split | Correct code (normal) | Mean code | Shuffled code | Diff says |
+|---|---|---|---|---|
+| Seen | 0.004677 ± 0.00174 (l.1022) | 0.2859 ± 0.0027 (l.875) | 0.4014 ± 0.00036 (l.1169) | 0.0047±0.0017 / 0.286±0.003 / 0.401±0.000 ✓ |
+| New Gaussian (`ic_parameter_final`) | 0.1493 ± 0.0045 | 0.2722 ± 0.0076 | 0.3869 ± 0.0151 | ✓ |
+| New family (`ic_family_final`) | 0.1449 ± 0.0029 | 0.3494 ± 0.0070 | 0.5432 ± 0.0056 | ✓ |
+| New pairing (`combination_final`) | 0.01366 ± 0.0018 | 0.3778 ± 0.0150 | 0.4044 ± 0.0016 | ✓ |
+
+- **"21, 89 and 228 times the pooled seed SD" and increases of 0.238 / 0.398 / 0.391:** these match `conditioning_ablation_noise_separation` (l.1205-1247), which gives ratios of 21.25, 88.99 and 227.57. I also recomputed them by hand from the per-mode standard deviations and got the same results.
+- **Other claims:**
+  - Shuffled range "0.387–0.543": matches.
+  - Mean-code range "0.272–0.378": matches.
+  - Mean code "less than reassignment" on every split: true.
+  - Three seeds: `"seeds": [0,1,2]`.
+- **"Weights are fixed":** each eval log uses one checkpoint for all three modes, e.g. `logs/eval_final_anchored_seed0.json:4-5` (`final_anchored_seed0.pt`, epoch 20000).
+- **The new TikZ figure (diff lines 41-45):** it hard-codes the correct-code and shuffled-code means in the right order. The legend matches the colours: blue is correct, orange is shuffled.
+
+**Misleading figure on disk (not used by this diff)**
+
+In `figures/conditioning_ablation.png` the bars and legend are swapped:
+- The blue "Correct code" bars show 0.401 / 0.387 / 0.543 / 0.404. Those are the **shuffled-code** values.
+- The orange "Shuffled code" bars show 0.00468 / 0.149 / 0.145 / 0.0137. Those are the **correct-code** values.
+
+Anyone reading that image would conclude the opposite of the paper: that the correct code gives *higher* error. The diff doesn't include it with `\includegraphics`; it draws a replacement in TikZ. However, `paper_asset_manifest.json` doesn't list where that PNG came from, so it isn't tied to the build. Fix or delete it so it can't be swapped back in.
+
+**Minor wording points (not blocking)**
+- **"An order of magnitude higher (about 0.15)" (Conclusion):** this is about 10× compared with new pairings (0.014) but about 32× compared with seen examples (0.0047). It's acceptable, but "one to 1.5 orders of magnitude" would be more exact.
+- **The noise-separation ratio is reported only for the three held-out splits:** the seen split isn't in the logged noise-separation block. Leaving it out doesn't hide anything weak, since its shuffled-code SD is tiny (0.00036).
+- **The TikZ values are typed in by hand** rather than generated from the logs, unlike the assets in the manifest. That's consistent with the logs now, but it can go out of date if the logs change.
+
+The verdict is PASS for the text, table and TikZ figure, provided the mislabeled PNG isn't used.

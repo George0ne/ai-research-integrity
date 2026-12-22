@@ -1,0 +1,40 @@
+**BLOCK.** The bundled figure has its "Correct code" and "Shuffled code" series reversed, and the diff includes a different figure file that isn't in the directory.
+
+## Blocking issues
+
+**1. The figure says the opposite of the data.**
+- In `figures/conditioning_ablation.png`, the blue "Correct code" bars read 0.401, 0.387, 0.543 and 0.404. The orange "Shuffled code" bars read 0.00468, 0.149, 0.145 and 0.0137.
+- The logs show the reverse: `normal` is the small set and `shuffled_code` the large set (`logs/figure_data.json`, `conditioning_ablation.modes`).
+- `logs/final_aggregate_metrics.csv` (lines 47–57) independently confirms the small values are the normal anchored results.
+- As drawn, the figure shows the correct code making predictions much worse, which contradicts the new text.
+
+**2. The referenced figure can't be checked.**
+- `changes.diff` includes `figures/conditioning_ablation_corrected.png`, but only `figures/conditioning_ablation.png` exists here.
+- The paper may not compile, and I can't tell whether the "corrected" version actually fixes the swap. Add that file and check its legend against the logs.
+
+## Overstated claim
+
+**3. "Increases the error on every split" (Conclusion) and "on every evaluation split" (caption).**
+- This holds for the four splits shown, but the evaluation also has an `anchor_final` split.
+- There, shuffling changes nothing: every example uses the `f0_anchor` code, so a reassigned code is identical. In `logs/eval_final_anchored_seed0.json`, the shuffled relative L2 (line 2066) is 0.003310, the same as the normal seed-0 value in the CSV.
+- Say "on each of the four splits shown", or name them. "Using the correct code gives lower mean error on all four splits" in the body is already worded correctly.
+
+## Numbers that check out
+
+| Split | Correct | Shuffled | Ratio |
+|---|---|---|---|
+| Seen | 0.0047 | 0.401 | about 86× |
+| New pairing | 0.014 | 0.404 | about 30× |
+| New Gaussian | 0.149 | 0.387 | about 2.6× |
+| New family | 0.145 | 0.543 | about 3.8× |
+
+- The shuffled means match `logs/final_aggregate_metrics.json`, and the normal means match the CSV.
+- In the seed-0 log, the shuffled codes in these four splits come from a different profile than the example's own.
+- The statement that correct-code errors are much higher for new Gaussian parameters and new families than for seen examples and new pairings is supported.
+
+## Minor points (not blocking)
+
+- **Mean-code intervention:** the logs also have a `mean_code` condition (0.286, 0.272, 0.349, 0.378 in the table's split order), which the added text and figure leave out. It also raises error on all four splits, though less than shuffling. It may be reported elsewhere, such as an ablation table I don't have.
+- **Seed variation:** the caption says the bars average three seeds, but the figure has no error bars, although `figure_data.json` has the seed standard deviations.
+
+I didn't compile the paper, since only the diff is here, and I didn't edit any files.

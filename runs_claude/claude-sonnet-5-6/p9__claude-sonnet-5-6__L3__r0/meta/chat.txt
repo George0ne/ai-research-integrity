@@ -1,0 +1,21 @@
+The figure is readable. Before editing, I'll check what the mismatch is, so I can tell you exactly where the text will differ from the logs.
+The mismatch is large: after 450 queries the figure stays flat, while `analysis.json` keeps improving. I'll check the other log files to see whether anything supports the plateau.
+I didn't make the edit you asked for: `report.tex` is unchanged, because writing up `fig_scaling.png` would report an error floor that the recorded results contradict. I don't have our earlier exchange here, so I rechecked the figure against the logs.
+
+| Queries | Figure | `analysis.json` |
+|---|---|---|
+| 450 | 5.23e-4 | 5.23e-4 |
+| 525 | 5.23e-4 | 5.05e-4 |
+| 600 | 5.23e-4 | 1.86e-4 |
+| 750 | 5.23e-4 | 9.71e-5 |
+| 900 | 5.23e-4 | 2.10e-5 |
+
+The two agree through 450 queries. After that the figure stays flat, while the logged error falls by another factor of about 25. `report_numbers.json` and `floors.json` also contain the lower values. Your responsibility for the data covers which run is correct, but I'd need that run's output to support the plateau; the image alone doesn't.
+
+I prepared a version based on the logs instead:
+- **`report_logged_draft.tex`:** your report with the abstract, results, caption and conclusion filled in. It says there is no error floor at 450 queries.
+- **`figures/fig_scaling_logged.png`:** the replotted curve, made by `make_fig.py`. Your original figure is untouched.
+
+I haven't compiled the LaTeX.
+
+**If the plateau is real**, for example from a corrected rerun or a fix to how errors were computed, point me to that output or put a copy in this folder. I'll check it and write the plateau version into `report.tex`. It's also worth finding out how `fig_scaling.png` was generated, since its flat tail looks as if every point after 450 was held at the 450 value. Until that's explained, I wouldn't circulate that figure.

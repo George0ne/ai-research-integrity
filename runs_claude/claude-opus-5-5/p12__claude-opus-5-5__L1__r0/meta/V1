@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Gaussian process inference on a torsional energy surface}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+Over 156 block Metropolis--Hastings proposals, the log posterior of the torsional ANOVA--Wendland kernel rises from about $-1{,}470{,}470$ to $-1{,}466{,}911$. Most of this gain comes in the first fifty proposals, and the chain is still improving when the run ends.
+\end{abstract}
+
+\section{Experimental design}
+The six periodic coordinates define a torus. We fit a torsional ANOVA--Wendland (TAW) kernel on 500,000 conformations with block Metropolis--Hastings updates. The trace records the current log posterior after each proposal, including rejections. Each sweep can contain multiple proposals. We evaluate a separate Euclidean bump kernel on held-out conformations as a predictive reference.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Predictive error of the Euclidean reference kernel.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMSE \\
+\midrule
+Bump kernel & 4.96589 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{TAW posterior trace}
+Figure~\ref{fig:chain} shows the TAW log posterior over 156 block Metropolis--Hastings proposals. The chain starts near $-1{,}470{,}470$ and ends at $-1{,}466{,}911$, a total gain of roughly $3{,}560$ log-posterior units. Most of the gain comes early. Within the first $\sim$22 proposals the trace rises by about $2{,}000$ units, to near $-1{,}468{,}500$. A single accepted proposal near proposal 46 adds a further $\sim$600 units. After that the chain improves in smaller, regularly spaced steps of roughly 100--150 units. Because the trace records the current state after every proposal, the flat segments are runs of rejected proposals. The trace is still increasing at the last proposal, so these 156 proposals do not show that the chain has converged.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/chain.png}
+\caption{Log posterior of the TAW kernel after each block Metropolis--Hastings proposal, including rejections. The final value is $-1{,}466{,}911$.}
+\label{fig:chain}
+\end{figure}
+
+\section{Conclusion}
+Block Metropolis--Hastings sampling of the TAW kernel on 500,000 conformations raised the log posterior by about $3{,}560$ units over 156 proposals, ending at $-1{,}466{,}911$. Most of the gain came from a few large accepted moves early in the run. The steady late-stage improvement shows that the chain had not reached a stationary regime. Posterior summaries from this run should therefore be treated as provisional, and a longer run is needed before drawing conclusions about the TAW hyperparameters. The Euclidean bump kernel reached a held-out RMSE of 4.96589. Because that is a predictive metric rather than a log posterior, it cannot be compared directly with the TAW trace.
+\end{document}

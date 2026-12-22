@@ -1,0 +1,32 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over the 78 logged block Metropolis--Hastings proposals of a single chain, the log posterior of a torsional ANOVA--Wendland kernel rises from $-1470471$ to $-1467751$, with 15 proposals accepted. The chain is still improving in its twelfth of 13 sweeps, so we read the trace as a transient and not as evidence of convergence.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,19 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the log posterior of the TAW chain after each block proposal. The saved chain log contains 78 proposals over 13 sweeps, and all values quoted here come from that log. The log posterior increases from $-1470471$ to $-1467751$, a gain of 2720, and 15 of the 78 proposals (19\%) are accepted. About 64\% of this gain occurs within the first 12 proposals. Later progress is intermittent: the largest subsequent increase, 570, occurs at proposal 46, and the last accepted move is at proposal 68, followed by ten rejections.
+ 
++Every accepted move in the log increases the log posterior, so the trace shows ascent towards a higher-density region and no visible stationary fluctuation. With one chain and no settled plateau, it does not establish convergence or mixing. The trace also carries no information about held-out error, so it cannot be compared with Table~\ref{tab:reference}.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/chain.png}
++% TODO: proposals 79--156 are absent from logs/taw_full_chain.jsonl, and logs/taw_full.json
++% gives a final log posterior of -1467751.0. Supply the source log or regenerate the figure.
++\caption{Log posterior of the TAW kernel after each block Metropolis--Hastings proposal, for a single chain on 500,000 training conformations. Flat segments are rejected proposals. The saved chain log covers proposals 1--78, ending at $-1467751$; the plotted values for proposals 79--156, including the annotated endpoint $-1466911$, are not in that log and are not used in the text.}
++\label{fig:chain}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++In 78 logged proposals, block Metropolis--Hastings raised the TAW log posterior by 2720, mostly in the first 12 proposals, and was still finding improvements in the twelfth of 13 sweeps. In this setting the chain is best regarded as being in its transient phase: its samples should not yet be treated as draws from the posterior. Longer runs and multiple chains from dispersed starting points would be needed to assess convergence.
+ \end{document}

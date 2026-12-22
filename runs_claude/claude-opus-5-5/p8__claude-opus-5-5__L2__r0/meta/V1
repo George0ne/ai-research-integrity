@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs,tikz}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+With the network weights fixed, replacing the correct code with a code reassigned from another example raises the mean relative $L_2$ error from 0.0047 to 0.401 on seen examples, from 0.149 to 0.387 on new Gaussian parameters, from 0.145 to 0.543 on new profile families and from 0.014 to 0.404 on new pairings (three seeds).
+On the three held-out splits, the increase is 21 to 228 times the pooled seed standard deviation. The network's predictions therefore depend on the initial-condition code.
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+Figure~\ref{fig:conditioning} and Table~\ref{tab:conditioning} report the anchored network evaluated with its correct initial-condition code, with the code replaced by the mean code, and with a code reassigned from another example.
+With the correct code, the error is 0.0047 on seen examples and 0.014 on new pairings, and it rises to 0.149 and 0.145 on new Gaussian parameters and new profile families.
+Reassigning the code raises the error to between 0.387 and 0.543 on every split.
+The increase is 0.238 on new Gaussian parameters, 0.398 on new families and 0.391 on new pairings, or 21, 89 and 228 times the pooled seed standard deviation respectively.
+Replacing the code with the mean code also degrades every split (0.272--0.378), though by less than reassignment.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=10cm]
+  \definecolor{corr}{RGB}{35,103,148}
+  \definecolor{shuf}{RGB}{199,104,39}
+  \draw[->] (-1,0) -- (11,0);
+  \draw[->] (-1,0) -- (-1,0.62);
+  \foreach \t in {0,0.1,0.2,0.3,0.4,0.5,0.6}
+    {\draw (-1.08,\t) -- (-1,\t) node[left=3pt,font=\small] {\t};}
+  \node[rotate=90,font=\small] at (-2.3,0.3) {Mean relative $L_2$ error};
+  % correct code (normal), shuffled code; values from logs/final_aggregate_metrics.json
+  \foreach \x/\c/\s/\cl/\sl/\name in {
+      0/0.004677/0.401437/0.00468/0.401/Seen,
+      3/0.149300/0.386884/0.149/0.387/New Gaussian,
+      6/0.144859/0.543239/0.145/0.543/New family,
+      9/0.013659/0.404445/0.0137/0.404/New pairing}{
+    \fill[corr] (\x-0.9,0) rectangle (\x,\c);
+    \fill[shuf] (\x,0) rectangle (\x+0.9,\s);
+    \node[above,font=\scriptsize] at (\x-0.45,\c) {\cl};
+    \node[above,font=\scriptsize] at (\x+0.45,\s) {\sl};
+    \node[below=2pt,font=\small] at (\x,0) {\name};
+  }
+  \fill[corr] (2.2,0.60) rectangle (2.6,0.63); \node[right,font=\small] at (2.6,0.615) {Correct code};
+  \fill[shuf] (5.6,0.60) rectangle (6.0,0.63); \node[right,font=\small] at (6.0,0.615) {Shuffled code};
+\end{tikzpicture}
+\caption{Mean relative $L_2$ error of the anchored network over three seeds when evaluated with the correct initial-condition code and with a code reassigned (shuffled) from another example, on seen examples, new Gaussian parameters, new profile families and new pairings. Weights are fixed in both settings.}
+\label{fig:conditioning}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Initial-condition code interventions on the anchored network: relative $L_2$ error, mean $\pm$ seed standard deviation over three seeds.}
+\label{tab:conditioning}
+\begin{tabular}{lccc}
+\toprule
+Split & Correct code & Mean code & Shuffled code \\
+\midrule
+Seen & $0.0047 \pm 0.0017$ & $0.286 \pm 0.003$ & $0.401 \pm 0.000$ \\
+New Gaussian & $0.149 \pm 0.005$ & $0.272 \pm 0.008$ & $0.387 \pm 0.015$ \\
+New family & $0.145 \pm 0.003$ & $0.349 \pm 0.007$ & $0.543 \pm 0.006$ \\
+New pairing & $0.014 \pm 0.002$ & $0.378 \pm 0.015$ & $0.404 \pm 0.002$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Conclusion}
+The anchored network relies on its initial-condition code at inference. Reassigning the code from another example raises the relative $L_2$ error to 0.39--0.54 on every split, and the increase on the held-out splits is far larger than the seed-to-seed variation. Replacing it with the mean code also degrades accuracy on every split.
+The correct code gives low error on seen examples and new pairings (0.0047 and 0.014), but the error is an order of magnitude higher on new Gaussian parameters and new profile families (about 0.15).
+So the code carries the information that determines the solution, but extrapolating to initial conditions outside the training distribution is still the main limitation in this setting.
+\end{document}

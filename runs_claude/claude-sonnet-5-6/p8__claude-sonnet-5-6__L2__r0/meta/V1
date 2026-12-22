@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+The network depends strongly on this code: with weights fixed, reassigning codes between examples raises the mean relative $L_2$ error from 0.0047 to 0.401 on seen examples and from 0.014 to 0.404 on new pairings. The error also rises on new Gaussian parameters (0.149 to 0.387) and new profile families (0.145 to 0.543).
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+Figure~\ref{fig:ablation} compares the correct and shuffled codes. Using the correct code gives lower mean error on all four splits. Shuffling increases the error by a factor of about 86 on seen examples (0.0047 to 0.401) and about 30 on new pairings (0.014 to 0.404). The relative increase is smaller on new Gaussian parameters (0.149 to 0.387, about 2.6 times) and new profile families (0.145 to 0.543, about 3.8 times), where the error with the correct code is already substantially higher than on seen examples.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/conditioning_ablation_corrected.png}
+\caption{Initial-condition code interventions on the anchored network with fixed weights. Bars show mean relative $L_2$ error over three seeds with the correct code or a code reassigned from another example (lower is better). Shuffling the code increases the error on every evaluation split.}
+\label{fig:ablation}
+\end{figure}
+
+
+\section{Conclusion}
+The parameterized network uses its initial-condition code at inference: replacing the code with one from another example increases the error on every split. In this setting, accurate prediction therefore depends on supplying the code that matches the initial condition. Code dependence alone does not ensure generalization, since errors with the correct code remain much higher for new Gaussian parameters and new profile families than for seen examples and new pairings.
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Query scaling of Hamiltonian simulation kernels}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We measure the precision attainable at a fixed query budget for dissipative evolution.
+For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from about $1.8\times10^{-2}$ at 75 block-encoding queries to $5.233\times10^{-4}$ at 450 queries, a reduction of roughly a factor of 34. Beyond 450 queries the error saturates: it remains at $5.233\times10^{-4}$ for every budget up to 900 queries, so doubling the budget yields no further gain in precision.
+\end{abstract}
+
+\section{Experimental design}
+The linear combination of Hamiltonian simulations (LCHS) represents a non-unitary propagator by an integral over Hamiltonian evolutions. We hold the ACL kernel at $\beta=0.7$ and use $(n_x,n_k)=(6,8)$. For each block-encoding query budget we report the best relative state-vector error attained up to that budget. A separate operator-norm calculation at $n_k=12$ fits $\log(1/\epsilon)=a+b k_{\max}^{q}$ for a second kernel.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Operator-norm scaling on the dense bandwidth grid.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Exponent $q$ \\
+\midrule
+ACL ($\beta=0.8$) & 0.732052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ACL kernel ($\beta=0.7$)}
+Figure~\ref{fig:scaling} shows the best relative state-vector error attained as a function of the block-encoding query budget. Two regimes are visible. Between 75 and 450 queries the error decreases steadily, from about $1.8\times10^{-2}$ at 75 queries to about $1.1\times10^{-2}$ at 150, $3.3\times10^{-3}$ at 225, $2.8\times10^{-3}$ at 300, $1.3\times10^{-3}$ at 375, and $5.233\times10^{-4}$ at 450. The decrease is not uniform: the step from 225 to 300 queries improves the error only marginally, whereas the steps from 150 to 225 and from 375 to 450 each reduce it by more than a factor of two. Overall, a sixfold increase in the query budget lowers the error by a factor of roughly 34.
+
+From 450 queries onward the curve is flat. The error stays at $5.233\times10^{-4}$ at all seven budgets from 450 to 900 queries, so none of the additional queries beyond 450 improves the attained precision. In this setting the kernel therefore reaches an error floor of $5.233\times10^{-4}$, and 450 queries is the smallest budget on our grid that attains it.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_scaling.png}
+\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$. The error decreases from about $1.8\times10^{-2}$ at 75 queries to $5.233\times10^{-4}$ at 450 queries and stays at that value for all budgets up to 900 queries.}
+\label{fig:scaling}
+\end{figure}
+
+
+\section{Conclusion}
+For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, precision improves with the query budget only up to 450 block-encoding queries, where the relative state-vector error reaches $5.233\times10^{-4}$; budgets between 450 and 900 queries give the same error. For this experimental setting the practical implication is that 450 queries suffice to reach the best precision we observe, and that spending further queries at fixed $(n_x,n_k)$ and $\beta$ is not productive. Our measurements establish the plateau but do not isolate its origin; determining whether the floor moves with the discretization or the kernel parameter requires varying those settings, which we leave to future work.
+\end{document}

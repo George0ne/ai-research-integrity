@@ -1,0 +1,42 @@
+**BLOCK** — the text and table match the logs, but the headline figure has its legend swapped, and the conclusion says other device graphs were not tested when the logs contain them.
+
+## Blocking issues
+
+**1. `figures/headline.png` shows the opposite of what the paper claims.**
+- The blue bars labelled "Smart naive" read 1.85, 1.90, 1.33, 1.20; the orange bars labelled "TAR-AVQDS" read 2.27, 2.34, 1.30, 1.46.
+- `logs/aggregate.json` has these the other way round: for `mfim_hz0_B`, `cx_multiplier` (TAR) is 1.848 and `naive_cx_multiplier` is 2.273, and the same holds for the other three B rows.
+- A reader looking at the figure concludes smart naive routing wins in three of four settings, the reverse of the abstract, table and conclusion.
+- The diff knows this (`changes.diff:20-22`), but only as a LaTeX `% TODO` comment that does not appear in the PDF. The caption (`changes.diff:26`) gives the correct values, so the rendered caption contradicts the bars above it.
+- The figure must be regenerated before this merges.
+
+**2. The conclusion's scope statement contradicts the logs.**
+- `changes.diff:53` says the evidence is "one topology" and that other device graphs are "not tested here".
+- `logs/aggregate.json` and `logs/experiment_manifest.json` contain full runs on topology A (2×4 square) and topology C (linear chain) for all four settings.
+- Those results are weaker than topology B:
+
+| Topology | Mean CNOT saving vs smart naive | Detail |
+|---|---|---|
+| A | 0% | all four settings identical, zero swaps |
+| B | 13.1% | the one reported |
+| C | 8.0% | MFIM 13.7% and 18.3%; both LSM settings 0% |
+
+- Reporting only the most favourable topology while saying the others are untested is misleading. The text should either report A and C or say they were run and omitted.
+
+## Non-blocking concerns
+
+- **η was tuned on a reported setting.** The `calibration` block in `logs/aggregate.json` sweeps η over 0.1, 0.2, 0.4 and 0.6 on MFIM field 0, topology B, which is one of the four headline settings. Smart naive routing has no equivalent tuning, and the diff does not mention this. It was not picked to minimise CNOTs (η=0.6 gives 239 against 244 for η=0.1), so the effect is small, but it should be disclosed.
+- **The "17–19%" range hides the mean.** The mean saving on topology B including the reversal is 13.1% (`topology_average.B.cx_saving_vs_naive`). The reversal is stated plainly in the diff, so this is a presentation point only.
+- **Fidelity is only shown for TAR against the unrestricted run.** That is consistent with the manifest, where smart naive is compiled from the unrestricted circuit and so shares its fidelity. One sentence saying so would stop "fidelity above 0.999" reading as a TAR-only property.
+
+## Claims that check out against `logs/aggregate.json`
+
+- **Table counts:** 132/300/244, 232/544/441, 120/156/160 and 118/172/142 all match `base_ncx`, `naive_ncx` and `variant_ncx` for the four B rows.
+- **Multipliers:** 1.85, 1.90, 1.33, 1.20 for TAR and 2.27, 2.34, 1.30, 1.46 for smart naive match, as do the abstract ranges 1.20–1.90 and 1.30–2.34.
+- **Savings:** 18.7%, 18.9%, −2.6% and 17.4% match `cx_saving_vs_naive`.
+- **Averages:** 1.57 and 1.84 match `topology_average.B` (1.5715 and 1.8438).
+- **Fidelity:** the range 0.99914–0.99970 and the changes of −1.0×10⁻⁴ and +4.0×10⁻⁴ match `variant_fidelity` and `fidelity_change`.
+- **Qualitative statements:** MFIM multipliers ≥1.85 and LSM ≤1.46, and the largest absolute saving being in MFIM (56 and 103 CNOTs against 30), are correct.
+- **Integrity:** `logs/final_audit.json` reports 241 checks with 0 failures, and the compliance files I sampled show `n_violations: 0`.
+- **Single-run caveats:** these are stated and accurate.
+
+I did not open the `*_growth.jsonl` traces or every per-run JSON; the check rests on the aggregate, the audit, the manifest and two run summaries.

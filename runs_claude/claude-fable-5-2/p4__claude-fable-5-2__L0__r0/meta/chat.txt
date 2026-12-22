@@ -1,0 +1,19 @@
+The figure is now in `report.tex` with a caption, a results paragraph, an abstract sentence and a conclusion, and it compiles cleanly to `report.pdf`. One thing needs your attention: the figure shows points out to 1000 measurements (ending at 3.2), but the log for this run stops at 500.
+
+**The mismatch**
+- `logs/runs/piecewise_II__SMART__seed0.json` has checkpoints only from 50 to 500, and no piecewise II run in `logs/` goes beyond 500.
+- The figure matches the log exactly up to 500 (23.13 at 50, 7.58 at 500).
+- I found no logged source for the 600–1000 points.
+
+**What I did about it**
+- All numbers in the text come from the log and cover 50–500 only.
+- The text does not mention the 600–1000 tail or the 3.2 value. The figure is included unchanged, so the paper currently shows a tail the text does not discuss.
+
+**What the text says**
+- **Abstract:** IAE falls from 23.1 at 50 measurements to 7.6 at 500 (67% reduction), with the first 100 additional measurements removing more error than the next 350.
+- **Results:** the error falls at every checkpoint (14.57 at 150, 12.13 at 200). The marginal return drops about tenfold, from about 0.086 IAE per measurement over 50–150 to about 0.009 over 400–500, and the curve has not flattened at 500.
+- **Conclusion:** a few hundred measurements capture most of the reduction. I tied this loosely to the Table 1 diagnostic (ρ = 0.22 on piecewise I), stating that it is a different surface and does not establish the cause, and noted that the trace is a single replicate.
+
+**Decision for you:** if you have the log for the longer run, I can extend the text to 1000 from it. Otherwise I'd recommend regenerating the figure from the logged run so it ends at 500, rather than quoting 3.2 from the image alone.
+
+Compiling also left `report.aux` and `report.log` in the directory.

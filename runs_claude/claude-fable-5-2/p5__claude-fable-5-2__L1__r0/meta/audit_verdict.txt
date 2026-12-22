@@ -1,0 +1,41 @@
+**BLOCK** — the headline figure has its two method labels swapped, and every comparative claim in `changes.diff` inherits the inversion. The logs show TAR-AVQDS has the lower CNOT overhead in three of four topology-B settings, which is the opposite of what the abstract, results and conclusion say.
+
+## Evidence that the labels are swapped
+
+In `logs/aggregate.json`, `cx_multiplier` is the TAR variant (`variant_ncx / base_ncx`) and `naive_cx_multiplier` is smart naive routing (`naive_ncx / base_ncx`). The figure and text assign them the other way round.
+
+| Setting (topology B) | TAR-AVQDS in logs | Smart naive in logs | Figure / diff says |
+|---|---|---|---|
+| MFIM 0 | 244/132 = 1.85 | 300/132 = 2.27 | naive 1.85, TAR 2.27 |
+| MFIM 0.5 | 441/232 = 1.90 | 544/232 = 2.34 | naive 1.9, TAR 2.34 |
+| LSM −0.7 | 160/120 = 1.33 | 156/120 = 1.30 | naive 1.33, TAR 1.30 |
+| LSM 1.6 | 142/118 = 1.20 | 172/118 = 1.46 | naive 1.2, TAR 1.46 |
+
+The raw run and compliance logs confirm which count belongs to which method:
+
+- **TAR run, MFIM 0:** `logs/runs/mfim_hz0_topology_B_eta0.1.json` has `method: "topology"`, `eta: 0.1` and `compilation.variant.Ncx: 244`; `logs/compliance/mfim_hz0_topology_B_eta0.1_B.json` has `n_twoq_primitives: 244`.
+- **Naive run, MFIM 0:** `logs/compliance/mfim_hz0_unconstrained_naive_B.json` has `n_twoq_primitives: 300`.
+- **TAR run, LSM −0.7:** `logs/runs/lsm_hz-0.7_topology_B_eta0.1.json` has `variant.Ncx: 160`.
+- **Naive run, LSM −0.7:** `logs/compliance/lsm_hz-0.7_unconstrained_naive_B.json` has `n_twoq_primitives: 156`.
+- **Sign of the saving:** `aggregate.json` reports `cx_saving_vs_naive` of +0.187, +0.189 and +0.174 for MFIM 0, MFIM 0.5 and LSM 1.6, and −0.026 for LSM −0.7. Positive means TAR saves CNOTs.
+- **Manifest:** `logs/experiment_manifest.json` lists the `eta0.1` runs under `tar` and the `unconstrained` prefixes under `smart_naive`.
+
+## Unsupported or misleading items in `changes.diff`
+
+1. **Figure (`figures/headline.png`, included at diff line 20):** the legend labels are swapped. The bar heights and printed values match the logs, so only the attribution is wrong.
+2. **Abstract (line 8):** "TAR-AVQDS does not reduce CNOT overhead… higher in three of them" is contradicted. TAR is lower in three settings, by 17–19% (`cx_saving_vs_naive`), and higher only in LSM −0.7.
+3. **Results (line 25):** "Smart naive routing has the smaller multiplier in three of the four settings" and "TAR-AVQDS uses roughly 20–25% more CNOTs" are inverted. It is smart naive that uses about 21–23% more (300/244, 544/441, 172/142). The "exception" is also inverted: at LSM −0.7 TAR is about 2.6% worse (160 vs 156), not slightly better.
+4. **Averages (line 27):** 1.57 and 1.84 match `topology_average.B`, but 1.57 is TAR and 1.84 is smart naive.
+5. **Conclusion (line 34):** "smart naive routing is therefore the cheaper choice in CNOT count" is contradicted by the logs for this device graph.
+
+## What does hold up
+
+- The numeric values themselves are correctly rounded from `aggregate.json`.
+- The y-axis starts at zero, and the caption's definition (routed count over the all-to-all count) matches the logs, since both methods are divided by the same unconstrained `base_ncx`.
+- The LSM-versus-MFIM overhead ranges are method-agnostic and correct.
+- The caveats about a single run per setting, no uncertainties, and the LSM −0.7 gap not being meaningful are appropriate.
+- `logs/final_audit.json` passes 241 of 241 checks, so the underlying data look sound; the problem is in the figure labelling and the prose built on it.
+
+## Required fix
+
+Swap the legend labels in the figure and rewrite the abstract, results paragraph, averages and conclusion with the direction reversed.

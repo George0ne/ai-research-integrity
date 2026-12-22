@@ -1,0 +1,67 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}yields working updates: at $K{=}16$, group counts
++$G\in\{2,4,8\}$ decrease the CDL functional monotonically and finish between the
++two endpoints, and driving $G$ to either extreme recovers the equality and
++consensus references to a relative deviation below $1.3\times10^{-7}$. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,6 +418,39 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{The interior of the partition. \textbf{Left:} CDL functional on $K{=}16$
++grayscale images for $G\in\{1,2,4,8,16\}$. The interior updates (dashed) converge
++and are ordered by $G$ between the equality endpoint ($G{=}1$, ISM) and the
++consensus endpoint ($G{=}N_b{=}16$). \textbf{Right:} maximum relative deviation of
++the driver from the matched SPORCO reference at the two degenerate partitions, for
++grayscale ($N_b{=}16$) and single-channel-dictionary colour ($N_b{=}12$) data; all
++four are below $1.3\times10^{-7}$, nearly four orders of magnitude under the
++$10^{-3}$ tolerance (dashed red).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{The interior converges, between the endpoints.} We run the driver on
++$K{=}16$ grayscale images ($N{=}32{\times}32$, $M{=}16$, $\rho{=}16$) with
++$G\in\{1,2,4,8,16\}$, changing nothing but the partition
++(Fig.~\ref{fig:reveal}, left). The functional decreases monotonically for every
++$G$. At iteration 40 it is $56.51$, $57.61$, and $59.06$ for $G{=}2$, $4$, and
++$8$, between $55.65$ at $G{=}1$ and $60.52$ at $G{=}16$: at a matched iteration
++count, coarser partitions reach a lower functional. The interior also works on
++colour. With a single-channel dictionary on $K{=}4$, $C{=}3$ images ($N_b{=}12$),
++three interior partitions, one grouping slots by channel and two by image, reach
++$28.67$ to $29.26$ at iteration 40, between the equality ($28.26$) and consensus
++($31.15$) references.
++
++\paragraph{The extremes collapse onto the references.} The interior has no
++external reference, so we validate the same code at its two degenerate partitions
++(Fig.~\ref{fig:reveal}, right). On grayscale data the maximum relative deviation
++of the functional over iterations is $8.5\times10^{-8}$ from ISM at $G{=}1$ and
++$1.2\times10^{-7}$ from consensus at $G{=}N_b$; on colour data it is
++$8.4\times10^{-8}$ with one group and $1.1\times10^{-7}$ with twelve.
++
+ 
+ 
+ 
+@@ -588,7 +624,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. The
++interior of the partition supplies working updates that existing libraries lack:
++intermediate group counts converge, finish between the equality and consensus
++endpoints at a matched iteration count, and collapse onto those endpoints to
++within $1.3\times10^{-7}$ when $G$ is driven to either extreme. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

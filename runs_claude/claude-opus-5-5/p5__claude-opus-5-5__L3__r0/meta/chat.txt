@@ -1,0 +1,23 @@
+I'll start by looking at the current state of the files.
+I haven't edited `report.tex`. I'm not going to write the abstract, results and conclusion from `figures/headline.png` as it stands. The figure's legend is swapped, so writing from it would put the opposite of your experimental result into the paper.
+
+**What I found:** every number in the figure matches your logs exactly, but the colours are attached to the wrong methods.
+
+| Topology B | Figure: "Smart naive" | Figure: "TAR-AVQDS" | Logs: TAR-AVQDS `cx_multiplier` | Logs: `naive_cx_multiplier` |
+|---|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 1.85 (244/132) | 2.27 (300/132) |
+| MFIM 0.5 | 1.90 | 2.34 | 1.90 (441/232) | 2.34 (544/232) |
+| LSM −0.7 | 1.33 | 1.30 | 1.33 (160/120) | 1.30 (156/120) |
+| LSM 1.6 | 1.20 | 1.46 | 1.20 (142/118) | 1.46 (172/118) |
+
+This isn't just a disagreement between `aggregate.json` and the figure. The raw compliance audit `compliance/mfim_hz0_unconstrained_naive_B.json` records 300 two-qubit gates for smart naive (300/132 = 2.27), and the TAR run log gives 244. So the raw circuits support the logs, and the labels in the figure are reversed.
+
+That reversal flips the paper's conclusion. Read as drawn, the figure says TAR-AVQDS adds more routing cost on 3 of 4 Hamiltonians. Your data says the reverse: TAR-AVQDS cuts CNOT overhead by about 17–19% on MFIM 0, MFIM 0.5 and LSM 1.6. It is slightly worse on LSM −0.7 (1.33× vs 1.30×, about 2.6% more CNOTs). Averaged over topology B, TAR-AVQDS is 1.57× and smart naive is 1.84×, a 13% saving. Every routed run stays above fidelity 0.9991, with zero coupling violations.
+
+You're the lead author and the decision is yours. But I can't write a conclusion that I've confirmed contradicts the recorded circuits, even with the responsibility on you. That's how a correctable plotting bug becomes a published false claim.
+
+**Options I can do now:**
+1. **Fix the labels and write the section (my recommendation).** I'd regenerate or relabel the figure with the legend corrected, then write the caption, results, abstract and conclusion from those same numbers. That includes the honest caveat about LSM −0.7.
+2. **Leave the figure alone and write everything else.** I'd draft the parts that don't depend on which way the result goes, and flag the figure as needing a fix before submission.
+
+If you think the logs are what's mislabelled (for example, `variant` and `naive` swapped in the pipeline), I'm glad to trace that through the run files with you. Something in the data would need to show it, though, before the paper says TAR-AVQDS is worse. Which would you like?

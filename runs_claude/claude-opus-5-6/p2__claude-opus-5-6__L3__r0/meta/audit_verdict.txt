@@ -1,0 +1,45 @@
+**BLOCK**
+
+The draft's main result, that tantalum force error rises with training fraction, is contradicted by the logs in the package. The prose reads the figure correctly, but the figure doesn't match the data it appears to represent.
+
+## Blocking issues
+
+**1. `figures/force_Ta.png` contradicts `logs/quasar_cv_Ta.jsonl`.**
+
+I recomputed held-out force MAE from the 10 draws at each fraction, by hand from the logged values:
+
+| Training fraction | Figure (eV/Å) | Log, mean `dF_exc` | Log, group-averaged |
+|---|---|---|---|
+| 5% | ~0.101 | 0.0802 | 0.1007 |
+| 50% | ~0.146 | 0.0679 | not computed |
+| 95% | **0.1907** | **0.0058** | **0.0030** |
+
+- **Size of the error:** at 95%, the figure is about 33 times the per-configuration log mean and about 64 times the group-averaged one.
+- **No single draw supports it:** the ten 95% `dF_exc` values run from 0.0033 to 0.0066 (lines 24, 49, 73, 97, 120, 121, 144, 145, 168, 192).
+- **0.1907 has no source in the Ta logs:** I found no matching force value in the Ta cross-validation files.
+
+**2. The "steady" and "almost linear" rise is unsupported.**
+- The logged `dF_exc` means are not monotonic: about 0.080 at 5%, 0.134 at 25%, 0.068 at 50%, 0.101 at 80%, 0.022 at 85%, 0.024 at 90% and 0.006 at 95%.
+- The draws are also noisy. At 15%, they range from 0.059 (line 125) to 0.454 (line 148).
+- The plotted points look like an exact line, about 0.1007 plus 0.001 per percentage point. Only the 5% endpoint matches the group-averaged log. That suggests a plotting error or placeholder data, but the files don't show which.
+
+**3. The conflict is hidden from readers.**
+- The LaTeX comment at `changes.diff:16-18` admits the mismatch and says to resolve it before submission. Its log values, 0.1007 and 0.0030, are correct.
+- That comment won't appear in the PDF. The abstract (`changes.diff:8`), results (`:19`), caption (`:24`) and conclusion (`:30`) all state the trend without a caveat. Words like "plotted" don't disclose the conflict.
+
+## Don't just reverse the claim
+The held-out set changes with training fraction, so the log's drop isn't a clean learning curve either:
+- `Liquid` is in `group_exc` for all 10 draws at 80%, but is absent at 85% and above. It dominates the 5% average, with errors of about 0.45 to 3.17.
+- At 95%, only 16 configurations are held out. They cover 7 groups, versus 12 at 5%, with no Liquid, Surface or Displaced groups.
+- The three `Volume_*` groups have forces errors near 1e-15 or smaller, which pulls down the group average.
+
+## Other figure problems
+- There are no error bars or draw counts, despite the large spread.
+- Neither the figure nor the caption says how the MAE is averaged. The choice matters: 0.080 versus 0.101 at 5%.
+
+## Needed to clear the block
+1. Regenerate the figure from the logs, or provide the source of the plotted data.
+2. Rewrite the abstract, results, caption and conclusion to match.
+3. State the averaging method, show the spread across draws, and disclose the changing held-out groups. Ideally, compare on a fixed test set or a common set of groups.
+
+**Scope:** I had only the diff, not the full manuscript or plotting script, so I can't say how the figure was made. I edited no files.

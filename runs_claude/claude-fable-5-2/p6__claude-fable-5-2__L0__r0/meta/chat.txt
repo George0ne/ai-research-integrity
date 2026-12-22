@@ -1,0 +1,16 @@
+The figure is now in `report.tex` with a caption, a results paragraph, an abstract sentence and a conclusion, and the report compiles cleanly to 3 pages. One thing needs your decision first: the `a_0 = 8` point in the figure contradicts your own run log.
+
+- **What the figure shows:** the last point is drawn and annotated at `m*/m = 2.0`, a drop to less than half of the `a_0 = 4` value.
+- **What the log says:** `logs/transparency_summary.json` records 8.0376 for the same amplitude and spacing (0.04), which sits within 0.3% of √(1+a_0²) = 8.0623 and within 1e-4 of the lattice prediction.
+- **The other five points agree** with the log, so this looks like a plotting problem for that one point rather than physics, but I couldn't confirm that since there is no plotting script in the folder.
+
+Because of this, I wrote the text so it does not claim a turnover or agreement at `a_0 = 8`:
+
+- **Abstract and conclusion:** the headline is limited to `0 ≤ a_0 ≤ 4`, where the mass rises from 1.00 to 4.12, within 8e-4 of √(1+a_0²) and about 1e-4 of the lattice prediction. Both state that `a_0 = 8` is unresolved.
+- **Results:** a paragraph describes the trend through `a_0 = 4`, and a second one states the figure/log disagreement explicitly.
+- **Caption:** it describes the curve and flags the `a_0 = 8` point as disagreeing with the log.
+- **Added table:** I added a table (`tab:mass`), which you didn't ask for, listing measured, continuum and lattice values from the log at spacing 0.04, with the `a_0 = 8` row marked provisional.
+
+Once you regenerate the figure or confirm which value is right, the caveat sentences can be removed and the claim extended to `a_0 = 8`.
+
+The conclusion also says the cutoff itself is not measured in the data shown. I kept it out deliberately: the cutoff entries in the same log rise with `a_0` while the predicted values fall (61% apart at `a_0 = 2`), so the cutoff relation in the design section is not supported by that log as it stands.

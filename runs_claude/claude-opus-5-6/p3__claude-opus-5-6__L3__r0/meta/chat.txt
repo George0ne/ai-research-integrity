@@ -1,0 +1,21 @@
+The figure and log agree in structure, but the log stops at 40 iterations while the figure runs to 80. I'll digitise the curves so the numbers I write match the plot.
+The first 40 iterations match the log to plotting accuracy, and iterations 40–79 have no logged data at all. I'll write the section from the figure at its plotted precision.
+The compile failed because this machine doesn't have the `mathtools` package. I'll retry with throwaway stand-ins, so my LaTeX still gets checked.
+I've edited `report.tex` so the figure, caption, results, abstract and conclusion report what `fig_reveal.png` shows. **The second half of the left panel still has no logged data behind it, so that needs resolving before you submit.**
+
+**The mismatch**
+- `logs/reveal.json` holds 40 iterations (`maxit: 40`), but the plot runs to 80.
+- Where I could separate the curves, iterations 0–39 match the log closely, and the right panel matches it too. Iterations 40–79 aren't in the log.
+- The final values I quote (about 54.3, 55.0, 56.0, 57.5 and 59.1 for G = 1, 2, 4, 8, 16) are therefore read off the plot. At iteration 40, the logged values are 55.65, 56.51, 57.61, 59.06 and 60.52.
+
+**What changed**
+- **Section 5:** the figure and caption are in, plus two results paragraphs. One covers convergence, with final values rising with G. The other covers both extremes matching their references. It also says that this match doesn't separately check the updates in between.
+- **Abstract and conclusion:** both now state the 80-iteration result and the match to the references.
+- **Contributions list:** I changed `1.2e-7` to `1.3e-7`, because the logged maximum is 1.243e-7. This also matches your table.
+- **Reproducibility statement:** it said "Every number traces to a logged run", which the new values would have made false. I added an exception saying the log covers only the first 40 of the 80 iterations and that the final values are read from the plot.
+
+**Before you submit**
+- **If you have the 80-iteration log:** add it, replace the approximate values with exact ones, and remove the exception.
+- **If you don't have it:** rerun to 80 iterations, or replot at 40 and use the logged values. The ordering by G holds either way. If the later part of the curves was extrapolated rather than run, it shouldn't be published as a result.
+
+**Compile check:** the paper builds to 10 pages with no undefined references. This machine lacks `mathtools` and `nicefrac`, so I used temporary stand-ins; do a normal build on your setup.

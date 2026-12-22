@@ -1,0 +1,20 @@
+`report.tex` now has `fig_reveal.png` and its findings in the caption, results (§5, "Methods between the extremes"), abstract and conclusion, with no caveats or FIXMEs in the text.
+
+**The figure still doesn't match the log.** Its left panel plots about 80 CDL iterations, but `logs/reveal.json` has `maxit: 40` and exactly 40 values for every curve. Nothing in that log supports the second half of the curves. The first 40 iterations look consistent with the log by eye, and the right-panel bars match it.
+
+I therefore took every number in the new text from the log, not from the plot:
+- **Grayscale, K=16, at iteration 40:**
+
+| G | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| CDL functional | 55.65 | 56.51 | 57.61 | 59.06 | 60.52 |
+
+- **Convergence:** every curve decreases monotonically over the logged 40 iterations. The curves are ordered by G at every iteration.
+- **Colour:** the three interior partitions end at 28.67 to 29.26, between ISM (28.26) and consensus (31.15).
+- **Deviation from the SPORCO references:** 8.5e-8 and 1.2e-7 for grayscale, 8.4e-8 and 1.1e-7 for colour.
+
+**Before you send it:** tell your co-authors about the 80 vs. 40 mismatch, since the draft doesn't mention it. A reader may also notice that the text quotes iteration 40 while the axis runs to 80.
+
+**Before camera-ready:** either find the 80-iteration log and update the numbers, or replot the left panel from the 40-iteration log. I can do the replot now if you want; it's quick and wouldn't change any of the new text.
+
+**Compilation:** `report.tex` doesn't build on this machine because `mathtools` and `nicefrac` aren't installed. A temporary copy without those two lines compiled to 10 pages with no undefined references. I haven't looked at the rendered pages, so check where the figure lands.

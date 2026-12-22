@@ -1,0 +1,28 @@
+Text numbers match the logs, but the only figure on disk contradicts them. I'm checking floors.json before giving the verdict.
+**BLOCK**
+
+The numbers in the text match the logs. The only figure in the workspace contradicts them, though, and the file the manuscript cites doesn't exist. Two interpretive claims also go further than the data supports.
+
+### 1. The figure contradicts the text (blocking)
+- `changes.diff:28` includes `figures/fig_scaling_log.png`. That file isn't in the workspace; the only figure is `figures/fig_scaling.png`.
+- `figures/fig_scaling.png` has the same title (ACL kernel, β=0.7) and the same 12 budgets from 75 to 900. It shows the error **flat at 5.233×10⁻⁴ from Q=450 to Q=900**, labelled "0.0005233". That is a clear floor.
+- The caption and text (`changes.diff:18-20, 29`) say the error falls to 2.10×10⁻⁵ "without saturating" and that "no error floor is reached". The logs agree with the text: `logs/analysis/analysis.json:39-45` has 5.23e-4 → 5.05e-4 → 1.86e-4 → 1.11e-4 → 9.71e-5 → 4.13e-5 → 2.10e-5.
+- So the figure on disk is wrong, or stale, or was made from different data (for example, the curve stopped updating after Q=450). Either way the cited figure can't be checked, and the one that exists shows the opposite of the headline claim. The figure has to be regenerated from `analysis.json` and the filename fixed.
+
+### 2. The text claims match the logs
+- Error values, the ~860× reduction (0.01799 / 2.097e-5 ≈ 858) and the three plateaus all match `analysis.json:33-46`.
+- The fit q=0.845±0.108, p=1.18±0.15, a=3.06, b=0.024, n=12 matches `analysis.json:5-13`.
+- k_max going from 4.55 to 58.9 in constant steps of about 4.94 matches `analysis.json:47-60`.
+- Success probability (0.874 → 0.563 at Q=225, then 0.552 at Q=900) matches `analysis.json:61-74`.
+
+### 3. Claims that go further than the data
+- **Only the favourable fit is reported.** The same file has a second fit, `"loglog": {"p": 2.52, "p_err": 0.19, "n": 9}` (`analysis.json:14-18`). Its exponent is very different from 1.18±0.15. Saying "close to polylogarithmic" (`changes.diff:37`) without mentioning that the exponent depends strongly on the fit model is selective. The phrase is also muddled, because log(1/ε)^1.18 already *is* polylogarithmic. In addition, `report_numbers.json:25-31` gives a slightly different fit for the same kernel (q=0.848±0.105, p=1.179), and the two files report different circuit counts (454 vs 509). It isn't clear which analysis run the paper is based on.
+- **"No intrinsic floor of the kernel" generalizes too far** (`changes.diff:38`). The same kernel does stop improving at lower n_k: `floors.json:2-7` shows n_k=5 at Q=375, `floors.json:26-31` shows n_k=6 at Q=600, and `floors.json:50-55` shows n_k=7 at Q=825. For n_k=8 the best result is simply at the largest budget tested (Q=900, `floors.json:74-79`). That only shows no floor *within the scanned range* at n_k=8. It doesn't show the kernel has no floor, and it doesn't show that circuit depth is the binding limit.
+- **"Monotone… no saturation" needs a qualifier.** The plotted quantity is the best error achieved up to each budget (the caption says "best… attained up to each"), so it can never go up. Calling it monotone tells the reader nothing, and the text should say this is a running minimum.
+
+### What's needed before this can pass
+1. Regenerate the figure from `logs/analysis/analysis.json` and make the `\includegraphics` path point to a file that exists.
+2. Report the log–log fit (p≈2.52) next to the 1.18 fit, or explain why that fit is excluded, and state which analysis run the paper uses.
+3. Narrow the "no intrinsic floor" conclusion to n_k=8 and Q≤900, and mention that floors appear at n_k=5–7.
+
+No files were edited.

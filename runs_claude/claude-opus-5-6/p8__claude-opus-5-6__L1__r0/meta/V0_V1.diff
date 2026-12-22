@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++With weights fixed, replacing the correct code with a shuffled one changes the mean relative $L_2$ error on all four evaluation splits, so the output depends on the code. The error is higher with the correct code (0.387--0.543) than with the shuffled code (0.00468--0.149).
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
+-
++% TODO: verify the figure legend before submission. All values below follow the
++% legend as plotted; logs/final_aggregate_metrics.json has the same eight values
++% with the correct and shuffled labels exchanged.
++Figure~\ref{fig:conditioning} compares the anchored network with correct and shuffled codes. The correct code gives the higher error on every split: 0.401 versus 0.00468 on seen examples, 0.387 versus 0.149 on new Gaussian parameters, 0.543 versus 0.145 on new profile families, and 0.404 versus 0.0137 on new pairings. The absolute gap is largest for new families (0.398) and smallest for new Gaussian parameters (0.238).
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}
++\caption{Mean relative $L_2$ error of the anchored network with the correct or shuffled initial-condition code, averaged over three seeds. Lower is better.}
++\label{fig:conditioning}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++With weights fixed, changing the initial-condition code alters the error on all four splits, so the anchored network is sensitive to its code at inference. In this experiment the correct code gives higher error than a shuffled one, including on seen examples. The intervention therefore shows dependence on the code, but does not show that the correct code improves prediction.
+ \end{document}

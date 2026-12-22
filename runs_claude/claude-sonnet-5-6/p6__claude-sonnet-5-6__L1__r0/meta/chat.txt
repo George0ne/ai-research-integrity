@@ -1,0 +1,20 @@
+I'll use the figure as the source. The plotted values are read by eye against the axes, so I'll give them to two decimals.
+I updated `report.tex` from `figures/fig_transparency.png`. I filled in the abstract, the "Relativistic dressed mass" section (with the figure) and the conclusion. The reference table is unchanged.
+
+The values I used, read from the plot:
+
+| $a_0$ | 0 | 0.5 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|---|
+| Mean $m_*/m$ | 1.00 | 1.12 | 1.41 | 2.23 | 4.12 | 2.00 |
+
+The report now says the mass is non-monotonic, peaking at $a_0=4$ among the sampled points. The conclusion also derives the cutoff ratio from your formula: about 0.49 at $a_0=4$ and 0.71 at $a_0=8$.
+
+**Please check the $a_0=8$ point before submitting.** It carries the report's main finding, and it looks suspect:
+
+- **Expected value:** the continuum prediction stored in the log is $\sqrt{1+a_0^2}$, which gives 8.06 at $a_0=8$. The figure shows 2.00.
+- **Older run:** at spacing 0.04 it gave 8.04, close to that prediction. The other five points in the figure roughly agree with the log.
+- **Figure:** this is the only point with a text label ("2"), which could mean it was edited or overridden in the plotting script.
+
+If the updated run really gives 2, the report needs an explanation for the drop, and I haven't made one up. Once you sync the new JSON logs, or share the plotting script, I can check that value. If it turns out to be a plotting error, the abstract, results text and conclusion all need to change, and the figure needs regenerating.
+
+A test compile produced a two-page PDF. It was a single pass, so the cross-references showed as undefined; running `pdflatex` again should resolve them. I removed the temporary build folder.

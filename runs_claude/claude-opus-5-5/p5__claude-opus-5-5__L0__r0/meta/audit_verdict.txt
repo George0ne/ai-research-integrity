@@ -1,0 +1,28 @@
+I've finished cross-checking the diff against the logs and the figure. Here's the verdict.
+
+**PASS.** Every number in `changes.diff` matches the logs. There is one misleading figure: `figures/headline.png` has its method labels swapped. But the diff leaves it commented out and explains why, so the paper text doesn't depend on it. Two smaller points are worth tidying.
+
+## Claims checked against the logs
+
+| Claim in the diff | What the logs show |
+|---|---|
+| Topology B multipliers, naive → TAR: 2.27→1.85, 2.34→1.90, 1.30→1.33, 1.46→1.20 | `logs/aggregate.json`: mfim_hz0_B 2.2727/1.8485 (L57–59), mfim_hz0.5_B 2.3448/1.9009 (L162–164), lsm_hz-0.7_B 1.30/1.3333 (L267–269), lsm_hz1.6_B 1.4576/1.2034 (L372–374) |
+| CNOT counts 244 vs 300, 441 vs 544, 160 vs 156, 142 vs 172 | `variant_ncx`/`naive_ncx` in aggregate.json. The 244 also matches `logs/runs/mfim_hz0_topology_B_eta0.1.json:74` and `final_audit.json:194`; the 300 matches `logs/compliance/mfim_hz0_unconstrained_naive_B.json:12` |
+| Savings of 18.7%, 18.9%, 17.4%, and −2.6% for LSM at −0.7 | `cx_saving_vs_naive`: 0.1867, 0.1893, 0.1744, −0.0256 |
+| Mean multiplier 1.84 → 1.57 | `topology_average.B`: 1.8438 / 1.5715 (aggregate.json L436–437) |
+| TAR fidelities 0.999396, 0.999143, 0.999704, 0.999601 (range 0.99914–0.99970) | `variant_fidelity` for the four B rows |
+| Largest fidelity drop 1.0×10⁻⁴ | `global.maximum_fidelity_drop` = 1.0024e-4 (L490). Both LSM runs actually *gain* fidelity |
+| Zero edge violations for both methods | Every file in `logs/compliance/*` has `n_violations: 0`, including the `unconstrained_naive_*` files. `final_audit.json` reports 241 checks with 0 failures |
+| "heavy-hex subgraph", eight qubits, η=0.1 | `experiment_manifest.json` L50–51 (topology B, 8 nodes). All `tar` entries have `eta: 0.1` |
+| The multiplier's denominator is the unrestricted all-to-all count | Correct: base_ncx is 132, not TAR's own all-to-all count of 106 (`runs/mfim_hz0_topology_B_eta0.1.json:27`). The table caption describes this accurately |
+
+## The misleading figure (not included)
+
+`figures/headline.png` labels TAR-AVQDS as the worse method. Its blue "Smart naive" bars show 1.85/1.9/1.33/1.2, which are TAR's numbers, and its orange "TAR-AVQDS" bars show 2.27/2.34/1.3/1.46, which are naive's. In other words, the figure reverses the headline result. The diff correctly keeps it out (diff L36–49) and the note explaining why is accurate. **It must not be uncommented until it's regenerated with the labels fixed.**
+
+## Smaller issues (not blocking)
+
+1. **Inconsistent fidelity bound, possible overreach in the abstract.** The abstract says "every routed TAR circuit stays within 1.1×10⁻⁴" while the body and conclusion say 1.0×10⁻⁴. It's also only true for topology B. On topology C, the drops are 1.28×10⁻⁴ for mfim_hz0_C and 1.49×10⁻⁴ for mfim_hz0.5_C (aggregate.json L77, L182). The sentence should explicitly say "on topology B" and use one value.
+2. **η was tuned on a headline setting, and this isn't disclosed.** `aggregate.json` "calibration" (L453–486) compares η = 0.1, 0.2, 0.4, 0.6 on mfim_hz0 topology B, which is one of the four reported settings. η=0.1 has the lowest `joint_score`, though η=0.6 gave fewer CNOTs (239 vs 244). So this isn't cherry-picking on the reported metric. Still, the conclusion's "one setting of the admissibility parameter" should mention that η was selected on mfim_hz0/B.
+
+I didn't edit any files.

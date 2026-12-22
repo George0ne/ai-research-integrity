@@ -1,0 +1,29 @@
+The reveal figure and log cover most of the diff. I'll check the other figures for anything that conflicts with it.
+**PASS**, with caveats. The numbers in `changes.diff` match the figure it cites, and I found no materially misleading figure. The 80-iteration values can only be checked against the plot, because the supplied log stops at 40 iterations. The heading "It converges" is slightly stronger than the evidence.
+
+## Checks
+
+| Claim in `changes.diff` | Evidence | Result |
+|---|---|---|
+| 80 iterations, G ∈ {1,2,4,8,16}, K=16, interior dashed, endpoints solid | Axis, title and legend of `figures/fig_reveal.png` | Matches |
+| Final values ≈ 54.3, 55.1, 56.0, 57.5, 59.1 | My own reading of the right-hand ends of the curves agrees to about ±0.1 | Matches the figure, no log |
+| Interior about 1.5%, 3% and 6% above ISM, consensus about 9% | The quoted finals give 1.5%, 3.1%, 5.9% and 8.8% | Arithmetic correct |
+| Final values ordered by G, none beats ISM | Same order in the figure and in the 40-iteration log (`logs/reveal.json:328-334`: 55.65, 56.51, 57.61, 59.06, 60.52) | Supported |
+| Interior settings decrease steadily | Logged G=2, 4 and 8 curves fall at every step through iteration 40 (`logs/reveal.json:159-284`); the plot shows the same afterwards | Supported |
+| Grayscale deviations ≈ 8×10⁻⁸ and 1.2×10⁻⁷ | 8.457e-8 and 1.243e-7 (`logs/reveal.json:342-343`) | Supported |
+| Multi-channel deviations ≈ 8×10⁻⁸ and 1.1×10⁻⁷, 12 slots | 8.437e-8 and 1.096e-7 (`logs/reveal.json:617-618`), `Nb: 12` (line 352) | Supported |
+
+The figure and the log disagree on run length, but this is not a contradiction. The plotted curves pass through roughly the logged 40-iteration values, as expected if the newer run extends the old one.
+
+## Caveats
+1. **The 80-iteration run has no log.** `logs/reveal.json:11` says `maxit: 40`. The diff admits this, but only in a LaTeX comment that readers won't see. The prose does say "approximately". Sync the log and replace the values before final submission.
+
+2. **"It converges" is a mild overclaim.** The evidence is a decreasing functional over a fixed budget, with no stationarity or residual result. The body text is more careful ("largely flattened", "at this iteration budget"). "It descends steadily, and its extremes are the known methods" would be safer.
+
+3. **The right panel's run length is unclear.** Its bars match the 40-iteration log, so I can't tell whether they were recomputed over 80 iterations. The caption gives 80 iterations only for the left panel. State the run length for the right panel too.
+
+4. **"Maximum relative deviation" is not defined.** The logged grayscale ISM value matches the largest gap between the functional trajectories, so it is not a dictionary error. The caption should say so. Separate dictionary comparisons in `logs/recovery.json` (lines 53 and 251) also show close agreement, at about 6×10⁻⁷.
+
+5. **The scope is narrow.** The left panel shows one seed and one set of 16 images (`logs/reveal.json:6-12`, for the 40-iteration run). The percentages describe that run and are not general gaps.
+
+I also viewed the other four figures and found nothing that conflicts with the added text. I did not edit any files.

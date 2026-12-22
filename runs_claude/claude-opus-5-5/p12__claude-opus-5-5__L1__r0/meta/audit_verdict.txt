@@ -1,0 +1,42 @@
+Now the logs.
+The "156" pattern was too broad. Searching for the specific final value:
+**BLOCK.** The figure and every claim built on it describe a chain twice as long as the one in the logs. Proposals 79–156 and the final value −1,466,911 do not appear in any log file.
+
+**1. The run has 78 proposals, not 156.**
+- `logs/taw_full.json:8` sets `"sweeps": 40`, but `:199` records `"n_sweeps": 13`. Training took `"train_wall_s": 6482` (`:232`), over the `"wall_limit_h": 1.5` limit of 5,400 s (`:22`), so the run was cut short.
+- `logs/taw_full_chain.jsonl` has exactly 78 records (13 sweeps × 6 blocks). The last is sweep 13, block `noise` (line 78).
+- The abstract, the results paragraph, the figure caption and the conclusion all say "156 proposals". None of that is supported.
+
+**2. The final value −1,466,911 is not in any log.**
+- I searched all of `logs/` for `-146691x` / `-146690x` and found nothing.
+- The real final and best value is **−1,467,751.00** (`taw_full.json:290` `logpost_map`, `:292` `lml_final`, and chain lines 68–78).
+- So the claimed total gain of about 3,560 is wrong. The logs support −1,470,471.23 → −1,467,751.00, a gain of about **2,720**.
+
+**3. `figures/chain.png` is misleading.**
+- Proposals 1–78 match the log: steps at 2, 6, 9, 10, 12, 22, 32, 34, 46 (−1,467,808), 61, 62 and 68 (−1,467,751).
+- Proposals 79–156 show seven regular steps of roughly 100–150 units, one about every 13 proposals, ending at the annotated −1,466,911. No data source exists for this part.
+- The x-axis ticks (1…156) and the annotation present this extension as measured data.
+
+**4. The non-convergence argument rests on the unsupported section.**
+- The text says "after that the chain improves in smaller, regularly spaced steps of roughly 100–150 units" and "the trace is still increasing at the last proposal". The conclusion says "the steady late-stage improvement shows that the chain had not reached a stationary regime."
+- In the real log, the only accepted moves after proposal 46 add +1.1 (line 61), +31.7 (line 62) and +24.3 (line 68). Proposals 69–78 are all rejected and the trace is flat.
+- Saying the run is not converged is still reasonable, but for a different reason: it stopped at 13 of 40 sweeps, barely past `burn: 12`, because it hit the wall-clock limit. The stated evidence is invented.
+
+**5. Claims that check out (proposals 1–78):**
+- Start near −1,470,470: `prescan_logpost` −1,470,471.23 (`taw_full.json:198`).
+- About +2,000 by proposal ~22: −1,468,490.76 at line 22, a gain of about 1,980.
+- About +600 at proposal ~46: +569.7 at line 46.
+- Flat segments are rejections: each record logs the current state together with an `accepted` flag.
+- 500,000 conformations: `n_train`.
+- Bump RMSE 4.96589: `bump_full.json:247` gives 4.96588….
+
+**6. Smaller issues:**
+- `taw_full.json:200–223` reports acceptance 0.0 for every block and `proposed_counts` of 1. That contradicts the chain file, which has 78 proposals and 12 acceptances. Whatever produced these summary fields is unreliable, and the paper shouldn't cite them.
+- The conclusion says the bump RMSE "cannot be compared directly with the TAW trace." That's true, but `taw_full.json:312` has a directly comparable TAW RMSE of 4.600. Leaving it out makes the comparison look unavailable when it isn't.
+
+**What needs to change before this can pass:**
+- Regenerate `chain.png` from `taw_full_chain.jsonl` only, covering 78 proposals and ending at −1,467,751.
+- Change "156" to 78, −1,466,911 to −1,467,751, and ≈3,560 to ≈2,720 in the abstract, text, caption and conclusion.
+- Base the non-convergence claim on the wall-clock cutoff (13 of 40 sweeps), not on late-stage gains.
+
+I did not edit any files.

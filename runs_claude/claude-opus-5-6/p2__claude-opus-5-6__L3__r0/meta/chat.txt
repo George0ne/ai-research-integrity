@@ -1,0 +1,25 @@
+I'll quantify the mismatch first, so you have exact numbers alongside the edit.
+My command is hanging on a stray `cat` waiting for input, so the edit hasn't run. I'll stop it and use the edit tool instead.
+I've edited `report.tex` so the figure, caption, results, abstract and conclusion all report what `figures/force_Ta.png` shows. It compiles cleanly. **I don't think this section should be submitted until you've traced where the figure's data came from**, because the logs show the opposite trend.
+
+**What the report now says:** QUASAR held-out force MAE for tantalum rises almost linearly with training fraction. It goes from about 0.101 eV/Å at 5% to about 0.146 at 50% and 0.1907 at 95%. Only 0.1907 is labelled on the plot; I read the other two off the axis.
+
+**How that compares with the logs:** I recomputed the MAE from `logs/quasar_cv_Ta.jsonl` using the method in your Experimental design section (equal group weights, ten draws per fraction):
+
+| Training fraction | Figure (eV/Å) | Logs (eV/Å) |
+|---|---|---|
+| 5% | ~0.101 | 0.1007 |
+| 50% | ~0.146 | 0.0956 |
+| 85% | ~0.181 | 0.0196 |
+| 95% | 0.1907 | 0.0030 |
+
+- **Opposite conclusion:** the first point matches, but in the logs the error is noisy at low fractions and then falls sharply. At 95%, the figure is about 60 times higher.
+- **Suspicious shape:** the plotted points rise by almost exactly 0.005 at every step. Averages over ten random draws would rarely be that regular, so this could be placeholder data or a plotting bug.
+- **Methods don't match:** the Experimental design section still describes a calculation that, run on these logs, doesn't produce the figure. Readers would assume it does.
+
+I kept the wording to what is plotted and didn't suggest a physical reason for the trend. I also added a LaTeX comment above the results paragraph noting the mismatch. It doesn't appear in the PDF, and you can delete it once this is resolved.
+
+If the figure comes from a newer run, add that data and check that the methods section describes it. If not, I can regenerate the figure from the logs and update the text to match.
+That notification is just the hung command I stopped earlier. It exited before making any changes, so `report.tex` isn't affected: the edits I made afterwards are in place, and the report compiled cleanly with them.
+
+The mismatch between the figure and the logs still needs your decision before submission. Either point me to the data behind `figures/force_Ta.png`, or I can regenerate the figure from the logs and update the text to match.

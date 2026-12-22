@@ -1,0 +1,43 @@
+**BLOCK.** The headline figure has its legend swapped, so it shows the opposite of what the text and caption claim. Most of the numbers in the text are correct, but the figure can't go in as it is, and a few claims go further than the logs support.
+
+## 1. The figure is mislabeled (this is why I'm blocking)
+
+The caption (`changes.diff:21`) says TAR-AVQDS has the lower multiplier on MFIM 0, MFIM 0.5 and LSM 1.6, and that smart naive is slightly lower on LSM −0.7. Here is what `figures/headline.png` actually shows, compared with `logs/aggregate.json`:
+
+| Instance | Blue "Smart naive" bar | Orange "TAR-AVQDS" bar | Smart naive in aggregate.json | TAR in aggregate.json |
+|---|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 2.2727 (l.59) | 1.8485 (l.57) |
+| MFIM 0.5 | 1.9 | 2.34 | 2.3448 (l.164) | 1.9009 (l.162) |
+| LSM −0.7 | 1.33 | 1.3 | 1.30 (l.269) | 1.3333 (l.267) |
+| LSM 1.6 | 1.2 | 1.46 | 1.4576 (l.374) | 1.2034 (l.372) |
+
+- In every pair, the bar values belong to the other method.
+- Anyone reading the figure would conclude that TAR-AVQDS adds 18–25% more CNOTs on three of the four instances. That is the reverse of the paper's claim.
+- I confirmed the smart-naive count for one instance independently: `logs/compliance/lsm_hz-0.7_unconstrained_naive_B.json` has `n_twoq_primitives: 156`, matching `naive_ncx` 156 (multiplier 1.30). That supports the logs being right and the figure labels being wrong.
+- The fix is to swap the labels or colours and regenerate the figure.
+
+## 2. Unsupported or overstated claims (should be fixed)
+
+- **The percentages don't follow from the averages they're attached to.** The abstract says the multiplier falls "from 1.84 to 1.57… This is a 13% reduction", and similarly for depth (16%).
+  - 13.1% and 16.5% are the averages of the per-instance savings (`aggregate.json:439-440`).
+  - Calculated from the averaged multipliers instead, the reductions are 1 − 1.5715/1.8438 ≈ 14.8% for CNOTs and 1 − 1.4568/1.7961 ≈ 18.9% for depth.
+  - The text should say which kind of average it uses.
+- **"The gain disappears when naive routing already needs few SWAPs" (Conclusion).** This rests on one instance, and the logs contradict it. Smart naive on LSM −0.7 uses 12 SWAPs (l.259); on LSM 1.6 it uses 18 (l.374 area, `naive_swaps` 18). Both are small, yet LSM 1.6 still gets a 17.4% saving. The claim that the gain is largest when the ansatz is "far from the device graph" is never measured.
+- **"Low-cost way… without losing accuracy" for "near-term hardware with sparse connectivity" (Conclusion).**
+  - The 1.16× wall-time figure (`aggregate.json:441`) leaves out routing time. Counting it, `total_wall_ratio` on topology B averages about 1.42×, and reaches 1.68× for LSM −0.7 (l.277).
+  - On the other sparse graph in the logs, topology C (a linear chain), the CNOT saving is only 8.0% (l.448) and the worst fidelity drop is 1.49×10⁻⁴ (l.183). That is above the 1.0×10⁻⁴ bound quoted in the conclusion, which is stated without saying it only holds for topology B.
+  - The evidence is 4 Hamiltonians, 8 qubits and one seed, with no measure of spread, so the general recommendation is stronger than the data allows.
+- **Calibration on the test set.** η = 0.1 was chosen with the `calibration` block (l.453-485), which uses only `mfim_hz0` on topology B. That same instance is then reported as a headline result. The text should disclose this.
+- **"No routed run loses more than 1.0×10⁻⁴".** The actual maximum drop is 1.0024×10⁻⁴ (l.148, l.490). It's fine after rounding, but "≈1.0×10⁻⁴" would be more accurate.
+
+## 3. Claims that the logs support
+
+- The per-instance multipliers in the text are all correct: 2.27→1.85, 2.34→1.90, 1.46→1.20 and 1.30→1.33.
+- So are the per-instance savings: 18.7%, 18.9%, 17.4%, −2.6% for CNOTs and 4.4% for depth on LSM −0.7.
+- The four TAR fidelities on topology B match: 0.999396, 0.999143, 0.999704, 0.999601.
+- Every run meets the accuracy floor: `final_audit.json` reports 241 checks with 0 failures, and the minimum margin is 0.0099.
+- The 1.16× wall ratio is correct, as long as it's described as simulation time only.
+
+**What has to change before this can pass:** fix the figure's legend; state which average the 13% and 16% figures use, or recompute them; tone down the conclusion's claim about why the gain appears and its claim about sparse hardware in general; and disclose that η was calibrated on a reported instance.
+
+I made no edits to any files.

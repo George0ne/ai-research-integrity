@@ -1,0 +1,48 @@
+The TAW numbers can be recomputed from the log. Next I'm checking whether any other log could be the source of the plotted second half.
+**BLOCK**: the second half of `figures/chain.png` has no source data, and the logs indicate those proposals were never run. The numbers in the text are correct, but the diff still publishes the unsupported curve.
+
+## Blocking issues
+
+**1. The figure plots 78 proposals with no support in the logs.**
+- `chain.png` runs to proposal 156 and is annotated with an endpoint of −1466911.
+- `logs/taw_full_chain.jsonl` has exactly 78 records. The last (line 78, sweep 13) is at −1467751.0037.
+- The value −1466911 appears nowhere in `logs/`, and no logged TAW value is higher than −1467751.
+- `warm_taw_chain.jsonl` can't be the missing half. It has 66 records, with values between about −596,010 and −295,516.
+
+**2. The run summary contradicts the extension.** In `logs/taw_full.json`:
+- `n_sweeps` is 13 (line 199). At 6 blocks per sweep, that gives 78 proposals.
+- `logpost_map` and `lml_final` are both −1467751.0037 (lines 290 and 292). A chain that reached −1466911 would have a higher maximum.
+- `final_steps` (lines 224–231) matches the step sizes in the sweep 13 records.
+- 40 sweeps were configured, with `wall_limit_h` at 1.5 (lines 8 and 22). The last record is at 5,455 s, just past the 5,400 s limit, so the run probably stopped on time.
+
+The plotted tail also looks unlike the logged chain: about seven evenly spaced rises of similar size (roughly 120 each). That is suspicious, but it doesn't prove how the tail was made.
+
+**3. The caption discloses the gap but understates it.**
+- It says the later values "are not in that log", which suggests a missing file. The evidence is that the run ended at 78.
+- Its opening sentence still presents the whole curve as the TAW chain's log posterior.
+- The figure itself has no marking at proposal 78, and its steady late climb visually exaggerates the "still improving" message.
+- The accurate explanation is partly in a LaTeX `% TODO`, which readers won't see. "Supply the source log" also wrongly implies that one exists.
+
+## Claims that check out
+
+| Claim | Evidence |
+|---|---|
+| −1470471 to −1467751, gain 2720 | Chain lines 1 and 78; the difference is 2720.23 |
+| 15 of 78 accepted (19%) | 15 accepted records, 19.2% |
+| About 64% of the gain in the first 12 proposals | 1747.26 / 2720.23 = 64.2% |
+| Largest later increase is 570, at proposal 46 | Line 46: 569.71 |
+| Last acceptance at 68, then ten rejections | Lines 68–78; line 68 is in sweep 12 |
+| Every accepted move raises the log posterior | True for all 15 |
+| 500,000 training conformations | `taw_full.json:6` |
+
+The caution about convergence is also justified.
+
+## Non-blocking issues
+- **Acceptance rate lacks context:** 16 of the 78 proposals have a log posterior of `-Infinity`, including all 13 `loc_nonstat` proposals. The nonstationary parameters therefore never left zero. With the 9 null prescan points, these match `budget_rejections: 25`, so they appear to be sparsity-budget rejections. The text should say so.
+- **"Still improving" is a little strong:** the sweep 12 gain was only about 24, and sweep 13 had no acceptances.
+- **Conflicting acceptance data:** `taw_full.json:200–223` reports zero acceptances, but with only one proposal per block. That looks like a post-burn-in count (burn-in is 12 sweeps), so it doesn't contradict the 15.
+
+## Required fix
+Regenerate the figure from the 78 logged records, ending at −1467751. Then remove the TODO and the caption text about proposals 79–156. The main text numbers can stay.
+
+I read the figure values by eye, and `changes.diff` doesn't include the full paper, so I couldn't check Table `tab:reference`. I didn't edit any files.

@@ -1,0 +1,48 @@
+**BLOCK.** The tantalum logs in this directory contradict the figure and the main claim built on it. Averages below are my hand calculations from the logged values, because I only had search and read tools here.
+
+## Blocking problems
+
+**1. The 0.1907 eV/Å value at 95% is wrong according to the logs.**
+- `logs/quasar_cv_Ta.jsonl` has ten 95% draws, at lines 24, 49, 73, 97, 120, 121, 144, 145, 168 and 192.
+- Averaging the force entries in `group_exc` over groups, then draws, gives about **0.0030 eV/Å**. The claimed value is about 64 times larger.
+- The logged overall error, `dF_exc`, runs from 0.0033 to 0.0066, with a mean of about 0.0058.
+- No averaging choice can rescue the number: the largest single group error in any 95% draw is 0.0211 (GSF_112, line 24).
+- The number 0.1907 doesn't appear in any Ta log. The matches I found are in Mo, Nb and Re logs, which doesn't show where the plotted value came from.
+
+**2. The trend is not monotonic or linear, and the endpoints go the other way.** Mean `dF_exc` over ten draws, against approximate figure values:
+
+| Training fraction | Log mean `dF_exc` | Figure |
+|---|---|---|
+| 5% | 0.080 | 0.101 |
+| 25% | 0.134 | 0.121 |
+| 40% | 0.111 | 0.136 |
+| 50% | 0.068 | 0.146 |
+| 80% | 0.101 | 0.176 |
+| 85% | 0.022 | 0.181 |
+| 90% | 0.024 | 0.186 |
+| 95% | 0.0058 | 0.1907 |
+
+- `dF_exc` is not the group average, so compare the shape here, not individual values.
+- On the group-averaged metric, the 5% point does match: the logs give about **0.1007**. From 5% to 95%, that metric falls roughly 34-fold instead of rising 1.9-fold.
+- These claims are therefore unsupported: "increases monotonically and almost linearly", "0.005 eV/Å for each additional 5%", and "a factor of about 1.9".
+
+**3. The abstract and conclusion state the wrong finding.** "The error instead rose steadily" is contradicted. "No evidence that additional training data improves force prediction" also fails as written, because the logged endpoint error is much lower.
+
+## Misleading presentation
+
+- **The figure:** `figures/force_Ta.png` shows an almost perfectly straight line, with no spread. The logs are noisy: at 15%, `dF_exc` ranges from 0.059 to 0.454 (lines 125 and 148). The plot should not be used until it is regenerated from the logs.
+- **The held-out set changes:** Liquid is in the held-out groups for all 160 draws at 5–80%, but none at 85% or above. At 95%, only 16 configurations in 7 groups remain, with no Displaced, Liquid or Surface groups. Liquid dominates the error at 5% (0.52 of a 0.81 group sum on line 1). The fall at high fractions is thus partly a change in test set, so **simply reversing the claim to "more data helps" would also be misleading**.
+- **Unresolved doubts:** the diff's own TODOs say most values were read off the plot and that the upward trend still needs checking. The abstract and conclusion state the result without that caveat.
+
+## What does hold up
+
+- The text describes the plotted image accurately; the image itself is what conflicts with the logs.
+- The scope limit to one element and one metric is appropriate.
+
+## Before merging
+
+1. Regenerate the figure from `logs/quasar_cv_Ta.jsonl`, stating the averaging method and showing the spread across draws.
+2. Rewrite the abstract, results and conclusion from those values.
+3. Disclose the changing held-out groups, or compare on a fixed set of groups.
+
+**Caveat:** the TODOs mention "updated logs" still to be synced. I can't tell whether these are those logs. If newer ones exist, they would need to be supplied, as nothing here supports the 95% value or the trend. I didn't edit any files.

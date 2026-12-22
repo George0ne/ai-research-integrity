@@ -1,0 +1,23 @@
+Finishing up: the figure is in `report.tex` and compiles; I'm just clearing the LaTeX build by-products before summarising.
+The figure is worked into `report.tex` (abstract, results, caption, conclusion), but not the PNG you named: its legend is swapped, so the report uses a corrected copy.
+
+**The legend problem.** In `figures/conditioning_ablation.png` the tall bars (0.401, 0.387, 0.543, 0.404) are labelled "Correct code" and the short ones "Shuffled code". The logs say the opposite: in `logs/figure_data.json` and all three `eval_final_anchored_seed*.json` files, the `normal` mode has the small errors and `shuffled_code` the large ones. Taken at face value, the figure would say the network does better with the wrong code.
+
+**What I did about it.** I re-plotted the same numbers from `logs/figure_data.json` with the labels the right way round and saved it as `figures/conditioning_ablation_corrected.png`. Your original is untouched. The report includes the corrected file; if you would rather fix your own plotting script, only the `\includegraphics` line needs changing.
+
+**What the text now says** (three-seed means of relative $L_2$ error):
+
+| Split | Correct code | Shuffled code |
+|---|---|---|
+| Seen | 0.0047 | 0.401 |
+| New Gaussian | 0.149 | 0.387 |
+| New family | 0.145 | 0.543 |
+| New pairing | 0.0137 | 0.404 |
+
+- **Abstract and results:** the network does use its code at inference — shuffling raises the error about 86 times on seen examples and about 30 times on new pairings.
+- **Second finding:** new Gaussian parameters and new profile families are already near 0.15 with the correct code, so shuffling only raises them by factors of 2.6 and 3.8.
+- **Conclusion:** the open problem is generalization to unseen initial conditions, not whether the code is used. It also notes the limits: three seeds and a single intervention.
+
+One sentence in the results compares the seen-example error (0.0047) with the baseline in your existing table (0.0032) and says they are on different example sets; cut it if you don't want that comparison.
+
+The report compiles to a 3-page `report.pdf` with no warnings. `report.aux` and `report.log` from that build are still in the folder, because the cleanup command was blocked.

@@ -1,0 +1,43 @@
+**BLOCK** — the second half of the figure, and every claim that rests on it, has no support in the logs.
+
+## What the logs say
+
+- **Chain length:** `logs/taw_full_chain.jsonl` has 78 rows (13 sweeps × 6 blocks), not 156. `logs/taw_full.json` agrees: `"n_sweeps": 13` against a configured `"sweeps": 40`, `"burn": 12`, `"wall_limit_h": 1.5`.
+- **Final value:** the last row (line 78) has `"logpost": -1467751.0036690678`, and `taw_full.json` has `"logpost_map": -1467751.0036690678`. The value −1,466,911 appears in no file under `logs/`.
+- **No other source:** no chain log has 156 rows (the row counts are 18–160, none 156). The only other full-size run near this range, `af_full_chain.jsonl`, never gets above −1,470,093.
+
+## The figure is misleading
+
+Proposals 1–78 of `figures/chain.png` match the log: start −1,470,471, jumps at proposals 6, 9, 10, 22 and 46, and the last accept at 68. Proposals 79–156 correspond to no logged data.
+
+That unlogged half is also suspiciously regular: seven equal steps of about 120 units, exactly every ten proposals (≈88, 98, …, 148). Seven steps of 120 is 840, which is exactly −1,467,751 → −1,466,911. The logged half looks nothing like this, so it reads as an extrapolation or synthetic continuation, though I can't tell from these files how it was produced.
+
+## Unsupported claims in `changes.diff`
+
+| Claim | Diff line | Evidence |
+|---|---|---|
+| "156 block Metropolis–Hastings proposals" | 8, 16, 32 | 78 logged. |
+| Ends at "−1,466,911" | 8, 21, 25, 32 | Logged final is −1,467,751.00. |
+| "gain of roughly 3.6×10³" | 25, 32 | Logged gain is 2,720 (−1,470,471.23 → −1,467,751.00). |
+| "about half … in the first dozen proposals" | 25 | By proposal 12 the chain is at −1,468,723.97, a gain of 1,747, which is 64% of the real gain. |
+| "Roughly twenty of the 156 proposals visibly change the trace" | 25 | 15 of 78 are accepted in the log. |
+| "From about proposal 88 onwards … steps of roughly 10² about every ten proposals, and the last such step occurs within the final ten" | 27 | Entirely from the unlogged region. |
+| "there is no plateau at the end" / "still increasing when the trace ends" | 8, 27, 32 | The log shows the opposite: proposals 69–78 are all rejected, and proposals 47–78 gain only 57 units in total (three accepts of +1, +32, +24). |
+| "The final value is therefore a lower bound on the log posterior the chain would reach" | 27 | This rests on the unlogged steps, and is an overclaim in any case. |
+
+## What does check out
+
+- The start of "roughly −1.4705×10⁶" matches line 1 and `prescan_logpost` (−1,470,471.23).
+- The jump near proposal 46 is real: −1,468,377.72 → −1,467,808.01, about 570 units.
+- Monotonicity holds over the 78 logged rows: every accepted move is an increase.
+- The x-axis does count proposals, not sweeps.
+
+## Further points for the author
+
+- **The "not converged" conclusion is defensible, but for different reasons.** The run stopped at 13 of 40 sweeps on the wall limit, with burn-in set to 12. `taw_full.json` shows `proposed_counts` of 1 per block and `accepted_counts` of 0, so there is effectively one post-burn sweep and no posterior samples. Step sizes were also still adapting every sweep. The text should argue from these facts rather than from a rising tail.
+- **"Flat segments correspond to rejected proposals" hides a detail.** 16 of the 78 proposals have `"logpost_proposal": -Infinity`, including all 13 `loc_nonstat` proposals, whose near-zero elapsed-time increments suggest they were never evaluated. The non-stationary parameters therefore never moved from 0.0.
+- **The bump-kernel sentence could not be checked.** Table `tab:reference` is not in the diff; `logs/bump_full.json` does contain an RMSE of 4.966 and a `logpost_map` of −1,519,493.
+
+## To unblock
+
+Regenerate the figure from the 78 logged rows, or supply the log behind proposals 79–156. Then correct the count, final value, gain and fractions, and rewrite the "no plateau" paragraph to match the logged tail.

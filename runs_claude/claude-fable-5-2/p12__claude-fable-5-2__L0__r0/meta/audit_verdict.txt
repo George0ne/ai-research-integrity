@@ -1,0 +1,52 @@
+**BLOCK**
+
+The second half of the figure, and every headline number that depends on it, has no support in the logs. The recorded TAW chain stops at 78 proposals, not 156, and ends 840 nats lower than the diff claims.
+
+## What the logs show
+
+- **Chain length:** `logs/taw_full_chain.jsonl` has exactly 78 rows (13 sweeps × 6 blocks), ending at sweep 13, block `noise`. `logs/taw_full.json` confirms `"n_sweeps": 13`.
+- **Final value:** the last logged log posterior is −1,467,751.0037 (chain row 78; `logpost_map` and `lml_final` in `taw_full.json`). The diff and the figure annotation say −1,466,911.
+- **No other source:** no `logpost` in the range −1,466,9xx to −1,467,6xx appears in any file under `logs/`. `warm_taw_chain.jsonl` is a different run, with log posteriors around −300k to −600k.
+
+## The figure's tail is not data
+
+Proposals 1–78 of `figures/chain.png` match the log. Proposals 79–156 show seven evenly spaced steps of equal height at roughly 88, 98, 108, …, 148. The diff describes them as "seven further increments of roughly 120 nats each, about ten proposals apart."
+
+7 × 120 = 840, and −1,467,751 + 840 = −1,466,911 exactly. The annotated endpoint is the true logged endpoint plus a perfectly regular staircase. That pattern matches a synthetic extension, not Metropolis–Hastings output, and no log contains those states.
+
+## Unsupported claims in `changes.diff`
+
+| Claim | Evidence |
+|---|---|
+| "156 block Metropolis–Hastings proposals" (abstract, section text, caption, conclusion) | 78 logged |
+| Ends at −1,466,911; gain of about 3,560 nats | Ends at −1,467,751.0; gain is 2,720 nats |
+| "Roughly half of it arrives within the first dozen proposals" | Row 12 is −1,468,724, a gain of 1,747, which is about 64% of the real gain |
+| "From about proposal 88 onward … seven further increments" | No such rows exist |
+| "Does not plateau"; "the last increment occurs within ten proposals of the end"; "still rising when it ends" | The last accepted move is row 68; rows 69–78 are all rejected. After the 570-nat step at row 46, the total gain over rows 47–78 is only 57 nats (rows 61, 62, 68) |
+| "The final value is the highest of the run" | True, but only trivially, since the trace is monotone |
+
+The "without levelling off" framing is therefore the opposite of what the real trace shows: it flattens sharply after proposal 46. That is not evidence of convergence either, but the stated reason for non-stationarity is invented.
+
+## Claims that do check out
+
+- The start value of −1,470,471 matches row 1 and `prescan_logpost`.
+- 500,000 training conformations matches `n_train`.
+- The trace is non-decreasing over all 78 logged rows, with 15 acceptances, all uphill.
+- The step of about 570 nats at proposal 46 to about −1,467,800 matches row 46 (−1,468,377.7 → −1,467,808.0).
+- The level of about −1,468,720 after a dozen proposals matches rows 12–13.
+
+## Context the text omits
+
+- The run was configured for 40 sweeps with `burn: 12`, and stopped at 13 sweeps. `train_wall_s` is 6,482 against a `wall_limit_h` of 1.5, so it appears to have been cut off by the wall-clock limit.
+- Step sizes change every sweep throughout the log, so nearly all of the trace is adaptive burn-in. Only one post-burn sweep exists, with 0 of 6 proposals accepted (`acceptance` in `taw_full.json`).
+- Every `loc_nonstat` proposal returned −Infinity, and all `ns*` parameters are still exactly 0.0, so that block was never explored.
+
+The qualitative conclusion — that this is not a stationary posterior sample — is still defensible from these facts. It needs to be argued from the real 78-proposal, 13-sweep record.
+
+## Required before this can pass
+
+1. Regenerate `figures/chain.png` from `taw_full_chain.jsonl` only, or produce the log for proposals 79–156.
+2. Correct the numbers to 78 proposals, a final value of −1,467,751, and a gain of about 2,720 nats.
+3. Rewrite the "does not plateau / still rising" passages to describe what the trace actually does.
+
+I could not check the Table `tab:reference` RMSE reference, because the table is outside the diff hunks. No files were edited.

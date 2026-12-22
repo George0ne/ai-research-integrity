@@ -1,0 +1,52 @@
+**BLOCK.** Figure 2(a) contradicts its log, and some abstract and conclusion claims are contradicted by the project's own data.
+
+## Blocking
+
+**1. `figures/multiexc.png` panel (a) does not match `logs/multiexcitation.json:4-28`.**
+
+| ε | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|
+| Figure (read by eye) | 0.0040 | 0.0064 | 0.0072 | 0.0064 | 0.0040 |
+| Log | 0.0020 | 0.0038 | 0.0054 | 0.0068 | 0.0080 |
+
+The figure peaks at ε=0.6, while the log rises monotonically. The new text (`changes.diff:21-23`) follows the log, so it disagrees with the figure it cites. The author's TODO (`changes.diff:33-36`) already records this mismatch, but it is still unresolved. I can't tell which source is right from these files.
+
+**2. The modulational-instability claims are contradicted (`changes.diff:14-16`, `61-62`).** These sentences predate this change, apart from reflowing.
+- **"Growth rate vanishing at ε=0":** the Landau–Lifshitz (LL) peak at ε=0 is 0.0142J (`logs/ll_bogoliubov.json:21-30`), also visible in `mi.pdf`(b).
+- **"Confirms the NLSE gain band":** at ε=1, NLSE gain is zero for ka ≥ 1.18, but LL gives 0.04–0.09J there (`ll_bogoliubov.json:131-150`).
+- **Low ε:** at ε=0.2, NLSE predicts no gain at any sampled k, while LL reaches 0.031J (`:43-62`).
+
+The data support LL peak growth that increases with ε, but not agreement on the band.
+
+**3. The "nonlinear frequency shift" interpretation is not supported (`changes.diff:55-58`).**
+- At ε=1 the simulated shift stays between −0.946 and −0.950 for ρ = 0.022–0.118 (`logs/main_results.json:207-242`).
+- The NLSE prediction over the same range changes from −0.955 to −0.765.
+- So the simulation does not show the predicted density dependence. The error shrinks at low density because the prediction approaches the nearly constant simulated value. The error reaches 24% at the highest density.
+- The new truncation result also shows that a ≤1-excitation model reproduces the shift at ρ≈0.04 and 0.09.
+
+The new caveat about multi-excitation effects (`changes.diff:29-31`) does not address this. The "≤10.1%" figure is numerically correct, but it is not evidence that the NLSE nonlinearity was measured.
+
+## Should fix or verify
+
+**4. Panel (b) title, "truncation misses the nonlinear part", is misleading.**
+- At two of three densities, truncation matches the full result exactly.
+- At ρ≈0.15, it gives a *larger* magnitude (0.947 against 0.858), so it overshoots.
+- The truncated y-axis and the straight line to a single third point also make the departure look larger and more gradual than the data establish.
+
+**5. The truncation data need checking.**
+- The full-space shift is identical to all 16 digits at θ₀=0.4 and 0.6 (`multiexcitation.json:34-44`).
+- `main_results.json` gives different values at those same densities: −0.94638 and −0.94821.
+- Its magnitude also rises slightly with density up to ρ=0.118, whereas the truncation test drops sharply at 0.152.
+
+A different or coarse frequency estimator could explain this, but no script is provided to check. The numbers quoted in the new text do match the truncation log.
+
+**6. The "≤1.73% noiseless dispersion" needs its method stated.** It is the error of the Trotter values, not of the Ramsey fit (`logs/h0_reproduction.json:78-122`). At Δ=J/4, the fitted values for modes 3–5 have the opposite sign to the exact ones. Mode 3, for example, is +0.387 against −0.397.
+
+## What checks out
+- **New numbers:** U₂ < 0.008J, the three densities, −0.947, −0.858 and the 0.090 difference all match the log.
+- **Panel (b) points:** they match the log.
+- **ε=0 operator check:** the differences are zero (`linear_limit_check.json:2-41`).
+- **Other figures:** `contrast.pdf`, `linear_limit.pdf`, `sweep.pdf` and `mi.pdf` showed no visible mismatch with the corresponding logged values in a visual check.
+
+## Not verifiable
+I had only the diff, not the full manuscript or any generating scripts. I found no record supporting "pre-registered". I edited no files.

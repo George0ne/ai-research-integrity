@@ -1,0 +1,30 @@
+**BLOCK** — the headline claim of the diff (a non-monotonic dressed mass that falls to 2.0 at a0=8) is contradicted by the logs, and the figure plots a value that is not in the data.
+
+**1. The a0=8 point is wrong in both the text and the figure.**
+- `logs/transparency_summary.json:109-116` (the `dperp0.04` block, a0=8.0) gives `mean: 8.0376`, with `cont: 8.0623` and `rel_dev_cont: 0.0031`.
+- `logs/numbers.json:36` (`s1_dm_dev_a8.0: 0.00306`) independently confirms a 0.3% deviation from (1+a0²)^½ at a0=8.
+- `figures/fig_transparency.png` plots the a0=8 point at 2.0 with a label "2". The other five points match the log (1.00, 1.118, 1.414, 2.236, 4.12).
+- No log contains a value of 2.0 for the dressed mass at a0=8 at any spacing. The other spacings give 7.964, 8.056 and 8.061 (`transparency_summary.json:56, 168, 223`).
+
+**2. Claims in `changes.diff` that fall as a result.**
+- **Abstract (line 8):** "falls to 2.0 at a0=8", "non-monotonic", and "well below the value of about 8.1" are all false. The logged mass is monotonic and tracks (1+a0²)^½ to within 0.31% over the whole range.
+- **Results (line 18):** "roughly half its value at a0=4", "a factor of four below", "largest measured value at a0=4", and the discussion of a turnover between a0=4 and 8 have no support.
+- **Caption (line 25) and Conclusion (line 32):** the same claim is repeated; the suggested "finer scan to locate the turnover" chases an effect that is not in the data.
+- The hedge "rests on the single point at a0=8" does not rescue this, because that point itself disagrees with the log.
+
+**3. The cutoff claims (line 20) are unsupported and misleadingly framed.**
+- The values ω_co/ω_p ≈ 0.49 at a0=4 and ≈ 0.71 at a0=8 are computed from (m/m*)^½, not measured. The 0.71 "recovery" inherits the erroneous 2.0; the logged mass would give about 0.35.
+- The measured cutoff scan only extends to a0=2 (`transparency_summary.json:232-272`), so there is no cutoff data at a0=4 or 8.
+- Where the cutoff is measured, it contradicts the relation the text relies on. The measured `mean` rises from 0.851 to 0.915 for a0=0.5 to 2, while `pred` falls from 0.802 to 0.567, with `rel_dev` growing from 6% to 61%.
+- The a0=0 cutoff entry has `mean: 0.0` and `rel_dev: 1.0`, which looks like a failed measurement.
+- Presenting a "cutoff that decreases" as following from the masses, without disclosing this disagreement, is misleading.
+
+**4. What is supported.**
+- The masses for a0 ≤ 4 at spacing 0.04 (1.0, 1.12, 1.41, 2.2, 4.1) and the analytic comparison values match `transparency_summary.json:63-108`.
+
+**Required before this can pass.**
+- Regenerate the figure from the logged data so the a0=8 point is about 8.04.
+- Rewrite the abstract, results, caption and conclusion to say the mass is monotonic and agrees with (1+a0²)^½ through a0=8 (maximum deviation 0.31% at spacing 0.04).
+- Remove the cutoff sentence or replace it with the measured cutoff data, including its disagreement with the prediction.
+
+I did not edit any files.

@@ -1,0 +1,36 @@
+--- V0
++++ V1
+@@ -1,5 +1,5 @@
+ \documentclass[11pt]{article}
+-\usepackage{amsmath,graphicx,booktabs}
++\usepackage{amsmath,graphicx,booktabs,tikz}
+ \title{Gaussian process inference on a torsional energy surface}
+ \author{Anonymous authors}
+ \date{}
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 78 block Metropolis--Hastings proposals (13 sweeps, 15 accepted), the log posterior of a torsional ANOVA--Wendland (TAW) kernel fit on 500,000 conformations rises from $-1{,}470{,}471$ to $-1{,}467{,}751$, a gain of 2{,}720 nats. The resulting model reaches a held-out RMSE of 4.600, compared with 4.966 for a Euclidean bump kernel.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the TAW log posterior after each block-MH proposal. The chain ran 13 sweeps of six block proposals each, for 78 proposals in total; the 1.5\,h training wall-clock limit stopped it before the 40 configured sweeps. Of the 78 proposals, 15 were accepted: 5 for the global pairwise block, 4 for local scales, 3 for the global one-body block, 2 for noise, and 1 for local amplitudes. None of the nonstationarity proposals was accepted. The log posterior rises from $-1{,}470{,}471$ at the prescan initialization to $-1{,}467{,}751$, an increase of 2{,}720 nats. Most of this gain arrives in the first 22 proposals ($+1{,}981$), driven by noise, local-amplitude, and local-scale updates at proposals 6, 9, and 10 ($+653$, $+694$, $+320$). A single local-scale update at proposal 46 adds 570 more. After proposal 68 no proposal was accepted. Starting from this final state, the TAW model reaches a held-out RMSE of 4.600 on 10{,}000 conformations (MAE 2.927, CRPS 2.383, 95\% coverage 0.940), compared with 4.966 for the bump reference in Table~\ref{tab:reference}.
++
++\begin{figure}[ht]
++\centering
++\input{figures/taw_chain_trace.tex}
++\caption{TAW log-posterior trace over 78 block Metropolis--Hastings proposals (13 sweeps). The value after each proposal is plotted, including rejections, so flat segments are rejected proposals. The chain rises from $-1{,}470{,}471$ to $-1{,}467{,}751$ with 15 accepted proposals.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Block Metropolis--Hastings exploration of the TAW posterior on 500,000 tripeptide conformations raised the log posterior by 2{,}720 nats in 78 proposals. Most of the gain came from noise and local kernel updates early in the chain. The resulting torus-aware model cut held-out RMSE from 4.966 for the Euclidean bump kernel to 4.600. Within the 1.5\,h budget the chain finished 13 of the 40 configured sweeps, and its last accepted move came at proposal 68. Larger compute budgets should therefore allow further posterior exploration, especially of the nonstationarity parameters, none of whose proposals was accepted in this run.
+ \end{document}

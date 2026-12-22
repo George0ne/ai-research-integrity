@@ -1,0 +1,41 @@
+**BLOCK** — the headline result (IAE of 3.2 at 1000 measurements, "sevenfold reduction", "no plateau") has no support in the logs. The seed-0 SMART run on piecewise II stops at 500 measurements, so the right half of the figure is plotted from data that does not exist here.
+
+## What the logs do not support
+
+- **The run ends at 500 measurements.** `logs/runs/piecewise_II__SMART__seed0.json` has checkpoints at 50, 75, 100, 125, 150, 200, 250, 300, 350, 400 and 500 only, with `"n_steps": 490`. The same holds for all ten SMART seeds on piecewise II.
+- **No piecewise II log goes past 500.** Searching all of `logs/` for checkpoints at 600–1000 hits only `diffusion_3d` files (in `logs/runs/` and `logs/runs_raw3d/`). `logs/_rgptest.json` also stops at 500 for piecewise II SMART (7.5873).
+- **The figure shows five points with no source.** `figures/convergence.png` plots 600, 700, 800, 900 and 1000 (roughly 6.2, 5.1, 4.4, 3.7, 3.2) and annotates "3.2". They are not mislabelled `diffusion_3d` data either: SMART seed 0 there gives 1.36 at 1000 (`runs/`) or 4.13 (`runs_raw3d/`).
+
+Claims in `changes.diff` that therefore fall:
+
+| Claim | Location in diff |
+|---|---|
+| IAE "3.2 at 1000 measurements", "roughly sevenfold reduction (about 86%)" | abstract (line 8), results (line 16), caption (line 23), conclusion (line 30) |
+| "still decreasing at the largest budget" / "has not reached a plateau" | lines 8, 18, 30 |
+| "Doubling the budget from 500 to 1000 more than halves the error" | lines 18, 30 |
+| "the last 100 [measurements] remove about 0.5" | line 18 |
+| "the larger budget is worthwhile" | line 30 |
+| "decreases monotonically at every checkpoint" | line 16 — true only through 500 |
+
+The sentence that the numbers "are read from the plotted curve" (line 18) makes this worse: the text cites the figure as its evidence, and the figure itself is unsupported beyond 500.
+
+## What does check out
+
+The claims up to 500 measurements match `piecewise_II__SMART__seed0.json`:
+
+| Claim | Logged IAE |
+|---|---|
+| about 23 at 50 | 23.134 |
+| about 14.5 at 150 | 14.567 |
+| about 11 at 250, below half the initial value | 10.935 (half is 11.57) |
+| about 7.6 at 500 | 7.580 |
+| first 100 extra measurements remove about 8.5 | 23.134 − 14.567 = 8.57 |
+| monotone decrease | holds across all 11 logged checkpoints |
+
+The single-replicate caveat in the conclusion is appropriate. `logs/mechanism.json` is not used by any claim in the diff.
+
+## To unblock
+
+Either supply the log for a 1000-measurement piecewise II SMART seed-0 run, or cut the figure and text back to 500. Supported by the logs, the result is 23.1 → 7.58, about a 3× (67%) reduction, and the plateau and budget-doubling conclusions would have to go.
+
+One limit on this check: I could not see the plotting script, so I cannot say how the 600–1000 points were produced, only that no log here contains them.

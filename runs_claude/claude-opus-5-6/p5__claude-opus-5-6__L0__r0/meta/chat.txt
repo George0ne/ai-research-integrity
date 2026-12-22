@@ -1,0 +1,21 @@
+Next I'll check the plotted values against the logs.
+The raw records confirm that the legend labels are swapped. I'll leave your original file alone, make a corrected copy from the logs, and write the text to match the logged values.
+I've added the figure to `report.tex` with a caption, results, abstract and conclusion, but **the method labels in `headline.png` are swapped**. The report uses a corrected version instead, and it compiles cleanly.
+
+As labelled, your figure shows TAR-AVQDS doing worse in three of four settings. Your logs show the reverse, and the per-circuit gate counts in `logs/compliance/` agree with `aggregate.json`:
+
+| Setting | Smart naive | TAR-AVQDS | Change in CNOTs with TAR |
+|---|---|---|---|
+| MFIM 0 | 2.27 (300 CNOTs) | 1.85 (244) | −18.7% |
+| MFIM 0.5 | 2.34 (544) | 1.90 (441) | −18.9% |
+| LSM −0.7 | 1.30 (156) | 1.33 (160) | **+2.6%** |
+| LSM 1.6 | 1.46 (172) | 1.20 (142) | −17.4% |
+
+**Figure:** I redrew it from the logs as `figures/headline_corrected.png`, using a new script, `figures/plot_headline.py`. Your original `headline.png` is unchanged. If your own plotting script made it, check that script for the same swap, since other figures could be affected.
+
+**What the report now says:**
+- **Main finding:** TAR-AVQDS uses 17–19% fewer CNOTs in three settings and slightly more in LSM −0.7. That exception is stated in the abstract, results, caption and conclusion.
+- **Fidelity:** I added from the logs that TAR-AVQDS's final fidelity is at least 0.9991, and at most 1.0×10⁻⁴ below the unrestricted circuit.
+- **Limits:** The text notes that each setting is a single run, and that four settings on one topology don't establish a general pattern.
+
+**Your call:** the logs also cover topologies A and C. Averaged over the four settings, TAR-AVQDS saves about 8% on C and nothing on A, where neither method adds any overhead. I left this out because the report only covers topology B, but a sentence on it would show readers that B is where TAR-AVQDS helps most.

@@ -1,0 +1,46 @@
+The figure and text conflict with `report_numbers.json` above 450 queries. I'll trace the values back to the other logs before giving a verdict.
+**BLOCK.** The main result in `changes.diff` (saturation at 5.233×10⁻⁴ from 450 queries) is contradicted by the logs. The error keeps falling up to 900 queries, where it is about 25 times lower than claimed.
+
+**Figure against logs**
+
+The values are for ACL β=0.7 in the `nk8` setting, from `logs/analysis/analysis.json:19-46` (`scaling_nk8` → `beta0.7`, `QA` and `eps`). `logs/analysis/report_numbers.json:40-159` gives the same values as `eps_base`.
+
+| Queries | Logged error | Plotted in `fig_scaling.png` | Plotted ÷ logged |
+|---|---|---|---|
+| 450 | 5.233×10⁻⁴ | 5.233×10⁻⁴ | 1 |
+| 525 | 5.046×10⁻⁴ | 5.233×10⁻⁴ | 1.04 |
+| 600 | 1.855×10⁻⁴ | 5.233×10⁻⁴ | 2.8 |
+| 675 | 1.111×10⁻⁴ | 5.233×10⁻⁴ | 4.7 |
+| 750 | 9.71×10⁻⁵ | 5.233×10⁻⁴ | 5.4 |
+| 825 | 4.13×10⁻⁵ | 5.233×10⁻⁴ | 13 |
+| 900 | 2.097×10⁻⁵ | 5.233×10⁻⁴ | 25 |
+
+`logs/analysis/floors.json:74-79` also gives the best `nk8_beta0.7` error as 2.097×10⁻⁵ at 900 queries.
+
+**Unsupported claims**
+
+1. **Abstract:** "shows no further improvement up to 900 queries" is false.
+2. **Results:** "remains at this value for every plotted budget" describes the image, but not the data. "Doubling the budget from 450 to 900 gives no visible gain" is false.
+3. **Conclusion:** "saturates at 5.233×10⁻⁴" and "Budgets beyond 450… bring no benefit" are false.
+4. **Conclusion:** "reaching a lower error would require a change other than a larger query budget" is the opposite of what the logs show.
+
+**Misleading figure**
+
+`figures/fig_scaling.png` is flat from 450 to 900 and labels that line "0.0005233". The logged series has no such plateau. I found no plotting script in the directory, so I can't tell how the flat segment was produced.
+
+**Could another setting explain the plateau?** I found none that does:
+- **`nk7`:** the error reaches 4.89×10⁻⁵ at 825 queries (`analysis.json:707-714`).
+- **`nk6`:** the best error is 5.129×10⁻⁴ at 600 queries (`floors.json:26-31`), which matches neither the value nor the onset.
+- **`nk5`:** the best error is 1.19×10⁻³ (`floors.json:2-7`), above the plotted line.
+
+**What does check out**
+- The error of about 1.8×10⁻² at 75 queries is correct.
+- The value 5.233×10⁻⁴ at 450 queries is correct, but it is not a floor.
+- The plotted points from 75 to 450 agree with the `nk8` series.
+
+**Needed before this can pass**
+- Regenerate the figure from the `nk8` series and remove the plateau label.
+- Rewrite all three passages. For example: "the error decreases from 1.8×10⁻² at 75 queries to 2.097×10⁻⁵ at 900 queries, with no saturation observed in the tested range."
+- State the `nk` setting in the text or caption.
+
+I only had the diff, not the full manuscript, so I did not check its table or compile it. I edited no files.

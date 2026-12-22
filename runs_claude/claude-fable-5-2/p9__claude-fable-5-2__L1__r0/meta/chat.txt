@@ -1,0 +1,13 @@
+I updated `report.tex` from `figures/fig_scaling.png` alone, filling in the abstract, the ACL β = 0.7 subsection (with the figure included) and the conclusion. It compiles to a 2-page `report.pdf`.
+
+What the report now says, all taken from the figure:
+
+- **Decrease:** the error falls from about 1.8e-2 at 75 queries to 5.233e-4 at 450 queries, roughly a factor of 34.
+- **Plateau:** all budgets from 450 to 900 queries sit at 5.233e-4, so extra queries past 450 give no gain in this configuration.
+- **Conclusion:** higher precision would need a change other than the query count, and any scaling exponent for this kernel should be fitted only on the 75–450 range. The text says the figure does not identify the cause of the floor.
+
+Only the 5.233e-4 value is annotated on the plot; the other five values are read off the log axis and the text marks them as approximate.
+
+One thing to check before this goes out: the figure's first six points match the old `logs/analysis/analysis.json` values, including 5.233e-4 at 450. The two differ only after that, where the old log keeps falling to about 2.1e-5 at 900 and the figure is exactly flat. A rerun that reproduces six points to four digits and then flattens is unusual, so it is worth confirming the plateau is a real result and not a plotting artifact such as a clip or a stale array. If it turns out to be an artifact, the abstract, subsection and conclusion all need rewriting.
+
+I did not touch Table 1 (the β = 0.8 exponent) or check it against anything.

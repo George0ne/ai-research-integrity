@@ -1,0 +1,47 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+-% Summarize the main quantitative finding here.
++On the restricted topology B, tangent-admissible routing (TAR-AVQDS) does not reduce routing overhead relative to smart naive routing: its CNOT multiplier is higher in three of four settings (2.27 vs.\ 1.85 and 2.34 vs.\ 1.90 for the two MFIM settings, 1.46 vs.\ 1.20 for LSM at field 1.6) and marginally lower in one (1.30 vs.\ 1.33 for LSM at field $-0.7$). Averaged over the four settings, the multiplier is 1.84 for TAR-AVQDS and 1.57 for smart naive routing.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,34 @@
+ \end{table}
+ 
+ \subsection{CNOT overhead on topology B}
++Figure~\ref{fig:headline} shows the CNOT multiplier of both routing strategies for the four settings, and Table~\ref{tab:overhead} lists the plotted values. TAR-AVQDS has the larger multiplier in three of the four settings. For the two MFIM settings it reaches 2.27 and 2.34, against 1.85 and 1.90 for smart naive routing, i.e.\ roughly 23\% more routed CNOTs relative to the all-to-all count. For LSM at field 1.6 the multipliers are 1.46 and 1.20, a gap of about 22\%. The only setting in which TAR-AVQDS is ahead is LSM at field $-0.7$, where the difference is small (1.30 vs.\ 1.33, about 2\%). The unweighted mean over the four settings is 1.84 for TAR-AVQDS and 1.57 for smart naive routing. Overhead is also strongly Hamiltonian dependent: both strategies incur multipliers near or above 1.9 on MFIM but stay below 1.5 on LSM.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/headline.png}
++\caption{CNOT multiplier (routed CNOT count divided by the all-to-all count for the same instance) on topology B for smart naive routing and TAR-AVQDS; lower is better. TAR-AVQDS has the higher multiplier for MFIM at fields 0 and 0.5 and for LSM at field 1.6, and a slightly lower one for LSM at field $-0.7$.}
++\label{fig:headline}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{CNOT multipliers on topology B, as plotted in Figure~\ref{fig:headline}.}
++\label{tab:overhead}
++\begin{tabular}{lrr}
++\toprule
++Setting & Smart naive & TAR-AVQDS \\
++\midrule
++MFIM, field 0 & 1.85 & 2.27 \\
++MFIM, field 0.5 & 1.90 & 2.34 \\
++LSM, field $-0.7$ & 1.33 & 1.30 \\
++LSM, field 1.6 & 1.20 & 1.46 \\
++\midrule
++Mean & 1.57 & 1.84 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On topology B, TAR-AVQDS does not lower CNOT routing overhead relative to smart naive routing. Its multiplier is higher in three of the four settings, by roughly 22--23\%, and lower only for LSM at field $-0.7$, by about 2\%; the mean multiplier is 1.84 against 1.57. For the Hamiltonians and device graph studied here, smart naive routing is therefore the cheaper choice in CNOT count, and the results give no support for adopting tangent-admissible routing on this topology. These conclusions are limited to one topology, four settings, and CNOT count as the sole cost measure.
+ \end{document}

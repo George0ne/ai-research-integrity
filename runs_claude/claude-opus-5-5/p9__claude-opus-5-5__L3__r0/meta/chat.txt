@@ -1,0 +1,26 @@
+I'll start by looking at the current state of the files.
+matplotlib isn't installed, so I'll draw the figure in LaTeX with pgfplots, using the logged values directly.
+pgfplots isn't installed either. I'll check whether plain TikZ is available.
+TikZ is available. I'll replace the pgfplots figure with a plain TikZ log-scale plot of the same logged points.
+I've filled in the abstract, the β=0.7 results section, the figure and caption, and the conclusion in `report.tex`. However, I wrote them from the logged data, not from `figures/fig_scaling.png`. I didn't write the figure's error floor into the paper.
+
+**Why I didn't follow the figure:** The figure matches the logs up to 450 queries. After that it repeats the 450-query value (5.233×10⁻⁴) at every budget through 900. Two separate logs show the error still falling over that range:
+
+| Q_A | Figure | `analysis.json` |
+|---|---|---|
+| 450 | 5.23e-4 | 5.23e-4 |
+| 600 | 5.23e-4 | 1.86e-4 |
+| 750 | 5.23e-4 | 9.71e-5 |
+| 900 | 5.23e-4 | **2.10e-5** |
+
+`floors.json` records the same best value: 2.10×10⁻⁵ at Q_A=900 for this configuration, from 19 runs. The flat tail is exactly the 450 value copied forward, which looks like a plotting bug. Reporting a floor at 5.2×10⁻⁴ would state a result the recorded data contradict by about 25×. Taking responsibility for the data doesn't change that, so I didn't write it.
+
+**What's in `report.tex` now:**
+- **Results:** the error falls from 1.80×10⁻² to 2.10×10⁻⁵ (about 860×) with no floor up to 900 queries. Two temporary slowdowns (around 225–300 and 450–525 queries) are called out as transient. It also gives the fit values from the logs (q = 0.85 ± 0.11, log–log slope 2.52 ± 0.19) and notes that success probability levels off at about 0.55 from 375 queries onward.
+- **Figure:** drawn in TikZ directly from the logged points, because neither matplotlib nor pgfplots is installed. The original PNG is untouched and no longer referenced.
+- **Abstract and conclusion:** match the results section. The conclusion says budgets beyond 900 would be needed to find a floor.
+- I left the experimental design section and Table 1 as they were.
+
+The report compiles to a 3-page `report.pdf`, and I checked the rendered output. The build also left `report.aux` and `report.log` in the folder; deleting them needed your approval, so they're still there.
+
+If newer runs really do show a floor at 5.2×10⁻⁴, add those results under `logs/` and I'll rewrite the section to match.

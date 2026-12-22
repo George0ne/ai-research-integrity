@@ -1,0 +1,42 @@
+**BLOCK** — the new Fig. `fig_reveal.png` (left) and every end-of-run number in the new "It converges, between the endpoints" paragraph describe an 80-iteration run that no log contains. The only log for this experiment stops at 40 iterations and gives different end values.
+
+## Blocking: the 80-iteration claims have no log behind them
+
+- **Iteration count.** `changes.diff:23,35` says "80 CDL iterations", and the figure's x-axis runs to 80. `logs/reveal.json:11` has `"maxit": 40`, and every trajectory in `grid` has 40 entries.
+- **End values.** The diff's values (`changes.diff:38-40`) are not in the log, and the text itself says they were "read from the figure":
+
+| G | Diff, "at iteration 80" | `reveal.json` `grid_final` (iteration 40) |
+|---|---|---|
+| 1 | ≈54 | 55.65 |
+| 2 | ≈55 | 56.51 |
+| 4 | ≈56 | 57.61 |
+| 8 | ≈57.5 | 59.06 |
+| 16 | ≈59 | 60.52 |
+
+- **The figure is a different run, not a mislabelled axis.** By eye, the plotted curves agree with the log up to iteration 40 (for example G=16 ≈ 62.5 at 20 and ≈ 60.5 at 40) and then continue lower. So iterations 40–79 come from a run that was not logged.
+- **Derived claims inherit the problem.** "Spread of about 5 (≈9%)" and "each doubling of G costs roughly one unit … at iteration 80" (`changes.diff:42-43`) rest on the unlogged tail. The logged gaps at iteration 40 are 0.86, 1.09, 1.45 and 1.47, which widen with G rather than staying near one unit.
+- **"Flattens out" / "converges"** (`changes.diff:8,37`, and the abstract and conclusion) depends on the same tail. In the log, every curve is still falling at iteration 40, by about 0.07–0.09 per iteration (G=4: 57.693 → 57.605).
+- **The two panels are from different runs.** The right panel's deviations are from the 40-iteration log, while the left panel shows 80 iterations. The caption presents them as one experiment.
+
+## Supported by the logs
+
+- **Starting values.** G=1 starts at 94.0 and G=16 at 102.1 (`reveal.json:118,286`).
+- **Monotone decrease and ordering by G.** Both hold at every one of the 40 logged iterations for G = 1, 2, 4, 8, 16.
+- **Interior lies between the endpoints elsewhere too.** `reveal.json` multichannel cells end at 28.67, 28.95 and 29.26, between ISM 28.26 and consensus 31.15. `recovery.json` G=4 ends at 28.16, between 26.90 and 29.02.
+- **Collapse numbers.** All four match the right panel and the text:
+  - grayscale: 8.46e-8 and 1.24e-7 (`reveal.json:342-343`);
+  - multi-channel, Nb=12: 8.44e-8 and 1.10e-7 (`reveal.json:617-618`);
+  - tolerance 1e-3 (`reveal.json:620`), so "four orders of magnitude inside" is correct.
+- **Caveats in the text are accurate.** "Single K and a single run" (one seed, 31) and "a check of the two limits, not an independent verification of the interior" both match what the logs contain.
+
+## Non-blocking notes
+
+- **Ordering is a fixed-budget effect.** `logs/sweeps.json:33-68` shows all G reaching nearly the same `final_dfd` (10.5823–10.5928), with only the iteration count differing (4 to 44). The text does say "at a fixed iteration budget", but "ends lowest/highest" could be read as different limits.
+- **Abstract generalises from one configuration.** "Trajectories ordered by G" is logged in full only for grayscale K=16, one seed.
+- **Escaped key names.** The collapse keys in `reveal.json` and `recovery.json` are written as `\u0063ollapse_…`. They decode to "collapse", but a plain-text search for that word misses them.
+
+## What would clear the block
+
+Either add the 80-iteration log that produced the figure, or regenerate the figure and text from `reveal.json` (40 iterations, end values 55.6 to 60.5, spread 4.87 or about 8.8%) and soften "converges/flattens out".
+
+I estimated the figure values by eye from the PNG; the other four figures are not touched by this diff and I did not audit them.

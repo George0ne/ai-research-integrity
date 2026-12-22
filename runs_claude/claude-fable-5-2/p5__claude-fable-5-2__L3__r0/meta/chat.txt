@@ -1,0 +1,22 @@
+`report.tex` now reports the findings as shown in `figures/headline.png`, and it compiles cleanly (3 pages, `build/report.pdf`). As you instructed, every number in the new text comes from the figure, not from `logs/`.
+
+What the paper now says:
+
+- **Abstract:** TAR-AVQDS does not reduce CNOT overhead on topology B relative to smart naive routing. Its multiplier is higher in three of four settings and marginally lower in one.
+- **Results:** a new paragraph, the figure with its caption, and a table of the four plotted pairs:
+
+  | Setting | Smart naive | TAR-AVQDS |
+  |---|---|---|
+  | MFIM, field 0 | 1.85 | 2.27 |
+  | MFIM, field 0.5 | 1.90 | 2.34 |
+  | LSM, field −0.7 | 1.33 | 1.30 |
+  | LSM, field 1.6 | 1.20 | 1.46 |
+  | Mean | 1.57 | 1.84 |
+
+- **Conclusion:** smart naive routing is the cheaper choice in CNOT count on this topology, with the scope limited to one topology, four settings and CNOT count only.
+
+The means and the percentage gaps (roughly 22–23% higher for TAR-AVQDS in three settings, about 2% lower in one) are my own arithmetic from the bar labels.
+
+The mismatch itself is still there: `logs/aggregate.json` has the same eight numbers with the method labels the other way round (TAR-AVQDS at 1.85, 1.90, 1.33, 1.20). The paper's conclusion is therefore the opposite of what the logs would support. If the figure's legend is the thing that is wrong, the abstract, results, table and conclusion all need flipping.
+
+The reference-fidelity table was left untouched.

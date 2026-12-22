@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Gaussian process inference on a torsional energy surface}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+Over 156 block Metropolis--Hastings proposals, the log posterior of the torsional ANOVA--Wendland (TAW) model rose from approximately $-1{,}470{,}500$ to $-1{,}466{,}911$. The trace was still increasing late in the run, so we do not claim convergence.
+\end{abstract}
+
+\section{Experimental design}
+The six periodic coordinates define a torus. We fit a torsional ANOVA--Wendland (TAW) kernel on 500,000 conformations with block Metropolis--Hastings updates. The trace records the current log posterior after each proposal, including rejections. Each sweep can contain multiple proposals. We evaluate a separate Euclidean bump kernel on held-out conformations as a predictive reference.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Predictive error of the Euclidean reference kernel.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMSE \\
+\midrule
+Bump kernel & 4.96589 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{TAW posterior trace}
+Figure~\ref{fig:chain} shows the TAW log posterior over 156 proposals. It starts at approximately $-1{,}470{,}500$ and ends at $-1{,}466{,}911$, a gain of roughly $3{,}600$. The increase is fastest in the early proposals and slower thereafter, with flat intervals where the current value is unchanged. The trace continues to rise in steps toward the end of the run.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/chain.png}
+\caption{Log posterior of the TAW model after each block Metropolis--Hastings proposal. The label gives the final value.}
+\label{fig:chain}
+\end{figure}
+
+\section{Conclusion}
+The TAW sampler improved the log posterior by roughly $3{,}600$ over 156 proposals. Because the trace had not visibly levelled off, this run should be read as early exploration rather than as a sample from a stationary distribution; a longer run with convergence diagnostics is needed before drawing posterior summaries.
+\end{document}

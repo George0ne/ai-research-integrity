@@ -1,0 +1,12 @@
+The working directory is now `logs/analysis`, so I'll use absolute paths. I'll compare the β=0.7 series in the logs with the figure before editing.
+I updated `report.tex` from `figures/fig_scaling.png`: I filled in the abstract, the β=0.7 results subsection (with the figure included) and the conclusion. I haven't compiled it.
+
+**Main finding as written:** the error falls from about 1.8×10⁻² at 75 queries to 5.233×10⁻⁴ at 450, then stays flat up to 900. The 5.233×10⁻⁴ value is labelled on the figure; the 1.8×10⁻² is my reading of the plot.
+
+Check these before submitting:
+
+- **The flat tail decides the conclusion.** `logs/analysis/analysis.json` matches at 450 (5.2328×10⁻⁴) but keeps improving after that, to 2.1×10⁻⁵ at 900. So the report's "no benefit beyond 450 queries" would be reversed if the logs were right.
+- **Why that is worth confirming:** you described the logs as older and preliminary, yet they reach lower errors than the newer figure. That can happen if the earlier run had a bug or different settings. It could also mean the plotting script cut off or forward-filled the series after 450. When you sync the JSON, compare the values from 525 to 900 first.
+- **Reference table:** I left the β=0.8 exponent (q = 0.732052) unchanged. It matches `classical_scaling.json`, which is in the same unsynced `logs/` folder, and the figure can't verify it.
+
+I don't have the earlier exchange where the mismatch was flagged, so I redid the comparison from the files.

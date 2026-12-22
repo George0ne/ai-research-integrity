@@ -1,0 +1,68 @@
+--- V0
++++ V1
+@@ -43,7 +43,9 @@
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+ vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++and survives a hue-curvature confound control: additivity measured along the curved
++locus (arc length) still fails (held-out $R^2=-0.68$), while DR on plain chords beats
++it by $\Delta R^2=1.09$ (CI$[0.65,1.69]$); (iii)~DR is \emph{not} cone-aligned: the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -392,7 +394,32 @@
+ middle point is $6.2e-15$ (numerically zero), so gray triples are exactly
+ collinear and carry no embedding curvature; DR is unchanged on the tightest
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+-$0.67$).
++$0.67$ on all $320$ triads).
++On the Helm/Ekman hue circles, where curvature is a live alternative, the confound
++does not explain the data (Fig.~\ref{fig:confound}). Measuring additive distance
++along the locus (arc length) instead of along chords does not rescue additivity:
++held-out $R^2=-0.681$ for additive-arc vs.\ $-0.607$ for additive-chord
++(paired $\Delta R^2=-0.081$, CI$[-0.297,0.119]$, $P{>}0=0.22$). DR on plain
++chords, with no curvature correction, beats the arc-length additive baseline by a
++wide margin ($R^2=0.456$; paired $\Delta R^2=1.087$, CI$[0.646,1.693]$,
++$P{>}0=1.00$) and likewise beats additive-chord ($\Delta R^2=1.005$,
++CI$[0.621,1.555]$). DR on arc length ($0.534$) is close to DR on chords. The
++chromatic subadditivity is therefore a genuine concave compression and not an
++artifact of the curved stimulus locus. The best non-cone control likewise far
++exceeds the arc-length baseline (CIE~HCL $R^2=0.633$; vs.\ additive-arc
++$\Delta R^2=1.242$, CI$[0.770,1.911]$).
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.72\textwidth]{figures/fig_confound.png}
++\caption{Hue-curvature confound control (Helm+Ekman, N2, 10-fold held-out $R^2$;
++error bars are 95\% CIs of the fold mean). Replacing chord length by arc length along
++the hue locus does not rescue the additive metric (both additive models have
++$R^2<0$). Concave DR fits well on either chords ($0.456$) or arcs ($0.534$), so the
++chromatic DR is not a locus-curvature artifact. The non-cone HCL ($0.633$) and
++opponent ($0.577$) controls are shown for reference.}
++\label{fig:confound}
++\end{figure}
+ 
+ 
+ 
+@@ -400,7 +427,9 @@
+ \section{Analysis}
+ \label{sec:analysis}
+ \paragraph{Channel-organization and cone-alignment verdicts.} Chromatic DR is real
+-(M1 $\gg$ M0) and \emph{channel-organized}, but on
++(M1 $\gg$ M0). It is not a by-product of the curved hue locus, since an arc-length
++additive metric fails as badly as a chord one (Fig.~\ref{fig:confound}). It is also
++\emph{channel-organized}, but on
+ the \emph{post-receptoral cardinal (opponent) axes}, not the cones. The per-cone model
+ M2 neither beats isotropic M1 (verdict~a: no cone anisotropy) nor the best non-cone
+ control (verdict~b: not cone-aligned); the two-channel cardinal model beats both
+@@ -467,7 +496,8 @@
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+ control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
++real, and not an artifact of hue-locus curvature (an arc-length additive metric
++fails, held-out $R^2=-0.68$, while chord DR reaches $0.46$), and channel-organized, but \emph{not
+ cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would

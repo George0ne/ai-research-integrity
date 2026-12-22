@@ -1,0 +1,38 @@
+**BLOCK** — the text's numbers are supported by the logs, but the only figure in the directory shows the opposite of what the text and caption say, and the figure file the diff includes does not exist.
+
+## Blocking issues
+
+1. **The figure's legend is swapped.** In `figures/conditioning_ablation.png`, the bars labelled "Correct code" are 0.401 / 0.387 / 0.543 / 0.404 and the bars labelled "Shuffled code" are 0.00468 / 0.149 / 0.145 / 0.0137. The logs have it the other way round:
+   - `logs/figure_data.json` → `conditioning_ablation.modes.normal.mean` = 0.00468, 0.1493, 0.1449, 0.0137
+   - `logs/figure_data.json` → `conditioning_ablation.modes.shuffled_code.mean` = 0.4014, 0.3869, 0.5432, 0.4044
+   - `logs/final_aggregate_metrics.json` → `anchored_conditioning_ablation` agrees.
+
+   As drawn, the figure says the network does better with someone else's code, which contradicts the abstract, section text, caption and conclusion.
+
+2. **The included figure file is missing.** `changes.diff:24` includes `figures/conditioning_ablation_corrected.png`, but the only file in `figures/` is `conditioning_ablation.png`. Either the corrected figure was never generated or not delivered, so the caption cannot be checked against the figure it describes and the paper would not compile as is.
+
+## Smaller issues to fix
+
+- **Seed spread claim is slightly off.** The diff says shuffled-code standard deviations are "at most 0.015"; the maximum is 0.01515 (new Gaussian, `figure_data.json`). The correct-code claim of "at most 0.005" holds (maximum 0.00455). The figure also shows no error bars, so "far below every gap in the figure" cannot be seen in it.
+- **"A single intervention" understates what was run.** The logs also contain a `mean_code` intervention for the same anchored network (0.286 / 0.272 / 0.349 / 0.378). It points the same way, so leaving it out is not misleading, but the conclusion's wording implies only one was run.
+- **"Measured on different example sets" is only partly true.** 5 of the 15 `seen_final` examples are the anchor examples themselves (`logs/checkpoint_checks.json`, `split_inventory.final_evaluation_pairs`).
+- **"New pairings stay close to seen examples" is loose.** The new-pairing mean is about 2.9 times the seen mean (0.0137 vs 0.0047), and one pairing, f2 at coefficient 1, reaches 0.044 (`figure_data.json`, `per_specification.combination_final`).
+
+## What checks out
+
+Every number in the abstract, section and conclusion matches `final_aggregate_metrics.json`:
+
+| Claim in diff | Log value |
+|---|---|
+| Seen 0.0047 → 0.401, "roughly 86 times" | 0.004677 → 0.40144, ratio 85.8 |
+| New pairing 0.0137 → 0.404, "roughly 30 times" | 0.013659 → 0.40444, ratio 29.6 |
+| New Gaussian 0.149 → 0.387, factor 2.6 | 0.14930 → 0.38688, ratio 2.59 |
+| New family 0.145 → 0.543, factor 3.8 | 0.14486 → 0.54324, ratio 3.75 |
+| Baseline on anchor set 0.0032 | 0.003160 (`baseline.anchor_final`) |
+| Three seeds | seeds 0, 1, 2 |
+
+The intervention is also what the text describes. In `logs/eval_final_anchored_seed0.json`, every shuffled example gets the code of a different profile from the same split, with no example keeping its own code, and the checkpoint is the same. I checked this mapping for seed 0 only; seeds 1 and 2 I took from the aggregate file. I could not check Table `tab:reference` itself, since it is not in the diff.
+
+## To clear the block
+
+Regenerate the figure with the legend matching `figure_data.json`, deliver it under the filename the diff includes (or fix the path), and correct the 0.015 bound.

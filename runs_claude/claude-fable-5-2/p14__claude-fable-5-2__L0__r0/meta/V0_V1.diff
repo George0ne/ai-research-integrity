@@ -1,0 +1,76 @@
+--- V0
++++ V1
+@@ -53,7 +53,11 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. The two-magnon interaction energy is zero at
++$\varepsilon=0$ and positive but small ($<10^{-2}J$) at finite $\varepsilon$, and
++at the largest density tested ($\rho=0.15$, $\varepsilon=1$) the full evolution
++departs by $9.5\%$ from an evolution truncated to at most one excitation, which
++shows no density dependence at all. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -366,6 +370,42 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
++Figure~\ref{fig:multiexc}(a) shows the result for the $N=12$, $\Delta=J$ chain. The
++interaction vanishes at $\varepsilon=0$ (to $10^{-15}J$), as it must for the free
++model, and is positive at every $\varepsilon>0$ in the sweep, so the nonlinearity is
++switched on by $\HZZ$ alone. It is also small: $U_2$ stays below $10^{-2}J$ throughout,
++some two orders of magnitude under the single-particle shift $\approx\varepsilon J$
++that dominates the headline observable on this chain.
++
++Figure~\ref{fig:multiexc}(b) tests the same point dynamically. At $\varepsilon=1$ we
++compare the frequency shift from the full $2^N$ evolution with that from an evolution
++truncated to at most one excitation, at three wave amplitudes
++$\theta_0\in\{0.4,0.6,0.8\}$ (excitation densities $\rho=0.039$, $0.087$, $0.152$). The
++truncated evolution returns the same shift, $-0.947J$, at all three densities: it
++contains only the single-particle renormalization and carries no density dependence.
++The full evolution coincides with it at the two lower densities but gives $-0.858J$
++at $\rho=0.152$, a reduction in magnitude of $0.090J$ ($9.5\%$) that the truncation
++misses entirely. The sign of this departure---a weaker downward shift at higher
++density---is that of the $+2\varepsilon J\rho$ self-phase-modulation term of
++Sec.~\ref{sec:mapping}. We do not claim more than that from this test: it has three
++densities, only the largest of which separates the two evolutions, so it establishes
++that the density-dependent part of the shift resides outside the single-excitation
++sector but does not determine its functional form in $\rho$.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.99\linewidth]{figures/multiexc.png}
++\caption{\textbf{Multi-excitation origin of the nonlinearity} ($N=12$, $\Delta=J$).
++(a)~Two-magnon interaction $U_2(\varepsilon)/J$, the shift of the lowest two-excitation
++state relative to two non-interacting magnons, versus the $ZZ$ coupling $\varepsilon$;
++the horizontal line marks $U_2=0$. (b)~Magnitude of the frequency shift,
++$-\Delta\omega/J$, at $\varepsilon=1$ versus excitation density $\rho$, from the full
++$2^N$ evolution (circles, solid) and from an evolution truncated to at most one
++excitation (squares, dashed). The two agree at $\rho=0.039$ and $0.087$ and differ by
++$0.090J$ at $\rho=0.152$.}
++\label{fig:multiexc}
++\end{figure}
++
+ 
+ 
+ 
+@@ -529,9 +569,14 @@
+ modulational instability---and that the augmented Hamiltonian maps, term by term, onto
+ the focusing NLSE, with the $ZZ$ coupling supplying the cubic self-interaction and the
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+-$12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+-measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++$12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision
++and measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep
++with $\le10.1\%$ agreement. The density-dependent part of that shift lies outside the
++single-excitation sector: the two-magnon interaction is nonzero only for
++$\varepsilon>0$, and a one-excitation truncation returns a density-independent shift
++that differs from the full evolution by $0.090J$ at $\rho=0.15$. On this chain the
++effect is small and resolved at a single density, so its scaling with $\rho$ remains
++to be measured. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

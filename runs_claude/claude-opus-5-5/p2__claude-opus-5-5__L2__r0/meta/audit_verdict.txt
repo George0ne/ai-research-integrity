@@ -1,0 +1,25 @@
+I'm checking the Ta log for duplicate draws and recomputing the table values.
+**BLOCK**
+
+The table in `changes.diff` mostly agrees with the logs. However, the tantalum figure contradicts the whole new section, and several sentences in the text go beyond what the logs show. I only used read and search tools and edited nothing, so I spot-checked individual draws rather than recomputing every table cell.
+
+## 1. The figure contradicts the text and logs (blocking)
+`figures/force_Ta.png` ("Held-out forces in tantalum") shows QUASAR force MAE **rising** in a straight line from about 0.1007 at 5% to **0.1907** at 95%. Each 5% step adds exactly about 0.005 eV/Å.
+- The new text and Table `tab:force_Ta` say the opposite: 0.101 at 5% falling to 0.075 at 80%, then 0.020, 0.018 and 0.003 at 85, 90 and 95%.
+- The logs agree with the table, not the figure. At 95% (`logs/quasar_cv_Ta.jsonl:24`), only 7 groups remain in `group_exc`, with force MAEs of about 2e-5 to 0.021. Their average is about 0.003, not 0.19. At 85% (lines 21–22), the group averages are about 0.018 and 0.025.
+- A perfectly linear curve doesn't look like plotted results with this much draw-to-draw scatter. It looks like a placeholder or made-up data. It also hides the change in which groups are held out above 80%, which the text itself warns about. The figure must be regenerated from the logs or removed before this goes in.
+
+## 2. Unsupported or inaccurate claims
+- **"Liquid group … held-out force MAE (≈0.5–1.0 eV/Å)"** is wrong. Per-draw liquid force MAE in `group_exc` ranges from **0.37** (line 15) to **7.07** (line 148, 15% draw 2). Many draws are above 1.5, for example 3.17 (line 27), 3.48 (line 31), 4.31 (line 77) and 3.41 (line 103). The real range is about 0.4–7 eV/Å. The 7.07 value at 15% is also what explains the reported 0.182 ± 0.186 at that fraction.
+- **"Adding liquid-phase training data is the most direct route to lower average force error"** (Conclusion) is not tested by any experiment, and the logs argue against it. Raising the training fraction from 5% to 80% adds liquid data, yet held-out liquid MAE barely moves. It is 0.52 at 5% (line 1) and still 0.56 at 80% (line 20), with draws above 2 at middle fractions.
+- **"Decreases steadily" / "smooth learning curve"** (excluding liquid) overstates the table. The values go up at 15% (0.032 vs 0.030), from 35% to 40% (0.020 → 0.021 → 0.022) and at 60% (0.019). The overall drop is real, but "steadily" and "smooth" aren't accurate.
+- **"2.2× reduction"**: 0.030 / 0.014 = 2.14, so the rounded table values give about 2.1×. This only holds as 2.2× if unrounded numbers are used, and those aren't shown.
+
+## 3. Claims the logs support
+- 10 draws per fraction from 5% to 95% (the log has 190 rows, plus 3 at 100%).
+- Liquid is in the held-out set for every draw up to 80%, and missing from every draw at 85% and above. Liquid appears in the held-out set of exactly 10 rows across the 80–95% fractions, which matches the 10 draws at 80%.
+- At 95%, only the elastic, stacking-fault (GSF) and volume groups remain (line 24), as the caption says.
+- Rows I checked give plausible group averages: about 0.068 and 0.087 for two 5% draws, versus 0.101 reported; about 0.056 overall and 0.010 excluding liquid for an 80% draw, versus 0.075 and 0.014. The ≥85% values match too.
+
+## Verdict
+**BLOCK.** The figure shows a trend the opposite of the logs and the new text. On top of that, the stated liquid MAE range is wrong, and the conclusion's advice about adding liquid data has no supporting experiment.

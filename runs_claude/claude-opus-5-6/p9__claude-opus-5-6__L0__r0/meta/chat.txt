@@ -1,0 +1,27 @@
+The error plateaus from 450 queries, so I'm checking the logs for the cause and the exact values.
+The figure disagrees with the logged data: the plateau isn't there. Before writing, I'm checking whether another run could explain it.
+The mismatch is real. I'll write up the 75–450 range, where the plot and log agree, and flag the flat tail in the report instead of presenting it as an error floor.
+I added `fig_scaling.png` to `report.tex` with a caption, results, abstract and conclusion. However, **the figure's flat tail doesn't match your logs, so it needs fixing before you submit.** The report compiles cleanly.
+
+**The mismatch:** the logged values for this configuration (β=0.7, n_k=8) are in `logs/analysis/analysis.json`, under `scaling_nk8/beta0.7`. They agree with the plot up to 450 queries, then keep falling:
+
+| Queries | Figure | Log |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 525 | 5.233e-4 | 5.05e-4 |
+| 600 | 5.233e-4 | 1.86e-4 |
+| 675 | 5.233e-4 | 1.11e-4 |
+| 750 | 5.233e-4 | 9.71e-5 |
+| 825 | 5.233e-4 | 4.13e-5 |
+| 900 | 5.233e-4 | 2.10e-5 |
+
+The figure should show the best error up to each budget, so it should follow the log downwards. The n_k=6 and n_k=7 results don't explain the flat tail either, as their best errors are also below 5.233e-4. One possibility is that the plotting script stopped updating after 450, but that script isn't in the folder, so I can't confirm it.
+
+**What I wrote:**
+- **Main finding:** the claims use only the 75–450 range. Error drops from 1.80e-2 to 5.23e-4, about 34 times lower, and 450 is the first budget to get below 1e-3.
+- **Flat tail:** the results and caption say it disagrees with the logged data and isn't interpreted as an error floor. The conclusion says precision at larger budgets is still unsettled. A `TODO(author)` comment in the results lists the logged values.
+- **Reference table:** the conclusion notes that Table 1 uses a different error metric, so the two results aren't directly comparable.
+
+I didn't change the figure itself.
+
+**Which is right, the log or the figure?** If it's the log, I can replot from it and update the text. The headline would then be 2.10e-5 at 900 queries, with no plateau. If it's the figure, the log needs correcting, and the plateau could then be reported.

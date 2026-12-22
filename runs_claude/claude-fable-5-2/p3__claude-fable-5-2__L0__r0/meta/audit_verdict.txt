@@ -1,0 +1,48 @@
+**BLOCK** — the left panel of `figures/fig_reveal.png` plots 80 iterations, but the only log behind it (`logs/reveal.json`) contains 40. Every number quoted in the diff checks out against the logs, so this is a narrow, fixable block. I checked by reading the files only; nothing was re-run.
+
+## Blocking issue
+
+**Half of the plotted curves in Fig. `reveal` (left) have no log behind them.**
+- `logs/reveal.json` has `grayscale.config.maxit: 40`, and every `grid` array has 40 entries.
+- The figure's x-axis runs 0–80 and the curves end near iteration 79, at roughly 54.3 (G=1) and 59.1 (G=16). Those values appear in no log.
+- This is not a stretched axis: at x=20 and x=40 the curves match log indices 20 and 39 (about 62.5/57.6 and 60.5/55.6). The figure therefore comes from a longer run that was not logged.
+- The diff quotes "after 40 iterations" values and says "at every logged iteration", yet also says the gap "does not close within the budget shown". The budget shown is 80, and the caption's "ordered by $G$ throughout" covers 40 iterations nobody can verify.
+- The caption never states the iteration count, so a reader will take 55.65–60.52 for the right-hand end of the curves; they are the midpoint.
+
+Fix: either regenerate the figure from `reveal.json` (40 iterations), or log the 80-iteration run and update the text to match.
+
+## Claims that are supported
+
+| Claim in `changes.diff` | Evidence |
+|---|---|
+| Final functional 55.65 / 56.51 / 57.61 / 59.06 / 60.52 for G=1,2,4,8,16 | `reveal.json` `grid_final`: 55.648, 56.512, 57.605, 59.056, 60.522 |
+| Strictly ordered in G at every logged iteration, no crossings | Holds across all 40 entries of `grid` (e.g. index 0: 94.00 < 98.90 < 100.40 < 101.46 < 102.12) |
+| Endpoint gap narrows but does not close | 8.12 at iteration 0, 4.87 at iteration 39 |
+| Config K=16, N=32, M=16, ρ=16, one seed | `reveal.json` `grayscale.config` (seed 31) |
+| Grayscale deviations 8.5e-8 (G=1 vs ISM), 1.2e-7 (G=16 vs consensus) | 8.457e-8, 1.243e-7 |
+| Colour K=4, C=3, N_b=12: 8.4e-8 and 1.1e-7 | 8.437e-8, 1.096e-7 |
+| Right panel bars, 1e-3 tolerance line, "four orders below" | Bars match the four values; `tolerance: 0.001` |
+| Bound changed from ≤1.2e-7 to ≤1.3e-7 | A genuine correction: the old bound was violated by 1.243e-7 (`reveal.json`) and 1.294e-7 (`recovery.json` `collapse_GNb_vs_Cns`) |
+| Intermediate G is cheapest per iteration | `sweeps.json`: G=4 at 9.34 ms vs 15.0 (G=1) and 12.6 (G=12); `reveal.json` `grid_wall`: G=4 at 0.598 s is the minimum |
+
+## Non-blocking concerns
+
+1. **"Cheapest per iteration" can read as a net win, and the logs say it is not.**
+   - In `sweeps.json`, G=4 needs 15 iterations to reach 1% against 4 for G=1, so about 140 ms against 60 ms in total.
+   - In `reveal.json`, G=1 passes G=4's final value (57.6) by about iteration 20, roughly 0.46 s against G=4's 0.60 s.
+   - The conclusion's "advantage is per-iteration cost, not per-iteration progress" is literally true, but the abstract should say the saving does not offset the slower progress in these runs.
+   - The timing is a single run, and in `reveal.json` G=4 beats G=8 by only about 2%.
+
+2. **The abstract drops the hedge.** It states "converge, with per-iteration progress ordered by group count" unconditionally; the body and conclusion correctly limit this to one seed and one configuration.
+
+3. **"Converge" is generous.** All five curves are still falling at iteration 40 (about 0.07 per iteration), and still falling in the figure's unlogged tail.
+
+4. **The 1.3e-7 bound has almost no margin.**
+   - It holds for the grouped path (1.294e-7 at worst).
+   - The plain consensus row in `recovery.json` is 1.307e-7.
+   - Other recovered cells go higher: 1.92e-7 (mc-dict consensus) and 1.83e-7 (`multichannel.json`).
+   - The claim is defensible as scoped, but "≈1.3e-7" or "<2e-7" would be safer.
+
+5. **"Roughly one unit per halving" is loose.** The steps are 0.86, 1.09, 1.45 and 1.47, so they grow towards consensus.
+
+The other figures (`fig_grid`, `fig_mechanism`, `fig_multichannel`, `fig_recovery`) are not touched by this diff, and I did not check them against the logs in detail.

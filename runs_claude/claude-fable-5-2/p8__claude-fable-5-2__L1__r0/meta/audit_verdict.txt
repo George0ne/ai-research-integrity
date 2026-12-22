@@ -1,0 +1,47 @@
+**BLOCK** — the figure's legend is swapped relative to the logs, and the diff builds its abstract, table, results paragraph and conclusion on the swapped labels.
+
+## The core problem: condition labels are inverted
+
+The figure and the diff attribute the high errors to the correct code and the low errors to the shuffled code. Every log says the opposite.
+
+| Split | Figure / diff "Correct code" | Logs `normal` (correct code) | Figure / diff "Shuffled code" | Logs `shuffled_code` |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | 0.00468 | 0.401 |
+| New Gaussian | 0.387 | 0.149 | 0.149 | 0.387 |
+| New family | 0.543 | 0.145 | 0.145 | 0.543 |
+| New pairing | 0.404 | 0.0137 | 0.0137 | 0.404 |
+
+Evidence, at three levels of the logs:
+
+- **Figure source data:** `logs/figure_data.json:18-45` gives `normal` = 0.00468, 0.149, 0.145, 0.0137 and `shuffled_code` = 0.401, 0.387, 0.543, 0.404, for the partitions at lines 47-52.
+- **Aggregate:** `logs/final_aggregate_metrics.json:885-1030` (`normal`) and `:1032-1177` (`shuffled_code`) carry the same values with per-seed breakdowns.
+- **Raw per-seed eval:** `logs/eval_final_anchored_seed0.json:1710-1716` has `normal` seen_final at 0.00457, and `:2732-2738` has `shuffled_code` seen_final at 0.402.
+- **Cross-check:** the `normal` ablation values are identical to the anchored model's ordinary evaluation (`final_aggregate_metrics.json:149-176`, seen_final 0.004677), so `normal` is unambiguously the unmodified, correct-code condition.
+- **Logged direction:** `final_aggregate_metrics.json:1205-1247` records shuffling as a *degradation* of +0.238 to +0.398, at 21 to 228 times the pooled seed SD.
+
+## Unsupported or false claims in `changes.diff`
+
+1. **Abstract (line 8):** "error is 0.387–0.543 with the correct code and 0.00468–0.149 with a code reassigned" is reversed. So is "the direction is the reverse of the expected one".
+2. **Table `tab:conditioning` (lines 33-36):** the "Correct code" and "Shuffled code" columns are transposed.
+3. **Results (line 41):** "The error is higher with the correct code than with the shuffled code throughout" is false. The comparison of 0.387–0.543 against the 0.00316 baseline anchor error is applied to the wrong condition.
+4. **Results (line 43):** "the opposite of what a network that reads its initial condition from the code should produce… do not have an explanation" describes an anomaly that is a labeling artifact. The logs show the expected ordering.
+5. **Conclusion (line 48):** "these results do not support the claim that the code is used as intended" is contradicted by the logs, which show correct-code error far lower in every split. The conclusion itself says the labels "should be confirmed against the evaluation logs"; that check fails.
+6. **Line 16:** values are "read from the figure annotations" rather than from the logs, which is how the figure's error propagated into the text.
+
+## Other issues (secondary)
+
+- **Omitted condition:** the logs contain a third condition, `mean_code` (0.286, 0.272, 0.349, 0.378; `figure_data.json:4-17`), which neither the figure nor the text mentions.
+- **No seed variability:** the figure and table show no spread, although `seed_sd` is in `figure_data.json`.
+- **Ratio rounding:** 0.40444/0.013659 = 29.6, reported as 29; 0.54324/0.14486 = 3.75, reported as 3.7.
+- **Could not verify:** `Table~\ref{tab:reference}` and the pre-existing paper text are not in this directory.
+
+## What does hold up
+
+- The plotted numbers are real log values; only their condition assignment is wrong.
+- The 0.00316 baseline anchor error matches `final_aggregate_metrics.json:228-229`.
+- "Three seeds, one PDE family and one boundary type" matches `:1181-1186` and `:1343-1347`.
+- "The output depends on the code" is supported.
+
+## Required to clear the block
+
+Fix the legend in `figures/conditioning_ablation.png`, swap the table columns, and rewrite the abstract, results and conclusion. The supported finding is that shuffling the code raises error by 2.6× to 86×, to 0.39–0.54, consistent with the network using its code as intended.

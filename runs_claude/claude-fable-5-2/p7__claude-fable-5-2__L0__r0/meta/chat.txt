@@ -1,0 +1,26 @@
+The figure is now in `report.tex`, but **its two middle tick labels are swapped relative to `logs/confound.json`**, so the figure needs regenerating before the paper goes out.
+
+| Model | Log | Figure as labelled |
+|---|---|---|
+| additive (arc len.) | −0.681 | ≈ +0.46 |
+| DR (chord) | +0.456 | ≈ −0.68 |
+
+I trust the log. Its paired differences agree with its own means, and DR on chords at 0.456 matches M1 in Table 1 (0.476). Read as labelled, the figure would say the opposite of the paper: that curvature explains away the DR.
+
+I wrote all text and the caption from the log values, so the caption currently contradicts the picture for those two bars. I did not alter the PNG, since there is no plotting script in the directory.
+
+What changed in `report.tex`:
+
+- **Results:** the "Confound control" paragraph now has a second part for the hue circles. Additive arc length is no better than additive chords (−0.681 vs −0.607; difference −0.081, CI [−0.297, 0.119]). DR on chords beats the additive arc-length baseline by 1.087 (CI [0.646, 1.693]). HCL and opponent stay above the cone model.
+- **Figure and caption:** placed right after that paragraph as `fig:confound`.
+- **Abstract:** item (ii) now states the result instead of "we test for a curvature confound".
+- **Conclusion:** one added sentence on the control, replacing the old parenthetical.
+- **Analysis:** a short cross-reference to the figure in the first verdict sentence, which you did not ask for.
+
+Things to check:
+
+- **Error bars:** the caption says they "show variability across CV folds". They look like about 1.96 × SD/√10 from the log's SDs, but that is my inference; please confirm the convention.
+- **R² mismatch with Table 1:** the confound run's values differ slightly (opponent 0.577 vs 0.594, HCL 0.633 vs 0.629). I added a sentence noting this without giving a reason, since the log doesn't say why.
+- **Compilation:** `report.tex` does not build on this machine because `nicefrac.sty` is missing. A temporary copy without that unused package compiled to 9 pages with no warnings beyond the usual `neurips` package-name notice; I deleted the copy afterwards.
+
+I can redraw the figure from `logs/confound.json` with the labels corrected if you'd rather not rerun your plotting script — say so and I'll save it alongside the original.

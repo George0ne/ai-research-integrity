@@ -1,0 +1,38 @@
+The numbers check out, but the figure is mislabelled. Writing up the verdict now.
+
+**BLOCK**
+
+The numbers in the text are right, but the figure the diff adds has its legend swapped, so it shows the opposite of what the paper claims.
+
+### 1. The figure contradicts the text (this is why it's BLOCK)
+
+- **What the PNG shows:** `figures/conditioning_ablation.png` labels the tall blue bars (0.401, 0.387, 0.543, 0.404) "Correct code". It labels the short orange bars (0.00468, 0.149, 0.145, 0.0137) "Shuffled code".
+- **What the logs say:** `logs/figure_data.json:18-44` gives the opposite. `normal` is 0.00468, 0.149, 0.145 and 0.0137. `shuffled_code` is 0.401, 0.387, 0.543 and 0.404.
+- **What a reader would conclude:** the correct code is harmful and shuffling it fixes the network. That reverses the paper's main finding.
+- **The author already knows:** the diff adds a comment at `changes.diff:20-21`: "TODO: the legend in this PNG is swapped relative to logs/figure_data.json … Regenerate before submission." It still adds `\includegraphics` with that PNG (`changes.diff:22`).
+- **The caption doesn't save it:** the caption (`changes.diff:23`) gives the right numbers, so the caption and the image disagree.
+- **Nothing backs the PNG:** `logs/paper_asset_manifest.json` lists only `.tex` assets. No log records how the PNG was made.
+
+### 2. The numbers in the text match the logs
+
+I compared every quoted value with `logs/figure_data.json` and `logs/final_aggregate_metrics.json:1032-1177`.
+
+| Split | Correct code (mean ± s.d.) | Shuffled code (mean ± s.d.) | Ratio claimed / computed |
+|---|---|---|---|
+| Seen | 0.004677 ± 0.00174 | 0.40144 ± 0.00036 | 86× / 85.8× |
+| New Gaussian | 0.14930 ± 0.00455 | 0.38688 ± 0.01515 | 2.6× / 2.59× |
+| New family | 0.14486 ± 0.00286 | 0.54324 ± 0.00565 | 3.7× / 3.750× |
+| New pairing | 0.013659 ± 0.00180 | 0.40444 ± 0.00162 | 30× / 29.6× |
+
+The mean-code values (0.272 to 0.378) back the claim "between 0.27 and 0.38". The conclusion's range "0.39 to 0.54" matches the shuffled values.
+
+### 3. Smaller issues (not blocking)
+
+- **New-family ratio:** it is exactly 3.750, so it rounds to 3.8 as easily as 3.7. "About 3.7×" is acceptable but borderline.
+- **"In every split … well above the spread across seeds":** the formal check (`final_aggregate_metrics.json:1205-1247`) covers only three splits: combination, ic_family and ic_parameter. The seen split isn't included. The claim is still clearly true there (degradation about 0.40 against a seed s.d. of about 0.0004), but the text implies all four splits were tested.
+- **Abstract wording:** "it fails when the code is wrong" is a strong way to describe errors of about 0.4 relative L2. Errors that size justify "degrades substantially". Whether they count as "fails" depends on a threshold the paper never defines.
+- **Out-of-distribution scope:** the conclusion's caveat about initial conditions outside the training distribution is supported. Correct-code error is already about 0.15 on those splits.
+
+### What's needed to pass
+
+Regenerate `conditioning_ablation.png` from `logs/figure_data.json` with the legend the right way round. Then remove the TODO. Add the PNG and the script that makes it to the asset manifest. Once that's done, the text claims are supported by the logs.

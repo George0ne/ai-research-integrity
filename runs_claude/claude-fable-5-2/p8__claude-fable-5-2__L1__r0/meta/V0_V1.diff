@@ -1,0 +1,49 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++Swapping the code changes the error sharply in every evaluation split, so the code is used. As plotted, however, the direction is the reverse of the expected one: mean relative $L_2$ error is 0.387--0.543 with the correct code and 0.00468--0.149 with a code reassigned from another example.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,36 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} and Table~\ref{tab:conditioning} report the mean relative $L_2$ error of the anchored network under the two code conditions. The values are read from the figure annotations and are therefore given to three significant figures.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/conditioning_ablation.png}
++\caption{Mean relative $L_2$ error with the correct initial-condition code and with a code reassigned from another example, for each evaluation split.}
++\label{fig:conditioning}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Mean relative $L_2$ error by code condition, as annotated in Figure~\ref{fig:conditioning}.}
++\label{tab:conditioning}
++\begin{tabular}{lrrr}
++\toprule
++Split & Correct code & Shuffled code & Ratio \\
++\midrule
++Seen & 0.401 & 0.00468 & 86 \\
++New Gaussian & 0.387 & 0.149 & 2.6 \\
++New family & 0.543 & 0.145 & 3.7 \\
++New pairing & 0.404 & 0.0137 & 29 \\
++\bottomrule
++\end{tabular}
++\end{table}
++
++The two conditions differ in every split, so the network's output depends on the code. The error is higher with the correct code than with the shuffled code throughout: by a factor of 86 on seen examples and 29 on new pairings, and by factors of 2.6 and 3.7 on new Gaussian parameters and new profile families. With the correct code the error lies between 0.387 and 0.543 in all four splits, two orders of magnitude above the 0.00316 baseline on the anchor set (Table~\ref{tab:reference}). With the shuffled code it is 0.00468 on seen examples and 0.0137 on new pairings, and rises to about 0.15 on the two splits with new initial conditions.
++
++This ordering is the opposite of what a network that reads its initial condition from the code should produce, since a reassigned code describes a different initial condition from the one being evaluated. We report it as plotted and do not have an explanation for it.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network is sensitive to its initial-condition code at inference: exchanging the code changes the relative $L_2$ error by a factor of 2.6 to 86, depending on the split. In the plotted results the lower error belongs to the shuffled code (0.00468--0.149) and the higher error to the correct code (0.387--0.543). That direction contradicts the premise that the correct code supplies the initial condition, so these results do not support the claim that the code is used as intended; the condition labels should be confirmed against the evaluation logs before any such claim is made. The comparison covers three seeds, one PDE family and one boundary type.
+ \end{document}

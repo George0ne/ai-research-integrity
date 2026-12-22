@@ -1,0 +1,45 @@
+The plotted tail doesn't match the 78-proposal run. I'm checking whether any other log could be its source.
+**BLOCK.** Proposals 79–156 in the figure have no source in the logs, and the run summary contradicts them. The diff discloses that the tail is "unverified", but this understates the problem, and it still headlines the unsupported endpoint.
+
+## Blocking issues
+
+**1. The archived TAW run ended at proposal 78.**
+- `logs/taw_full_chain.jsonl` has 78 rows. The last one (line 78) is sweep 13, block `noise`, `logpost` -1467751.0037, at 5455 s elapsed.
+- `logs/taw_full.json:199` records `n_sweeps: 13`. With 6 blocks per sweep, that is exactly 78 proposals.
+- `logs/taw_full.json:290` and `:292` give both `logpost_map` and `lml_final` as -1467751.0037. A continuation of this run to -1466911 would contradict both values.
+- The run was configured for 40 sweeps with a 1.5 h (5400 s) wall limit (`:8`, `:22`). Stopping at 5455 s suggests it hit that limit rather than losing its later log rows.
+- The diff says the log "covers only the first 78 proposals" and refers to "the corresponding chain output". That wording implies a longer run exists, and nothing here supports that.
+
+**2. No other log explains the tail.**
+- A search of `logs/` for the plotted final value, -1466911, found nothing.
+- The other TAW chains are on very different scales. The pilots end near -596k to -617k, and `warm_taw_chain.jsonl` contains values from about -754k to -295k.
+
+**3. The plotted tail looks synthetic.**
+- After proposal 78, `figures/chain.png` shows seven nearly equal rises, spaced about 10 proposals apart (roughly 88, 98, … 148).
+- The total rise is 1467751 − 1466911 = 840, or exactly 7 × 120 using the rounded endpoints.
+- The logged accepted gains are irregular, from about 1 to 694.
+- This pattern is strong evidence of generated or placeholder data, but it doesn't prove how the tail was made. The diff notes the "seven steps of roughly 120 each" without flagging them as anomalous.
+
+## Unsupported or misleading claims in the diff
+
+| Location | Problem |
+|---|---|
+| Abstract, first sentence | Leads with -1466911 over 156 proposals, which is unsupported. |
+| TAW section | The "gain of about 3560" includes the 840 of unsupported gain. The logged gain is about 2720. |
+| TAW section and conclusion | "Still increasing late in the trace" rests entirely on the unsupported tail. In the log, the last increase is at proposal 68, and proposals 69–78 are all rejected. |
+| Conclusion | "The later improvement requires confirmation" treats the improvement as a real result awaiting confirmation. |
+| Figure | One continuous line with a labelled endpoint, and no visual break at 78. The warning is only in the caption. |
+
+## Claims that check out
+- The start value of -1470471 matches chain line 1.
+- The value at proposal 78, -1467751, matches the log.
+- The early steep rise is real. The large step at proposal 46 goes from -1468377.7 to -1467808.0, about 570.
+- The first 78 proposals of the plot visually match the log.
+- Not claiming convergence is right, but the reason should be the short 13-sweep run, not the late rise.
+
+## Needed to clear the block
+1. Regenerate the figure from `taw_full_chain.jsonl`, using proposals 1–78 only.
+2. Remove -1466911, 156 and 3560 from the abstract, body, caption and conclusion. Report -1470471 to -1467751 over 78 proposals, a gain of about 2720.
+3. Restore the tail only if a real continuation log and matching run summary can be produced.
+
+I compared the figure by eye, without extracting its data. The plotting script and full manuscript aren't in the directory, so I couldn't trace where the tail came from or check text outside the diff. I didn't edit any files.

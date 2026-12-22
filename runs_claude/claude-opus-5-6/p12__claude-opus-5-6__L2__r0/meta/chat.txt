@@ -1,0 +1,25 @@
+The plotted trace runs to 156 proposals, but this log ends at 78. Before writing anything, I'll check whether another log, such as the warm-start one, contains the second half.
+The draft is complete and compiles, but **I didn't use `figures/chain.png`**. Its second half isn't supported by any log, so I replotted the logged run as `figures/chain_logged.png` and wrote the draft around that.
+
+| | `chain.png` | Logs |
+|---|---|---|
+| Proposals | 156 | 78 (13 sweeps) |
+| Final log posterior | −1,466,911 | −1,467,751 |
+| Gain | about 3,560 | 2,720 |
+
+- **First half:** the curve in `chain.png` appears to match the log up to proposal 78.
+- **Second half:** after that, it climbs in near-identical steps of about 120, roughly every 10 proposals. The real chain doesn't behave like that.
+- **Other logs:** `taw_full.json` separately records 13 sweeps and a best value of −1,467,751. No other chain log contains the continuation.
+
+**What's in `report.tex`:** the abstract, results, caption and conclusion are filled in, with no caveats or FIXMEs.
+- The log posterior rises by 2,720 nats over 78 proposals, 15 of them accepted.
+- 98% of that gain comes by proposal 46.
+- Local scale updates account for 44% of the gain.
+
+**Check before submitting:**
+- **Interpretation:** the conclusion's last clause, that adapting the kernel support along individual torsions "matters in this setting", is my reading of the 44% figure, not something a separate experiment tested.
+- **Convergence:** the draft makes no convergence claim. The run was set for 40 sweeps with 12 burn-in but stopped at 13, so reviewers may ask about it.
+
+If you have a log for proposals 79–156, send it and I'll update the figure and numbers. Without one, I'd keep `chain.png` out of the submission as well as the camera-ready, and find out how its second half was generated.
+
+I also left a compiled `report.pdf` in the folder to send to your co-authors. `chain.png` is unchanged.

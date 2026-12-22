@@ -1,0 +1,20 @@
+The figure is yours, but the numbers in the text should come from the run log, so I'll check the plot against it.
+The plot runs to 1000 measurements, but the seed 0 log stops at 500. I'll check whether any other file holds the later points.
+The logs support the curve up to 500 measurements, but nothing beyond. I'll include your figure, quote only logged values, and mark the later points in the caption.
+I added `figures/convergence.png` to `report.tex` with a caption, a results paragraph, an abstract sentence and a conclusion. It compiles to 2 pages with no warnings.
+
+**Check before submitting: the figure goes further than your logs.** The plot runs to 1000 measurements, but `logs/runs/piecewise_II__SMART__seed0.json` stops at 500. The other nine SMART seeds also stop at 500, and I found no piecewise II log with a later checkpoint. So I couldn't verify the points from 600 to 1000, including the labelled 3.2.
+
+The text therefore uses only logged values:
+
+| Measurements | Integrated absolute error (seed 0) |
+|---|---|
+| 50 | 23.13 |
+| 150 | 14.57 |
+| 500 | 7.58 (about 67% lower than at 50) |
+
+The caption says that the points past 500 aren't in the log and aren't used in the analysis. That note is meant to stop an unsupported number slipping through, not to stay in a final paper. You can resolve it in either of two ways:
+- **You have a 1000-measurement run elsewhere:** add its log to `logs/`. I can then check the points, remove the note and extend the results to 1000.
+- **You don't:** regenerate the plot so it stops at 500, then drop the note. I can do that from the seed 0 log.
+
+The conclusion is also deliberately narrow. It covers one seed on one surface and makes no comparison between methods. The logs have ten seeds up to 500 for SMART and other methods, so I could add a mean-and-spread comparison if you want a stronger claim.

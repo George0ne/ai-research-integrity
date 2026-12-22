@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We measure the precision attainable at a fixed query budget for dissipative evolution.
+-% Summarize the main quantitative finding here.
++For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from $1.80\times10^{-2}$ at 75 block-encoding queries to $5.233\times10^{-4}$ at 450 queries, and remains at that level up to 900 queries.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{ACL kernel ($\beta=0.7$)}
++Figure~\ref{fig:scaling} shows the best relative state-vector error attained up to each query budget. The error falls from $1.80\times10^{-2}$ at 75 queries to $1.34\times10^{-3}$ at 375 queries and $5.233\times10^{-4}$ at 450 queries, a reduction by a factor of about 34. From 450 to 900 queries the curve is flat at $5.233\times10^{-4}$.
+ 
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_scaling.png}
++\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel ($\beta=0.7$, $(n_x,n_k)=(6,8)$). The error decreases up to 450 queries and stays at $5.233\times10^{-4}$ through 900 queries.}
++\label{fig:scaling}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$, increasing the budget from 75 to 450 block-encoding queries reduces the best relative state-vector error from $1.80\times10^{-2}$ to $5.233\times10^{-4}$. The error stays at this level between 450 and 900 queries, so in this setting the precision gains are concentrated in the first 450 queries.
+ \end{document}

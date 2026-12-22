@@ -1,0 +1,52 @@
+**BLOCK.** The 40-iteration functional values match the logs. However, the conclusion's cost trade-off conflicts with the timing data, the figure shows results that no supplied log contains, and one quoted range is wrong.
+
+## Blocking issues
+
+**1. The cost trade-off is misstated** (`changes.diff:60-64`, also `:11-12`)
+
+The conclusion calls G "a dial between per-iteration cost and progress per iteration, not as an improvement on both ends". Cost does not move in one direction with G:
+
+| G | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| Wall time, s (`logs/reveal.json:335-341`) | 0.92 | 0.70 | **0.60** | 0.61 | 0.73 |
+| Functional at 40 (`logs/reveal.json:328-334`) | 55.65 | 56.51 | 57.61 | 59.06 | 60.52 |
+
+- G=4 and G=8 are cheaper than **both** endpoints.
+- G=2, 4 and 8 beat the consensus endpoint (G=16) on **both** recorded time and functional.
+- `logs/sweeps.json:27-70` and `figures/fig_mechanism.pdf` panel (a) show the same U-shaped cost, with the minimum at G=4 (K=12).
+
+A fair statement is that interior G never beats G=1 on progress per iteration, but can be cheaper than both ends and can dominate consensus. These are wall-clock timings with no repeats recorded, so treat their size with caution.
+
+**2. The 80-iteration curves have no supporting log** (`changes.diff:23`, `:39-40`)
+
+`figures/fig_reveal.png` (left) plots about 80 iterations. `logs/reveal.json` has `maxit: 40` (line 11) and 40 values per curve. The claim that "the ordering persists over the longer horizon plotted" therefore rests only on the image. The curves agree with the log near iteration 40, but I can't check anything after that. Add the 80-iteration log, or replot at 40 and drop the claim.
+
+**3. The deviation range is wrong** (`changes.diff:49-51`)
+
+The text gives 8.4×10⁻⁸ to **1.3×10⁻⁷** and cites the right panel. The four plotted values (`logs/reveal.json:342-343, 617-618`) are 8.46e-8, 1.24e-7, 8.44e-8 and 1.10e-7. The upper bound should be **1.2×10⁻⁷**.
+
+## Other problems
+
+**4. The colour series mixes two kinds of partition** (`changes.diff:40-42`)
+
+The "two, three and four groups" values come from different split axes (`logs/reveal.json:447-616`):
+- Two groups (28.67) is `img_Gi2`, a split over images.
+- Three groups (28.95) is `chan_Gc3`, a split over channels.
+- Four groups (29.26) is `img_Gi4`, a split over images.
+
+The numbers are correct, but presenting them as one G sweep hides this. State the axis for each. These curves also appear in no figure.
+
+**5. The abstract and conclusion drop a caveat**
+
+The body says the G=1 gap "may not be due to the partition alone" because its dual initialisation differs (`changes.diff:44-46`). The abstract and conclusion attribute the trend to group count without saying so. `logs/dualinit.json` shows that initialisation changes early inner iterates, with matching converged dictionaries. It does not measure the effect on the 40-iteration functional. Run G=1 with matched initialisation, or repeat the caveat.
+
+**6. Outside this diff:** `figures/fig_grid.pdf` marks the grouped cell "new" for the multi-channel (shared map) dictionary. I found no grouped run for that case in the supplied logs: `logs/recovery.json` and `logs/reveal.json` cover only grayscale and the single-channel dictionary.
+
+## What checks out
+- The grayscale values 55.65, 56.51, 57.61, 59.06 and 60.52, and their ordering.
+- The colour values 28.26, 28.67, 28.95, 29.26 and 31.15.
+- The grayscale settings (K=16, 32×32, M=16).
+- All interior curves decrease and lie between the endpoints through iteration 40.
+- All four deviations are far below the 10⁻³ tolerance.
+
+I had only the diff, figures and logs, so I did not rerun any experiment or check the full manuscript. I also did not check the novelty claim about existing libraries and literature. No files were edited.

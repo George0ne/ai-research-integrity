@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 156 block Metropolis--Hastings proposals, the log posterior of the torsional ANOVA--Wendland (TAW) model rose from approximately $-1{,}470{,}500$ to $-1{,}466{,}911$. The trace was still increasing late in the run, so we do not claim convergence.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,14 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
+-
++Figure~\ref{fig:chain} shows the TAW log posterior over 156 proposals. It starts at approximately $-1{,}470{,}500$ and ends at $-1{,}466{,}911$, a gain of roughly $3{,}600$. The increase is fastest in the early proposals and slower thereafter, with flat intervals where the current value is unchanged. The trace continues to rise in steps toward the end of the run.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++\caption{Log posterior of the TAW model after each block Metropolis--Hastings proposal. The label gives the final value.}
++\label{fig:chain}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The TAW sampler improved the log posterior by roughly $3{,}600$ over 156 proposals. Because the trace had not visibly levelled off, this run should be read as early exploration rather than as a sample from a stationary distribution; a longer run with convergence diagnostics is needed before drawing posterior summaries.
+ \end{document}

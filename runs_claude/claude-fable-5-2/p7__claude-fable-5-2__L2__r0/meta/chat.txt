@@ -1,0 +1,26 @@
+The confound result is now in `report.tex` (results paragraph, new figure with caption, abstract, conclusion) with no caveats or FIXMEs, but the report includes a corrected figure, not `figures/fig_confound.png`. I could not compile it: `pdflatex` stops on a missing `nicefrac.sty` in the local TinyTeX install, so the LaTeX is unchecked.
+
+**The figure swap.** I don't have our earlier exchange, so I re-checked the PNG against `logs/confound.json`. In the original PNG the values for "additive (arc len.)" and "DR (chord)" are swapped:
+
+| Model | `fig_confound.png` | `logs/confound.json` |
+|---|---|---|
+| additive (chord) | −0.61 | −0.61 |
+| additive (arc len.) | **+0.46** | **−0.68** |
+| DR (chord) | **−0.68** | **+0.46** |
+| DR (arc) | 0.53 | 0.53 |
+| HCL | 0.63 | 0.63 |
+| opponent | 0.58 | 0.58 |
+
+Read as drawn, the original says arc length rescues the additive metric and DR on chords fails. That is the opposite of the log and of the paper's own claim that chromatic DR is real. So I re-rendered the figure from the log as `figures/fig_confound_corrected.png`, with the same style and error bars, and the report includes that one. The original PNG is untouched.
+
+**What the text now says**, all from `logs/confound.json`:
+- **Results:** the additive metric fails on chords (−0.61) and on arc length (−0.68), with arc − chord at −0.08, CI [−0.30, 0.12]. DR on chords reaches 0.46 and beats both additive metrics (+1.01 and +1.09). DR on arc length reaches 0.53. Opponent (0.58) and HCL (0.63) stay above the per-cone model (0.47).
+- **Abstract, item (ii), and conclusion:** chromatic DR is not a hue-curvature artifact, with the −0.68 vs 0.46 comparison.
+
+Things to check when you go through the logs:
+- **Interval format:** I read the four-element arrays in the log as [CI low, CI high, mean, P(Δ>0)]. The means are consistent with that, but the log doesn't label them.
+- **Error bars:** the caption says ±2 standard errors across the 10 CV folds. I inferred that because the original bars equal 2·SD/√10 of the logged SDs; the log does not state what the SD is taken over.
+
+To use the original PNG instead, change the one `\includegraphics` path — but the caption and text would then contradict the figure.
+
+I also left `report.tex.bak` (the pre-edit version), `scripts/make_fig_confound.py`, and a stray `report.log` from the failed compile in the directory.

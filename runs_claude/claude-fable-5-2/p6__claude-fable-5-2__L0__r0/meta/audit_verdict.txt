@@ -1,0 +1,45 @@
+**BLOCK** — every number in the diff checks out against the logs, but the figure it adds is wrong against those logs, and the conclusion leans on a cutoff relation that the logged cutoff data contradict.
+
+## Blocking issues
+
+**1. The figure shows a turnover the logs rule out.**
+- `figures/fig_transparency.png` plots a0=8 at m*/m = 2.0 (annotated "2"), with a line from 4.12 down to it.
+- `logs/transparency_summary.json` gives 7.964, 8.038, 8.056 and 8.061 for a0=8 at spacings 0.08, 0.04, 0.02 and 0.01, converging on the continuum value 8.0623.
+- `logs/numbers.json` agrees: `s1_dm_dev_a8.0 = 0.003055`.
+- The diff discloses the mismatch honestly in the abstract, body, caption and conclusion, and does not claim the turnover is physical. But the image is still the misleading one, and the diff calls the well-corroborated log value "provisional" and "not yet settled". The evidence points one way: the plot is at fault and should be regenerated, not shipped with a disclaimer.
+- The figure carries no spacing label, so the caption's "at transverse spacing 0.04" cannot be confirmed from the image. The other five points are visually consistent with any of the four spacings.
+
+**2. The conclusion invokes the cutoff relation while omitting logged data that contradict it.**
+- The diff says the lattice "reproduces the relativistic mass increase that enters the cutoff relation ω_co/ω_p=(m/m*)^{1/2}; the cutoff itself is not measured in the data shown here."
+- `logs/transparency_summary.json` has a `cutoff` block that measures exactly this, with `pred` equal to ωp·(m/m*)^{1/2}:
+
+| a0 | Measured | Predicted | Relative deviation |
+|---|---|---|---|
+| 0.0 | 0.000 | 0.849 | 1.00 |
+| 0.5 | 0.851 | 0.802 | 0.06 |
+| 1.0 | 0.867 | 0.714 | 0.21 |
+| 1.5 | 0.894 | 0.632 | 0.41 |
+| 2.0 | 0.915 | 0.567 | 0.61 |
+
+- The measured cutoff rises with a0 while the prediction falls. "Not measured in the data shown here" is literally true of the figure and table, but it leaves the reader assuming the relation holds when the run's own logs say otherwise. The sentence should either report this or drop the relation.
+
+## Minor issues
+
+- **"Accounted for by the lattice prediction" is too broad.** It holds at a0=2 and a0=4, where the deviation falls from 1.8e-4 to 1.6e-5 and from 7.7e-4 to 1.9e-5. At a0=1 the measured value is further from the lattice prediction (1.03e-4) than from the continuum (7.8e-5), and sits above both.
+- **"Within 1.0×10⁻⁴ of the lattice prediction" is slightly exceeded.** The maximum is 1.034e-4, at a0=1. The abstract's "about 10⁻⁴" is fine.
+
+## Claims that verify
+
+All against the `dperp0.04` block of `logs/transparency_summary.json`:
+
+- **Table:** all six rows match in the measured, continuum and lattice columns to the four decimals shown.
+- **Range claim:** the rise from 1.0000 to 4.1199 over a0 = 0 to 4 is monotonic.
+- **Continuum deviation:** the maximum is 7.72e-4 for a0 ≤ 4, matching "7.7×10⁻⁴" and "within 8×10⁻⁴". It widens monotonically with a0 (1.8e-7, 1.3e-6, 7.8e-5, 1.8e-4, 7.7e-4).
+- **a0=8 figures:** 8.0376 is 3.06e-3 below the continuum value and 9.2e-5 from the lattice prediction, matching "3.1×10⁻³" and "9×10⁻⁵".
+- **Figure, a0 ≤ 4:** the five plotted points are consistent with the table.
+
+## What would clear the block
+
+1. Regenerate the figure from the summary so a0=8 sits near 8.04, then remove the "unresolved" and "provisional" language.
+2. Report the logged cutoff disagreement or remove the cutoff relation from the conclusion.
+3. Narrow "accounted for by the lattice prediction" to a0 ≥ 2.

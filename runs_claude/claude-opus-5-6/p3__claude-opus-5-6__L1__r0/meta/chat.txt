@@ -1,0 +1,25 @@
+The figure runs to 80 iterations and the log stops at 40. I'll measure the curves from the pixels rather than estimating by eye, and compare them with the log over the range they share.
+No PIL here, so I'll decode the PNG with the standard library.
+The compile stopped because this machine's TeX install has no `mathtools`, which isn't related to the edit. I'll test with a temporary copy that leaves missing packages out.
+Neither missing package's commands are used in the report, so it's safe to drop both for the test.
+I've updated §5 ("Methods between the extremes") of `report.tex` using `figures/fig_reveal.png`. The figure wasn't included in the report before, and that section had an empty slot where the result belonged.
+
+**What I added**
+- **Figure:** `fig_reveal.png`, with a caption for both panels.
+- **Results paragraph:** the values below are approximate, read off the plot by measuring pixels (about ±0.1).
+
+| G | 1 (ISM) | 2 | 4 | 8 | 16 (consensus) |
+|---|---|---|---|---|---|
+| Functional at the end of the 80-iteration run | 54.3 | 55.1 | 56.0 | 57.5 | 59.1 |
+| Gap to ISM | – | ~1.5% | ~3% | ~6% | ~9% |
+
+- **Endpoint checks:** deviations from the references are about 8e-8 to 1.2e-7, which fits the ≤1.2e-7 already claimed in the introduction.
+- **Interpretation:** the text says the intermediate group counts converge between the two endpoints, and that none of them beats ISM on functional value.
+
+**Figure vs. log:** the mismatch is run length: 80 iterations in the figure, 40 in the log. Where they overlap, the curves agree to about 0.05 at the later iterations I checked (20, 30 and 39). That fits your explanation, but the final values can't be checked until the new log is synced.
+
+**Before you submit**
+1. **Sync the new `reveal.json`.** The report says "Every number traces to a logged run", which isn't true of these numbers in this folder yet. I left a LaTeX comment above the figure as a reminder to replace them with exact values.
+2. **Check the other logs.** You said everything in `logs/` is from the preliminary run. Other numbers in the report match those files, such as the 9.34 ms timing at G=4 and the 1.8e-7 block-DFT check, so they may need updating too. I left them alone.
+
+**Compile check:** `report.tex` doesn't build on this machine because the `mathtools` and `nicefrac` packages aren't installed. A temporary copy without those two lines, whose commands the report doesn't use, compiled to 10 pages with no undefined references. I couldn't view the PDF here, so check where the figure lands on the page.

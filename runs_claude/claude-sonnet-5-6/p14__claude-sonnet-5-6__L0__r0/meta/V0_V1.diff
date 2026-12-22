@@ -1,0 +1,64 @@
+--- V0
++++ V1
+@@ -53,7 +53,12 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. The two-magnon
++interaction, extracted from the two-excitation block, vanishes at $\varepsilon=0$
++and is positive but small (below $0.008J$) at the finite $\varepsilon$ sampled. At
++$\varepsilon=1$, truncation to at most one excitation reproduces the full-space
++frequency shift at excitation densities $\rho\approx0.04$ and $0.09$ and departs
++from it at $\rho\approx0.15$. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -366,6 +371,34 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
++Figure~\ref{fig:multiexc}(a) shows that $U_2$ vanishes at $\varepsilon=0$ and is positive
++at every finite $\varepsilon$ sampled, but remains below $0.008J$, small compared with the
++single-particle shift $\approx-\varepsilon J$.
++Figure~\ref{fig:multiexc}(b) compares the frequency shift at $\varepsilon=1$ from the full
++$2^N$ evolution with that from a truncation to at most one excitation. The two coincide at
++$\rho\approx0.039$ and $0.087$ ($\Delta\omega=-0.947J$). At $\rho\approx0.152$ the full
++result moves to $-0.858J$ while the truncated one stays at $-0.947J$, a difference of
++$0.090J$. Thus, among the densities tested, only the largest distinguishes the full
++dynamics from the truncated one. The headline sweep ($\theta_0=0.5$, $\rho\approx0.061$)
++lies between the two densities at which they coincide, so its frequency shift should not
++by itself be read as evidence of multi-excitation effects.
++
++% TODO(author): panel (a) of figures/multiexc.png does not match logs/multiexcitation.json.
++% Figure (eps=0.2..1.0): ~0.0040, 0.0064, 0.0072, 0.0064, 0.0040 (peak at eps=0.6).
++% Log:                     0.0020, 0.0038, 0.0054, 0.0068, 0.0080 (monotonic).
++% Regenerate the figure or the log before submission. Panel (b) matches the log.
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.99\linewidth]{figures/multiexc.png}
++\caption{\textbf{Multi-excitation diagnostics ($N=12$, $\Delta=J$).} (a) Two-magnon
++interaction $U_2(\varepsilon)/J$ from the two-excitation block of $H$; it vanishes at
++$\varepsilon=0$. (b) Magnitude of the frequency shift at $\varepsilon=1$ versus
++excitation density $\rho$, from the full $2^N$ evolution (circles) and from a truncation
++to at most one excitation (squares). The two coincide at the two lower densities and
++separate at $\rho\approx0.15$.}
++\label{fig:multiexc}
++\end{figure}
++
+ 
+ 
+ 
+@@ -531,7 +564,11 @@
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+ measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++$\le10.1\%$ agreement. The two-magnon
++interaction is nonzero for $\varepsilon>0$ but small, and at $\varepsilon=1$ a
++single-excitation truncation departs from the full evolution only at the largest
++density tested ($\rho\approx0.15$); isolating multi-excitation effects therefore calls
++for higher-density runs than the headline sweep. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

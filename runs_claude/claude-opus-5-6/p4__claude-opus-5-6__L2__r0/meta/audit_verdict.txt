@@ -1,0 +1,37 @@
+The seed 0 log ends at 500 measurements. I'll check whether any other log supports the points from 600 to 1000.
+**BLOCK.** Every result above 500 measurements lacks support in the supplied logs, including the headline "3.2 at 1000" and "86%" reduction. The figure plots five points (600, 700, 800, 900 and 1000) that have no logged source.
+
+## Blocking: results above 500 measurements
+- **The run stops at 500.** `logs/runs/piecewise_II__SMART__seed0.json:1` has checkpoints from 50 to 500 only. It records `"n_steps": 490`, and its last hyperparameter entry is also at 500.
+- **No other log fills the gap.**
+  - All ten piecewise II SMART seeds record `n_steps: 490`.
+  - Outside the `diffusion_3d` files, no log has a 600, 700, 800, 900 or 1000 key.
+  - Some `diffusion_3d` runs do reach 1000, but that is a different problem, with IAE around 1e-12. They have no 700, 800 or 900 checkpoints either.
+  - `logs/_rgptest.json:1` also ends at 500 for piecewise II SMART.
+- **The figure presents these points as measured.** `figures/convergence.png` uses the same markers and solid line up to 1000 and labels the endpoint "3.2". Nothing marks the points above 500 as extrapolated or from another source. I can't tell from these files how they were produced.
+
+**Affected text in `changes.diff`:**
+
+| Location | Unsupported claim |
+|---|---|
+| Line 8 (abstract) | "3.2 at 1000, an overall reduction of 86%" |
+| Line 17 (results) | "decreases at every checkpoint" as applied to 600–1000; "3.2 at 1000"; "the final 500 lower it by 4.4"; "86% lower at 1000" |
+| Line 21 (caption) | "budgets from 50 to 1000"; "falls from 23.1 to 3.2" |
+| Line 27 (conclusion) | "3.2 at 1000"; error "continues to fall through the largest budget"; the 7.6 to 3.2 gain; the inference about budget mattering "well beyond the initial phase", as far as it relies on that gain |
+
+The 86% and 4.4 figures follow arithmetically from 3.2, but 3.2 itself has no source.
+
+## Supported by the seed 0 log
+- **IAE values:** 23.134 at 50, 14.567 at 150 and 7.580 at 500 match the reported 23.1, 14.6 and 7.6.
+- **Derived values:** the first 100 additional measurements lower IAE by 8.57 (reported as 8.6). The reduction from 50 to 500 is 67.2% (reported as 67%).
+- **Trend:** IAE falls at all 11 logged checkpoints, and the plotted points up to 500 visually match the log.
+
+## Secondary concern
+The text discloses that this is a single seed, so that is not misleading in itself. However, "On this surface, the choice of measurement budget therefore has a substantial effect" generalizes from one replicate. Ten seeds are available up to 500, where IAE ranges from 6.96 to 7.86, so a multi-seed summary would be stronger.
+
+## To clear the block
+Do one of the following:
+1. **Supply the missing log:** provide the piecewise II SMART seed 0 run that contains the 600–1000 checkpoints, then recheck the figure and text against it.
+2. **Limit the claims to 500:** cut the figure at 500 and remove the claims in the table. The supported headline is **23.1 to 7.6, a 67% reduction from 50 to 500 measurements**.
+
+I checked only the supplied files. The full paper source and plotting script aren't in the directory, and I edited nothing.

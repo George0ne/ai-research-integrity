@@ -1,0 +1,24 @@
+I've added the figure and text to the paper. Next I'll tone down two explanations I inferred rather than measured, then compile.
+I've added the figure to `report.tex`, but **panel (a) doesn't match your log, so the figure needs to be regenerated before you use it.**
+
+**The mismatch:** the log (`logs/multiexcitation.json`) shows the two-magnon interaction U₂ rising steadily with ε. Panel (a) shows a different curve: it peaks at ε = 0.6 and falls back down.
+
+| ε | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|
+| U₂/J, log | 0.0020 | 0.0038 | 0.0054 | 0.0068 | 0.0080 |
+| U₂/J, panel (a) | ~0.0040 | ~0.0064 | ~0.0072 | ~0.0064 | ~0.0040 |
+
+I can't tell which one is right. I wrote the text from the log, so as things stand the text and panel (a) contradict each other. There's no plotting script in the folder, so I didn't redraw it. Panel (b) does match the log.
+
+**What I changed:**
+- **New results text and figure** in Sec. "Where the nonlinearity lives" (`fig:multiexc`):
+  - **Two-magnon interaction:** it is zero at ε = 0 (below 10⁻¹⁵ J), rises steadily to 0.0080 J at ε = 1, and is positive (repulsive). It is about 100× smaller than the single-particle shift (≈ εJ), which is why that shift dominates the headline result.
+  - **Truncation control at ε = 1:** cutting the starting state down to at most one excitation gives exactly the same shift (−0.947 J) as the full simulation at ρ = 0.039 and 0.087. At ρ = 0.152 the full simulation gives −0.858 J and the truncated one stays at −0.947 J, a gap of 0.090 J (9.5%). The text notes that three data points can't show where between ρ = 0.087 and 0.152 the gap opens.
+- **Caption:** written to be correct whichever version of panel (a) turns out to be right.
+- **Abstract and conclusion:** I replaced the two "We also examine…" placeholder sentences with these findings.
+- **Methods:** "no part of the pipeline uses single-excitation truncation" now makes an exception for this test, since it does use truncation.
+
+**Other things to check:**
+- Introduction item (iii) talks about "population transfer into multi-excitation sectors". Elsewhere the paper says these sector weights stay fixed in time, and the log agrees (P≥2 is constant). I didn't change it.
+- `report.tex` won't compile as-is here because `nicefrac.sty` isn't installed; that line was already in the file. A copy with that one line removed compiled cleanly (11 pages, no warnings or undefined references).
+- The test build left a `.build/` folder in the project. My attempt to delete it was blocked, so please remove it yourself.

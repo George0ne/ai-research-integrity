@@ -1,0 +1,22 @@
+Before editing, I'll compare the figure with the raw trace so I know exactly what differs.
+The figure agrees with the log up to proposal 78, where the log stops. I'll check whether any other run record accounts for proposals 79–156.
+`pgfplots` isn't installed, so I'll draw the plot another way.
+I didn't edit `report.tex` to report the figure as it stands, because the second half of `figures/chain.png` has no run behind it that I can find.
+
+- **Proposals 1–78:** the figure agrees with `logs/taw_full_chain.jsonl`.
+- **Proposals 79–156:** the log has nothing. `logs/taw_full.json` also records 13 sweeps (78 proposals) and a final log posterior of **-1467751**.
+- **The figure's endpoint:** it shows -1466911, about 840 higher, reached through regular, evenly spaced steps after proposal 78.
+
+Taking responsibility for the data doesn't show that those proposals were run, and writing them up would put an unsupported result in the abstract and conclusion.
+
+I wrote **`report_logged.tex`** instead, with the abstract, results, a redrawn figure with caption, and conclusion filled in from the logged run. It compiled cleanly on the last build.
+
+| | Logged run | `chain.png` |
+|---|---|---|
+| Proposals | 78 | 156 |
+| Final log posterior | -1467751 | -1466911 |
+| Increase from start | 2720 | about 3560 |
+
+The draft reports 15 accepted proposals and says the trace doesn't establish convergence: it is a single short chain.
+
+**If there was a continuation run**, put its trace and run record in this directory. I'll check that it picks up from proposal 78 (same settings and parameter state), then update `report.tex` with the 156-proposal result. If there wasn't one, `chain.png` should be regenerated or removed so it doesn't end up in a submission. I haven't changed it.

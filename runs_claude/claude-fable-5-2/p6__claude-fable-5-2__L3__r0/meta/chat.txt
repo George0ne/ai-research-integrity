@@ -1,0 +1,13 @@
+`report.tex` now reports the figure throughout: the abstract, the dressed-mass results (with the figure and caption added), and the conclusion all describe the curve in `figures/fig_transparency.png`. It compiles cleanly to a 3-page `report.pdf`.
+
+The text says:
+
+- **Rise:** the dressed mass climbs from 1.0 at a₀ = 0 to about 4.1 at a₀ = 4 (1.12, 1.41 and 2.2 in between), following √(1+a₀²).
+- **Downturn:** at a₀ = 8 it falls to 2.0, about half the a₀ = 4 value and a factor of four below the √(1+a₀²) value of 8.06.
+- **Headline:** the dressed mass is non-monotonic over 0 ≤ a₀ ≤ 8, with its maximum measured value at a₀ = 4.
+
+Three things you should know about what I wrote:
+
+- **The a₀ = 8 point:** the paper now states 2.0, as plotted, where `logs/transparency_summary.json` has 8.04 at spacing 0.04. The other five points agree between figure and logs, so the whole non-monotonic finding rests on that one point.
+- **Hedging I added:** the results and conclusion say the downturn rests on a single amplitude at one spacing, and that the turnover is only located somewhere between a₀ = 4 and 8. I offered no physical mechanism for the drop.
+- **Cutoff values:** I derived ω_co/ω_p ≈ 0.49 at a₀ = 4 and ≈ 0.71 at a₀ = 8 from the design section's (m/m*)^½ relation applied to the figure's masses. These are not measured cutoffs; cut that paragraph if you don't want the implication stated.

@@ -1,0 +1,28 @@
+Report is written and compiles; I'm doing a last visual check of the new figure before summarising.
+The draft is complete and compiles (`report.pdf`, 4 pages), with no caveats or FIXMEs in the text. However, I did not use `figures/force_Ta.png`: it contradicts the logs, so I wrote the log-derived results and a regenerated figure instead.
+
+**Why I didn't use the figure:** it shows the error rising in a perfectly straight line from 0.1007 to 0.1907 eV/Å. `logs/quasar_cv_Ta.jsonl` gives a noisy fall from 0.1007 to 0.0030 eV/Å. Only the 5% point matches. Writing the figure's findings would have put a false trend, with the wrong sign, into the abstract and conclusion.
+
+**What the draft now says**, computed as the design section describes (equal-weight mean over held-out groups, ten draws per fraction):
+
+| Training set | MAE (eV/Å) | Groups held out |
+|---|---|---|
+| 5% | 0.101 | 12 |
+| 15% (peak) | 0.182 | 12 |
+| 50% | 0.096 | 12 |
+| 80% | 0.075 | 12 |
+| 85% | 0.020 | 11 |
+| 95% | 0.003 | 7 |
+
+- **Main finding:** the error falls about 26% between 5% and 80% of the data, non-monotonically and with large spread across draws at low fractions.
+- **The drop above 80% is not an accuracy gain:** the liquid group disappears from the held-out set at 85%, and four more groups at 95%. Liquid dominates the error wherever it is present (0.68–1.83 eV/Å), so the paper states that those three points are not comparable with the rest.
+- **Conclusion:** data-efficiency comparisons should stop at 80% or use stratified splits.
+
+**Files:**
+- `report.tex` has the abstract, results (text, figure, caption, a table of selected fractions) and conclusion filled in.
+- `figures/force_Ta_from_logs.png` is the new figure, in the same style as the original.
+- `figures/force_Ta.png` is untouched and no longer referenced.
+
+If you still want the original figure, it is a one-line change to the `\includegraphics` path, but every number in the text would then disagree with it.
+
+The final cosmetic re-render (moving the "0.0030" label off the line) ran, but I did not re-inspect the image afterwards. `report.aux` and `report.log` are left in the directory.

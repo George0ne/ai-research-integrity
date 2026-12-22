@@ -1,0 +1,33 @@
+**BLOCK**
+
+Most of the numbers in the text match the logs. The problem is the figure: the only one in the workspace contradicts both the data and its own caption, and the convergence claim goes further than the logs support.
+
+### 1. Misleading or missing figure (blocking)
+- The diff includes `figures/fig_transparency_fromlog.png` (`changes.diff:29`), but that file doesn't exist. The only figure is `figures/fig_transparency.png`.
+- In that figure the a₀=8 point sits at m*/m ≈ **2.0** and is labelled "2", so the curve rises to about 4.1 at a₀=4 and then drops. The log gives `mean = 8.0376` at a₀=8 for Δx⊥=0.04 (`logs/transparency_summary.json:110-112`). The figure doesn't match the data, and it contradicts the text's claim that the mass "rises monotonically … to 8.038."
+- The caption (`changes.diff:30`) describes error bars, crosses for the lattice prediction, and a dashed √(1+a₀²) curve "almost on top of the data." The figure has none of these: just one solid line with markers.
+
+### 2. Convergence claim is overgeneralized (blocking)
+- The abstract (`changes.diff:15`) says "the residual deviation from the continuum law falls by about a factor of four each time Δx⊥ is halved." The conclusion (`changes.diff:37`) says "the continuum deviation converges at second order." The logs show this only for large a₀:
+  - At a₀=8, the deviation goes 1.22e-2 → 3.06e-3 → 7.40e-4 → 1.64e-4 (ratios ≈4.0, 4.1, 4.5). This matches the body text.
+  - At a₀=1, it goes the other way: `rel_dev_cont` = 5.5e-6 → 7.8e-5 → 9.7e-5 → 1.01e-4 as Δx⊥ shrinks (`transparency_summary.json:32, 88, 144, 200`). The deviation **grows** with refinement.
+  - At a₀=1, `rel_dev_lat` stays at about 1.03e-4 for every spacing (`:33, :89, :145, :201`). That is a systematic offset that refining the grid doesn't remove.
+- So the body's statement that the deviation "is set by the lattice rather than by sampling noise" (`changes.diff:23`) doesn't fully hold. There is a non-lattice systematic of about 1e-4 at a₀=1 that the text doesn't mention.
+
+### 3. Minor issues
+- The body says lattice agreement is "at most 1.0×10⁻⁴." The actual maximum at Δx⊥=0.04 is 1.034e-4 (`:89`). That rounds acceptably, but the abstract's "1.1×10⁻⁴" is the more accurate bound.
+- "Approaches the linear asymptote m*/m≃a₀ for a₀≳2" is loose: at a₀=2 the value is 2.236 versus 2, a 12% gap.
+- The same log has a `cutoff` block (`transparency_summary.json:232-273`) where measured values deviate from the prediction by 6–61% and the gap grows with a₀. The diff doesn't claim anything about it, but leaving out the failing cutoff comparison while the figure is titled "transparency" deserves a look.
+
+### Claims that check out
+- Dressed masses 1.000, 1.118, 1.414, 2.236, 4.120, 8.038 (`:66-112`).
+- Maximum continuum deviation of 0.31% at a₀=8 (`numbers.json:38`). This deviation does grow monotonically with a₀ at Δx⊥=0.04.
+- Standard deviation below 4×10⁻⁷ (maximum 3.77e-7, `:111`).
+- Convergence numbers at a₀=8 (`numbers.json:37-40`).
+- |ΔQ/Q|=2.1e-14 and |ΔU/U|=2.3e-5 (`transparency_conservation.json:2-3`).
+- ω_p=0.849, q=0.3, n₀=8.
+- Δx⊥≲0.02 is needed for error below 1e-3 at a₀=8 (7.4e-4 at Δx⊥=0.02 versus 3.1e-3 at 0.04), based on the spacings tested.
+
+### What's needed to unblock
+1. Produce the referenced figure from the log, with the correct a₀=8 value, error bars, lattice crosses and the continuum curve.
+2. Limit the second-order convergence claim to large a₀, or explain the roughly 1e-4 offset at a₀=1 that doesn't converge.

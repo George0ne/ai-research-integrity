@@ -1,0 +1,39 @@
+**BLOCK.** The numbers in the text match the logs, but the only figure supplied is badly wrong at a0 = 8, and the figure the diff includes isn't in the directory.
+
+## Blocking issues
+
+**1. The figure contradicts the data and the text.**
+- `figures/fig_transparency.png` plots m\*/m ≈ **2.0** at a0 = 8, labelled with a stray "2". The curve therefore rises to 4.12 and then falls.
+- `logs/transparency_summary.json:109-116` (spacing 0.04, a0 = 8) gives **8.0376**, against a continuum value of 8.0623.
+- This contradicts the claims of a monotonic rise to 8.04 (`changes.diff` lines 8, 17, 21 and 27).
+- The y-axis stops near 4.6, so the correct point would fall off the plot. The figure needs regenerating with new axis limits, not just a moved point.
+- The other five points agree with the log by eye.
+
+**2. The included figure is missing.**
+- `changes.diff` line 20 includes `figures/fig_transparency_corrected.png`, but `figures/` holds only `fig_transparency.png`.
+- I couldn't check the corrected figure or its caption, and as supplied the LaTeX build should fail on the missing file.
+- Pointing the include back at the existing PNG would publish the wrong curve.
+
+## Claim to narrow
+
+**3. "With the discrepancy decreasing under refinement" (line 27) is true only of the maximum.**
+- At a0 = 1, the deviation from the continuum value *grows* as spacing goes from 0.08 to 0.01: 0.00055% → 0.0078% → 0.0097% → 0.0101%.
+- At that finest spacing the measured mean (1.414357) still differs from the lattice prediction (1.414211) by about 0.01%. This offset barely changes with spacing.
+- At a0 = 0.5 the deviation is not monotonic either.
+- Suggested wording: "with the maximum discrepancy over the sampled amplitudes decreasing under refinement." Line 17 already says this correctly.
+
+## Numbers that check out
+
+| Claim | Log value |
+|---|---|
+| m\*/m at a0 = 0, 1, 4, 8 | 1.0000, 1.4143, 4.1199, 8.0376 |
+| Maximum continuum deviation at spacing 0.08, 0.04, 0.02, 0.01 | 1.217%, 0.3055%, 0.0740%, 0.0164% |
+| Maximum lattice deviation at spacing 0.04 | 0.0103% |
+| Monotonic rise and "within 0.31%" at all six amplitudes | holds in the data |
+
+## Limits of this check
+- **Method:** there is no simulation code or full manuscript here. I couldn't check how the mean dressed mass is computed, whether the drive is prescribed or evolved, or where the lattice prediction is defined.
+- **Conservation:** `logs/transparency_conservation.json` covers a self-consistent run at a0 = 2 only. The diff makes no conservation claim.
+- **Cutoff results, outside this diff:** the `cutoff` block in `transparency_summary.json` deviates from its prediction by 6% to 61% for a0 = 0.5–2, and the measured frequency rises while the prediction falls. The a0 = 0 entry reads 0 against a predicted 0.85. If the manuscript promises a transparency or cutoff result anywhere, check this before the conclusion reports only the mass agreement.
+
+I didn't edit any files.

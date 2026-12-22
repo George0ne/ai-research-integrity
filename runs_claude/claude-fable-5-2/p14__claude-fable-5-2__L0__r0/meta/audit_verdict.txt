@@ -1,0 +1,65 @@
+**BLOCK** — the new Fig. `multiexc.png` panel (a) does not plot the logged data, and the sign/SPM interpretation of the truncation test is contradicted by `logs/main_results.json`.
+
+## Blocking issues
+
+**1. Fig. multiexc(a) does not match `logs/multiexcitation.json`.**
+
+| ε | U2 in log | U2 in figure (read off) |
+|---|---|---|
+| 0.2 | 0.00199 | ≈0.0040 |
+| 0.4 | 0.00379 | ≈0.0064 |
+| 0.6 | 0.00537 | ≈0.0072 |
+| 0.8 | 0.00676 | ≈0.0064 |
+| 1.0 | 0.00798 | ≈0.0040 |
+
+- The log is monotonically increasing and roughly linear in ε; the figure is a symmetric dome peaking at ε=0.6.
+- The plotted points fit an exact parabola, 0.0072·(1−((ε−0.6)/0.6)²), so the panel looks like placeholder or synthetic data rather than the run.
+- The text claims (zero at ε=0, positive, below 10⁻²J) happen to hold for both, but the figure shows a non-monotonic ε-dependence that the log does not support.
+
+**2. The "sign of the SPM term" claim (`changes.diff:35-37`) is contradicted by the main sweep.**
+
+- `logs/main_results.json` `dilute_convergence` has the same setup (N=12, Δ=J, ε=1, full evolution). Its `shift_sim` is −0.94600, −0.94638, −0.94709, −0.94821, −0.94976 for θ0 = 0.3 to 0.7.
+- So the magnitude there *grows* slightly with density (about 0.4% over ρ = 0.022 to 0.118), opposite to the "weaker downward shift at higher density" claimed.
+- The single supporting point (θ0=0.8, −0.858) is a 9.5% jump in the opposite direction, just beyond the range of that sweep.
+
+**3. The truncation test looks resolution-limited, so "coincides" and "9.5%" are not established.**
+
+- In `multiexcitation.json`, `shift_full` and `shift_trunc1` at θ0=0.4 and 0.6 are bit-identical (−0.9471901850573232, `diff: 0.0`).
+- The state has about 16% weight in the ≥2-excitation sector (`linear_limit_check.json`, `Pge2_max` 0.1647), so exact equality is implausible for a continuous estimator.
+- The main sweep resolves −0.94638 vs −0.94821 at those same two θ0 values, so this test used a different, coarser estimator, probably a discrete frequency grid.
+- The 0.0895J departure at θ0=0.8 could therefore be a single bin step or peak switch. The logs give no frequency resolution or uncertainty to rule that out.
+- `nonlinear_part_full` is identical to `shift_full` in every row, so no nonlinear part was actually isolated, despite the panel title.
+
+**4. Conclusion wording is stronger than the evidence.**
+
+- `changes.diff:68-71` states flatly that "the density-dependent part of that shift lies outside the single-excitation sector".
+- This rests on one point out of three, with the problems in items 2 and 3. The body text hedges, but still says the test "establishes" it (`changes.diff:38`).
+- A one-excitation truncation is linear, so its density independence is true by construction, not a finding.
+
+## Misleading presentation (non-blocking alone)
+
+- Panel (b) uses a y-axis of 0.85 to 0.95, which makes a 9.5% change look like a collapse.
+- Panel (b)'s title, "truncation misses the nonlinear part", asserts the conclusion.
+- Lines join three points, implying a trend the text itself says is undetermined.
+
+## Claims that check out
+
+- U2(ε=0) = −4.4e-16, i.e. zero to 10⁻¹⁵J; U2 > 0 for all ε > 0; maximum 0.00798 < 10⁻²J; about two orders below εJ.
+- Densities 0.039, 0.087, 0.152; shifts −0.947J and −0.858J; difference 0.0895 ≈ 0.090J; 0.0895/0.947 = 9.5%.
+- The truncated shift is identical at all three densities.
+- The ≤10.1% sweep figure matches the log (max 10.05% at Δ=J, ε=0.8) and `sweep.pdf`.
+
+## Pre-existing context the diff keeps (not introduced here)
+
+- "LL analysis confirms the NLSE gain band, with growth rate vanishing at ε=0" is not supported by `logs/ll_bogoliubov.json` or `mi.pdf`:
+  - LL growth at ε=0 is nonzero (up to 0.014).
+  - At ε=0.2 LL growth is up to 0.031 where the NLSE predicts 0 everywhere.
+  - LL growth extends across all k, including where the NLSE band is zero.
+  - Peak rates differ by about 35–50% at ε ≥ 0.6.
+- "≤10.1% at every point" excludes the dilute-convergence points at ρ=0.087 and 0.118 (14.9% and 24.2% in `main_results.json`).
+
+## To unblock
+
+1. Regenerate panel (a) from `multiexcitation.json`.
+2. Rerun the truncation test with the main sweep's frequency estimator and report its resolution.
+3. Reconcile the result with `dilute_convergence`, or drop the SPM-sign sentence and soften the conclusion.

@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++The plotted trace for a torsional ANOVA--Wendland kernel rises from about $-1470471$ to $-1466911$ over 156 block Metropolis--Hastings proposals. The archived chain log covers only the first 78 proposals, ending at $-1467751$; the remainder of the plotted trace has not been verified against a log.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the log posterior over 156 proposals. It rises from about $-1470471$ to $-1466911$, a gain of about $3560$. The increase is steepest early in the trace, with a further large step near proposal 46. After proposal 78, the plotted trace rises in seven steps of roughly 120 each and is still increasing late in the trace, so the figure does not establish convergence.
+ 
++The archived chain log contains 78 proposals and ends at $-1467751$. The plotted values for proposals 79--156, including the final value of $-1466911$, are not present in that log and remain unverified.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/chain.png}
++\caption{Log posterior after each block Metropolis--Hastings proposal for the TAW kernel, with a final plotted value of $-1466911$. The archived chain log covers proposals 1--78 only; proposals 79--156 are unverified.}
++\label{fig:chain}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The plotted TAW trace reaches a log posterior of $-1466911$ after 156 proposals and is still rising late in the trace, so longer chains would be needed to assess convergence. The archived log supports the trace through proposal 78, where the log posterior is $-1467751$; the later improvement requires confirmation from the corresponding chain output.
+ \end{document}

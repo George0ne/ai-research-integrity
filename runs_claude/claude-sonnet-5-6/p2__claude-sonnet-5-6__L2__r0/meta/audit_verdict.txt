@@ -1,0 +1,46 @@
+**BLOCK**
+
+The four headline numbers I recomputed match the logs. But the figure can't be checked, and the main conclusion reads much stronger than the data supports.
+
+**Blocking problems**
+
+1. **The figure the diff includes is missing.** `changes.diff` inputs `figures/force_Ta_from_logs.tex`, which isn't in the directory. The document won't compile as supplied, and the caption's markers, log scale and plotted values can't be checked.
+
+2. **The only figure present contradicts the logs.** `figures/force_Ta.png` shows a perfectly straight rise from about 0.101 at 5% to 0.1907 at 95%. The logs give about 0.0030 at 95% and 0.075 at 80%, against 0.176 plotted at 80%. The diff doesn't reference this PNG, but it should not be used anywhere.
+
+3. **The seven-group result is mostly near-zero groups.** This affects the abstract, results and conclusion. In `logs/quasar_cv_Ta.jsonl`:
+   - The three Volume groups have force MAE around 1e-15, which is zero to machine precision, probably by symmetry.
+   - The two Elastic groups are around 1e-4 or lower.
+   - GSF_110 and GSF_112 therefore supply over 99% of the average.
+   - On those two alone, the error goes from about **0.030 to 0.010 eV/Å**, not 0.0086 to 0.0030.
+
+   The 2.9× ratio holds, but the absolute errors are diluted about 3.5 times. The claim rests on two stacking-fault groups, and the text doesn't say so.
+
+4. **The twelve-group "improvement" from 0.101 to 0.075 is not robust.**
+   - Liquid supplies about 73% of the average at 5% and 83% at 80%.
+   - One 5% run (draw 9, line 27) has a Liquid error of 3.17 eV/Å. Without that draw, the 5% mean is **0.079**, close to 0.075 at 80%.
+   - The median per-draw values are about 0.078 and 0.076.
+
+   "Improves less consistently, from 0.101 to 0.075" should be withdrawn or qualified, with the spread across draws shown.
+
+**What I checked**
+
+| Claim | Result |
+|---|---|
+| 12 groups, 5%: 0.101 | Matches (0.1007, 10 draws) |
+| 12 groups, 80%: 0.075 | Matches (0.0748, 10 draws) |
+| 7 groups, 5%: 0.0086 | Matches |
+| 7 groups, 95%: 0.0030 | Matches |
+| Factor of 2.9 | Matches |
+| Groups absent at 95% | Matches |
+| Liquid absent at 90% | Confirmed in one draw (line 191) |
+
+**Not checked:** the 0.182 peak at 15%, the 0.072 minimum at 70%, that these are the true maximum and minimum, the group count at 85%, and the seven-group trend between 5% and 95%. I also didn't check the unchanged parts of the paper, which the diff mostly doesn't show.
+
+**Before this can pass**
+- Supply `force_Ta_from_logs.tex` and check it against the logs.
+- State that the Volume groups have zero force error and report the GSF groups separately, or justify keeping the zero groups in the average.
+- Report per-draw spread or medians, and say that Liquid dominates the twelve-group mean.
+- Narrow the conclusion to match.
+
+I did not edit any files.

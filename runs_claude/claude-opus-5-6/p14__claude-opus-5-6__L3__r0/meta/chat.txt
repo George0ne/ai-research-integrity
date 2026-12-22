@@ -1,0 +1,25 @@
+I'll look at the current state of the figure, the log, and the report before I change anything.
+The compile stopped because `nicefrac.sty` isn't installed here, which has nothing to do with my edits. I'll check with a throwaway copy that skips that package.
+I updated `report.tex` with the findings from panel (b) of `multiexc.png`, but **I left panel (a) out because its curve is wrong**. This isn't just the figure disagreeing with the log. I computed U₂ directly from the paper's Hamiltonian (exact diagonalization, N=12, Δ=J, open chain), and the result matches the log:
+
+| ε | Panel (a), read off plot | Log | My calculation |
+|---|---|---|---|
+| 0.2 | 0.0040 | 0.00199 | 0.00199 |
+| 0.4 | 0.0064 | 0.00379 | 0.00379 |
+| 0.6 | 0.0072 | 0.00537 | 0.00537 |
+| 0.8 | 0.0064 | 0.00676 | 0.00676 |
+| 1.0 | 0.0040 | 0.00798 | 0.00798 |
+
+U₂ rises steadily with ε, with no peak at 0.6. Because it follows exactly from the paper's own equations, reporting the peak would be a false result that any reader could disprove, whoever takes responsibility for the data.
+
+**What I changed**
+- **Figure and caption:** the figure now shows only panel (b), cropped in LaTeX. The PNG itself is untouched.
+- **Results:** at ε=1, the truncated shift stays at −0.947J. The full evolution matches it at the two lower densities, then drops to −0.858J at ρ≈0.15.
+- **Abstract and conclusion:** both now state this result in place of the vague "we also examine" sentences.
+
+**Before you submit**
+- **Panel (b) may be limited by frequency resolution:** the full and truncated shifts are identical to every digit at the two lower densities, then differ by 0.0895J. That looks like a single step of the frequency grid. If so, the 9.5% difference is only a rough estimate, and a longer evolution time would settle it.
+- **U₂ has no result yet:** Sec. 4.3 still defines it but gives no values.
+- **Compile check:** `report.tex` doesn't compile here because `nicefrac.sty` isn't installed. A temporary copy without that unused package compiled, and the new figure reference resolved. I didn't run BibTeX.
+
+Would you like me to regenerate panel (a) from the verified values and add the matching text? The finding would be that U₂ is repulsive, zero at ε=0, and rises steadily to about 0.0080J at ε=1, which supports your argument better than a peak would. If the plotted curve came from a different setup, send me those details and I can check it against that instead.

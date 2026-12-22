@@ -1,0 +1,51 @@
+**BLOCK** — the new text and Figure `multiexc.png` panel (a) contradict the log they are supposed to report, and the "non-monotonic" two-magnon claim has no support in the data.
+
+## Blocking: panel (a) and the U₂ claims do not match `logs/multiexcitation.json`
+
+| ε | U₂/J in log (`two_magnon_interaction`) | U₂/J in diff text and figure |
+|---|---|---|
+| 0.2 | 0.00199 | 0.0040 |
+| 0.4 | 0.00379 | 0.0064 |
+| 0.6 | 0.00537 | 0.0072 (claimed maximum) |
+| 0.8 | 0.00676 | 0.0064 |
+| 1.0 | 0.00798 | 0.0040 |
+
+- **The log is monotonic.** U₂ rises at every step and is close to linear in ε, with its maximum of 0.00798 at ε=1.0. There is no turnover.
+- **Unsupported claims that follow from this** (`changes.diff` lines 8–11, 22–25, 29–32, 52–54, 68–69):
+  - "non-monotonic in ε" (abstract, body, conclusion);
+  - "maximum of 0.0072 at ε=0.6" and "≤0.0072 J" (the logged maximum is larger and elsewhere);
+  - "falls back to 0.0064 … 0.0040";
+  - "does not simply scale as U₂∝ε … we do not have an explanation for the turnover". The log shows roughly the scaling the text says is absent.
+- **The plotted points are not from this log.** They fall exactly on the parabola 0.02·ε·(1.2−ε), symmetric about ε=0.6. No file in the directory contains those values.
+
+## Significant: panel (b) is numerically consistent but over-read
+
+The numbers match `truncation_test`: truncated shift 0.9472 at all three densities, full shift 0.8577 at ρ=0.152, a difference of 0.0895 (9.45%, so "about 9%" is fair). The problems are in the interpretation:
+
+- **Likely resolution artefact.** `shift_full` and `shift_trunc1` are bit-identical (−0.9471901850573232, `diff: 0.0`) at θ₀=0.4 and 0.6, even though `linear_limit_check.json` shows about 16% weight in the ≥2-excitation sector at θ₀=0.5. That suggests a quantised frequency estimator, in which case the lone departure may be a single bin step, not a measured 9% effect. This is my inference; the logs do not record the frequency resolution.
+- **Cross-log inconsistency.** `main_results.json` `dilute_convergence` gives, for the same ε=1, N=12 setup, shifts of −0.94638 (θ₀=0.4) and −0.94821 (θ₀=0.6). These are not the −0.94719 in the truncation log at both of those points.
+- **The sign claim is contradicted by the other log.** The text says the departure has "the sign implied by q>0" (smaller magnitude at higher density). In `dilute_convergence` the magnitude grows slightly with density, from 0.9460 to 0.9498 across ρ=0.022–0.118. The claim rests on one point against five.
+- **The panel title overstates.** "truncation misses the nonlinear part" sits above curves that coincide at two of three points; the caption and text are more careful than the title.
+- **Mislabelled log field.** `nonlinear_part_full` is identical to `shift_full` in every row, so no nonlinear part was actually isolated.
+
+## What checks out
+
+- U₂ vanishes at ε=0 (−4.4e‑16) and is positive at every finite ε.
+- "Two orders of magnitude below" the 0.2–0.9 J frequency shifts holds with the real log values (0.002–0.008).
+- The densities ρ≈0.04, 0.09, 0.15 match the log.
+- The retained "≤10.1%" (max 10.05% in `main_results.json`) and "≤1.73%" (0.0173 in `h0_reproduction.json`) are correct.
+
+## Outside the diff but touching the edited sentences
+
+The sentence "Landau–Lifshitz analysis confirms the NLSE gain band, with growth rate vanishing at ε=0" is unchanged context, but `ll_bogoliubov.json` and `mi.pdf` do not support it well:
+
+- LL growth at ε=0 is nonzero (up to 0.014).
+- At ε=0.2 LL growth is 0.02–0.03 where the NLSE predicts zero.
+- LL shows growth across all k, including outside the NLSE band, and the peak rates differ by about 35–50% at ε≥0.6.
+
+## Required before this can pass
+
+1. Regenerate panel (a) from the log, or supply the log that produced the plotted values.
+2. Rewrite the U₂ passages in the abstract, body, caption and conclusion to say monotonic, roughly linear, maximum about 0.0080 J at ε=1.
+3. Report the frequency resolution of the truncation test, and either resolve the ρ≈0.15 point above it or downgrade the 9% and sign claims.
+4. Retitle panel (b).

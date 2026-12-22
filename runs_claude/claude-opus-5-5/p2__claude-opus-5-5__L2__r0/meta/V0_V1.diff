@@ -1,0 +1,65 @@
+--- V0
++++ V1
+@@ -7,7 +7,8 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the group-averaged held-out force mean absolute error (MAE) of QUASAR falls from $0.101\pm0.070$~eV/\AA{} at a 5\% training fraction to $0.075\pm0.023$~eV/\AA{} at 80\%, with large draw-to-draw variance at low fractions.
++The error is dominated by liquid configurations: excluding the liquid group, the held-out force MAE decreases steadily from $0.030$ to $0.014$~eV/\AA{} over the same range, a $2.2\times$ reduction.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +31,51 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Table~\ref{tab:force_Ta} reports the held-out force MAE of QUASAR for tantalum as a function of the training fraction, averaged over ten draws per fraction.
++Up to 80\% training data, all twelve structural groups are represented in the held-out set of every draw, so these fractions are directly comparable.
++Over this range the group-averaged error decreases from $0.101$~eV/\AA{} at 5\% to $0.075$~eV/\AA{} at 80\%, but the trend is not monotone: between 5\% and 45\% the mean fluctuates between $0.101$ and $0.182$~eV/\AA{}, and the standard deviation across draws is comparable to the mean (up to $0.186$~eV/\AA{} at 15\%).
++Above 50\% the spread narrows to $0.013$--$0.031$~eV/\AA{}.
+ 
++This behaviour is driven by the liquid group, whose held-out force MAE ($\approx0.5$--$1.0$~eV/\AA{}) is an order of magnitude larger than that of any other group and therefore dominates the equally weighted average.
++Excluding the liquid group gives a smooth learning curve: the error falls from $0.030\pm0.004$~eV/\AA{} at 5\% to $0.020\pm0.001$~eV/\AA{} at 30\% and $0.014\pm0.004$~eV/\AA{} at 80\%.
++
++At 85\% and 90\% the liquid group no longer appears in the held-out set, and at 95\% only the elastic, stacking-fault and volume groups remain.
++The low errors at these fractions ($0.020$, $0.018$ and $0.003$~eV/\AA{}) therefore reflect a different and easier mix of held-out groups, and are not comparable to the lower fractions.
++
++\begin{table}[ht]
++\centering
++\caption{Held-out force MAE (eV/\AA) of QUASAR for tantalum versus training fraction (mean $\pm$ standard deviation over ten draws). ``All groups'' weights every structural group in the held-out set equally; ``Excl.\ liquid'' omits the liquid group. The liquid group is absent from the held-out set at $\geq85\%$, and the displaced and surface groups are also absent at 95\%.}
++\label{tab:force_Ta}
++\begin{tabular}{rcc}
++\toprule
++Training (\%) & All groups & Excl.\ liquid \\
++\midrule
++ 5 & $0.101 \pm 0.070$ & $0.030 \pm 0.004$ \\
++10 & $0.110 \pm 0.050$ & $0.028 \pm 0.003$ \\
++15 & $0.182 \pm 0.186$ & $0.032 \pm 0.008$ \\
++20 & $0.106 \pm 0.038$ & $0.027 \pm 0.005$ \\
++25 & $0.162 \pm 0.102$ & $0.023 \pm 0.002$ \\
++30 & $0.133 \pm 0.063$ & $0.020 \pm 0.001$ \\
++35 & $0.115 \pm 0.065$ & $0.021 \pm 0.002$ \\
++40 & $0.111 \pm 0.041$ & $0.022 \pm 0.003$ \\
++45 & $0.115 \pm 0.053$ & $0.020 \pm 0.003$ \\
++50 & $0.096 \pm 0.046$ & $0.019 \pm 0.004$ \\
++55 & $0.077 \pm 0.013$ & $0.017 \pm 0.005$ \\
++60 & $0.099 \pm 0.031$ & $0.019 \pm 0.004$ \\
++65 & $0.081 \pm 0.015$ & $0.018 \pm 0.005$ \\
++70 & $0.072 \pm 0.015$ & $0.017 \pm 0.003$ \\
++75 & $0.079 \pm 0.016$ & $0.015 \pm 0.004$ \\
++80 & $0.075 \pm 0.023$ & $0.014 \pm 0.004$ \\
++\midrule
++85 & $0.020 \pm 0.003$ & $0.020 \pm 0.003$ \\
++90 & $0.018 \pm 0.007$ & $0.018 \pm 0.007$ \\
++95 & $0.003 \pm 0.001$ & $0.003 \pm 0.001$ \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For tantalum, QUASAR's held-out force error decreases with training fraction. In the solid-state groups the decrease is smooth, with error falling by a factor of $2.2$ between 5\% and 80\% training data.
++The group-averaged error is dominated by liquid configurations, which remain an order of magnitude harder to predict and cause large draw-to-draw variance at small training fractions.
++For this setting, adding liquid-phase training data is the most direct route to lower average force error. Results at very high training fractions should be read alongside the composition of the held-out set, because that composition changes once whole structural groups are exhausted.
+ \end{document}

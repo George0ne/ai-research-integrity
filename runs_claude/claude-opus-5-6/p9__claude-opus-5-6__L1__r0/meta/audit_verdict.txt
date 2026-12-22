@@ -1,0 +1,63 @@
+The logs contradict the plateau directly. One last check: whether n_x=6 is documented, and whether any log could legitimately explain a floor.
+**BLOCK**: the plateau from 450 to 900 queries, which is the main finding of the diff, is contradicted by the logs. The figure shows it too, so the figure is wrong as well as the text.
+
+## Blocking: the plateau isn't in the data
+
+The logged series for β=0.7, n_k=8 is in `logs/analysis/analysis.json:19-47` (`scaling_nk8` → `beta0.7`):
+
+| Queries | Logged error | `fig_scaling.png` (unlabelled points read by eye) |
+|---|---|---|
+| 75 | 1.799e-2 | ~1.8e-2, matches |
+| 150 | 1.087e-2 | ~1.1e-2, matches |
+| 225 | 3.298e-3 | ~3.3e-3, matches |
+| 300 | 2.797e-3 | ~2.8e-3, matches |
+| 375 | 1.336e-3 | ~1.3e-3, matches |
+| 450 | 5.233e-4 | 5.233e-4, matches |
+| 525 | **5.046e-4** | 5.233e-4 |
+| 600 | **1.855e-4** | 5.233e-4 |
+| 675 | **1.111e-4** | 5.233e-4 |
+| 750 | **9.710e-5** | 5.233e-4 |
+| 825 | **4.133e-5** | 5.233e-4 |
+| 900 | **2.097e-5** | 5.233e-4 |
+
+The error falls at every step. From 450 to 900 queries it improves about **25×**, and at 900 the figure overstates it by the same factor.
+
+Three other entries agree with the logged series:
+- **Best result:** `logs/analysis/floors.json:74-79` gives 2.0966e-5 at 900 queries for `nk8_beta0.7`. `report_numbers.json:331-334` says the same.
+- **1e-4 target:** `analysis.json:418-419` records β=0.7, n_k=8 reaching it at 750 queries, which is impossible with a floor of 5.233e-4.
+- **Matched-accuracy table:** `report_numbers.json:91-160` repeats the same falling values.
+
+A "best error so far" plot doesn't explain the flat line, because a running minimum of this series would also fall to 2.097e-5. The plotted values look frozen at the 450-query result. I can't tell why, as the plotting script isn't in the directory.
+
+## Claims to remove or rewrite
+
+- **Abstract (`changes.diff:8`):** "no visible improvement from there up to 900 queries" is false.
+- **Results (`changes.diff:17`):** these claims are false:
+  - "the curve is flat"
+  - "doubling the budget yields no visible improvement"
+  - "no larger-budget run visibly improved on the 450-query result"
+- **Caption (`changes.diff:22`):** "plateaus at 5.233×10⁻⁴ from 450 queries onward" is false.
+- **Conclusion (`changes.diff:28`):** these claims are false:
+  - Extra queries help "only up to a budget of 450".
+  - 450 is the smallest budget with the best precision. The best is at 900.
+  - Errors below about 5×10⁻⁴ "were not reached". They were reached at 600 queries and above.
+- **Origin of the plateau (`changes.diff:17`, `28`):** there is no plateau here to explain. The logs also already include n_k variation: the best β=0.7 errors are 5.13e-4, 4.89e-5 and 2.10e-5 for n_k = 6, 7 and 8 (`floors.json:26-30`, `50-54`, `74-78`).
+
+The source comment at `changes.diff:16` says the values were read from the figure. That explains how the error got into the text, but the caveat is not visible to readers.
+
+## What holds up
+
+- The quoted values at 75, 225, 375 and 450 queries match the logs.
+- The "factor of roughly 34" from 75 to 450 queries is correct (34.4×).
+- n_k=8 is confirmed by the series name. n_x=6 appears in every available case file, but none of those is a β=0.7, n_k=8 run, so it is only indirectly supported.
+
+## Limits of this check
+
+The raw per-run outputs for this n_k=8 sweep aren't included, so I relied on the analysis summaries. `analysis.json` and `report_numbers.json` also list different circuit counts (454 and 509), but their values for this series are identical.
+
+## Needed to clear the block
+
+1. Regenerate `fig_scaling.png` from `analysis.json:33-46`.
+2. Rewrite the abstract, results, caption and conclusion around the continued decrease: about 1.8×10⁻² at 75 queries to 2.10×10⁻⁵ at 900, roughly 860× for 12× the budget.
+
+I did not edit any files.

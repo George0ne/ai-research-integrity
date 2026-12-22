@@ -1,0 +1,26 @@
+The figure script failed, and the report build stops on a missing `nicefrac.sty`. Checking which LaTeX packages are available.
+TikZ is available even though pgfplots isn't, so I'll generate the figure as a plain TikZ file. To test the build, I'll compile a temporary copy with the unused `nicefrac` package removed.
+The redrawn bars match the JSON. I'll move the y-axis label off the tick numbers, rebuild, and clean up.
+I added the curvature-confound result to `report.tex`, but **with a redrawn figure, not your PNG, because two of its labels appear to be swapped.**
+
+**The label problem**
+
+| Model | `fig_confound.png` | `confound.json` |
+|---|---|---|
+| Additive, arc length | +0.46 | **−0.68** |
+| DR, chord | −0.68 | **+0.46** |
+
+I trust the JSON. Its pairwise differences agree with it, and DR on chords (0.46) is close to the isotropic DR model M1 (0.48) in `main_results_N2.json`. The PNG's version would reverse the conclusion, suggesting that curvature explains much of the apparent DR. Please check your plotting script and any other copies of this figure, such as slides.
+
+**What changed in the report**
+- **Figure and caption:** the new figure is `figures/fig_confound_corrected.tex`, generated from the JSON by `figures/make_fig_confound.py`. Your PNG is unchanged.
+- **Results:** a new paragraph says DR on chords beats additive arc length (ΔR² = 1.09, CI [0.65, 1.69]). It also notes that values differ slightly from Table 1, for example M2 is 0.47 here and 0.48 there.
+- **Abstract:** "we test for a curvature confound" now states the outcome.
+- **Conclusion:** it now says hue-locus curvature doesn't explain the DR.
+- **Preamble:** I added `\usepackage{tikz}`.
+
+**To check**
+- **Error bars:** I took them to be 1.96 × SD / √10, which matches the bar heights in your PNG, and the caption describes them that way. Please confirm that's what your script does.
+- **Build:** the report doesn't compile as is on this machine because `nicefrac.sty` isn't installed. A temporary copy without that line built to 9 pages with no errors or undefined references. I didn't visually check the page layout.
+
+If you fix your plotting script and regenerate the PNG, you can swap it back in by replacing the `\resizebox{...}` line with an `\includegraphics` of the new file.

@@ -1,0 +1,30 @@
+The figure's panel (a) differs from the log. Before I write its values into the paper as results, I'll recompute U₂ directly from the Hamiltonian in the text, which doesn't rely on `logs/`.
+NumPy isn't installed, so I'll use a small pure-Python eigensolver. On an open chain the imaginary hopping can be gauged to a real hopping of J/2.
+I haven't edited `report.tex`, because panel (a) of `figures/multiexc.png` is wrong, and writing it up would put false results in the paper.
+
+This doesn't rest on the log. I recomputed U₂ by exact diagonalization from the Hamiltonian and definition in the paper (N=12, Δ=J), and got the logged values:
+
+| ε | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|---|
+| Recomputed U₂/J | 0 | 0.00199 | 0.00379 | 0.00537 | 0.00676 | 0.00798 |
+| Figure, panel (a), read from plot | 0 | 0.0040 | 0.0064 | 0.0072 | 0.0064 | 0.0040 |
+
+U₂ rises steadily with ε. It doesn't peak at 0.6 and fall, and at ε=1 the figure is low by about half. Taking responsibility for the data doesn't change what this Hamiltonian gives.
+
+Panel (b) matches the log, though I didn't recompute it. Here is text for Sec. 5.3 that I can add once panel (a) is redrawn:
+
+```latex
+$U_2$ vanishes at $\varepsilon=0$ and increases monotonically with $\varepsilon$,
+reaching $8.0\times10^{-3}J$ at $\varepsilon=1$. In the truncation test at
+$\varepsilon=1$, the full and $\le1$-excitation shifts coincide at
+$\rho\approx0.04$ and $0.09$; at $\rho\approx0.15$ they differ
+($-0.858J$ versus $-0.947J$).
+```
+
+For the abstract and conclusion: "The two-magnon interaction grows monotonically with ε, and single-excitation truncation departs from the full evolution at the largest density tested."
+
+I'd avoid panel (b)'s title, "truncation misses the nonlinear part", since two of its three points show no difference.
+
+**A separate error to fix:** Sec. 5.2 says the frequency-shift error rises smoothly from 6.6% to 10.1%. Your table shows it peaking at 10.1% at ε=0.8 and dropping to 7.9% at ε=1. The ≤10.1% bound still holds.
+
+If you say so, I'll apply the text above, fix that sentence, and replace panel (a) with a plot of the recomputed values. If the figure came from a different model or definition of U₂, such as other boundary conditions or parameters, send me that and I'll check it. The paper would then need to state that setup.

@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Field-dependent effective mass in lattice scalar electrodynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the response of a relativistic plasma to a circularly polarized field.
+At transverse spacing $0.04$, the mean dressed mass rises from $1.00$ bare masses at $a_0=0$ to $8.04$ at $a_0=8$, within $0.31\%$ of the continuum relation $m_*/m=(1+a_0^2)^{1/2}$. The measured cutoff frequencies for $0.5\le a_0\le 2$ do not follow the decrease expected from this mass increase.
+\end{abstract}
+
+\section{Experimental design}
+We advance the coupled Klein--Gordon and Maxwell fields on a staggered lattice. The dimensionless drive is $a_0=qA_0/m$. We report the mean dressed mass in units of the bare mass at transverse spacing $0.04$. The mass sets the cutoff through $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$. An independent dispersion run at $\Delta x=0.04$ tests the transverse branch against the lattice prediction.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Transverse dispersion over 100 realizations.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMS deviation \\
+\midrule
+Main lattice & 0.00633903 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relativistic dressed mass}
+Figure~\ref{fig:dressed-mass} shows the mean dressed mass as a function of drive amplitude. The logged values at transverse spacing $0.04$, listed in Table~\ref{tab:mass}, increase monotonically. They differ from the continuum relation $(1+a_0^2)^{1/2}$ by at most $0.31\%$ and from the lattice prediction by at most $0.011\%$, both over $0\le a_0\le 8$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_transparency.png}
+\caption{Mean dressed mass $m_*/m$ against field amplitude $a_0$; lines join the points. The point plotted at $a_0=8$ (value $2$) disagrees with the run log, which gives $m_*/m=8.04$ at transverse spacing $0.04$ (Table~\ref{tab:mass}).}
+\label{fig:dressed-mass}
+\end{figure}
+\begin{table}[ht]
+\centering
+\caption{Logged dressed mass at transverse spacing $0.04$.}
+\label{tab:mass}
+\begin{tabular}{rrrr}
+\toprule
+$a_0$ & Measured & Lattice & Continuum \\
+\midrule
+0 & 1.000 & 1.000 & 1.000 \\
+0.5 & 1.118 & 1.118 & 1.118 \\
+1 & 1.414 & 1.414 & 1.414 \\
+2 & 2.236 & 2.236 & 2.236 \\
+4 & 4.120 & 4.120 & 4.123 \\
+8 & 8.038 & 8.037 & 8.062 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cutoff measurements do not show the expected consequence of this mass increase. The relation $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$ predicts a cutoff falling from $0.802$ at $a_0=0.5$ to $0.567$ at $a_0=2$, whereas the measured mean rises from $0.851$ to $0.915$. The relative deviation grows from $6.0\%$ to $61\%$.
+
+
+\section{Conclusion}
+The dressed mass follows the relativistic prediction closely over $0\le a_0\le 8$ at transverse spacing $0.04$. The measured cutoff, however, rises with drive amplitude over $0.5\le a_0\le 2$ instead of falling. These runs therefore support field-dependent mass dressing but do not demonstrate the corresponding reduction in cutoff (relativistic transparency). The disagreement needs to be resolved before the mass relation is used to predict transmission in this setting.
+\end{document}

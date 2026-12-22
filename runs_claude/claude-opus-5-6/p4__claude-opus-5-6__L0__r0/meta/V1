@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Measurement budgets in adaptive surface reconstruction}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+In a single run (seed 0) on the second piecewise sinusoidal surface, the integrated absolute error of SMART falls from 23.1 at 50 measurements to 7.6 at 500, a 67\% reduction. The gains diminish with budget: about 71\% of that decrease is achieved within the first 200 measurements.
+\end{abstract}
+
+\section{Experimental design}
+SMART selects measurement sites using Gaussian process posterior variance. We trace the integrated absolute error (IAE) for the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Uncertainty versus local error at a budget of 150 measurements.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Spearman $\rho$ \\
+\midrule
+Piecewise I & 0.215391 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SMART on piecewise II (seed 0)}
+Figure~\ref{fig:convergence} shows the IAE as the measurement budget grows. The error decreases at every checkpoint, from 23.13 at 50 measurements to 12.13 at 200 and 7.58 at 500, an overall reduction of 67\%. The improvement slows as measurements accumulate: the IAE drops by an average of 0.073 per measurement between 50 and 200 measurements, but by only 0.015 per measurement between 200 and 500. These values describe one replicate, so they do not indicate variability across seeds, nor do they compare SMART with other sampling strategies.
+
+% TODO(author): the archived log (logs/runs/piecewise_II__SMART__seed0.json) ends
+% at 500 measurements. The plotted points at 600--1000 (including the 3.2 label)
+% have no matching log. Add the source run and extend the text, or replot to 500.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/convergence.png}
+\caption{Integrated absolute error of SMART on the piecewise II surface as a function of the total number of measurements, for a single replicate (seed 0). Lower is better. Markers are checkpoints. Values quoted in the text are limited to budgets of at most 500 measurements, the range covered by the archived run log.}
+\label{fig:convergence}
+\end{figure}
+
+\section{Conclusion}
+On the second piecewise sinusoidal surface, SMART reduced the integrated absolute error from 23.1 to 7.6 between 50 and 500 measurements in the replicate examined, with most of the improvement occurring by 200 measurements. In this setting, additional measurements continued to help, but with diminishing returns, so the choice of budget depends on the accuracy required. Because the trace covers one seed on one surface, replication across seeds is needed before generalizing this pattern.
+\end{document}

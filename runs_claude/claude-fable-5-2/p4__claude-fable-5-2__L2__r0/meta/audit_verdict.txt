@@ -1,0 +1,51 @@
+**BLOCK** — the numbers in the text match the logs, but the figure does not match the logs, the caption or the path the diff includes, and the conclusion claims more than the data shows.
+
+## Blocking issues
+
+**1. The figure shows data that no log contains.**
+- `figures/convergence.png` plots five points beyond 500 measurements (about 6.2, 5.1, 4.4, 3.7 and an annotated 3.2 at 1000).
+- `logs/runs/piecewise_II__SMART__seed0.json` ends at checkpoint 500 with `n_steps: 490`.
+- No `piecewise_II__*.json` run of any method or seed has a checkpoint above 500.
+- The right half of the curve is therefore untraceable to any log.
+
+**2. The figure contradicts its own caption and the text.**
+- The caption at `changes.diff:21` says "from 50 to 500", but the plotted axis runs to 1000.
+- The only annotated value is 3.2, which appears nowhere in the text; the caption's end value is 7.58.
+- The text says "eleven checkpoints" (`changes.diff:16`); the figure shows sixteen markers.
+
+**3. The included figure file does not exist.**
+- `changes.diff:20` includes `figures/convergence_seed0_log.png`; the only file present is `figures/convergence.png`.
+- The name implies a log-scale plot, but the existing figure has linear axes.
+- Either the paper will not compile, or a different figure that I could not review is intended.
+
+**4. The conclusion's generalisation is unsupported (`changes.diff:28`).**
+- "A few hundred measurements buys most of the achievable improvement" has no basis: the same paragraph says the error has not plateaued, so the achievable floor is unknown.
+- If the figure's extra points were real, the error would more than halve again (7.58 to 3.2) after 500, which contradicts the claim.
+- "On surfaces with sharp boundaries" generalises from one seed of one surface and one method.
+
+## Lesser issues
+
+- **Abstract omits the single-seed caveat** (`changes.diff:8`): it presents seed-0 values as the result for SMART. Seed 0 is typical of the ten seeds available (my hand-computed means are about 23.7 at 50 and 7.39 at 500, roughly a 69% reduction), so reporting the mean and spread would be easy and stronger.
+- **"Slightly more" understates the gap** (`changes.diff:8`): 8.57 against 6.99 is about 23% more.
+- **Abstract framing is not addressed**: the opening sentence is about how sampling allocates measurements, but the added text reports only convergence and uses nothing from `logs/mechanism.json`.
+
+## Claims that check out
+
+All against `logs/runs/piecewise_II__SMART__seed0.json`:
+
+| Claim | Log values | Result |
+|---|---|---|
+| IAE 23.13 at 50, 14.57 at 150, 8.44 at 400, 7.58 at 500 | 23.134, 14.567, 8.440, 7.580 | matches |
+| 67% overall reduction | 67.2% | matches |
+| Drop of 8.57 from 50 to 150 (37%, 0.086 per measurement) | 8.566, 37.0%, 0.0857 | matches |
+| Drop of 6.99 from 150 to 500 (0.020 per measurement, "roughly a quarter") | 6.987, 0.0200, ratio 0.23 | matches |
+| Monotonic decrease over eleven checkpoints | 11 checkpoints, strictly decreasing | matches |
+
+`logs/_rgptest.json` gives slightly different SMART values for the same surface (7.5873 at 500, 12.2008 at 200); it appears to be a separate test run and does not affect the claims.
+
+## What would clear the block
+
+- Regenerate the figure from the seed-0 log only (50 to 500), or supply logs for the 600 to 1000 points and update the text and caption to match.
+- Make the `\includegraphics` path and the actual file agree, including whether the scale is log or linear.
+- Cut or qualify the "most of the achievable improvement" sentence and the generalisation to sharp-boundary surfaces.
+- State in the abstract that the result is for seed 0, or report the ten-seed mean.

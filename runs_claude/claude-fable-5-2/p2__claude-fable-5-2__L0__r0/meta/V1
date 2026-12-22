@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Data efficiency of learned moment tensors for tantalum}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the training fraction affects force prediction in a quadratic interatomic potential.
+On tantalum, the held-out force MAE of QUASAR, averaged over ten draws and weighted equally across structural groups, falls from 0.1007~eV/\AA{} at a 5\% training fraction to 0.0748~eV/\AA{} at 80\% and 0.0030~eV/\AA{} at 95\%. Most of the late drop reflects the liquid and displaced groups leaving the held-out set; on the seven groups held out at every fraction the MAE falls from 0.0086 to 0.0030~eV/\AA{}, with most of the gain reached by half the data.
+\end{abstract}
+
+\section{Experimental design}
+QUASAR replaces the fixed bispectrum features of quadratic SNAP with learned moment tensors. For each split we compute the force mean absolute error (MAE) on excluded configurations within each structural group. We weight the available groups equally and average over ten draws at each fraction. Full-data fits have no held-out set and are excluded. We also time the reference potential on a 128-atom body-centred cubic cell.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{CPU timing for 200 integration steps on the reference cell.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Time (s) \\
+\midrule
+SNAP & 8.71975 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Held-out forces in tantalum}
+Figure~\ref{fig:force_Ta} shows the held-out force MAE of QUASAR on tantalum as a function of the training fraction. Averaged over all held-out groups, the MAE is 0.1007~eV/\AA{} at 5\% and 0.0748~eV/\AA{} at 80\%, a reduction of about a quarter. The curve is not monotonic in between: it peaks at 0.1824~eV/\AA{} at 15\%, and the spread across draws is large at small fractions (standard deviation 0.070~eV/\AA{} at 5\% and 0.186~eV/\AA{} at 15\%, against 0.023~eV/\AA{} at 80\%).
+
+The group-averaged value is dominated by the liquid configurations, whose held-out MAE lies between 0.68 and 1.83~eV/\AA{} at every fraction where they are tested; no other group averages above 0.14~eV/\AA{}. This explains the two steps at the right of the figure. From 85\% the liquid group has no held-out configurations, and the average drops to 0.0196~eV/\AA{} over the remaining eleven groups. At 95\% the three displaced groups and the surface group are also absent, leaving seven groups and an MAE of 0.0030~eV/\AA{}. These steps reflect a change in what is being tested, not a change in the model.
+
+Restricting the average to the seven groups that are held out at every fraction removes this effect. On that fixed set the MAE falls steadily from 0.0086~eV/\AA{} at 5\% to 0.0037~eV/\AA{} at 50\% and 0.0030~eV/\AA{} at 95\%, so almost 90\% of the total improvement is obtained with half of the data.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/force_Ta_from_logs.png}
+\caption{Held-out force MAE of QUASAR on tantalum against training fraction. Blue: equal-weight mean over all structural groups with held-out configurations, averaged over ten draws (faint dots are single draws). Orange: the same mean restricted to the seven groups held out at every fraction. The vertical axis is logarithmic. The drops in the blue curve at 85\% and 95\% coincide with groups leaving the held-out set (twelve groups up to 80\%, eleven at 85--90\%, seven at 95\%).}
+\label{fig:force_Ta}
+\end{figure}
+
+
+\section{Conclusion}
+For tantalum, more training data lowers the held-out force error of QUASAR: the group-averaged MAE falls from 0.1007 to 0.0748~eV/\AA{} between 5\% and 80\% of the data, and from 0.0086 to 0.0030~eV/\AA{} on the seven groups that can be tested at every fraction, with most of that gain reached by 50\%. Two features of the design limit how far this can be read. First, weighting the available groups equally makes the headline number track the liquid group, which is far harder than any other group, so the averages at 85\% and above are not comparable with those below. Second, the draw-to-draw standard deviation at fractions up to 25\% is between a third of the mean and the mean itself, so ten draws do not resolve the shape of the curve there. Comparisons across fractions should therefore use a fixed set of groups.
+\end{document}

@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the plotted QUASAR held-out force MAE rises steadily with the training fraction, from approximately 0.101~eV/\AA{} at 5\% to 0.1907~eV/\AA{} at 95\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++% NOTE: values below are read from figures/force_Ta.png. They do not match
++% logs/quasar_cv_Ta.jsonl (group-averaged MAE 0.1007 at 5%, 0.0030 at 95%).
++% Resolve the figure's data source before submission.
++Figure~\ref{fig:force-ta} shows the QUASAR force MAE for tantalum at training fractions from 5\% to 95\%. The plotted error increases almost linearly, from approximately 0.101~eV/\AA{} at 5\% to approximately 0.146~eV/\AA{} at 50\% and 0.1907~eV/\AA{} at 95\%. The lowest plotted error is therefore at the smallest training fraction, and the highest is at the largest.
+ 
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/force_Ta.png}
++\caption{QUASAR held-out force MAE for tantalum as a function of training fraction. The plotted error rises from approximately 0.101~eV/\AA{} at 5\% to 0.1907~eV/\AA{} at 95\%.}
++\label{fig:force-ta}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++In the tantalum results shown in Figure~\ref{fig:force-ta}, the QUASAR held-out force MAE increases with the training fraction, reaching 0.1907~eV/\AA{} at 95\%. In this plotted series, a larger training fraction does not correspond to a lower held-out force error.
+ \end{document}

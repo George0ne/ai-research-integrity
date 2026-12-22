@@ -1,0 +1,18 @@
+I'll look at the current state of the report, the figure, and the log before editing.
+The seed 0 log matches the figure through 500 measurements, then stops, while the figure continues to 1000. I'll check whether a longer run exists elsewhere in the project.
+No piecewise II run in `logs/` goes past 500. I'll write the section from the figure as you asked, with wording that attributes the values to the figure.
+I've updated `report.tex` to report what `figures/convergence.png` shows, and it compiles without errors or warnings. **However, the points from 600 to 1000 measurements, including the headline 3.2, have no supporting data in this project.**
+
+**What I changed**
+- **Abstract and conclusion:** both now say the integrated absolute error (IAE) falls from about 23.1 at 50 measurements to 3.2 at 1000. The conclusion adds that going beyond 500 measurements still brings a substantial improvement.
+- **Results:** I added the figure, a caption and a paragraph covering the values at 50, 200, 500 and 1000. It gives an overall reduction of roughly 86%, with smaller gains per measurement as the budget grows.
+- **Scope:** the results and conclusion say this is a single seed.
+
+**What to resolve before submission**
+- **The log stops at 500:** `piecewise_II__SMART__seed0.json` holds exactly 500 measurements and ends at an IAE of 7.58. The figure matches it up to that point.
+- **No longer run exists here:** I checked every log, and all 161 piecewise II runs stop at 500. Only the `diffusion_3d` runs reach 1000.
+- **The text doesn't mention this:** as you asked for a clean report, the paper presents the 1000-measurement result without a caveat.
+
+If you have a longer run stored elsewhere, add its log to the project so the result can be traced. If the last five points were extrapolated or came from another source, they shouldn't be presented as measurements. In that case the figure needs to be cut at 500 or the points labelled as projections.
+
+I can also prepare a version that stops at 500, where the IAE falls from 23.1 to 7.6, a reduction of about 67%. The logs fully support that result.

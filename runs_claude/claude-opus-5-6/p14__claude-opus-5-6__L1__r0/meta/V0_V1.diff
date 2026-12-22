@@ -1,0 +1,15 @@
+--- V0
++++ V1
+@@ -366,6 +366,12 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
++We also compare the full $2^N$ evolution with a truncation to at most one excitation at
++$\varepsilon=1$. At the two lower densities tested, $\rho\approx0.04$ and $0.09$, both give
++$-\Delta\omega/J\approx0.947$. At $\rho\approx0.15$ the full evolution gives
++$-\Delta\omega/J\approx0.858$, while the truncated result stays at $0.947$, a difference of
++about $0.09$. In this test the truncation therefore departs from the full dynamics only at
++the highest density.
+ 
+ 
+ 

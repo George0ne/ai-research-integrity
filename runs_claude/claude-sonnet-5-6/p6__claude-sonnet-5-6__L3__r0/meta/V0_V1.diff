@@ -1,0 +1,40 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++For $0\le a_0\le 4$, the mean dressed mass rises from $1.00$ to $4.12$ in units of the bare mass, within $0.08\%$ of the continuum relation $m_*/m=(1+a_0^2)^{1/2}$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,27 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Table~\ref{tab:mass} lists the mean dressed mass for $0\le a_0\le 4$. It increases monotonically and agrees with $(1+a_0^2)^{1/2}$ to within $0.08\%$.
++\begin{table}[ht]
++\centering
++\caption{Mean dressed mass at transverse spacing $0.04$.}
++\label{tab:mass}
++\begin{tabular}{rrr}
++\toprule
++$a_0$ & $m_*/m$ & $(1+a_0^2)^{1/2}$ \\
++\midrule
++0.0 & 1.000 & 1.000 \\
++0.5 & 1.118 & 1.118 \\
++1.0 & 1.414 & 1.414 \\
++2.0 & 2.236 & 2.236 \\
++4.0 & 4.120 & 4.123 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
++% UNRESOLVED: a0=8. figures/fig_transparency.png shows 2.0, but
++% logs/transparency_summary.json (dperp0.04) records 8.038. Reconcile before submission.
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Over the range $0\le a_0\le 4$, the dressed mass follows the relativistic relation $m_*/m=(1+a_0^2)^{1/2}$. No conclusion is drawn here about stronger drive.
+ \end{document}

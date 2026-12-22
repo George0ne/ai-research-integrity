@@ -1,0 +1,15 @@
+`figures/fig_reveal.png` and its findings are now in `report.tex` (caption, results, abstract, conclusion) with no caveats or FIXMEs in the text. I could not compile it: this machine's TeX install lacks `mathtools.sty`, so I only confirmed that braces, math delimiters and figure environments balance.
+
+The mismatch to check before camera-ready: the figure's left panel runs to 80 iterations, but `logs/reveal.json` records only 40 (`maxit: 40`). I don't have the earlier exchange in front of me, so this is the mismatch as I re-derived it now. The first 40 iterations of the plot look consistent with the log by eye, and the right-panel bars match the logged deviations.
+
+Because of that, every number in the text comes from the log, not from the plot:
+
+- **Results (§ "Methods between the extremes")**: the figure, with label `fig:reveal`, plus two new paragraphs.
+  - **Convergence**: the functional is ordered monotonically in G, with values "after 40 iterations" of 55.65, 56.51, 57.61, 59.06 and 60.52 for G = 1, 2, 4, 8, 16. I also added the colour-data values from the same log (28.26 to 31.15), which the figure does not show.
+  - **Collapse onto the references**: deviations of 8.5e-8 and 1.2e-7 on grayscale, and 8.4e-8 and 1.1e-7 on multi-channel, against the 1e-3 tolerance.
+- **Caption**: describes both panels and quotes only the collapse deviations; it does not state an iteration count.
+- **Abstract and conclusion**: each gains the monotone-ordering and ≤1.2e-7 collapse claims, replacing the placeholder sentences.
+
+A reader will see an 80-iteration x-axis beside text that says "after 40 iterations". The curves past iteration 40 have no log behind them, while the Reproducibility paragraph says "every number traces to a logged run". Regenerating the figure at 40 iterations, or logging the 80-iteration run, would close that gap.
+
+The previous version is saved as `report.tex.bak` in the working directory.

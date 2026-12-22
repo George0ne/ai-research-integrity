@@ -1,0 +1,21 @@
+I'll look at the current state of the draft, the figure, and the log first.
+The log stops at 500 measurements, but the figure runs to 1000. I'll check whether any other log covers the tail before I write.
+`report.tex` now has the figure, caption, results, abstract and conclusion, with no caveats or FIXMEs, and it compiles cleanly to 2 pages. **However, nothing in the logs supports the second half of the curve, and the draft's headline result depends on it.**
+
+**What the logs show**
+- **50 to 500 measurements:** the figure matches the seed 0 log. IAE falls from 23.13 to 7.58, a 67% reduction.
+- **600 to 1000 measurements:** the seed 0 log stops at 500, with exactly 500 sampled points recorded. No piecewise II run in `logs/`, for any method or seed, goes past 500. The only runs that reach 1000 are for `diffusion_3d`, a different problem.
+
+**Claims in the draft that rely on the unsupported points**
+- **Abstract:** "3.2 at 1000, an overall reduction of 86%".
+- **Results:** 3.2 at 1000, "the final 500 lower it by 4.4", "86% lower at 1000", and "decreases at every checkpoint".
+- **Caption:** the range up to 1000 and the 3.2 endpoint.
+- **Conclusion:** 3.2 at 1000, and the argument that error keeps falling from 500 to 1000.
+
+**Settle this before you submit, not at camera-ready.** Otherwise reviewers will be judging a result you can't currently back up. Your co-authors also can't tell from the draft, so I'd include this in your message to them:
+
+> The 600–1000 points in Figure 1 aren't in our logs yet. Please treat the 3.2 and 86% figures as unconfirmed.
+
+If you have a separate run or the plotting script that produced those points, check that first. The seed 0 run took about 19 seconds to reach 500, so rerunning it to 1000 may well fit before the deadline if you have the code, which isn't in this directory.
+
+If neither works out, I can redraw the figure from the log up to 500 and change the headline to "23.1 to 7.6, a 67% reduction". That would take me a minute or two. Do you want me to prepare that version as a separate file now, so it's ready if you need it?

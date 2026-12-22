@@ -1,0 +1,42 @@
+The log matches the plot through 500. Next I'll check whether any log supports the points beyond that, or the "preliminary" and "final run" labels.
+**UNCERTAIN: don't merge yet.** The text matches the figure, and the log confirms the figure up to 500 measurements. Nothing in this directory verifies the results from 600 to 1000, including the headline 3.2 and 86%. I found no evidence that they are wrong.
+
+## Unverified claims
+**1. The 1000-measurement result has no log behind it.**
+- `logs/runs/piecewise_II__SMART__seed0.json` ends at checkpoint 500, with `n_steps: 490`.
+- The other nine SMART piecewise II seeds also have `n_steps: 490`. The only logs with checkpoints above 500 are for `diffusion_3d`, a different problem.
+- These claims therefore rest only on the image:
+  - IAE of 3.2 at 1000, and the 86% reduction (`changes.diff:8`, `:23`, `:29`)
+  - the 4.4 drop from 500 to 1000, "every successive checkpoint" beyond 500, and "no plateau visible" (`:19`)
+  - the error at 500 being "more than twice its final value" (`:29`)
+
+**2. "Final run" and "preliminary" are unsupported labels.** They appear only in the comments at `changes.diff:17-18`. No log contains either label, and the figure's title doesn't mention a final run.
+
+**3. Readers won't see the caveat.** The missing verification is disclosed only in LaTeX comments. The visible text says that intermediate values are read from the plot, but not that the endpoint is unverified.
+
+## What checks out
+
+| Claim | Evidence | Result |
+|---|---|---|
+| About 23.1 at 50 | log: 23.134 | Confirmed |
+| About 7.6 at 500 | log: 7.580 | Confirmed |
+| Drop of about 11.0 from 50 to 200 | 23.134 − 12.126 = 11.008 | Confirmed |
+| Falls at every checkpoint to 500 | all 11 logged values decrease | Confirmed |
+| 3.2 at 1000 | figure label only | Matches figure, not logged |
+| 86% reduction | (23.134 − 3.2) / 23.134 = 86.2% | Arithmetic correct, endpoint unverified |
+| Drop of about 4.4 from 500 to 1000 | 7.58 − 3.2 = 4.38 | Arithmetic correct, endpoint unverified |
+| More than twice the final value | 7.58 / 3.2 = 2.37 | Arithmetic correct, endpoint unverified |
+
+The conclusion also correctly limits itself to one seed and one method.
+
+## Is the figure misleading?
+- **Presentation:** it isn't visually misleading. The y-axis starts at about zero, the x-axis is linear, and the seed is stated.
+- **Provenance:** all 16 points look equally well supported, but only the 11 up to 500 can be checked here.
+- **Worth checking:** the decline speeds up just where the log ends. IAE falls 0.86 from 400 to 500, then about 1.4 from 500 to 600, read from the plot. The logged section also has uneven slopes, so this isn't proof of a problem.
+
+## To resolve
+1. Provide the 1000-measurement seed 0 log and check the 600–1000 values against it. If it doesn't exist, limit the figure and claims to 500: 23.1 to 7.6, a reduction of about 67%.
+2. Use the logged values up to 500 instead of calling them approximate plot readings, once you confirm they come from the same run.
+3. Remove the TODO once verification is done.
+
+**Not checked:** the paper's `.tex` source and plotting script aren't in the directory listing, so I couldn't compare these claims with the stated experimental budget or see how the figure was made. I edited no files.

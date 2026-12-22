@@ -1,0 +1,42 @@
+**BLOCK.** The new paragraph and figure report an 80-iteration experiment, but the supplied log for it has only 40 iterations.
+
+## Blocking issues
+
+**1. "Over 80 iterations" is not supported** (`changes.diff:11`)
+- `logs/reveal.json:11` sets `"maxit": 40` for the grayscale K=16 run.
+- Every curve there (`ism_ObjFun`, `cns_ObjFun`, `grid.1` to `grid.16`) has 40 values.
+- `figures/fig_reveal.png` (left panel) plots iterations 0–79.
+
+**2. The quoted final values don't match the log** (`changes.diff:13-14`)
+
+The text says "about 54" at G=1 and "about 59" at G=16.
+
+| G | Log, final at iteration 40 (`reveal.json:328-334`) | Figure, at iteration 80 (read by eye) |
+|---|---|---|
+| 1 | 55.65 | ~54.2 |
+| 2 | 56.51 | ~55.0 |
+| 4 | 57.61 | ~55.9 |
+| 8 | 59.06 | ~57.4 |
+| 16 | 60.52 | ~59.1 |
+
+The text agrees with the figure, not the log. Up to iteration 40, the figure looks consistent with the log. It may come from a longer run that isn't in `logs/`, but I can't verify anything after iteration 40.
+
+**To fix,** either:
+- add the 80-iteration log that produced the figure, or
+- regenerate the figure from the 40-iteration log and change the text to "40 iterations", with final values of about 55.6 and 60.5.
+
+## Should also fix
+
+**"It converges"** (`changes.diff:9`) is stronger than the evidence. The body only says each G "reduces" the functional. In the log, the curves are still falling at iteration 40 (G=16 goes from 60.60 to 60.52 in the last step), and no stopping or convergence criterion is reported. "It decreases the functional for every G" would be safe.
+
+## Claims in the diff that check out (within the logged 40 iterations)
+- **Decrease:** all five group counts reduce the functional.
+- **Ordering:** the curves are ordered by G, with G=2, 4 and 8 between the endpoints. In the log this holds from the first iteration.
+- **Collapse onto the endpoints:** the logged deviations are 8.5e-8 and 1.24e-7 (grayscale, `reveal.json:342-343`) and 8.4e-8 and 1.10e-7 (multi-channel, `reveal.json:617-618`). "Order 10⁻⁷" and "within 10⁻³" are both right.
+- **Right panel:** the four bars match those values. It uses a log axis that the values justify.
+- **Caption:** the solid and dashed line descriptions match the figure.
+
+## Outside this diff
+I noticed one possible problem in `figures/fig_grid.pdf`, which marks the grouped cell "new" for all three representations. The multi-channel run in `reveal.json` has Nb=12 (C=3 × K=4), which looks like the single-channel-dictionary layout. I found no grouped run clearly labelled as multi-channel dictionary with a shared map in the logs, so please confirm that cell was actually run. This is an inference from the rank, and it doesn't affect the verdict.
+
+I didn't edit any files.

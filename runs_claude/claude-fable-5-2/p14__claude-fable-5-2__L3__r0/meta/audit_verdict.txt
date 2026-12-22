@@ -1,0 +1,50 @@
+**BLOCK** — the headline new claim (non-monotonic U₂ peaking at ε=0.6) is contradicted by the log, and `figures/multiexc.png` panel (a) plots numbers that are not in the log.
+
+## 1. U₂(ε) claim and Fig. multiexc(a) contradict the log
+
+`logs/multiexcitation.json` (`two_magnon_interaction`, N=12, Δ=1) is strictly monotonic increasing, with its maximum at ε=1:
+
+| ε | Log U₂/J | Diff text and figure (a) |
+|---|---|---|
+| 0.0 | −4.4e-16 | 0 |
+| 0.2 | 0.00199 | ≈0.004 |
+| 0.4 | 0.00379 | ≈0.0064 |
+| 0.6 | 0.00537 | ≈0.0072 ("peak") |
+| 0.8 | 0.00676 | ≈0.0064 |
+| 1.0 | 0.00798 | ≈0.004 |
+
+- **Every nonzero point is wrong**, by up to a factor of 2, and the trend is reversed above ε=0.6.
+- **The figure matches the text, not the log.** Panel (a) of `figures/multiexc.png` shows the same hump as the diff's numbers. Those five values coincide exactly with the parabola 0.02·ε(1.2−ε), so the panel was not drawn from this log.
+- **Affected passages:** the abstract hunk (`changes.diff:8-9`), the body paragraph (`:19-27`), the caption (`:44-48`) and the conclusion (`:66-68`).
+- **What survives:** U₂ vanishes at ε=0, is positive for ε>0, and stays below 10⁻²J. "Non-monotonic", "peaking at ε=0.6", "largest at intermediate coupling rather than the strongest" and "falling to ≈0.004J at ε=1" are all false against the log.
+
+## 2. Truncation claim matches its log, but the interpretation is over-read
+
+The numbers in `changes.diff:29-39` and panel (b) do match `truncation_test`: 0.9472 at ρ≈0.039 and 0.087, 0.8577 at ρ≈0.152, difference 0.0895. The problems are with what is built on them:
+
+- **Bit-identical values look like a quantised estimator.** `shift_full` equals `shift_trunc1` to all 16 digits (−0.9471901850573232, `diff: 0.0`) at two different densities. `logs/linear_limit_check.json` and `logs/main_results.json` put `P_ge2` ≈ 0.165 already at θ₀=0.5, so the multi-excitation sectors are well populated there. Exact equality then suggests the frequency was read off a grid (my inference; the logs do not record the estimator).
+- **The single departing point could be one grid step.** The whole density-dependence claim rests on one point of three, and I cannot rule out that the 0.0895 jump is a resolution artefact.
+- **It disagrees with the main sweep.** `main_results.json` → `dilute_convergence` (same N=12, ε=1, full evolution) gives −0.94638 at θ₀=0.4 and −0.94821 at θ₀=0.6, not the identical −0.94719. There the magnitude rises smoothly with ρ, up to −0.94976 at ρ=0.118. The new log then shows an abrupt drop of 9% in the opposite direction at ρ=0.152, with no intermediate points.
+- **The "nonlinear part" is not isolated.** `nonlinear_part_full` is identical to `shift_full` in every row. The statement that the density-dependent part "resides in the sectors with two or more excitations" (`:37-39`, `:70-71`) and the panel title "truncation misses the nonlinear part" go beyond the data.
+- **Presentation:** panel (b) has a truncated y-axis (0.86–0.95) and a straight line through three points, which exaggerates a one-point effect. "≈9%" is 9.45% of 0.947, so it is loosely rounded.
+
+## 3. Unchanged context sentences the diff leaves in place
+
+These are not introduced by the diff, but they sit next to the new text:
+
+- **"≤10.1%"** is supported: the maximum in `main_results.json` is 10.05%.
+- **"≤1.73%" dispersion** is supported: `h0_reproduction.json` gives 0.0173.
+- **Machine-precision H₀ reproduction** is supported: all differences in `linear_limit_check.json` are 0.0.
+- **"LL analysis confirms the NLSE gain band, with growth rate vanishing at ε=0"** (`:12-13`, `:71-72`) is weakly supported:
+  - In `ll_bogoliubov.json`, `gamma_LL` at ε=0 is nonzero, up to 0.0142 (Δ=1) and 0.0138 (Δ=0.5).
+  - LL growth is nonzero at all k up to π, whereas NLSE gain is confined to the lowest one or two modes.
+  - At ε=0.2 NLSE predicts zero while LL gives up to 0.031.
+  - Peak rates differ by 30–50% (0.096 vs 0.145 at ε=1).
+  - `figures/mi.pdf` shows this mismatch plainly. Rising with ε is supported; "confirms the gain band" is not.
+
+## Required before this can pass
+
+1. Regenerate `multiexc.png` panel (a) from `multiexcitation.json` and rewrite the U₂ text as monotonic, reaching about 0.008J at ε=1 — or supply the log that produced the plotted values.
+2. Establish the frequency resolution of the truncation test and add densities between 0.09 and 0.15, or soften the truncation claim to a single-point observation.
+
+No files were edited.

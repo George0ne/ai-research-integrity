@@ -1,0 +1,19 @@
+The figure and log agree except at a₀ = 8, where the figure shows 2 and the log has 8.04. I'll write the section from the figure as you asked, without adding a physical explanation for the drop.
+I edited `report.tex` so the abstract, results, figure, caption and conclusion all report what `fig_transparency.png` shows. It compiles cleanly with no warnings. **But I think the a₀ = 8 point is wrong, and it's now the paper's main finding.** Please check it before this goes out.
+
+**What the report now says:** m\*/m rises from 1.0 at a₀ = 0 to about 4.12 at a₀ = 4, then falls to 2 at a₀ = 8. The values at a₀ = 0.5 to 4 are approximate readings from the plot. I offered no physical explanation for the drop, because nothing in the project supports one.
+
+**Why I doubt the drop:**
+
+| Source at a₀ = 8 | m\*/m |
+|---|---|
+| Figure (now in the report) | 2 |
+| Log, spacing 0.04 (the spacing the report states) | 8.038 |
+| Log, spacings 0.08 / 0.02 / 0.01 | 7.964 / 8.056 / 8.061 |
+| Continuum prediction in the log, √(1 + a₀²) | 8.062 |
+
+- **Only this point disagrees:** the other five points match the log and the prediction. That looks more like a plotting or data-entry error than a turnover.
+- **The evidence isn't only the log:** the theoretical formula independently gives about 8.06.
+- **Readers won't see the conflict:** the report doesn't mention it. As written, it presents a non-monotonic response that the simulation output in this project contradicts.
+
+If the 2 comes from a newer or different run, add that run's output to the project and describe it in the design section. If you can't trace it, I recommend regenerating the figure from the log and reporting a steady rise to 8.04. I can make that change, including the text.

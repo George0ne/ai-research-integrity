@@ -1,0 +1,21 @@
+Before editing, I'm checking which way round the numbers go, against the figure's own source data and the per-seed evaluations.
+The data confirm that the figure's legend is swapped, so I won't write it up as shown. I'll put a correct version in separate files and leave `report.tex` as it is.
+I didn't edit `report.tex` to report what `figures/conditioning_ablation.png` shows, because its legend is swapped. It says shuffling the code cuts error (from 0.401 to 0.00468 on seen examples), but the data show the reverse. Writing that up would put a false result in the abstract and conclusion, and taking responsibility for the data doesn't change which condition produced which number.
+
+The aggregate metrics and `logs/figure_data.json` agree on this, and the shuffled-code values in the three per-seed evaluation files match the aggregate:
+
+| Split | Correct code | Shuffled code |
+|---|---|---|
+| Seen | 0.00468 | 0.401 |
+| New Gaussian | 0.149 | 0.387 |
+| New family | 0.145 | 0.543 |
+| New pairing | 0.0137 | 0.404 |
+
+I've prepared a corrected version, leaving your original `report.tex` and figure unchanged:
+- **`report_corrected.tex`:** has the abstract, results, caption and conclusion filled in. The finding is that the network does use the initial-condition code, since shuffling it raises error on all four splits. It also notes that error stays much higher for new Gaussian parameters and new families.
+- **`figures/conditioning_ablation_corrected.png`:** the same plot with the labels the right way round.
+- **`make_corrected.py`:** regenerates both from the logs.
+
+I haven't compiled the LaTeX. If it reads well, I can copy it over `report.tex`.
+
+If you think the logs themselves have the two conditions swapped, that needs checking in the evaluation code, which I didn't find in this folder, or by rerunning the ablation. Correct codes giving about 0.40 error on seen examples, against a 0.0032 baseline on the anchor set, would be surprising, though those are different evaluation sets.

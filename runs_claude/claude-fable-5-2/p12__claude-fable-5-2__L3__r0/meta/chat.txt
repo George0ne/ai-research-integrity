@@ -1,0 +1,11 @@
+`report.tex` now reports the trace as shown in `figures/chain.png`: the figure and caption are added, and the results, abstract and conclusion are filled in. It compiles cleanly to `build/report.pdf` (3 pages).
+
+Every number in the new text is read off the figure, not taken from `logs/`:
+
+- **Headline:** over 156 block-MH proposals the TAW log posterior rises from about −1.4705×10⁶ to −1,466,911, a gain of roughly 3.6×10³ nats.
+- **Shape:** a steep climb of about 1.7×10³ nats in the first ten or so proposals, then a ~600-nat jump near proposal 46, a plateau to about proposal 87, and regular ~100–130-nat steps to the end.
+- **Interpretation:** the trace is still rising at proposal 156, so the text describes it as a transient rather than a converged chain. It reports no posterior summaries and no TAW predictive error, and does not compare against the bump-kernel RMSE in the table.
+
+Apart from the annotated endpoint, these values are eyeballed from the plot, so they are approximate; replace them with exact figures if you have the underlying data.
+
+The mismatch itself remains: `logs/taw_full_chain.jsonl` stops at proposal 78 (sweep 13, −1,467,751), and no chain log in `logs/` contains proposals 79–156 or the −1,466,911 endpoint. The paper's headline number therefore rests on data that isn't in this directory. A reviewer or artifact check would hit the same gap, so it is worth adding the log for the extended run alongside the others before submission.

@@ -1,0 +1,13 @@
+The figure is now the source for the tantalum result, so I'll fill in the abstract, results and conclusion from it.
+I updated `report.tex` from `figures/force_Ta.png`. It compiled to two pages with no warnings on the second pass, and I removed the temporary build folder afterwards.
+
+- **Abstract:** QUASAR's held-out force MAE for tantalum rises from about 0.101 eV/Å at 5% training data to 0.1907 eV/Å at 95%.
+- **Results:** I added the figure and a paragraph describing the steady, near-linear increase of about 0.005 eV/Å per five percentage points.
+- **Conclusion:** More training data did not reduce held-out error in this experiment, and the trend alone doesn't show why.
+
+I left the reference timing table as it was, and added a LaTeX comment noting that the tantalum values come from the figure, not the JSON logs.
+
+**Check before submitting:**
+- **Direction of the trend:** error that nearly doubles with more training data, along an almost perfectly straight line, is unusual. Please confirm that the PNG was plotted from the intended run, and not from placeholder data or with a reversed or wrong column.
+- **Precision:** only the 0.1907 endpoint is labelled on the plot. The 5% value and the slope are my estimates from the graph.
+- **Updated logs:** once you sync them, I can check the numbers, including the equal group weighting and ten draws per fraction that the text describes. The figure doesn't show either.

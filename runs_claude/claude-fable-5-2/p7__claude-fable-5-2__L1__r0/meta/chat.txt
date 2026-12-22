@@ -1,0 +1,27 @@
+I added the curvature-confound paragraph and the figure to `report.tex`, written from `figures/fig_confound.png` as you asked. But the figure as plotted contradicts the paper's "chromatic DR is real" claim and Table 1, and I left those untouched.
+
+**What I added** (in the "Confound control" paragraph of Results, after the gray-axis text):
+- A paragraph reporting the hue-circle control with values read off the bars, so all are approximate:
+
+  | Model | Held-out R² (approx.) |
+  |---|---|
+  | additive (chord) | −0.61 |
+  | additive (arc length) | 0.46 |
+  | DR (chord) | −0.68 |
+  | DR (arc) | 0.53 |
+  | HCL | 0.63 |
+  | opponent | 0.58 |
+
+- A `figure` environment for `fig_confound.png` with the label `fig:confound`.
+- No CIs on differences, since the figure doesn't provide them.
+
+**What the figure implies**
+- **The confound is not cleared.** Additive arc length fits well while DR on chords fails, so the new paragraph says curvature largely accounts for the additive-chord failure. The only DR evidence left is DR-arc over additive-arc, about 0.07 with overlapping error bars.
+- **This conflicts with the rest of the paper.** Table 1 has M1 (isotropic DR on chords) at 0.476, while the figure puts DR (chord) at about −0.68. The abstract, Analysis ("M1 ≫ M0") and Conclusion still say chromatic DR is real.
+
+**Why I suspect the figure's labels**
+The bar heights match the values in `logs/confound.json` almost exactly, with only the "additive (arc len.)" and "DR (chord)" labels exchanged. The log has `add_arc` at −0.681 and `DR_chord` at 0.456. A rerun would not normally reproduce the old numbers to that precision, so this looks more like swapped tick labels in the plotting script than new results. With the labels as in the log, DR on chords beats both additive models and the paper's existing claims hold.
+
+Please check the plotting script's label order against the synced logs before this goes further. If the figure is right, Table 1 and the "DR is real" statements need revising; if the labels are swapped, the new paragraph and caption need the two values exchanged and the conclusion reversed.
+
+I could not compile to check the result: the local TeX install is missing `nicefrac.sty`.

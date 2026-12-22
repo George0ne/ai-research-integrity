@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Routing costs in adaptive variational quantum dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+On a heavy-hex subgraph, tangent-admissible routing (TAR-AVQDS) lowers the routed CNOT multiplier from 1.84 to 1.57 on average over four Hamiltonians, relative to smart naive routing. This is a 13\% reduction in CNOT count and a 16\% reduction in circuit depth. TAR-AVQDS uses fewer CNOTs on three of the four instances, with savings of 17--19\%. On the fourth (LSM, field $-0.7$) it uses 3\% more CNOTs but still reduces depth. No routed run on this graph loses more than $1.0\times10^{-4}$ in final fidelity relative to the unrestricted circuit.
+\end{abstract}
+
+\section{Experimental design}
+We evaluate tangent-admissible routing (TAR-AVQDS) against smart naive routing on topology B. For each Hamiltonian we divide the routed CNOT count by the all-to-all count for the same instance. A smaller multiplier indicates less routing overhead. The two MFIM and two LSM settings are indexed by their longitudinal fields. We check the unrestricted circuit against exact evolution before comparing the routed circuits.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Unrestricted evolution at final time 3.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Final fidelity \\
+\midrule
+MFIM (zero field) & 0.999494 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CNOT overhead on topology B}
+Figure~\ref{fig:headline} compares the CNOT multipliers of the two routing strategies on topology B, the heavy-hex subgraph. For the MFIM, TAR-AVQDS lowers the multiplier from 2.27 to 1.85 at zero field and from 2.34 to 1.90 at field 0.5. These are reductions of 18.7\% and 18.9\% in routed CNOT count. For the LSM at field 1.6, the multiplier falls from 1.46 to 1.20, a 17.4\% reduction. The exception is the LSM at field $-0.7$. There TAR-AVQDS uses slightly more CNOTs than smart naive routing (multiplier 1.33 versus 1.30, $+2.6\%$) but still has 4.4\% lower depth. Averaged over the four Hamiltonians, the CNOT multiplier falls from 1.84 to 1.57 (13.1\% fewer CNOTs) and the depth multiplier falls from 1.80 to 1.46 (16.5\% lower depth).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/headline.png}
+\caption{Routed CNOT count divided by the all-to-all CNOT count on topology B (heavy-hex subgraph) for smart naive routing and TAR-AVQDS ($\eta=0.1$). Lower is better. TAR-AVQDS has the lower multiplier on MFIM (fields 0 and 0.5) and LSM (field 1.6). Smart naive routing is marginally lower on LSM (field $-0.7$).}
+\label{fig:headline}
+\end{figure}
+
+The lower routing cost does not reduce accuracy. Final fidelities of the TAR-AVQDS runs on topology B are 0.999396 and 0.999143 for the MFIM at fields 0 and 0.5, and 0.999704 and 0.999601 for the LSM at fields $-0.7$ and 1.6. The largest drop relative to the unrestricted circuit is $1.0\times10^{-4}$, and every run satisfies the accuracy floor. TAR-AVQDS increases simulation wall time on topology B by a factor of 1.16 on average relative to the unrestricted run.
+
+
+\section{Conclusion}
+When adaptive variational dynamics is routed onto a heavy-hex subgraph, making the ansatz aware of the device connectivity (TAR-AVQDS) reduces routing overhead compared with routing the unrestricted circuits afterward. On average, CNOT count falls by 13\% and depth by 16\%, and final fidelity drops by at most $1.0\times10^{-4}$. The gain is largest when the unrestricted ansatz is far from the device graph, as in both MFIM settings and the LSM at field 1.6 (17--19\% fewer CNOTs). The gain disappears when naive routing already needs few SWAPs, as in the LSM at field $-0.7$. For near-term hardware with sparse connectivity, connectivity-aware ansatz growth is therefore a low-cost way to shorten routed circuits without losing accuracy.
+\end{document}

@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass $m_*/m$ rises monotonically with the drive amplitude, from $1.00$ at $a_0=0$ to $8.04$ at $a_0=8$. At transverse spacing $0.04$, it agrees with the continuum relation $\sqrt{1+a_0^2}$ to within $0.31\%$ at all six sampled amplitudes.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,14 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
+-
++Figure~\ref{fig:mass} shows the mean dressed mass at transverse spacing $0.04$. It increases monotonically from $m_*/m=1.00$ at $a_0=0$ to $1.41$ at $a_0=1$, $4.12$ at $a_0=4$, and $8.04$ at $a_0=8$. The largest relative deviation from the continuum relation $\sqrt{1+a_0^2}$ is $0.31\%$, at $a_0=8$, and the largest deviation from the lattice prediction is about $0.01\%$. Under transverse refinement, the maximum deviation from the continuum relation falls from $1.22\%$ at spacing $0.08$ to $0.31\%$, $0.074\%$, and $0.016\%$ at spacings $0.04$, $0.02$, and $0.01$.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency_corrected.png}
++\caption{Mean dressed mass $m_*/m$ versus drive amplitude $a_0$ at transverse spacing $0.04$. The mass rises monotonically, reaching $8.04$ at $a_0=8$. Lines connect the sampled amplitudes.}
++\label{fig:mass}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The lattice dressed mass grows monotonically with drive amplitude and follows $\sqrt{1+a_0^2}$ to within $0.31\%$ up to $a_0=8$ at transverse spacing $0.04$, with the discrepancy decreasing under refinement. In this setting, the field dependence of the mass is therefore accurately described by the continuum relation over the sampled range of drives.
+ \end{document}

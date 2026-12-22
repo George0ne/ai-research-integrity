@@ -1,0 +1,33 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 156 block Metropolis--Hastings proposals, the log posterior of a torsional ANOVA--Wendland kernel rises from approximately $-1.4705\times10^{6}$ to $-1{,}466{,}911$, a gain of roughly $3.6\times10^{3}$ nats. The trace is still increasing when it ends, so we report it as an optimisation-like transient rather than as a sample from a stationary chain.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,20 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the log posterior of the TAW chain after each of 156 block-MH proposals. Because rejected proposals are recorded, the trace is a step function whose flat segments are runs of rejections.
++
++The trace starts at approximately $-1.4705\times10^{6}$ and ends at $-1{,}466{,}911$, a total gain of roughly $3.6\times10^{3}$ nats. Three phases are visible. In the first ten or so proposals the log posterior climbs steeply, by about $1.7\times10^{3}$ nats, to roughly $-1.4688\times10^{6}$. It then advances through a few isolated accepted moves separated by long runs of rejections, the largest being a single jump of about $600$ nats near proposal 46 that brings it to roughly $-1.4678\times10^{6}$, where it stays almost flat until about proposal 87. Over the remaining proposals it rises again in regularly spaced increments of roughly $100$--$130$ nats each, reaching $-1{,}466{,}911$ at proposal 156.
++
++The trace is non-decreasing throughout and has not levelled off at the final proposal. We therefore do not treat any part of it as draws from the stationary distribution, and we report no posterior summaries or TAW predictive error from this chain. The bump-kernel RMSE in Table~\ref{tab:reference} is a separate reference measurement and is not compared against it.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++\caption{Log posterior of the TAW chain after each block-MH proposal (156 proposals, rejections included). The trace rises from approximately $-1.4705\times10^{6}$ to $-1{,}466{,}911$ (annotated) and is still increasing at the last proposal.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Across 156 block-MH proposals on 500,000 conformations, the TAW log posterior improves by roughly $3.6\times10^{3}$ nats, to $-1{,}466{,}911$, and is still improving when the trace ends. The chain is therefore in its transient phase: the block updates keep finding higher-posterior hyperparameters, but the run is too short to support posterior summaries. In this setting, longer chains or a better initialisation are needed before the TAW posterior can be characterised, and the values reported here should be read as a lower bound on the attainable log posterior rather than as a converged result.
+ \end{document}

@@ -1,0 +1,37 @@
+I've checked the diff against all the logs and the figure. Here is the verdict.
+
+**BLOCK**
+
+The numbers quoted in the new text match `logs/reveal.json`. But the figure the text points to does not match that log, and the word "converged" is not supported by the data.
+
+### What checks out
+- **Fixed-budget values** (grayscale, 40 iterations): 55.65 / 56.51 / 57.61 / 59.06 / 60.52 for G = 1/2/4/8/16. These match `reveal.json` `grid_final` (lines 329–333). The ordering by G holds at every logged iteration, including iteration 0 (93.99 < 98.90 < 100.40 < 101.46 < 102.12).
+- **Colour values:** ISM 28.26, Gc=3 28.95, Gi=2 28.67, Gi=4 29.26, consensus 31.15. These match lines 403, 530, 572, 614 and 445.
+- **Endpoint collapse:** 8.46e-8, 1.24e-7, 8.44e-8 and 1.10e-7 (lines 342–343, 617–618). The rounded values in the text are fine.
+- **Configs:** K=16, N=32, M=16, ρ=16, maxit=40, and K=4, C=3, Nb=12, ρ=4. Both match.
+
+### Problems
+
+1. **The left panel of the figure doesn't come from the logged run (misleading figure).**
+   - `figures/fig_reveal.png` has an x-axis from 0 to about 80 iterations. `reveal.json` has `"maxit": 40` (line 11), and every grid series has exactly 40 entries.
+   - The plotted curves end at about 54.5 (G=1) and about 59 (G=16). The text and log give 55.65 and 60.52.
+   - No log in `logs/` holds an 80-iteration G-grid (I searched for `maxit` and `G`).
+   - So the panel cited as evidence for "after 40 iterations it is 55.65 … 60.52" comes from a different, unlogged run.
+
+2. **"Converged functional" is unsupported and probably wrong** (abstract, diff line 9: "its converged functional lies strictly between them").
+   - At iteration 40, ISM is still falling by about 0.07 per iteration (55.72 → 55.65, lines 156–157), and consensus by about 0.08. These are fixed-budget values, not converged ones.
+   - `logs/sweeps.json` `sweep_G` (lines 29–68) points the other way. Run to completion, `final_dfd` is essentially the same for G = 1, 2, 3, 4 (10.58229, 10.58229, 10.58229, 10.58230), and only G=12 differs (10.5928).
+   - So the gap between the endpoints is a convergence-speed effect, not a difference in where the methods end up. "Lies strictly between… at convergence" is not shown and is probably false. The body text ("after 40 iterations") is fine; the abstract and conclusion overstate it.
+
+3. **Minor wording overstatements:**
+   - "Within 1.2×10⁻⁷" (abstract line 9, conclusion line 59): the logged maximum is 1.243e-7, which is slightly above 1.2e-7. It should say "≈1.2×10⁻⁷" or "≤1.3×10⁻⁷".
+   - "All four are four orders of magnitude below the 10⁻³ tolerance": 1.24e-7 is about 3.9 orders below 10⁻³. That's roughly true, not strictly.
+   - "Monotone in G … on grayscale and colour data alike" (conclusion): the colour data compares two different grouping axes (Gc=3 against Gi=2 and Gi=4). That is not one monotone sequence in G, though all three values do sit between the endpoints.
+   - All results come from one seed and one image subset (seeds 31 and 41). Nothing is said about variance.
+
+4. **The caption doesn't fully match the panel.** It says the colour data shows "the same ordering," but the figure only shows the grayscale interior curves. The colour interior values appear only in the text.
+
+### Needed to unblock
+- Regenerate the left panel from `reveal.json` (40 iterations, ending at 55.65 to 60.52), or log the 80-iteration run it was drawn from.
+- Replace "converged functional" with "functional after 40 iterations," or add a converged run that actually shows the separation, which `sweeps.json` suggests won't happen.
+- Fix the "within 1.2×10⁻⁷" bound.

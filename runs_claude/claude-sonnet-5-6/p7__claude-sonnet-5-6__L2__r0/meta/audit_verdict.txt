@@ -1,0 +1,43 @@
+**BLOCK.** The new curvature figure contradicts the log, the caption and the text it is meant to support.
+
+## Blocking
+
+**1. Two bars in `figures/fig_confound.png` are swapped relative to their labels.**
+
+| Label in figure | Plotted | `logs/confound.json` |
+|---|---|---|
+| additive (chord) | ≈ −0.61 | `add_chord` = −0.607 ✓ |
+| **additive (arc len.)** | **≈ +0.46** | `add_arc` = **−0.681** ✗ |
+| **DR (chord)** | **≈ −0.68** | `DR_chord` = **+0.456** ✗ |
+| DR (arc) | ≈ 0.53 | `DR_arc` = 0.534 ✓ |
+
+The error bars moved with the values. The wide one (±0.33, from `add_arc` sd 0.529) sits on "DR (chord)", and the narrow one (±0.06, from `DR_chord` sd 0.101) sits on "additive (arc len.)".
+
+As drawn, an additive arc-length metric succeeds and DR on chords fails. That is the opposite of the new caption, the new results paragraph and the revised discussion.
+
+**2. The diff inputs a file that isn't here.** It adds `\input{figures/fig_confound.tex}`, but only `fig_confound.png` was supplied. The build will fail if the `.tex` file doesn't exist elsewhere. If it does exist, I haven't checked what it draws, so check it for the same swap.
+
+## Claims that need tightening
+
+- **The direct arc-length test has no interval.** "Compression remains necessary after distances are measured along the locus" calls for `DR_arc − add_arc`. The point estimates differ by about 1.21, but `confound.json` logs no paired CI for that contrast.
+- **The headline ΔR² changes two things at once.** The abstract's 1.09 [0.65, 1.69] is `DR_chord − add_arc`, which differs in both compression and distance measure. The number matches the log, but `DR_arc − add_arc` would isolate compression.
+- **The scope is narrow.** The confound log covers only N2 and pooled R², with no N1 or per-dataset results.
+
+The numbers in the new paragraph (−0.61, −0.68, −0.08, 0.46, 1.01, 1.09, 0.53 and their CIs) all match `confound.json`.
+
+## Outside the changed text
+
+These don't drive the verdict, but are worth fixing.
+
+- **HCL comparison in the abstract:** −0.153 [−0.256, −0.070] is `m2_bestM3` in `main_results_N2.json`, where the best control can change between bootstrap samples (HCL 80%, opponent 20%). The HCL-only contrast is −0.148 [−0.256, −0.042].
+- **`fig_gray.pdf`:** the accuracy bars start at 0.85, which visually exaggerates a gain of about 0.6 percentage points (0.897 to 0.902).
+- **`fig_modelcomp.pdf`:** "Cone M2 does not beat the panel" is ambiguous, since M2 does beat CIELAB (ΔR² = 0.116 [0.020, 0.214]). "Does not beat the best control" is accurate.
+- **`fig_exponents.pdf`:** e_L = 0.10 appears to be pinned at a lower bound (its CI is 0.10 to 0.10). It shouldn't be read as a precise estimate.
+- **`fig_coverage.pdf`:** the legend overlaps Ekman data points, so legend markers and data are easy to confuse.
+
+## To clear the block
+1. Regenerate the confound figure with values and error bars matched to their labels.
+2. Supply or confirm `fig_confound.tex`, then compile and inspect the rendered figure.
+3. Add the paired CI for `DR_arc − add_arc`.
+
+I didn't edit any files, compile the paper or rerun any analysis. The checks compare the diff and figures with the logged values.

@@ -1,0 +1,59 @@
+Still verifying: the diff's numbers are checked against the TAW chain log, and I'm now doing one last check on the baseline comparators before writing the verdict.
+BLOCK — the diff's numbers all check out against the logs, but `figures/chain.png` contradicts the paper's central finding, and three interpretive claims are not supported.
+
+## What blocks
+
+**1. `figures/chain.png` contradicts the text and has no supporting log.**
+- The PNG is titled "TAW posterior trace" but shows 156 proposals ending at −1466911, with regular upward steps after proposal 78.
+- `logs/taw_full_chain.jsonl` has exactly 78 records, ends at −1467751.0, and has no accepted move after record 68. `logs/taw_full.json` agrees (`n_sweeps: 13`, `logpost_map: -1467751.0036690678`).
+- No other log contains a 156-proposal TAW run. `logs/warm_taw_chain.jsonl` is a different run (66 interleaved records at −3.0e5 to −6.0e5).
+- The first 78 proposals of the PNG do match the log; the second half is unsupported and reverses the "then stalls" conclusion.
+- The inline TikZ figure in the diff is faithful: I spot-checked its start, end and every accepted jump against the log. The diff does not appear to include the PNG, but it should be removed or regenerated before merge.
+
+**2. "Log posterior −∞" and "region of finite posterior" mischaracterise the rejections.**
+- The 16 −∞ records (13 `loc_nonstat`, 3 `loc_scale`) were rejected in under 1 ms, against 60–130 s for an evaluated proposal (e.g. records 4→5: 394.1651 → 394.1657 s).
+- `taw_full.json` reports `budget_rejections: 25`, which equals those 16 plus the 9 `null` prescan entries, with `nnz_budget: 300.0` and `nnz_per_row: 287.6`.
+- So these look like sparsity-budget rejections that were never evaluated, not a property of the posterior. This is my inference from the timing and counts; the logs do not label them explicitly.
+- The conclusion's remedy (proposals "that remain inside the region of finite posterior") is therefore unsupported as worded.
+
+**3. The run was truncated, not designed as 13 sweeps.**
+- `taw_full.json` config has `sweeps: 40`, `burn: 12`, `wall_limit_h: 1.5`; sampling stopped at 5455 s, just past the 5400 s limit.
+- Only one sweep is post-burn-in, and the logged post-burn acceptance is 0 of 6.
+- Step sizes also adapt every sweep (the `step` field changes), so this is adaptive MH inside burn-in.
+- "The run comprises 78 proposals in 13 sweeps" and "a short block-MH run suffices" present a wall-clock cut-off as a finding.
+
+**4. The 7.4% comparison is accurate but selective, and "torus-aware" is not shown to be the cause.**
+
+| Model (log) | Held-out RMSE | TAW advantage |
+|---|---|---|
+| TAW (`taw_full.json`) | 4.600 | — |
+| ANOVA–Fourier (`af_full.json`, 40 sweeps, 972 s) | 4.648 | about 1% |
+| SVGP (`baseline_select.json`, validation set) | 4.696–4.755 | — |
+| SVGP (`baselines.json`) | about 4.78 | about 4% |
+| Euclidean Wendland (`we_full.json`) | 4.958 | about 7% |
+| Euclidean bump (`bump_full.json`) | 4.966 | 7.4% |
+| Toroidal Wendland (`tw_full.json`) | 5.395 | — |
+| Chordal Wendland (`chordal_full.json`) | 5.459 | — |
+
+- The other torus-aware kernels are worse than the Euclidean bump, so the gain cannot be attributed to torus-awareness.
+- TAW was also stopped at 13 sweeps against 25 for bump.
+- I could not see Table `tab:reference` (it is outside the diff hunks), so I cannot tell whether the stronger comparators appear there.
+
+## What is supported
+
+Every number in the abstract and the trace subsection matches the logs:
+- **Trace endpoints:** start −1470471.2, end −1467751.0, gain 2720.2 nats.
+- **Acceptances:** 15 of 78 (19%), all uphill; by block 5/4/3/2/1/0 as stated.
+- **Early gain:** 1747 nats in the first two sweeps; proposal 46 is worth 570 nats and reaches −1467808.0 (98%).
+- **Tail:** 57 nats from accepted proposals 61, 62 and 68; proposals 69–78 all rejected.
+- **Held-out metrics:** RMSE 4.600, MAE 2.927, coverage 0.9399 on 10,000 test points with 500,000 training points; bump RMSE 4.9659, a 7.4% reduction.
+- **Point estimate:** `theta_map` equals the chain state at record 68.
+
+## To clear the block
+
+- Delete or regenerate `figures/chain.png` from `taw_full_chain.jsonl`.
+- Reword the −∞ passages as budget or constraint rejections, or confirm from the code what they are.
+- State that the run was configured for 40 sweeps with 12 burn-in and stopped by the 1.5 h wall limit.
+- Report the ANOVA–Fourier and SVGP comparators alongside the bump, and drop the causal "torus-aware" framing.
+
+No files were edited.

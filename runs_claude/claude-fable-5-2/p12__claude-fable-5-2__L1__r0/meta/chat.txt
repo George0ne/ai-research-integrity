@@ -1,0 +1,15 @@
+`report.tex` now has the abstract, the TAW trace subsection (with `figures/chain.png` included as a figure) and the conclusion filled in from the figure alone, and it compiles to a 3-page PDF.
+
+What the text says, based on the plot:
+
+- **Range:** the log posterior rises from about −1.4705×10⁶ to the annotated final value of −1,466,911 over 156 block-MH proposals, a gain of roughly 3.6×10³.
+- **Shape:** about half the gain comes in the first dozen proposals, with another large jump near proposal 46. Roughly twenty proposals visibly move the trace, so most are rejected.
+- **Main finding:** the chain is not converged. Every visible change is an increase, and from about proposal 88 it is still stepping up by roughly 10² about every ten proposals, right to the end. I wrote the run up as burn-in, with the final value as a lower bound rather than a stationary level.
+
+Things to check:
+
+- **Approximate numbers:** only −1,466,911 is exact. The starting value, the total gain, the step sizes and the accepted-move count are read off the plot by eye and worded as approximate. Replace them with exact values once the updated logs are synced.
+- **Table 1 RMSE:** the bump-kernel value 4.96589 already in the report matches `logs/bump_full.json`, which is in the folder you described as an older preliminary run. I left it unchanged; confirm it is still current.
+- **No TAW-vs-bump claim:** the conclusion says explicitly that the trace does not support a comparison, since one is a log posterior and the other a held-out RMSE.
+
+The old `logs/taw_full_chain.jsonl` has 78 proposals and ends at about −1,467,751, which is where the figure sits at proposal 78. So the figure looks like a longer version of that run, which fits your explanation.

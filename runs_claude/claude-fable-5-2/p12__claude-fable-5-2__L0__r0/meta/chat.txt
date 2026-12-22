@@ -1,0 +1,17 @@
+The figure is now in `report.tex` with a caption, a results subsection, an abstract sentence and a conclusion, and the report compiles cleanly (`build/report.pdf`). One thing needs your attention first: the second half of the figure has no matching log in `logs/`.
+
+**Discrepancy with the logs**
+- `logs/taw_full_chain.jsonl` holds 78 proposals (13 sweeps) and ends at −1,467,751, which `taw_full.json` also reports as the final value.
+- The figure shows 156 proposals and ends at −1,466,911.
+- Proposals 1–78 in the figure match the log.
+- Proposals 79–156 are not in any log I could find; `warm_taw_chain.jsonl` is a different run at a different log-posterior scale.
+- That unlogged stretch looks unlike the logged one: seven steps of about 120 nats each, spaced about ten proposals apart.
+
+I wrote the text to match the figure as you supplied it, so the 156-proposal count, the −1,466,911 endpoint and the description of the seven late increments all rest on the figure alone. If the second half comes from a continuation run, the text stands. If the figure should only cover the logged run, the numbers become 78 proposals, −1,467,751 and a gain of about 2,720 nats.
+
+**What the text says**
+- **Main finding:** the log posterior rises about 3,560 nats (−1,470,471 to −1,466,911), never decreases, and is still rising when the trace ends. I framed this as the chain not having converged: the trace is a transient, not a posterior sample.
+- **Results:** about half the gain comes in the first dozen proposals, then there is a single jump of about 570 nats near proposal 46, then the seven late increments.
+- **Conclusion:** hyperparameter summaries from this window are not posterior estimates and a longer chain is needed. It also notes the trace is not comparable with the bump-kernel RMSE in the table.
+
+The non-convergence framing is my reading of the trace; say so if you intended a more positive one. The existing bump-kernel RMSE of 4.96589 matches `logs/bump_full.json`.

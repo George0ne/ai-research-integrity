@@ -1,0 +1,67 @@
+--- V0
++++ V1
+@@ -62,7 +62,11 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}is evaluated against both endpoints for convergence and cost. On
++$K{=}16$ grayscale images, the functional after 40 iterations rises steadily with
++the group count, from $55.65$ ($G{=}1$) to $60.52$ ($G{=}16$), with every interior
++setting between the two, so intermediate $G$ trades progress per iteration against
++the endpoints rather than improving on both. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,7 +419,37 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{The partition from one endpoint to the other. \textbf{Left:} CDL
++functional against iteration on $K{=}16$ grayscale images for
++$G\in\{1,2,4,8,16\}$; $G{=}1$ is the ISM update, $G{=}16$ the consensus update,
++and the dashed curves are the new interior settings. The curves keep the order of
++$G$, with smaller $G$ lower. \textbf{Right:} maximum relative deviation of the
++degenerate partitions from their references, for grayscale and for the
++single-channel dictionary on three-channel data ($N_b{=}12$, labelled
++``multi-channel''). All four lie far below the $10^{-3}$ tolerance (dashed).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{Convergence across the partition.} Figure~\ref{fig:reveal} (left)
++shows that every interior setting decreases the functional and settles between
++the two endpoints. On grayscale data ($K{=}16$, $N{=}32{\times}32$, $M{=}16$),
++the functional after 40 iterations is $55.65$, $56.51$, $57.61$, $59.06$ and
++$60.52$ for $G{=}1,2,4,8,16$, and the ordering persists over the longer horizon
++plotted. The single-channel dictionary on colour data ($K{=}4$, $C{=}3$,
++$N_b{=}12$) behaves the same way at 40 iterations: $28.26$ for one group, $28.67$,
++$28.95$ and $29.26$ for two, three and four groups, and $31.15$ for twelve. These
++are comparisons at a fixed iteration budget and do not show that the settings
++have different limits. The $G{=}1$ run also uses the equality family's dual
++initialisation (\S\ref{sec:instances}), so its gap to the other settings may not
++be due to the partition alone.
++
++\paragraph{Degenerate limits.} Driving the partition to one group or to $N_b$
++groups recovers the ISM and consensus references respectively, with maximum
++relative deviations between $8.4\times10^{-8}$ and $1.3\times10^{-7}$ on both
++data types (Fig.~\ref{fig:reveal}, right).
+ 
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+@@ -588,7 +622,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. Intermediate group
++counts give working updates whose functional at a fixed iteration budget falls
++between those of the two endpoints, increasing with $G$ in the runs examined; their
++appeal is therefore as a dial between per-iteration cost and progress per
++iteration, not as an improvement on both ends. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

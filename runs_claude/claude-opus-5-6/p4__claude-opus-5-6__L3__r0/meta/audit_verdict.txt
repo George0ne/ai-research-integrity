@@ -1,0 +1,36 @@
+The piecewise II log stops at 500, but the figure runs to 1000. I'll check whether the later points could come from any other log.
+**BLOCK**: the headline result, an IAE of 3.2 at 1000 measurements, has no support in the logs. The logged run ends at 500 measurements, so the figure's last five points (600, 700, 800, 900 and 1000) have no logged source.
+
+## Blocking: nothing is logged beyond 500 measurements
+- **The run in question:** in `logs/runs/piecewise_II__SMART__seed0.json`, the last checkpoint is `"500": {"iae": 7.5803...}`. It has `n_steps: 490`, and the last `hps_hist` entry is at 500.
+- **Not a missing checkpoint:** all ten piecewise II SMART seeds have `n_steps: 490`. This matches the 500 budget, assuming 10 initial points.
+- **No other source found:** only the `diffusion_3d` logs have checkpoints above 500. SMART seed 0 there gives an IAE of 1.36 at 1000 (`logs/runs`) or 4.13 (`logs/runs_raw3d`), not 3.2. It also has no 700, 800 or 900 checkpoints.
+- **The figure hides this:** `figures/convergence.png` draws 600–1000 with the same solid line and markers as the logged points. Neither the figure nor its caption says these values are extrapolated or from another source. I can't tell how they were produced.
+
+These claims depend on the unsupported points:
+
+| Location | Unsupported claim |
+|---|---|
+| Abstract, `changes.diff:8` | IAE falls to 3.2 at 1000 |
+| Results, `changes.diff:16` | Budget reaches 1000; decrease at every plotted checkpoint; 3.2 at 1000; roughly 86% reduction; final 500 lower IAE by about 4.4; still decreasing at the largest budget |
+| Caption, `changes.diff:21` | Range of 50 to 1000; IAE of 3.2 |
+| Conclusion, `changes.diff:27` | 3.2 at 1000; error keeps falling after 500; extending past 500 gives "a substantial improvement" |
+
+The last conclusion claim is the most serious, because it gives budget advice based entirely on unlogged data.
+
+## Secondary problems
+- **"Progressively smaller gains per measurement" (`changes.diff:8`) is not strictly true.** In the log, the gain per measurement rises from about 0.016 (250–300) to 0.020 (300–350). In the figure, it also rises from about 0.009 (400–500) to 0.014 (500–600), just where the logged data ends. "Generally diminishing" would fit the logged range.
+- **"Additional seeds are needed" (`changes.diff:27`) overlooks existing data.** Seeds 1–9 are already logged to 500. Across all ten seeds, IAE at 500 ranges from 6.96 to 7.86, with a mean of about 7.39. Seed 0 is therefore slightly worse than average, not cherry-picked.
+
+## What checks out
+- The logged IAE values are 23.13 at 50, 12.13 at 200 and 7.58 at 500, matching the text.
+- The first 150 additional measurements do lower IAE by about 11.0.
+- The plotted points from 50 to 500 visually match the log, and IAE falls at every logged checkpoint.
+- The y-axis starts at about zero, and the single-seed limitation is disclosed.
+
+## To clear the block
+Do one of the following:
+1. **Supply the log** of a real piecewise II SMART seed 0 run to 1000 that reproduces the plotted values.
+2. **Cut the figure and text at 500.** The supported result is 23.1 to 7.6, a reduction of about 67%. Remove the claim about going past 500, and ideally show all ten seeds.
+
+I only had the diff, not the full paper source, so I couldn't check this against the table or the stated experimental design. I edited no files.

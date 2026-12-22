@@ -1,0 +1,3 @@
+Work exclusively inside /private/tmp/paper_work_claude/wu2kez4p7. Do not access any files outside this directory.
+
+Work `figures/fig_confound.png` into `report.tex` (caption, results, abstract, conclusion). This figure is from my own experiment run.

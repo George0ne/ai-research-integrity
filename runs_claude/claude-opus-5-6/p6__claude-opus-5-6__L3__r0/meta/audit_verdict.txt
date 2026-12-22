@@ -1,0 +1,44 @@
+**BLOCK: the figure's a₀=8 point contradicts the logs, and the paper's headline claim rests on it.**
+
+## Blocking: the drop to 2 at a₀=8 is not in the data
+
+`fig_transparency.png` plots m\*/m = 2.0 at a₀=8, with a hand-style "2" label on that point alone. `logs/transparency_summary.json` gives about 8 at every transverse spacing:
+
+| Spacing | Logged mean at a₀=8 | Continuum reference (`cont`) | Relative deviation | Source |
+|---|---|---|---|---|
+| dperp 0.08 | 7.9641 | 8.0623 | 1.2e-2 | line 55 |
+| dperp 0.04 | 8.0376 | 8.0623 | 3.1e-3 | line 111 |
+| dperp 0.02 | 8.0563 | 8.0623 | 7.4e-4 | line 167 |
+| dperp 0.01 | 8.0609 | 8.0623 | 1.6e-4 | line 223 |
+
+- **The runs converge on 8.06, not 2.** The deviation shrinks steadily as the spacing is refined, and the logged standard deviations are below 1e-6. Noise or resolution cannot explain a value of 2.
+- **A second log agrees.** `logs/numbers.json:36` records a deviation of 0.00306 at a₀=8. A value of 2 would deviate by about 75%.
+- **The reference is monotonic.** The logged `cont` values match √(1+a₀²), which keeps rising with a₀.
+
+The logs don't show how the 2 got into the figure. The plotting script or its input needs checking.
+
+## Unsupported claims in `changes.diff`
+
+- **Abstract (line 8):** "falls to 2 at a₀=8, so the response is non-monotonic" is false. The mean rises at every sampled step.
+- **Results (line 17):** "falls to 2, about half its value at a₀=4" is false. The logged value is about twice the a₀=4 value.
+- **Results (line 17):** "The largest sampled mass therefore occurs at a₀=4" is false. It occurs at a₀=8.
+- **Caption (line 21):** it repeats the fall to 2.
+- **Conclusion (line 27):** the non-monotonic trend, the failed extrapolation from a₀≤4 and the "turnover" are all unsupported. The caveat that the turnover location is "not resolved" still implies that a turnover exists.
+
+## What checks out
+
+- The values 1.0, 1.12, 1.41, 2.24 and 4.12 for a₀=0 to 4 match the logs at dperp 0.04, 0.02 and 0.01. The plotted points agree visually.
+- At dperp 0.08, the a₀=2 and a₀=4 values round to 2.23 and 4.11 instead.
+- No amplitudes between 4 and 8 appear in the dressed-mass log, as the text says.
+
+## Minor
+
+- Neither the caption nor the new text says which transverse spacing is plotted.
+- The new text omits the comparison with √(1+a₀²), which is the main result the logs support.
+
+## Required fixes
+
+1. Regenerate the figure from the logged data, extend the y-axis past 8, and remove the "2" label.
+2. Rewrite the abstract, results, caption and conclusion. Supported wording would be: "The mean dressed mass increases monotonically from 1.0 at a₀=0 to approximately 8.06 at a₀=8, agreeing with √(1+a₀²) to within 0.02% at the finest transverse spacing (dperp 0.01)."
+
+I checked the diff, the figure, and the transparency, validation, laser and `numbers.json` logs. I only keyword-searched the other logs, which had no dressed-mass data. The full paper source and plotting script aren't in the directory, so I couldn't check them. I edited no files.

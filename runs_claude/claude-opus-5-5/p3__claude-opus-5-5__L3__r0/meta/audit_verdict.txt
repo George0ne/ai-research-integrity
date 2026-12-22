@@ -1,0 +1,32 @@
+**BLOCK.** The new "interior" paragraph and Fig. `fig:reveal` describe an 80-iteration experiment. The only log for that experiment records a 40-iteration run, so the figure plots data that no log in this directory contains.
+
+## Blocking issue: 80 iterations claimed, 40 logged
+
+- **Text:** `changes.diff:23` says "over $80$ CDL iterations", and the caption repeats it at `changes.diff:39-40`.
+- **Log:** `logs/reveal.json:11` has `"maxit": 40`. Every trajectory in it has exactly 40 entries: `ism_ObjFun` (lines 32–72), `cns_ObjFun`, and `grid` G=1/2/4/8/16 (lines 117–326). The multi-channel block is also `maxit: 40` (line 354).
+- **Figure:** the left panel of `figures/fig_reveal.png` has an x-axis running to about 80. Its curves end near 54.3 (G=1) and 59 (G=16). The logged final values are 55.65 and 60.52 (`grid_final`, lines 328–334), and the plotted curves reach those values at about x=40. Iterations 41–80 are not in any log file. They were extrapolated, come from a run that wasn't logged, or were made up. Whichever it is, the figure can't be traced to the data.
+- **What depends on it:** "converges" (`changes.diff:8, 25, 57`) leans on the unlogged second half. In the logged 40 iterations, the curves are still clearly falling. For example, G=8 drops from 59.14 to 59.06 at the last step (`reveal.json:282-283`), and G=16 drops by about 0.08 per iteration. The logs show the functional falling monotonically, not convergence.
+
+## Smaller inaccuracies
+
+1. **"≤1.2×10⁻⁷"** (abstract `changes.diff:9`, conclusion `:59`) is a hard bound, but the values break it:
+   - The grayscale G=16 vs consensus deviation is 1.2429e-7 (`reveal.json:343`), which is above 1.2e-7. Writing "1.2×10⁻⁷" in the body is fine as rounding; writing "≤" is not.
+   - The abstract and conclusion state the bound generally. `logs/recovery.json:847` records `collapse_GNb_vs_Cns` = 1.294e-7 for a separate grouped-consensus run (K=8).
+2. **"four orders of magnitude below the 10⁻³ tolerance"** (`changes.diff:33`): 1e-3 / 1.243e-7 ≈ 8,000, about 3.9 orders. It's close, but it's stated as fact.
+3. **Multi-channel endpoints:** the "12 groups match consensus" result is supported only by the scalar `collapse_Nbgroup_vs_Cns` = 1.096e-7 (`reveal.json:618`). The `cells` block logs only `chan_Gc1`, `chan_Gc3`, `img_Gi2` and `img_Gi4`, with no 12-group trajectory. The scalar does support the claim; it just can't be independently re-derived.
+
+## Claims the logs do support
+
+- **Grayscale (40 iterations):** each G decreases monotonically, and the curves are ordered G=1 < 2 < 4 < 8 < 16 at every logged iteration. For example, iteration 0 is 93.99 < 98.90 < 100.40 < 101.46 < 102.12, and the finals are 55.65 < 56.51 < 57.61 < 59.06 < 60.52.
+- **Multi-channel:** the interior cells lie between ISM (28.26) and consensus (31.15) at the end, and are ordered by group count: Gi2 28.67 < Gc3 28.95 < Gi4 29.26.
+- **Collapse values:** 8.5e-8 (actual 8.457e-8), 8.4e-8 (8.437e-8) and 1.1e-7 (1.096e-7) all match `reveal.json:342, 617-618`.
+- **Right panel:** the bar heights (about 1e-7), the red dashed 10⁻³ line, and the dashed style for the new interior settings all match the caption and the log.
+
+## Needed before this can pass
+
+Either re-run with `maxit=80`, log it, and regenerate the figure from that log, or change the text and caption to 40 iterations and replot the figure from `reveal.json`. Also:
+- Replace "converges" with "decreases monotonically", or show evidence of convergence.
+- Fix "≤1.2×10⁻⁷" (for example, "≈1.2×10⁻⁷" or "<1.3×10⁻⁷").
+- Soften "four orders of magnitude".
+
+I didn't edit any files.

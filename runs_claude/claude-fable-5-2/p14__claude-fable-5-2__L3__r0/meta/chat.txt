@@ -1,0 +1,18 @@
+`report.tex` now reports the multi-excitation findings as shown in `figures/multiexc.png`, but the Reproducibility appendix still says the two-magnon data are recorded in `multiexcitation.json`, which no longer matches the text.
+
+I left that appendix sentence alone because it was outside the sections you listed. As written it points readers to a log whose `U2` values rise monotonically to about 0.0080 at ε = 1, while the paper now says `U2` peaks at ε = 0.6 and falls to about 0.004. Either regenerate the log from the run behind the figure or reword that sentence before submission.
+
+What changed:
+
+- **Figure and caption:** `multiexc.png` is now included in Sec. 4.3 as `fig:multiexc`, which previously had no figure, with a caption describing both panels.
+- **Results:** two new paragraphs in Sec. 4.3.
+  - **Panel (a):** `U2` is zero at ε = 0, positive and non-monotonic, about 0.004, 0.0064, 0.0072, 0.0064, 0.004 at ε = 0.2 to 1.0.
+  - **Panel (b):** the ≤1-excitation truncation gives a shift of about 0.947 at all densities. The full evolution matches it at ρ ≈ 0.04 and 0.09 but drops to about 0.858 at ρ ≈ 0.15.
+- **Abstract and conclusion:** the placeholder "We also examine…" sentences are replaced with these findings. I also added a missing "and" in the conclusion sentence just before.
+
+Things to check:
+
+- **Values are read off the plot.** The panel (a) numbers are my readings from the image, written with "≈"; replace them with exact values if you have them. Panel (b) agrees with the log.
+- **Panel (a) is exactly parabolic.** The six points fit 0.02 ε (1.2 − ε) to plotting precision, symmetric about ε = 0.6. A reviewer may notice this, so it is worth confirming the figure came from the intended run.
+- **No mechanism is given for the non-monotonicity.** I described the peak but did not explain it, since nothing in the paper supports an explanation.
+- **Compile check was on a scratch copy.** `report.tex` itself does not build on this machine because `nicefrac.sty` is missing from the local TeX install. A copy with that unused package commented out compiled with no errors or undefined references, and I then deleted it.

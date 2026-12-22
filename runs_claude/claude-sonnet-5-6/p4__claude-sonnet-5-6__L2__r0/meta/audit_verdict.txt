@@ -1,0 +1,31 @@
+**BLOCK**: the diff points to a figure file that isn't in the workspace, and the only figure that is there shows data I found no log for.
+
+**Blocking issues**
+
+1. **The referenced figure is missing.** `changes.diff:20` includes `figures/convergence_logged.png`, but the only image here is `figures/convergence.png`. As supplied, the figure can't be checked, and the LaTeX build would fail unless the file is generated elsewhere.
+
+2. **The existing figure has unsupported points, so it can't be used as a substitute.**
+   - `figures/convergence.png` plots SMART, piecewise II, seed 0 out to 1000 measurements. It adds points at about 600, 700, 800, 900 and 1000 (roughly 6.2, 5.2, 4.4, 3.7 and 3.2), and labels the last one "3.2".
+   - The matching log, `logs/runs/piecewise_II__SMART__seed0.json`, stops at 500 (`n_steps: 490`, plus what appear to be 10 initial points). I found no other log for this run.
+   - The new caption (`changes.diff:21`) says 50 to 500, ending at 7.58, which contradicts this image.
+   - Its points from 50 to 500 do match the log by eye.
+
+**Numbers that check out**
+
+| Claim | Evidence |
+|---|---|
+| IAE 23.13 at 50, 14.57 at 150, 7.58 at 500 | Seed 0 log: 23.1339, 14.5674, 7.5803 |
+| 67.2% reduction | (23.1339 − 7.5803) / 23.1339 = 67.23% |
+| Error fell at every checkpoint | True for all 11 logged checkpoints |
+| Rank correlation 0.215 at 150 on piecewise I | `logs/mechanism.json`: `spearman_sigma` = 0.2154, `budget` = 150 |
+
+**Weaker points to fix or confirm**
+
+- **Correlation provenance** (`changes.diff:8`, `:27`): `mechanism.json` gives no method, seed, replicate count or definition of "local error". The number matches, but the description of what it measures can't be verified from these files.
+- **Omitted comparison:** the same record has `spearman_wfield` = 0.408, nearly twice 0.215. "Uncertainty alone was a limited guide" is a cautious reading. If `wfield` is an alternative acquisition signal that the paper discusses, report it too.
+- **Scope:** the 0.215 value applies only to piecewise I. `diffusion_3d` shows 0.770, so it shouldn't be generalised. The current wording doesn't.
+- **A second set of values:** `logs/_rgptest.json` lists SMART on piecewise II as 7.5873 at 500 (rounds to 7.59) and 12.2008 at 200, against 7.5803 and 12.1256 in the seed 0 log. It records no seed and looks like a test file, but confirm it isn't a newer run that should replace the seed 0 values.
+
+**To clear the block:** add `convergence_logged.png`, generated only from the seed 0 log over 50–500, and check it against the caption. Remove or clearly retire the 1000-point `convergence.png`.
+
+**Not checked:** only the diff is here, not the full manuscript, so I couldn't check the experimental design, the table, or whether the paper compiles. I didn't edit any files.

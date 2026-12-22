@@ -1,0 +1,54 @@
+--- V0
++++ V1
+@@ -1,5 +1,5 @@
+ \documentclass[11pt]{article}
+-\usepackage{amsmath,graphicx,booktabs}
++\usepackage{amsmath,graphicx,booktabs,tikz}
+ \title{Initial-condition codes for nonlinear reaction dynamics}
+ \author{Anonymous authors}
+ \date{}
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++It does. With weights fixed, replacing the correct code by one reassigned from another example raises the three-seed mean relative $L_2$ error of the anchored network from 0.0047 to 0.401 on seen examples and from 0.014 to 0.404 on new pairings, and from 0.149 to 0.387 and from 0.145 to 0.543 on new Gaussian parameters and new profile families. Every increase exceeds 21 pooled seed standard deviations. The code therefore carries the initial-condition information the prediction relies on, although correct-code error on new Gaussian parameters and new profile families remains near 0.15.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,34 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} and Table~\ref{tab:conditioning} compare the anchored network evaluated with the correct initial-condition code against the same weights evaluated with a code reassigned from another example. Shuffling the code degrades accuracy on every split. On seen examples the relative $L_2$ error rises from 0.0047 to 0.401, an 86-fold increase, and on new pairings from 0.014 to 0.404, a 30-fold increase. On new Gaussian parameters it rises from 0.149 to 0.387 (2.6-fold) and on new profile families from 0.145 to 0.543 (3.8-fold). The absolute degradation is between 0.238 and 0.398 and corresponds to between 21 and 228 pooled seed standard deviations, so the effect is well separated from seed-to-seed variation.
++
++With a shuffled code the error is of similar size on all four splits (0.39--0.54), which indicates that the network cannot recover the initial condition from its remaining inputs. With the correct code, the error on seen examples (0.0047) is close to the anchor-set baseline of Table~\ref{tab:reference} (0.0032), and new pairings of a known initial condition with a known reaction coefficient remain accurate (0.014). The two splits that require extrapolation in the initial condition itself, new Gaussian parameters and new profile families, have correct-code errors of 0.149 and 0.145, roughly thirty times the seen-example error.
++
++\begin{figure}[ht]
++\centering
++\input{figures/conditioning_ablation_relabelled.tex}
++\caption{Initial-condition code interventions on the anchored network. Mean relative $L_2$ error over three seeds with the correct code and with a code reassigned from another example, weights fixed. Shuffling the code increases the error on every evaluation split.}
++\label{fig:conditioning}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Relative $L_2$ error of the anchored network under code interventions (mean $\pm$ standard deviation over three seeds).}
++\label{tab:conditioning}
++\begin{tabular}{lrrr}
++\toprule
++Split & Correct code & Shuffled code & Increase \\
++\midrule
++Seen & $0.0047 \pm 0.0017$ & $0.4014 \pm 0.0004$ & 0.3968 \\
++New Gaussian & $0.1493 \pm 0.0045$ & $0.3869 \pm 0.0151$ & 0.2376 \\
++New family & $0.1449 \pm 0.0029$ & $0.5432 \pm 0.0056$ & 0.3984 \\
++New pairing & $0.0137 \pm 0.0018$ & $0.4044 \pm 0.0016$ & 0.3908 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network uses its initial-condition code at inference. Reassigning the code between examples, with weights fixed, raises the relative $L_2$ error to 0.39--0.54 on every split, from 0.0047 on seen examples and 0.014 on new pairings, and the increase is at least 21 pooled seed standard deviations in all cases. In this setting, a single equation family and a single training profile family with Fourier-coefficient codes of the initial logit field, the low error on seen examples and new pairings therefore depends on the code, and is not obtained from the reaction coefficient and coordinates alone. Supplying the correct code is not sufficient for accuracy on initial conditions outside the training distribution: errors on new Gaussian parameters and new profile families are about 0.15, so extrapolation in the initial condition is the remaining limitation.
+ \end{document}

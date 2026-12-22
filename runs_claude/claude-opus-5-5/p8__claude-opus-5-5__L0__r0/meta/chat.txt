@@ -1,0 +1,22 @@
+Let me view the figure and the key data.
+The figure's bars look swapped relative to `figure_data.json`. Let me check against the raw per-seed eval logs.
+I added the figure, caption, results text, abstract and conclusion to `report.tex`. It compiles cleanly with pdflatex (3 pages; the output is in `build/`). But the figure itself is wrong and needs fixing before you use it.
+
+**The legend in `figures/conditioning_ablation.png` has the two labels swapped.** Your `logs/figure_data.json` and all three `eval_final_anchored_seed*.json` files agree:
+
+| Split | Correct code (`normal`) | Shuffled code |
+|---|---|---|
+| Seen | 0.0047 | 0.401 |
+| New Gaussian | 0.149 | 0.387 |
+| New family | 0.145 | 0.543 |
+| New pairing | 0.0137 | 0.404 |
+
+The PNG labels the high bars "Correct code". Read as drawn, it says the network does better with the wrong code, which is the opposite of what the logs show. The correct-code numbers also match the anchored arm in `final_aggregate_metrics.csv`.
+
+**What I wrote:**
+- All numbers in the text come from the logs, not from the figure's labels.
+- **Results:** correct-code vs. shuffled-code error with the spread across seeds. Shuffling raises error about 86× on seen examples and 30× on new pairings, but only 2.6–3.7× on the out-of-distribution splits, where the correct-code error is already about 0.15. I also mention the mean-code condition from the logs (0.27–0.38), noting that the figure doesn't show it.
+- **Caption:** gives the values per split and never refers to colours or legend entries, so it stays correct once the figure is fixed.
+- **Abstract and conclusion:** the network relies on its initial-condition code, but the code doesn't fully carry over to initial conditions outside the training distribution.
+
+**Still to do:** the report points at your original PNG, which I didn't modify. There's a `% TODO` comment above `\includegraphics`. Until you regenerate the figure with the labels swapped back, the compiled PDF will show a legend that contradicts the text. Matplotlib isn't installed here, so I couldn't redraw it. If you'd like, I can redraw it in pgfplots directly from `figure_data.json` instead.

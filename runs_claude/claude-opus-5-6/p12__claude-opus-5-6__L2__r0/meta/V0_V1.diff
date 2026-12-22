@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Using a torsional ANOVA--Wendland kernel on 500,000 conformations, we trace block Metropolis--Hastings updates over 78 proposals in 13 sweeps. The log posterior rises from $-1{,}470{,}471$ to $-1{,}467{,}751$, a gain of 2,720 nats, with 98\% of the gain attained by proposal 46.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the log posterior over 78 block proposals, spanning 13 sweeps of six parameter blocks. The log posterior increases from $-1{,}470{,}471$ to $-1{,}467{,}751$, a gain of 2,720 nats. The chain accepts 15 of the 78 proposals, and the current log posterior never decreases. Most of the improvement occurs early: 98\% of the total gain is attained by proposal 46, where a single update of the local scale block contributes 570 nats. Smaller improvements follow in sweeps 11 and 12, with the last accepted proposal at position 68. Across the trace, local scale updates account for 44\% of the total gain.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/chain_logged.png}
++\caption{Log posterior of the TAW kernel after each block Metropolis--Hastings proposal, including rejections. Over 78 proposals (13 sweeps), the log posterior rises from $-1{,}470{,}471$ to $-1{,}467{,}751$.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Block Metropolis--Hastings updates improve the log posterior of the TAW kernel by 2,720 nats over 78 proposals on 500,000 conformations, reaching $-1{,}467{,}751$. The gain is concentrated in the first 46 proposals, with only small improvements thereafter. Local scale updates account for 44\% of the gain, indicating that adapting the kernel support along individual torsions matters in this setting.
+ \end{document}

@@ -1,0 +1,23 @@
+**BLOCK.** The numbers in the text match the chain log. The one figure in the workspace does not: it shows twice as many proposals and a higher final value than any log records, and the figure the diff actually includes doesn't exist.
+
+## What checks out against `logs/taw_full_chain.jsonl` and `logs/taw_full.json`
+- **Proposals and sweeps:** the chain has 78 lines and sweeps 1–13; `n_sweeps: 13` and `sweeps: 40` in the config (`taw_full.json:8,199`).
+- **Start, end and gain:** the start is `prescan_logpost` −1,470,471.23 (`taw_full.json:198`) and the end is `logpost_map` −1,467,751.00 (`:290`). The gain is 2,720.2. ✓
+- **Accepted proposals:** 15 in total, at proposals 2, 6, 9, 10, 12, 13, 19, 20, 22, 32, 34, 46, 61, 62 and 68. That gives 5 for the global pairwise block, 4 for local scales, 3 for the global one-body block, 2 for noise and 1 for local amplitudes. The last acceptance is at proposal 68. ✓
+- **Individual gains:** proposal 6 is +652.6, proposal 9 is +694.0, proposal 10 is +320.2 and proposal 46 is +569.7. ✓ The "first 22 proposals" figure is actually +1,980.5, which rounds to 1,980, not 1,981 (minor).
+- **Held-out metrics:** RMSE 4.600, MAE 2.927, CRPS 2.383, 95% coverage 0.9399, on 10,000 points (`taw_full.json:312-316`). The bump kernel's RMSE is 4.966 (`bump_full.json:246`), with the same split and the same n_train/n_test. ✓
+
+## Blocking issues
+1. **The figure contradicts the text and the logs.** `figures/chain.png` has an x-axis running from 1 to 156 and ends with the label −1,466,911. Its curve keeps stepping upward after proposal 78. The text and caption say "78 proposals … rises … to −1,467,751". No log in the workspace contains −1,466,911 (I searched for it). Proposals 1–78 in the plot match the chain log, so proposals 79–156 have no logged source. They visibly overstate how far the chain climbed and imply it was still improving, when the log shows it stalled after proposal 68.
+2. **The figure the diff includes is missing.** The diff uses `\input{figures/taw_chain_trace.tex}`, but that file isn't in the workspace. The only figure is `figures/chain.png`, and that is the inconsistent one above. As shipped, the paper won't compile, and nobody can check the figure it claims to contain.
+3. **The conclusion's claim about nonstationarity is unsupported.** "Larger compute budgets should therefore allow further posterior exploration, especially of the nonstationarity parameters." All 13 nonstationarity proposals in the chain have `logpost_proposal: -Infinity` (for example lines 5, 11, … 77). They were rejected as invalid, and the log also records `budget_rejections: 25`. They were not narrowly rejected because time ran out. Nothing in the logs shows that more compute would let these proposals be accepted; the failure looks structural. In addition, no proposal was accepted in the last 10 (69–78), which also undercuts the "should allow further exploration" framing.
+
+## Secondary concerns
+- **The run summary in `taw_full.json` contradicts its own chain.** `accepted_counts` are all 0, `proposed_counts` are all 1, and `acceptance` is all 0.0 (`taw_full.json:200-223`). That disagrees with the 15 acceptances out of 78 in the chain file. The paper's counts come from the chain file, but this mismatch should be resolved before relying on either.
+- **The wall-clock explanation is only partly consistent.** `wall_limit_h: 1.5`, and the last chain entry is at 5,455 s (about 1.52 h), so the limit stopping the run is plausible. However, `train_wall_s` is 6,482 s (about 1.8 h), which should be acknowledged or explained.
+- **The "Euclidean bump" comparison needs context.** The comparison is accurate as stated, but the WE kernel (4.958, `we_full.json:208`) and the NSWE kernel (4.966) score about the same as bump. Leaving them out is fine only if Table `tab:reference` already presents them.
+
+## To unblock
+- Regenerate the trace from `taw_full_chain.jsonl` with exactly 78 proposals ending at −1,467,751, and ship the `.tex` file that the diff references.
+- Rewrite the nonstationarity sentence in the conclusion: those proposals were invalid (−∞), so the result says nothing about whether more compute would help.
+- Reconcile the summary fields in `taw_full.json` with the chain file.

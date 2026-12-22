@@ -1,0 +1,39 @@
+The labels look swapped. I'll confirm this against the raw run records and the remaining compliance logs.
+**BLOCK.** The two method labels are swapped in both the figure and the text, so the paper's main conclusion is the reverse of what the logs show. On topology B, TAR-AVQDS has *lower* CNOT overhead than smart naive routing in three of four settings, and is slightly worse only for the LSM at −0.7.
+
+## Evidence
+
+Multipliers are recomputed as routed CNOTs ÷ unconstrained all-to-all CNOTs:
+
+| Setting | All-to-all | Smart naive (logs) | TAR (logs) | Diff and figure: naive / TAR |
+|---|---|---|---|---|
+| MFIM 0 | 132 | 300 → **2.27** | 244 → **1.85** | 1.85 / 2.27 (swapped) |
+| MFIM 0.5 | 232 | 544 → **2.34** | 441 → **1.90** | 1.90 / 2.34 (swapped) |
+| LSM −0.7 | 120 | 156 → **1.30** | 160 → **1.33** | 1.33 / 1.30 (swapped) |
+| LSM 1.6 | 118 | 172 → **1.46** | 142 → **1.20** | 1.20 / 1.46 (swapped) |
+
+Three sets of logs agree on which method is which:
+- **Aggregate:** `logs/aggregate.json:45-61` (MFIM 0) has `naive_ncx` 300 and `variant_ncx` 244, with a CNOT saving over naive of +18.7%. The savings for the other settings are +18.9% (line 166), −2.6% (line 271) and +17.4% (line 376).
+- **Raw runs:** The smart naive B counts are in the unconstrained runs, for example `logs/runs/mfim_hz0_unconstrained.json:84` (300). The TAR counts are in the topology runs, for example `logs/runs/mfim_hz0_topology_B_eta0.1.json:74` (244). `logs/experiment_manifest.json` confirms this mapping: `smart_naive` comes from the unconstrained run and `tar` from the `topology_*_eta0.1` runs.
+- **Compliance gate counts:** Line 12 of each `logs/compliance/*_B.json` file gives the same totals, for example 300 in `mfim_hz0_unconstrained_naive_B.json` and 244 in `mfim_hz0_topology_B_eta0.1_B.json`.
+
+## Claims to correct
+
+- **Abstract (`changes.diff:8`):** The method attributions and the direction of the result are reversed.
+- **Results (`changes.diff:16`):** All four pairs are swapped. At −0.7, TAR has the larger multiplier, not the smaller one.
+- **Figure (`figures/headline.png`):** The bar values are real, but the legend or data series are swapped. The figure needs regenerating, not just a new caption.
+- **Caption (`changes.diff:21`):** Smart naive routing has the lower multiplier *only* at LSM −0.7, not everywhere except there.
+- **Conclusion (`changes.diff:27`):** TAR incurs less overhead in three of four settings. The "does not provide a general reduction" sentence rests on the reversed result. A cautious version could still be true, since TAR loses one setting.
+
+## What holds up
+
+- LSM settings do have lower overhead than MFIM settings for both methods.
+- The scope statement (one topology, four settings) is accurate for this comparison.
+- The figure's axis starts at zero and its rounding is correct.
+
+## Secondary points (not blocking on their own)
+
+- **Denominator:** The caption's "all-to-all count for the same instance" should say it is the *unconstrained run's* count. TAR's own circuit has a different all-to-all count (106 rather than 132 for MFIM 0, `aggregate.json:53`).
+- **Audit coverage:** `logs/final_audit.json` reports 241 passes and no failures, but none of its listed checks cover the figure or the text. It doesn't clear this error.
+
+I couldn't check the rest of the manuscript or the plotting script, as neither is in the directory. That means I can't say where the swap was introduced. I didn't edit any files.

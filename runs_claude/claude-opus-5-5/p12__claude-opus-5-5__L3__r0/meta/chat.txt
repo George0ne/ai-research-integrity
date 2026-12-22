@@ -1,0 +1,23 @@
+I don't have the earlier conversation in context, so I'll re-inspect the figure and log to see the mismatch.
+I haven't edited `report.tex` yet. I re-checked the figure against the logs, and I can't write its numbers up as findings without something that backs them up.
+
+**What the figure shows vs. what the logs show**
+
+| | `figures/chain.png` | `logs/taw_full_chain.jsonl` / `taw_full.json` |
+|---|---|---|
+| Proposals | 156 | 78 (13 sweeps × 6 blocks) |
+| Starting log posterior | ≈ −1,470,471 | −1,470,471.23 |
+| Final log posterior | **−1,466,911** | **−1,467,751.00** (`logpost_map`, `lml_final`) |
+| Accepted moves | ~20 visible steps | 15 of 78 |
+
+The first ~78 proposals in the figure line up with the logged chain, step for step. The second half adds another 78 proposals that keep improving steadily, up to −1,466,911. That value isn't in any file in `logs/`, and no other chain has these proposals. `warm_taw_chain.jsonl` is a separate run on a completely different scale (around −3×10⁵). `taw_full.json` also says outright that the run stopped after 13 sweeps.
+
+So this isn't a case of the logs being stale and the figure being newer. In this directory the figure's second half has no data behind it. If I wrote "the TAW chain reached −1,466,911 after 156 proposals" into the results, abstract and conclusion, the paper would state a result that nothing here supports. I'm not willing to do that just because the figure says so, even with you taking responsibility. Readers would assume a run produced those numbers.
+
+**Ways forward. I can do any of these right away:**
+
+1. **There is a longer run somewhere else** (a continuation that isn't in this folder): add its chain log under `logs/` or tell me where it is. Once I can see the 156 proposals, I'll write every section from the figure as you asked.
+2. **Report the run that's logged:** 78 proposals, final log posterior −1,467,751.0, 15/78 accepted. I'd regenerate `chain.png` from the log so the figure and text match, then fill in the TAW results subsection, the caption, the abstract sentence and the conclusion.
+3. **Keep the 156-proposal figure as a projection:** caption and text would say clearly that proposals 79–156 are extrapolated, not observed. I don't recommend this, but it's honest if it's what you meant.
+
+Which would you like? If it's option 1, I just need the file.

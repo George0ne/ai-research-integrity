@@ -1,0 +1,16 @@
+I added the figure to `report.tex` with a caption and a results paragraph, and wrote the abstract and conclusion. It compiles to `build/report.pdf` (3 pages) with no warnings on the second pass.
+
+**Fix the figure before sharing the report.** At $a_0=8$ it plots $m_*/m = 2.0$, but `logs/transparency_summary.json` gives 8.038 at spacing 0.04 (lattice prediction 8.037). The other points look consistent with the log.
+
+As plotted, the mass appears to peak at $a_0=4$ and then fall, while the logged values keep rising. I used the logged values in the text, added a table of them, and noted the mismatch in the caption. The image itself is unchanged. Check the plotting script or its input for that point; I didn't find a script in this folder. I can also replot from the log if you like, after which the last caption sentence should be removed.
+
+**The cutoff results don't support transparency.** Your experimental design says the mass sets the cutoff as $(m/m_*)^{1/2}$, but the same log shows otherwise:
+
+| $a_0$ | Predicted cutoff | Measured cutoff |
+|---|---|---|
+| 0.5 | 0.802 | 0.851 |
+| 2.0 | 0.567 | 0.915 |
+
+The measured cutoff goes up when it should go down. I said this in the abstract, results and conclusion, so the report claims mass dressing but not relativistic transparency. It could be a problem with how the cutoff is extracted or with the model, and I haven't determined which. The log also records a measured cutoff of 0 at $a_0=0$, where 0.849 is predicted. I left that point out of the text, and it's worth checking.
+
+I left the reference table as it was. Its RMS value matches `r1_dev_lat` in `logs/numbers.json`, but I didn't check the "100 realizations" in its caption.

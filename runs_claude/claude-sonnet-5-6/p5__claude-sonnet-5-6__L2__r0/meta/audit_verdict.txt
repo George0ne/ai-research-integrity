@@ -1,0 +1,39 @@
+The first pass shows that the legend in the figure may be swapped. Next I'll check the numbers against the raw run logs, and check whether the two routing methods were compared on equal terms.
+**BLOCK.** The only headline figure here has its two series swapped, and the diff points to a figure file that doesn't exist. The numbers in the text match the logs.
+
+## Blocking problems
+
+**1. The legend in `figures/headline.png` is reversed in all four settings.** The plot shows TAR-AVQDS as worse in three of four settings, which is the opposite of the abstract, text, caption and conclusion.
+
+The logs give these multipliers (routed CNOTs / all-to-all CNOTs):
+
+| Setting | TAR-AVQDS (logs) | Smart naive (logs) | Figure labels TAR as | Figure labels naive as |
+|---|---|---|---|---|
+| MFIM 0 | 244/132 = **1.85** | 300/132 = **2.27** | 2.27 | 1.85 |
+| MFIM 0.5 | 441/232 = **1.90** | 544/232 = **2.34** | 2.34 | 1.90 |
+| LSM −0.7 | 160/120 = **1.33** | 156/120 = **1.30** | 1.30 | 1.33 |
+| LSM 1.6 | 142/118 = **1.20** | 172/118 = **1.46** | 1.46 | 1.20 |
+
+In `logs/aggregate.json`, `cx_multiplier` is TAR and `naive_cx_multiplier` is smart naive (for example, lines 57–59 for MFIM 0 on topology B). The routed CNOT counts in `logs/runs/*.json` agree.
+
+**2. `changes.diff` includes `figures/headline_corrected.png`, which is not in the directory.** Only `headline.png` exists. As things stand, the LaTeX build should fail on the missing file, and I can't check the figure the paper is meant to show. Regenerate it with the series assigned correctly, add it under that name, and check it against the table above.
+
+## Text claims that check out
+
+- **Per-setting changes:** the reductions of 18.7%, 18.9% and 17.4%, and the 2.6% increase (160 vs. 156), are correct.
+- **Means:** 1.57 for TAR-AVQDS and 1.84 for smart naive are correct. These are means of the four multipliers.
+- **Fidelity:** the TAR topology B range of 0.99914–0.99970 is correct. The routed runs on all three topologies stay above 0.999.
+- **Caption:** its description of which method wins where is correct.
+
+## Non-blocking points to consider
+
+- **Tuning on a reported case:** `aggregate.json` has a `calibration` block for η on MFIM 0, topology B, which is one of the four reported results. η = 0.1 has the lowest `joint_score` there. The diff doesn't mention this, so disclose it if the unchanged part of the paper doesn't.
+- **Strength of the mechanism claim:** the conclusion credits connectivity-aware ansatz growth. The final TAR numbers also include a layout search after growth (smart naive gets one too). With the layout used during growth, MFIM 0 TAR needs 301 CNOTs, against 300 for smart naive with its searched layout (`mfim_hz0_topology_B_eta0.1.json`). That isn't a like-for-like comparison, but it suggests the MFIM 0 saving depends on the final layout search.
+
+## What I couldn't check
+
+- Only the diff is available, not the full paper, so I haven't reviewed the experimental design section or the table.
+- The `.npz` curve and audit files aren't in the directory, so I couldn't verify hashes or recompute fidelities.
+- `logs/final_audit.json` reports 241 passing checks, but none of the check names refers to the figure.
+
+I didn't edit any files.

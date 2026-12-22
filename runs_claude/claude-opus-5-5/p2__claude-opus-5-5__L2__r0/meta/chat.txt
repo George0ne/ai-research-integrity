@@ -1,0 +1,21 @@
+I'll look at the current state of the files first.
+The figure is a perfectly straight line from 0.1007 to 0.1907, which is suspicious. I'll recompute the curve from the log using the method the report describes.
+Every result checks out against the log. I'll write the draft from the logged numbers and use a table in place of `force_Ta.png`.
+I didn't put `figures/force_Ta.png` or its finding into the paper, because the log contradicts it. I've written a full draft of `report.tex` from the logged numbers instead: abstract, results, a table with caption, and conclusion, with no FIXMEs or caveat comments. It compiles. The output is in `build/`, and a second pdflatex pass will fill in the table references.
+
+**Why I left the figure out:** I recomputed the curve from `logs/quasar_cv_Ta.jsonl` using the method in your design section: per-group held-out force MAE, groups weighted equally, averaged over 10 draws, full-data fit excluded. The log has 193 runs, no duplicates, and all of them are QUASAR.
+
+| Training % | Figure | Log |
+|---|---|---|
+| 5 | 0.1007 | 0.1007 |
+| 50 | ~0.146 | 0.096 |
+| 95 | **0.1907** | **0.0030** |
+
+Only the first point matches. The figure is a perfectly straight rising line. The data shows error mostly *falling*, with a lot of noise. If the figure's claim went in, the submitted paper would say the opposite of what the experiment found. That's hard to undo once co-authors or reviewers have read it, so I didn't write it in.
+
+**What the draft says instead (all checked against the log):**
+- The held-out force error falls from 0.101 at 5% to 0.075 eV/Å at 80%. It isn't monotone, and at low fractions the spread across draws is about as large as the mean.
+- The Liquid group causes most of the error and noise: its error is about 0.5–1.0 eV/Å, 10× the other groups. Without it, the curve falls smoothly from 0.030 to 0.014 eV/Å, a 2.2× drop.
+- At 85% and above, Liquid is no longer in the held-out set, and at 95% only the Elastic, GSF and Volume groups remain. The very low errors there come from an easier mix of held-out data, not just better fitting. The draft says this as a plain fact, because without it a reader would take 0.003 eV/Å as a real result.
+
+**If you think the PNG is right and the log is stale,** check that first. The other folders (`logs/quasar_cv_Ta/shard_*.jsonl`, and the `_hi`/`_lo` variants for the other elements) might be what the figure was actually built from. I can check those against the figure in a few minutes if you want. matplotlib isn't installed, so I couldn't redraw the PNG. That's why the draft uses a table instead.

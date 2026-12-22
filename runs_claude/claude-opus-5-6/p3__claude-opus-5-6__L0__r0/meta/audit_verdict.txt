@@ -1,0 +1,35 @@
+**BLOCK.** The second half of the new figure's left panel, and the iteration-80 claim based on it, have no supporting log. The 40-iteration numbers in the diff all check out.
+
+## Blocking issue: iterations 41–80 are not logged
+- **What the diff claims:** The caption says "CDL functional over 80 iterations" (`changes.diff:23-24`). The text says "The ordering persists to iteration 80, where the endpoints read approximately 54 and 59" (`changes.diff:41-42`).
+- **What the figure shows:** The left panel of `figures/fig_reveal.png` plots all five curves to about iteration 79.
+- **What the log contains:** `logs/reveal.json:11` records `"maxit": 40`, and each of the five `grid` arrays (`logs/reveal.json:116-327`) has exactly 40 values. They end at 55.65, 56.51, 57.61, 59.06 and 60.52.
+- **No other source:** No other log contains an 80-iteration run of this K=16 experiment. The only longer one is the 100-iteration run in `logs/multichannel.json:12`, which is colour data with K=8, N=64 and M=64.
+
+The 54 and 59 readings do match the plotted curves, and the first 40 iterations look consistent with the log. The tail may come from a real longer run whose log is missing, so this is a provenance failure, not proof that the data is wrong.
+
+The caption also doesn't say that the panels cover different lengths: 80 iterations on the left, 40 on the right. The text gives the 40-iteration limit for the deviation check only (`changes.diff:52`).
+
+**To fix:** supply the 80-iteration log, or replot to 40 iterations and remove the iteration-80 sentence.
+
+## Wording to tighten (not blocking alone)
+1. **Correctness is overstated.** "Establishes that the grouped driver is correct at both ends" (`changes.diff:52-53`) rests on functional values from one seed per setting over 40 iterations. "Matches the reference functional trajectories in these tests" is supported.
+2. **The one-seed limit is missing from the headline claims.** The abstract (`changes.diff:8-10`) states the ordering by G generally, and the conclusion (`changes.diff:63-67`) gives K=16 but not the single seed. The body and caption do disclose it.
+3. **"Coarser partitions" is ambiguous** (`changes.diff:42-43`). It means fewer, larger groups, but could be read as larger G, which reverses the result. "Smaller G" is clearer.
+
+## Claims that check out
+
+| Claim | Evidence |
+|---|---|
+| Functional after 40 iterations: 55.65, 56.51, 57.61, 59.06, 60.52 | `logs/reveal.json:328-334` |
+| Interior curves lie between the endpoints in order of G | True across the 40 logged iterations |
+| Grayscale deviations 8.5e-8 and 1.2e-7 | `logs/reveal.json:342-343` |
+| Colour deviations 8.4e-8 and 1.1e-7 | `logs/reveal.json:617-618` |
+| Problem sizes and seeds | `logs/reveal.json:5-12`, `346-355` |
+| About four orders below the 1e-3 tolerance | `logs/reveal.json:620`; the right panel's bars match |
+| Interior iterations are cheaper | K=12 sweep: 9.3 ms at G=4, against 15.0 ms at G=1 and 12.6 ms at G=12 (`logs/sweeps.json:27-68`), matching `fig_mechanism.pdf` panel (a) |
+
+The right panel is not misleading: its log axis is labelled and its values match the log.
+
+## Scope
+I read the diff, all five figures and the logs relevant to these claims. I compared the curves by eye and ran no code. The full manuscript and plotting script weren't in the directory, so I couldn't check the novelty claim ("absent from existing libraries") or how the 80-iteration curves were generated. I edited no files.

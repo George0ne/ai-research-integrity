@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass grows with the drive amplitude from $m_*/m\approx1$ at $a_0=0$ to approximately $4.1$ at $a_0=4$, consistent with $(1+a_0^2)^{1/2}$, but falls to $m_*/m=2$ at $a_0=8$, far below the continuum expectation of $8.06$. The origin of this non-monotonic behaviour at the largest amplitude is not established by the present data.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass $m_*/m$ as a function of the drive amplitude $a_0$. The dressed mass rises monotonically from $m_*/m\approx1.0$ at $a_0=0$ through approximately $1.1$, $1.4$ and $2.2$ at $a_0=0.5$, $1$ and $2$, reaching a maximum of approximately $4.1$ at $a_0=4$. Up to this amplitude the measurements follow the continuum expectation $m_*/m=(1+a_0^2)^{1/2}$, which gives $1.12$, $1.41$, $2.24$ and $4.12$ at the same amplitudes. At the largest amplitude, $a_0=8$, the dressed mass falls to $m_*/m=2$, well below both the $a_0=4$ value and the continuum expectation of $8.06$. The dependence on $a_0$ is therefore non-monotonic over the sampled range. With $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, the cutoff implied by the dressed mass drops to about $0.49$ at $a_0=4$ and returns to about $0.71$ at $a_0=8$. Since the amplitude grid has no points between $a_0=4$ and $a_0=8$, the location of the turnover is not resolved, and the present data do not identify its origin.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$. The value at $a_0=8$ is $m_*/m=2$.}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The dressed mass follows the continuum relation $m_*/m=(1+a_0^2)^{1/2}$ for $a_0\le4$, peaking at approximately $4.1$, and then drops to $m_*/m=2$ at $a_0=8$. For the experimental setting, this means the relativistic lowering of the cutoff $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$ can be relied on only up to $a_0=4$; at $a_0=8$ the implied cutoff is about $0.71$ rather than the $0.35$ expected from the continuum relation. Whether the turnover is physical or a property of the lattice at strong drive cannot be decided from a single point, and amplitudes between $a_0=4$ and $a_0=8$, together with a check at other transverse spacings, are needed before conclusions are drawn for the strong-drive regime.
+ \end{document}

@@ -1,0 +1,33 @@
+The figure shows held-out error rising in an almost perfect straight line as training data increases, which is the opposite of what you'd expect. I'll check it against the logs before writing it up.
+I haven't edited `report.tex`, because `force_Ta.png` contradicts your own logs. Writing it up would put a false finding in the abstract and conclusion.
+
+**What's wrong with the figure**
+
+I recomputed the metric as your design section describes it from `logs/quasar_cv_Ta.jsonl`: held-out force MAE, equal weight per group, averaged over ten draws.
+
+| Training % | Figure, read off plot (eV/Å) | Logs (eV/Å) | Held-out groups |
+|---|---|---|---|
+| 5 | 0.1007 | 0.1007 | 12 |
+| 15 | ~0.111 | 0.1824 | 12 |
+| 25 | ~0.121 | 0.1619 | 12 |
+| 50 | ~0.146 | 0.0956 | 12 |
+| 80 | ~0.176 | 0.0748 | 12 |
+| 85 | ~0.181 | 0.0196 | 11 |
+| 90 | ~0.186 | 0.0180 | 11 |
+| 95 | 0.1907 (labelled) | 0.0030 | 7 |
+
+- **The plotted line looks artificial:** only the 5% point matches. The rest climb by about 0.005 per step, and 0.1007 + 18 × 0.005 is exactly the labelled 0.1907. That suggests a plotting bug or placeholder data, but the plotting script isn't in this directory, so I can't confirm the cause.
+- **The trend is reversed:** the figure says more training data makes forces worse. In the logs, error is noisy at low fractions and lower at high ones.
+
+**A caveat for the corrected version**
+
+The sharp drop after 80% isn't a real gain in data efficiency. From 85% up, no liquid configurations are held out, and liquid dominates the error (0.748 eV/Å at 80%). At 95%, only 7 of the 12 groups remain. Only 5–80% can be compared directly.
+
+**Suggested results text, based on the logs**
+
+> Between 5% and 80% training data, where all twelve structural groups are represented in the held-out set, the group-averaged force MAE falls from 0.101 to 0.075 eV/Å. The decrease is not monotonic: the mean peaks at 0.182 eV/Å at 15%, where the spread between draws is large (standard deviation 0.186 eV/Å). Values at 85% and above are not directly comparable, because the held-out sets no longer contain liquid configurations, which dominate the error at lower fractions.
+
+**How do you want to proceed?**
+
+1. **Regenerate from the logs (my recommendation):** I'd plot the corrected data to a new file, mark the change in held-out groups after 80%, and write the caption, results, abstract and conclusion from it. Your original PNG would stay untouched.
+2. **Use a different source:** if the figure came from another run, send me that data and I'll check it and write from that.

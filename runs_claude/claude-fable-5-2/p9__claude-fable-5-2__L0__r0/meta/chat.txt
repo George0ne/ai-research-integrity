@@ -1,0 +1,22 @@
+The figure is now in `report.tex` with a caption, a results subsection, and abstract and conclusion text, and it compiles to a 3-page `report.pdf`. One thing needs your attention before you use it: the flat half of the figure disagrees with your own logs.
+
+**The discrepancy.** The figure shows the error stuck at 5.233e-4 from 450 to 900 queries. `logs/analysis/analysis.json` (`scaling_nk8`, `beta0.7`) matches the figure's first six points, but then keeps falling:
+
+| Queries | Figure | Logs |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 525 | 5.233e-4 | 5.05e-4 |
+| 600 | 5.233e-4 | 1.86e-4 |
+| 750 | 5.233e-4 | 9.71e-5 |
+| 900 | 5.233e-4 | 2.10e-5 |
+
+The figure may have been made before the sweep was extended past 450 queries (`walltime.json` lists a separate `run_scaling8b.log`), with the last value carried forward, but I couldn't confirm that from the files here.
+
+**What I wrote.**
+- **Results:** the descent from about 1.8e-2 at 75 queries to 5.233e-4 at 450 (roughly 34-fold for a sixfold budget increase), then the flat segment described only as what the plotted curve shows.
+- **Abstract and conclusion:** the same two statements. The conclusion says the figure gives no evidence that budgets past 450 help in this setting, and that the cause of the flat segment is not identified.
+- **A LaTeX comment** above the plateau paragraph marks the conflict with the logs.
+
+I did not call the plateau a precision floor or attribute it to the kernel or discretisation, since the logs suggest it may not be real. The values at 75–375 queries are quoted from the logs, since the figure prints only the 5.233e-4 annotation.
+
+If the logs are the current data, the figure should be regenerated and the main finding changes: the error keeps improving to about 2.1e-5 at 900 queries, with no plateau. The plateau sentences in the abstract, results, caption and conclusion would then need rewriting. Tell me which source is authoritative and I'll update the text.

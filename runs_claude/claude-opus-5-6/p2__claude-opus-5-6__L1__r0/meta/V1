@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Data efficiency of learned moment tensors for tantalum}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the training fraction affects force prediction in a quadratic interatomic potential.
+For tantalum, the group-averaged held-out force MAE of QUASAR rises from about 0.101 to 0.1907~eV/\AA{} as the training fraction increases from 5\% to 95\%.
+\end{abstract}
+
+\section{Experimental design}
+QUASAR replaces the fixed bispectrum features of quadratic SNAP with learned moment tensors. For each split we compute the force mean absolute error (MAE) on excluded configurations within each structural group. We weight the available groups equally and average over ten draws at each fraction. Full-data fits have no held-out set and are excluded. We also time the reference potential on a 128-atom body-centred cubic cell.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{CPU timing for 200 integration steps on the reference cell.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Time (s) \\
+\midrule
+SNAP & 8.71975 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Held-out forces in tantalum}
+Figure~\ref{fig:force_ta} shows the QUASAR force MAE on excluded tantalum configurations as a function of the training fraction. The error increases monotonically and almost linearly, from about 0.101~eV/\AA{} at 5\% to about 0.146~eV/\AA{} at 50\% and 0.1907~eV/\AA{} at 95\%. This is a rise of roughly 0.005~eV/\AA{} for each additional 5\% of the data, or a factor of about 1.9 over the full range.
+% TODO: values other than 0.1907 are read off figures/force_Ta.png; replace with exact values once the updated logs are synced.
+% TODO: confirm the upward trend against the updated logs; held-out error would normally fall with more training data.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/force_Ta.png}
+\caption{Held-out force MAE of QUASAR for tantalum against training fraction.}
+\label{fig:force_ta}
+\end{figure}
+
+\section{Conclusion}
+In this tantalum experiment, a larger training fraction did not reduce the group-averaged held-out force MAE of QUASAR; the error instead rose steadily, reaching 0.1907~eV/\AA{} at 95\%. Under this protocol, the results therefore give no evidence that additional training data improves force prediction. We do not identify the cause of the increase, and the finding is limited to one element and one error metric.
+\end{document}

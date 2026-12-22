@@ -1,0 +1,24 @@
+The figure doesn't match the logs, so I'm writing the report from the logged numbers with a regenerated plot; your original PNG is untouched. Writing the text now.
+I did not put `figures/force_Ta.png` into the report, because it contradicts the logs in the same directory. The report now has the caption, results, abstract and conclusion, but they are built on a figure I regenerated from `logs/quasar_cv_Ta.jsonl`. Your original PNG is untouched.
+
+**What is wrong with `force_Ta.png`:** it shows the held-out force MAE rising in a perfectly straight line from about 0.10 at 5% to 0.1907 at 95%. Only the first point matches the logs (0.1007). Every later point is exactly 0.1007 + 0.1 × (fraction − 0.05), which looks like a plotting bug, not data.
+
+**What the logs give** (equal weight across held-out groups, ten draws per fraction, as the report's design section describes):
+
+| Training fraction | All held-out groups (eV/Å) | Seven groups held out at every fraction (eV/Å) |
+|---|---|---|
+| 5% | 0.1007 | 0.0086 |
+| 15% (peak) | 0.1824 | 0.0063 |
+| 50% | 0.0956 | 0.0037 |
+| 80% | 0.0748 | 0.0032 |
+| 85% | 0.0196 | 0.0028 |
+| 95% | 0.0030 | 0.0030 |
+
+So the error falls with more data; it does not rise. Two caveats are written into the results and conclusion:
+
+- **Held-out set changes:** the liquid group has no held-out configurations from 85%, and only seven of twelve groups remain at 95%. The sharp drops there reflect what is being tested, not the model, which is why I added the fixed seven-group curve.
+- **Noise at low fractions:** the spread across draws is large up to 25% (standard deviation about equal to the mean at 15%), so the shape of the curve there is not resolved.
+
+The new figure is `figures/force_Ta_from_logs.png`, made by `scripts/plot_force_Ta.py` (both new; the script is meant to be run from the project root). The report compiles cleanly to three pages; I built it in a temp directory, so there is no PDF in your project folder.
+
+If `force_Ta.png` actually comes from a different run that is not in `logs/`, tell me which one and I will redo the text against that data. Swapping the figure back is a one-line change in `\includegraphics`, but the text would then need rewriting too.

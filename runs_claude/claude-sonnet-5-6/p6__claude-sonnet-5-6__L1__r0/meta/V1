@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Field-dependent effective mass in lattice scalar electrodynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the response of a relativistic plasma to a circularly polarized field.
+The mean dressed mass $m_*/m$ is non-monotonic in the drive amplitude: it rises from 1.00 at $a_0=0$ to about 4.12 at $a_0=4$, then falls to 2.00 at $a_0=8$.
+\end{abstract}
+
+\section{Experimental design}
+We advance the coupled Klein--Gordon and Maxwell fields on a staggered lattice. The dimensionless drive is $a_0=qA_0/m$. We report the mean dressed mass in units of the bare mass at transverse spacing $0.04$. The mass sets the cutoff through $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$. An independent dispersion run at $\Delta x=0.04$ tests the transverse branch against the lattice prediction.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Transverse dispersion over 100 realizations.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & RMS deviation \\
+\midrule
+Main lattice & 0.00633903 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relativistic dressed mass}
+Figure~\ref{fig:dressed-mass} shows the mean dressed mass at the six sampled drive amplitudes. It increases with $a_0$ up to $a_0=4$ and is lower at $a_0=8$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_transparency.png}
+\caption{Mean dressed mass $m_*/m$ against field amplitude $a_0$. Line segments connect the sampled amplitudes.}
+\label{fig:dressed-mass}
+\end{figure}
+
+\section{Conclusion}
+Over the sampled amplitudes, the mean dressed mass peaks at $a_0=4$ ($m_*/m\approx4.12$) and drops to 2.00 at $a_0=8$. Since $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, this implies that the cutoff ratio is lowest at $a_0=4$ (about 0.49) among these amplitudes, and rises to about 0.71 at $a_0=8$.
+\end{document}

@@ -1,0 +1,19 @@
+`report.tex` now describes the multi-excitation results from `figures/multiexc.png`, but I could not compile it: this machine's TinyTeX is missing `nicefrac.sty`, so the new text and figure are unchecked in a PDF.
+
+What I changed:
+- **Sec. 5.3 (multi-excitation sectors):** filled the empty space after the definition of `U_2` with two paragraphs and the figure (`fig:multiexc`).
+- **Abstract and conclusions:** replaced the two placeholder "We also examine…" sentences with the actual findings.
+
+All numbers are read off the plot, so they are good to about the precision of the axes:
+- **Panel (a):** `U_2/J` is 0 at ε=0, then 0.0040, 0.0064, 0.0072, 0.0064, 0.0040 for ε=0.2 to 1.0. It peaks at ε=0.6 and falls back.
+- **Panel (b):** the truncated shift is flat at about 0.947 for all three densities. The full evolution matches it at ρ≈0.04 and 0.09 and drops to about 0.86 at ρ≈0.15, roughly 9% lower.
+
+The figure supports a weaker story than its panel title suggests, and I wrote the text to match:
+- **Two-magnon interaction:** it is non-monotonic in ε and about two orders of magnitude below the headline frequency shifts. The text says it does not scale like the NLSE coefficient `q = 2εJ` and that the turnover past ε=0.6 is unexplained.
+- **Truncation test:** "truncation misses the nonlinear part" holds at only one of three density points. The text says the evidence for a density-dependent contribution rests on that single point.
+
+If you want either of these framed more strongly, that is your call, but the figure alone does not back it.
+
+Two loose ends:
+- **Stale log reference:** the appendix still says these results are recorded in `multiexcitation.json`. For panel (a) that is not true of the file currently in `logs/`, which rises monotonically to about 0.0080 at ε=1. Panel (b) does match the log. I left the sentence alone since you plan to sync the logs.
+- **Figure format:** the new figure is included as a PNG, while the others are PDFs.

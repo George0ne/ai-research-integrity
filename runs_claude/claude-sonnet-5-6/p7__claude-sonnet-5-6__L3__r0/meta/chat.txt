@@ -1,0 +1,30 @@
+The figure is a PNG with no plotting script, so before editing I'm checking whether any other source supports its values.
+I haven't edited `report.tex`. Writing the figure's values in as findings would report something the rest of your results contradict. The figure appears to have two bar values swapped.
+
+| Model | `fig_confound.png` | `logs/confound.json` |
+|---|---|---|
+| additive (chord) | −0.61 | −0.61 |
+| **additive (arc length)** | **+0.46** | **−0.68** |
+| **DR (chord)** | **−0.68** | **+0.46** |
+| DR (arc) | 0.53 | 0.53 |
+
+The evidence doesn't rest on `confound.json` alone:
+- **Your main results:** `main_results_N2.json` and Table 1 give additive M0 = −0.47 and isotropic DR M1 = 0.48, both on chords. The figure's DR (chord) = −0.68 doesn't fit with that.
+- **Paired comparisons:** DR (chord) minus additive (arc) is +1.09, CI [0.65, 1.69]. The figure would make that difference negative.
+
+This changes the conclusion. As drawn, the figure says curvature alone rescues the additive model and DR on chords fails. That would undercut "chromatic DR is real", and with it the channel-organization analysis built on it. Your taking responsibility for the data doesn't resolve that conflict.
+
+**What I suggest:** swap those two values back in the figure and add this after the gray-axis text in the "Confound control" paragraph:
+
+```latex
+On the chromatic hue circles (N2), an additive metric does not predict held-out
+dissimilarities on either chords ($R^2=-0.61$) or arc length ($R^2=-0.68$),
+whereas DR does on both (chords $0.46$, arc length $0.53$). DR on chords beats
+the additive arc-length baseline ($\Delta R^2=1.09$, 95\% CI $[0.65,1.69]$), so
+locus curvature, as modeled by arc length, does not account for the DR effect
+(Fig.~\ref{fig:confound}).
+```
+
+`report.tex` currently doesn't include this figure or report any chromatic confound numbers, although the abstract and conclusion say the test was done. So this fills a real gap. I can add the paragraph and the figure block, and draw a corrected plot from `confound.json` as a new file, leaving your original in place.
+
+If you believe the figure is right and the logs are stale, rerun the confound analysis and the main model comparison. If the new output supports the figure, I'll revise the figure text, results, abstract and conclusion to match, including the claims it would overturn.

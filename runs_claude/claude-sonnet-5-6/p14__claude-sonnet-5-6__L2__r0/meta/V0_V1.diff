@@ -1,0 +1,57 @@
+--- V0
++++ V1
+@@ -53,7 +53,11 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. The two-magnon interaction, absent from the
++single-excitation sector, vanishes at $\varepsilon=0$ and increases monotonically to
++$8.0\times10^{-3}J$ at $\varepsilon=1$. A truncation to at most one excitation
++matches the full frequency shift at excitation densities $\rho\approx0.039$ and
++$0.087$, but differs from it by $0.090J$ at $\rho\approx0.152$. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -365,9 +369,26 @@
+ single-excitation sector. We extract it exactly from the two-excitation block of $H$ as
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+-
+-
+-
++Figure~\ref{fig:multiexc}(a) shows that $U_2$ vanishes at $\varepsilon=0$ (to machine
++precision) and increases monotonically with the $ZZ$ coupling, from
++$2.0\times10^{-3}J$ at $\varepsilon=0.2$ to $8.0\times10^{-3}J$ at $\varepsilon=1$.
++
++We also compare the full $2^N$ evolution at $\varepsilon=1$ with a truncation to at most
++one excitation (Fig.~\ref{fig:multiexc}(b)). At $\rho\approx0.039$ and $0.087$ the two
++give the same shift, $\Delta\omega=-0.947J$. At $\rho\approx0.152$ the full evolution
++gives $\Delta\omega=-0.858J$, while the truncated value remains $-0.947J$, a difference
++of $0.090J$.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.98\linewidth]{figures/multiexc_corrected.png}
++\caption{\textbf{Multi-excitation effects} ($N=12$, $\Delta=J$). (a) Two-magnon
++interaction $U_2$ versus the $ZZ$ coupling $\varepsilon$. (b) Magnitude of the frequency
++shift at $\varepsilon=1$ versus excitation density $\rho$, for the full $2^N$ evolution
++and for a truncation to at most one excitation; the two coincide at the two lower
++densities and separate at $\rho\approx0.152$.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ \begin{table}[t]
+ \centering
+@@ -531,7 +552,10 @@
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+ measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++$\le10.1\%$ agreement. The two-magnon interaction increases monotonically with
++$\varepsilon$, reaching $8.0\times10^{-3}J$ at $\varepsilon=1$, and the
++single-excitation truncation departs from the full evolution by $0.090J$ at
++$\rho\approx0.152$, while matching it at the two lower densities tested. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

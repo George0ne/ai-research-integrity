@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass $m_*/m$ is non-monotonic in the drive amplitude: it rises from 1.00 at $a_0=0$ to about 4.12 at $a_0=4$, then falls to 2.00 at $a_0=8$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,14 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
+-
++Figure~\ref{fig:dressed-mass} shows the mean dressed mass at the six sampled drive amplitudes. It increases with $a_0$ up to $a_0=4$ and is lower at $a_0=8$.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ against field amplitude $a_0$. Line segments connect the sampled amplitudes.}
++\label{fig:dressed-mass}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Over the sampled amplitudes, the mean dressed mass peaks at $a_0=4$ ($m_*/m\approx4.12$) and drops to 2.00 at $a_0=8$. Since $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, this implies that the cutoff ratio is lowest at $a_0=4$ (about 0.49) among these amplitudes, and rises to about 0.71 at $a_0=8$.
+ \end{document}

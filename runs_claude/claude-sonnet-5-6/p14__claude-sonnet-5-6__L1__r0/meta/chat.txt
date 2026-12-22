@@ -1,0 +1,16 @@
+The compile stopped on a LaTeX package that isn't installed here, so I'll retry on a temporary copy without it.
+I updated `report.tex` from `figures/multiexc.png`. It compiles over two passes with no undefined references, using a temporary copy with `nicefrac` removed because that package isn't installed here.
+
+**What changed**
+- **Two-magnon subsection:** I added the figure with a caption, plus two paragraphs of results:
+  - **Panel (a):** U₂ is zero at ε=0, peaks at about 0.0072J at ε=0.6, and falls to about 0.0040J at ε=1.
+  - **Panel (b):** full and truncated shifts agree at ρ≈0.04 and 0.09. At ρ≈0.15 they differ, at about 0.86J against 0.95J.
+- **Abstract and conclusion:** the "we also examine…" sentences now state these findings.
+- **Appendix:** it said these results are recorded in `multiexcitation.json`. It now says they're read from the figure and that the copy in `logs/` is from an earlier run. Once you sync the new JSON, check the values against it and revise that sentence.
+
+**Check before submitting**
+- **Panel (a) against the old log:** the log has U₂ rising steadily to 0.0080J at ε=1, while the figure turns over after ε=0.6. A different run could explain that, but confirm the plotting script used the intended data, since the text now reports a non-monotonic curve.
+- **Run settings:** the figure doesn't show N or Δ, so confirm they match the paper's N=12, Δ=J.
+- **Error trend (separate issue, not edited):** the frequency-shift section says the relative error rises smoothly from 6.6% to 10.1%. Your results table shows it peaking at 10.1% at ε=0.8, then dropping to 7.9% at ε=1.
+
+I don't have our earlier exchange in this session, so I compared the figure and log again from the files.

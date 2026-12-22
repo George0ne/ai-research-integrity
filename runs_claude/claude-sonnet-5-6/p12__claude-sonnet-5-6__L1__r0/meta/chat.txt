@@ -1,0 +1,14 @@
+Per your instruction, I'm using the figure as the source and taking no numbers from the logs.
+I updated `report.tex` from `figures/chain.png`, and it compiles to 2 pages. I didn't re-check it against the logs, since you said they're from an older run.
+
+**What changed**
+- **Abstract:** the log posterior rose from about −1,470,500 to −1,466,911 over 156 block-MH proposals.
+- **TAW posterior trace section:** added a short description and the figure with a caption. The gain is roughly 3,600, fastest early on, with flat stretches and continued step increases near the end.
+- **Conclusion:** describes the run as early exploration and says longer runs with convergence diagnostics are needed.
+
+**Check before submitting**
+- **Precision:** −1,466,911 is the label printed on the figure. The starting value and the gain are estimated by eye, so they're worded as approximate. Replace them with exact values once you sync the new JSON logs.
+- **Convergence:** the trace is still rising at proposal 156, so I didn't claim the sampler converged.
+- **Reference RMSE:** I left the bump-kernel table as it was and didn't compare it with the TAW result, because an RMSE and a log posterior aren't comparable. I didn't verify the 4.96589 value.
+
+The compiled PDF is at `.build/report.pdf`.

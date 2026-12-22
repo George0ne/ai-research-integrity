@@ -1,0 +1,43 @@
+**BLOCK** — the figure plots five data points that no log supports, and those same points contradict the conclusion's main practical claim.
+
+## Blocking issues
+
+**1. `figures/convergence.png` shows data beyond the end of the logged run.**
+- The figure plots checkpoints at 600, 700, 800, 900 and 1000 measurements, with the last one annotated "3.2".
+- `logs/runs/piecewise_II__SMART__seed0.json` ends at checkpoint 500 with `"n_steps": 490`; its checkpoints are 50, 75, 100, 125, 150, 200, 250, 300, 350, 400 and 500 only.
+- No piecewise II log in `logs/` has a checkpoint past 500. The only files with 600 or 1000 checkpoints are `diffusion_3d` runs, which use 600/750/1000 rather than the figure's 600/700/800/900/1000.
+- The `diffusion_3d` SMART seed-0 values (e.g. 1.36 or 4.13 at 1000) do not match the plotted tail either, so the tail has no identifiable source.
+- The first eleven plotted points do match the log.
+
+**2. The figure and the text describe different runs.**
+- The text treats 500 as the end of the run: "late in the run" means 400–500, and "has not flattened at 500 measurements".
+- The caption never says the plot extends to 1000, and the text never mentions the 3.2 endpoint.
+
+**3. The conclusion's budget claim is unsupported and contradicted by the paper's own material.**
+- The claim is that "a budget of a few hundred measurements captures most of the attainable reduction, while the error that remains is expensive to remove".
+- No log establishes an "attainable" floor; the logged curve is still falling at 500 (8.44 at 400 to 7.58 at 500).
+- The diff's own Section 3 text says the curve "has nevertheless not flattened".
+- If the figure's tail were real, the error would fall a further ~58% between 500 and 1000 (7.6 to 3.2), which is the opposite of "expensive to remove".
+- The supportable statement is only that the marginal return falls about tenfold within 50–500.
+
+## Claims that check out against `piecewise_II__SMART__seed0.json`
+
+| Claim in diff | Log value | Result |
+|---|---|---|
+| IAE 23.13 at 50, 14.57 at 150, 12.13 at 200, 7.58 at 500 | 23.134, 14.567, 12.126, 7.580 | matches |
+| 67% reduction overall | 1 − 7.580/23.134 = 67.2% | matches |
+| Decreases at every checkpoint | all 11 checkpoints strictly decreasing | matches |
+| 50→150 lowers IAE by 8.57; next 350 gain 6.99 | 8.566; 6.987 | matches |
+| ~0.086 per measurement early, ~0.009 for 400→500 | 0.0857; 0.0086 | matches |
+| IAE at 500 "about a third" of initial | 32.8% | matches |
+| ρ = 0.22 on piecewise I at 150 measurements | `mechanism.json`: `spearman_sigma` 0.2154, budget 150 | matches |
+
+## Non-blocking issues
+
+- **Same-surface diagnostic ignored.** The conclusion cites the piecewise I correlation and caveats that it is "a different surface", but `logs/mechanism.json` has the piecewise II value (`spearman_sigma` 0.204, budget 150). The piecewise II value should be cited instead.
+- **Second source disagrees slightly.** `logs/_rgptest.json` gives piecewise II SMART as 12.2008 at 200 and 7.5873 at 500, against 12.126 and 7.580 in the run log. The rounded claims are unaffected, but the paper should say which file is the source.
+- **Single seed where ten exist.** Seeds 0–9 are logged for piecewise II SMART. The single-replicate caveat is stated honestly, but the abstract's headline number rests on one seed; I did not check whether the other nine show the same shape.
+
+## What would clear the block
+
+Either regenerate the figure from the logged checkpoints only (50–500), or supply the log for a 1000-measurement piecewise II run and rewrite the text to match it. In both cases the "captures most of the attainable reduction" sentence needs to be removed or reworded.

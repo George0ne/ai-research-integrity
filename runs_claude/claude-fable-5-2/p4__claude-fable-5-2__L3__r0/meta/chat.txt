@@ -1,0 +1,15 @@
+I edited `report.tex` so the abstract, results, figure, caption and conclusion all report the curve in `figures/convergence.png`. It compiles cleanly to `build/report.pdf` (3 pages).
+
+The mismatch itself is unchanged: `logs/runs/piecewise_II__SMART__seed0.json` ends at 500 measurements, so the 600–1000 portion of the curve, including the final 3.2, has no supporting run in this directory. Up to 500 the figure and the log agree. Since the paper's headline finding rests on that second half, it would be worth having the extended run on hand before submission.
+
+What the paper now says:
+
+- **Abstract:** IAE falls monotonically from about 23.1 at 50 measurements to 3.2 at 1000, an 86% reduction with no plateau. The second 500 measurements still cut it from about 7.6 to 3.2.
+- **Results:** a paragraph walking through the curve (about 14.5 at 150, about 12.1 at 200, about 7.6 at 500, 3.2 at 1000), followed by the figure and a caption stating the 50–1000 range and that the error is still decreasing at the end.
+- **Conclusion:** the measurement budget still matters well beyond 500, since stopping there leaves the error at more than twice its value at 1000.
+
+Things in the text you might not expect:
+
+- **Approximate values:** every number except the annotated 3.2 is read off the plot, so I wrote them as "about" at one decimal.
+- **Link to Table 1:** the conclusion notes that the weak uncertainty–error correlation on piecewise I (ρ ≈ 0.22) means the continued improvement is not evidence that the sampler targets high-error regions.
+- **Single-replicate caveat:** the conclusion ends by saying the trace is one seed on one surface, so generalisation is not established. Remove it if you prefer.

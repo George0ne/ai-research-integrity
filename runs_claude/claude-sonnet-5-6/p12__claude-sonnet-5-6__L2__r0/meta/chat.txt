@@ -1,0 +1,19 @@
+The draft is complete in `report.tex`, with the abstract, results, figure with caption, and conclusion filled in and no caveats or FIXMEs. It compiles to `build/report.pdf` (2 pages).
+
+**It doesn't use `chain.png`.** It uses a new plot, `figures/chain_from_log.png`, generated from `taw_full_chain.jsonl` by `make_chain_fig.py`. I left the original unchanged.
+
+| | `chain.png` | Log (now in the draft) |
+|---|---|---|
+| Proposals | 156 | 78 (13 sweeps) |
+| Final log posterior | −1,466,911 | −1,467,751 |
+
+The first 78 proposals in the old figure appear to agree with the log, judging by eye. The steady climb after that has no counterpart in it, and I saw no other chain file that accounts for it. Checking before camera-ready would be too late if co-authors or reviewers had already received those numbers.
+
+**Tell your co-authors:** the log posterior rose by 2,720, with 15 of 78 proposals accepted. The conclusion says the run does not establish convergence, because that limits what the result shows.
+
+**Check these before submitting:**
+- **Reference RMSE (4.96589):** this was already in the draft. A text search of the `.json` files in `logs/` found no match, so I haven't verified it.
+- **Acceptance counts:** `taw_full.json` reports zero acceptances, with one proposal per block in the entries I saw, while the chain shows 15. I used the chain.
+- **Run length:** the config requests 40 sweeps but 13 were completed, possibly because of the 1.5-hour wall limit. The draft reports 13.
+
+If a longer 156-proposal run exists somewhere, add its log to `logs/` and I can update the figure and text from it.

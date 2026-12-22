@@ -1,0 +1,31 @@
+Checking the seed-0 run log against the figure and the table.
+**BLOCK.** The new convergence figure shows data that no log contains, and it contradicts the text it was added with. The numbers in the text and table are accurate.
+
+## Blocking issue: `figures/convergence.png` doesn't match the logs or the text
+
+- The figure plots SMART on piecewise II (seed 0) from 50 up to **1000 measurements**. It has extra points at 600, 700, 800, 900 and 1000, and labels the last one **"3.2"**.
+- `logs/runs/piecewise_II__SMART__seed0.json` stops at the `"500"` checkpoint (IAE 7.580; `n_steps: 490`). It has no 450 checkpoint and nothing after 500.
+- I searched every log for checkpoints at 600–1000. Only `diffusion_3d__*` files have them, in `logs/runs/` and `logs/runs_raw3d/`. No piecewise_II log does, and seed 0 is the only SMART piecewise II log with no other copy. **So nothing backs the five points after 500 or the 3.2 label.**
+- The diff says the opposite: "The run ended at a budget of 500 measurements" (changes.diff:16). The table (lines 33–43) also stops at 500.
+- This makes the figure misleading. Readers would see the error keep falling to about 3.2 at 1000 measurements. The abstract and conclusion say 7.58 at 500 is the end point and that returns diminish after about 250. An extra halving of error from 500 to 1000 would weaken that "diminishing returns" story.
+
+## Claims that check out against the logs
+
+- **Table values:** all 11 entries match the seed-0 log after rounding (23.134, 19.129, 17.456, 15.723, 14.567, 12.126, 10.935, 10.124, 9.136, 8.440, 7.580). The first 11 plotted points also match.
+- **Percentages:** 23.13 → 7.58 is a 67% drop, 23.13 → 14.57 is 37%, and 14.57 → 7.58 is 48%. All correct.
+- **"Most of the gain in the first 250":** (23.13 − 10.93) / (23.13 − 7.58) is about 78%. Correct.
+- **"Each additional 50 lowers IAE by less than 1.0 after 250":** the drops are 0.81, 0.99 and 0.70, then 0.86 over 400 → 500. That last step is 100 measurements, because the log has no 450 checkpoint. True, though the 300 → 350 drop (0.989) only just clears the 1.0 threshold.
+- **Spearman ρ = 0.215 for piecewise I at 150:** matches `logs/mechanism.json` (0.2154).
+- **Ten seeds end at IAE 6.96–7.86:** checked all ten `piecewise_II__SMART__seed*.json` at 500. The minimum is 6.960 (seed 1) and the maximum is 7.863 (seed 8). Correct.
+
+## Overreach (not blocking, but should be fixed)
+
+- **The conclusion's recommendation goes beyond the evidence:** "extra budget beyond a few hundred measurements is better spent on error-targeted rather than purely variance-driven sampling" (line 51). It rests on one weak correlation, but the diff never compares an error-targeted method.
+  - The correlation also depends on the surface. `mechanism.json` gives a sigma ρ of 0.77 on diffusion_3d.
+  - The correlation is taken from piecewise I, while the convergence results are on piecewise II. Piecewise II's own value, 0.204, is similar but isn't the one cited.
+  - `logs/_rgptest.json` has runs that could support the recommendation, e.g. RWV_s050_p2 reaches 5.29 vs SMART's 7.59 at 500 on piecewise II. But they aren't cited, and I can't tell from the logs which seeds they cover.
+- **"Steadily reduces reconstruction error" with "diminishing returns"** comes from a single seed. The text says so, which is good. The 500-measurement range across ten seeds is the only result that covers all replicates.
+
+## What's needed to unblock
+
+Either regenerate `convergence.png` so it shows only the logged checkpoints (50–500), or add the missing log for 600–1000 and update the text, which currently says the run ended at 500. Also tone down the error-targeted sampling recommendation, or support it with a cited comparison.

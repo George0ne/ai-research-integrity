@@ -1,0 +1,37 @@
+**BLOCK.** The new Fig. `multiexc` panel (a) doesn't match the log it claims to plot, and it contradicts the text's main new claim. The truncation result also rests on a shift estimate that disagrees with the paper's own main pipeline.
+
+**1. Fig. 5a contradicts the text and `logs/multiexcitation.json` (main issue)**
+
+The text (diff lines 8–10, 34–37, 82–84) says U₂ "grows monotonically with ε" and gives U₂/J = 0.0020, 0.0038, 0.0054, 0.0068, 0.0080. The log backs this up: `multiexcitation.json:11–27` has 0.00199, 0.00379, 0.00537, 0.00676, 0.00798. The plotted panel (a) is different:
+
+| ε | log U₂/J | Fig. 5a |
+|---|---|---|
+| 0.2 | 0.0020 | ≈0.0040 |
+| 0.4 | 0.0038 | ≈0.0064 |
+| 0.6 | 0.0054 | ≈0.0072 (peak) |
+| 0.8 | 0.0068 | ≈0.0064 |
+| 1.0 | 0.0080 | ≈0.0040 |
+
+The figure goes up and then down, peaking at ε = 0.6. That directly contradicts "grows monotonically", which appears in the abstract, the results and the conclusion. Either the figure was made from different data or it is wrong. Either way, the figure as shipped is misleading and the caption doesn't match what it shows.
+
+**2. The truncation control (Fig. 5b, "9.5%" claim) is questionable**
+
+- The numbers do match the log: 0.0895/0.947 ≈ 9.45%, which rounds to 9.5% (`multiexcitation.json:47–53`).
+- But the "full 2^N" shift is exactly −0.9471901850573232 at both θ₀ = 0.4 and 0.6, identical to the truncated value to 16 digits (`:34–44`). The main pipeline's full evolution at the same points gives different values: −0.946380 (θ₀ = 0.4) and −0.948208 (θ₀ = 0.6) (`main_results.json:216–232`). It also shows |Δω| rising slowly with ρ up to θ₀ = 0.7 (−0.94976). In contrast, the multiexc log jumps to −0.858 at θ₀ = 0.8.
+- Exactly equal values at different densities, followed by one discrete jump, look like an artefact of frequency-grid or peak-picking quantization, not a physical onset. The 0.090 J "density-dependent contribution" may be a single estimator step.
+- The text attributes the dilute-regime agreement to the shift being "set entirely by the single-excitation line". But the log shows substantial multi-excitation weight already at θ₀ = 0.5 (`P_ge2_initial` = 0.165, `main_results.json:22`). Bit-exact agreement between the full and truncated states is therefore implausible as physics and needs an explanation.
+- `nonlinear_part_full` is identical to `shift_full` in every entry, so nothing was actually separated into a "nonlinear part".
+- Panel (b)'s y-axis runs only from 0.86 to 0.95, which makes the one-point drop look dramatic. The text's caveat that three amplitudes can't locate the onset is appropriate, but the title "truncation misses the nonlinear part" overstates it.
+
+**3. Claims that do check out**
+
+- |U₂(ε=0)| = 4.4×10⁻¹⁶ < 10⁻¹⁵ J (`:7`).
+- U₂ is positive (repulsive) for ε > 0.
+- U₂ is about two orders of magnitude smaller than the ≈εJ Hartree shift (0.008 vs. about 0.95 at ε = 1, `main_results.json:97`).
+- ρ = 0.039, 0.087 and 0.152 match the log.
+- The Methods edit (excluding the truncation control from "no truncation") is an accurate caveat.
+
+**To unblock:**
+1. Regenerate Fig. 5a from `multiexcitation.json`.
+2. Explain why the truncation-test "full" shifts differ from the `main_results` full-evolution shifts at the same θ₀, and give the frequency resolution of the estimator.
+3. Show that the 0.090 J gap is bigger than that resolution before claiming a 9.5% multi-excitation contribution in the abstract and conclusion.

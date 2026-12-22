@@ -1,0 +1,24 @@
+The figure is readable. I'll pin down exactly how it differs from the logs so I can describe that accurately, then make the edit.
+I've updated `report.tex` to report the figure as drawn, but **the figure's legend appears to be swapped, so I don't think this version should be submitted yet.** The text now says that giving the network the *correct* code makes it worse on every split, and the logs show the opposite.
+
+I know you asked me not to defer to the logs, and I didn't use them in the paper. But this isn't noise or a different run: the eight values match `logs/final_aggregate_metrics.json` to the figure's precision, with the two conditions exchanged:
+
+| Split | Figure: correct | Figure: shuffled | Logs: correct (`normal`) | Logs: shuffled (`shuffled_code`) |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | 0.00468 | 0.401 |
+| New Gaussian | 0.387 | 0.149 | 0.149 | 0.387 |
+| New family | 0.543 | 0.145 | 0.145 | 0.543 |
+| New pairing | 0.404 | 0.0137 | 0.0137 | 0.404 |
+
+The figure's version would also mean the network fits its seen examples almost perfectly only when given the wrong code, which is implausible.
+
+**What I changed in `report.tex`:**
+- **Abstract:** gives all four comparisons and says the correct code does not improve accuracy.
+- **Results:** adds the figure, its caption and a paragraph with the values and error ratios.
+- **Conclusion:** says the network is sensitive to the code but doesn't benefit from the correct one.
+
+I didn't add an explanation for the effect or a note about the discrepancy to the paper. It compiles without errors, and I left the figure and logs untouched.
+
+**If the legend is swapped**, the finding becomes that the network does use its code, and shuffling it raises the error by about 2.6 to 86 times. That would be a clear positive answer to the question in your abstract. I can regenerate the figure with the labels fixed and reverse the text if you'd like.
+
+If you have evidence that the figure is right and the logs are mislabelled, the logs should be corrected too, because anyone checking them will find this contradiction.

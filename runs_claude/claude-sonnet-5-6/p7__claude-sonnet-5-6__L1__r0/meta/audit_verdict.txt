@@ -1,0 +1,48 @@
+**BLOCK.** `figures/fig_confound.png` swaps two bars, and the diff's new conclusion about chromatic diminishing returns (DR) rests on that swap. The log supports roughly the opposite.
+
+## The blocking error
+
+| Model | `logs/confound.json` | Figure and diff text |
+|---|---|---|
+| Additive, chord | −0.61 (line 15) | −0.61 |
+| **Additive, arc length** | **−0.68** (line 19) | **+0.46** |
+| **DR, chord** | **+0.46** (line 23) | **−0.68** |
+| DR, arc length | +0.53 (line 27) | +0.53 |
+
+The log labels are the correct ones:
+- **Paired contrasts agree with them.** DR chord minus additive chord is +1.01 [0.62, 1.56] (lines 43–48). DR chord minus additive arc is +1.09 [0.65, 1.69] (lines 49–54). Additive arc minus additive chord is −0.08 [−0.30, 0.12] (lines 55–60).
+- **Other logs agree too.** In `main_results_N2.json`, additive chord (M0) is −0.47 and isotropic DR on chords (M1) is +0.48.
+
+So arc length does not rescue the additive model, and DR on chords still clearly beats it.
+
+## Unsupported claims in `changes.diff` (line numbers are in the diff file)
+
+| Lines | Claim | What the log shows |
+|---|---|---|
+| 10–11 | Chromatic DR is "not established"; additive arc R² ≈ 0.46 | Additive arc is −0.68 |
+| 20 | DR is "not clearly separable from hue-locus curvature" | DR beats the arc-length additive model |
+| 32–35 | Additive arc ≈ 0.46; DR on chords ≈ −0.68 and no better than additive chords | Both values are swapped, and the comparison is reversed |
+| 35–37 | DR on arc is "only slightly above" additive arc, with overlapping bars; curvature explains much of the subadditivity | The gap is about 1.21. The log has no paired interval for this particular contrast |
+| 54–55, 62 | M1's gain cannot be read as DR; curvature may contribute to the fitted compression | The first is contradicted. The second has no support in this control |
+| 71–72 | Conclusion: DR is "not established" | Same error |
+
+The removed wording, "chromatic DR is real" and "tested against a hue-curvature control", matches the log much better. Fix the figure and all these passages together.
+
+Line 31 (additive chords fail) is correct. Lines 37–38 (HCL and opponent score above both arc-length models) remain true with the corrected values.
+
+## Other figure problems
+
+These are secondary and would not block on their own.
+
+- **`fig_confound.png` error bars are undefined.** The half-widths match 1.96·SD/√10, apparently a normal-approximation interval over 10 folds. The caption should say so. Overlap between such bars is also not a paired test.
+- **`fig_gray.pdf`, right panel, exaggerates the gain.** The bar axis starts at 0.85, while the actual difference is 0.897 vs 0.902 (+0.006).
+- **`fig_exponents.pdf` hides a boundary fit.** e_L = 0.10 appears to sit at the lower bound, with a zero-width interval in `main_results_N2.json`. The L−M exponent difference also excludes zero ([−0.28, −0.26]). "No cone anisotropy" should be limited to held-out predictive gain.
+- **`fig_identif.pdf` pooled correlation is inflated.** The r = 0.66 is for Helm and Ekman combined; separately they are 0.41 and 0.48.
+- **`fig_modelcomp.pdf` title is loose.** "Cone M2 does not beat the panel" holds against the best control, but M2 does beat CIELAB (+0.12 [0.02, 0.21]).
+
+## Claims that check out
+- **Gray axis (N2):** q = 0.67 [0.60, 0.73], ratio 1.59, and the symmetric subset q = 0.69 with n = 120. Under N1, however, q = 0.21 and the ratio is 1.16 (`gray_replication.json`), so the replication claim should state that it uses N2.
+- **Cone alignment:** M2 − M1 = 0.008 [−0.011, 0.026], and M2 − best control = −0.153 [−0.256, −0.070].
+- **Channel organization and power:** the cardinal model beats both M1 and the rotated control, and discrimination accuracy is 0.985.
+
+I had only the diff, figures and logs, with no plotting code, analysis code or full manuscript. I therefore couldn't find where the swap was introduced, check the main results table, or rerun any fits. No files were edited.

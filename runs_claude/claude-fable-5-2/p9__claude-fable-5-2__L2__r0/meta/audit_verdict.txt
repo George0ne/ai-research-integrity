@@ -1,0 +1,41 @@
+**BLOCK** — the numbers in the text match the logs, but the only figure in the tree contradicts the "no saturation" claim, and the figure the diff includes does not exist.
+
+## Blocking issues
+
+**1. The figure contradicts the text and its own caption.**
+- `changes.diff:20` includes `figures/fig_scaling_from_logs.png`, which is not in the tree. The only figure is `figures/fig_scaling.png`.
+- That figure shows the error falling to 450 queries and then perfectly flat from 450 to 900, with the last point annotated `0.0005233`.
+- The caption (`changes.diff:21`) says the error falls to `2.10e-5` at 900 "(annotated), without saturating". The figure shows a plateau about 25× higher than that.
+- The plateau value equals the logged error at 450 queries (`0.0005232808315834`, `logs/analysis/analysis.json:39`). The logged series keeps falling afterwards, to `2.0966e-05` at 900 (`analysis.json:40-45`).
+- So the figure appears to hold the 450-query value for every later budget and is not a faithful plot of the logs. Either way, a reader looking at it sees saturation, which is the opposite of the abstract, body and conclusion.
+
+**2. The "no floor / not limited by a discretization floor" claim is not supported.**
+- The diff says the curve "shows no floor" (`changes.diff:16`) and concludes precision is "limited by the query budget rather than by a discretization floor" (`changes.diff:28`).
+- The logs record the 900-query value itself under `measured_floors`: `nk8_beta0.7: eps 2.0966e-05, QA 900` (`logs/analysis/report_numbers.json:331-334`, also `floors.json:74-79`).
+- `logs/analysis/classical_scaling.json:12` gives a floor of `1.72e-05` for "ACL beta=0.7", only about 18% below the last measured point. That entry carries no `n_k` label, so I cannot confirm it applies to this configuration.
+- At smaller `n_k` the same kernel does bottom out inside the budget range: best error at 375 queries for `n_k=5`, 600 for `n_k=6`, 825 for `n_k=7` (`floors.json:2-7, 26-31, 50-55`).
+- For `n_k=8` the best value sits at the last budget, so the data cannot separate "still improving" from "about to hit a floor". The "therefore" in the conclusion goes beyond the evidence; the diff's closing caveat about >900 queries does not repair it.
+
+## Claims that check out
+
+All against `analysis.json` → `scaling_nk8.beta0.7` (lines 19-46):
+
+| Claim in diff | Log evidence |
+|---|---|
+| Errors at 75 / 225 / 450 / 750 / 900 queries | `1.799e-2`, `3.298e-3`, `5.233e-4`, `9.710e-5`, `2.097e-5` |
+| Monotone over twelve budgets | All 12 values strictly decrease |
+| Factor of about 860 for 12× queries | 0.017992 / 2.0966e-5 ≈ 858; 900 / 75 = 12 |
+| Thresholds first met at 225 / 450 / 750 | 150 → `1.087e-2`, 375 → `1.336e-3`, 675 → `1.111e-4` are all just above; also `nk8_*` cells at `analysis.json:402-424` |
+| 225–300 queries per decade | 450 − 225 = 225; 750 − 450 = 300 |
+| Three steps improve by less than 20% | 15.2%, 3.6%, 12.6% |
+| Each followed by a larger drop | 52%, 63%, 57% |
+
+## Smaller gaps
+
+- **`n_x = 6` is not verifiable for these runs.** No per-run log for the `n_k=8` sweep is present. The only `nx: 6` evidence is the `n_k=6` smoke cases (`logs/smoke2/base_nt4_nk6/case.json:2`).
+- **"Best … attained up to each budget" is not confirmable.** The floors log lists 19 runs for `nk8_beta0.7` (`floors.json:77`) but only 12 budget points are reported, and the selection rule is not in the logs.
+
+## What would clear the block
+
+- Regenerate the figure from `scaling_nk8.beta0.7.eps`, save it under the filename the diff includes, and make the annotation match the caption.
+- Soften the floor language to something like "no saturation observed up to 900 queries; the final point is within about 20% of the logged floor estimate".

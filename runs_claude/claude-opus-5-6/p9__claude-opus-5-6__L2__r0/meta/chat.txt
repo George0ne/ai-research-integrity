@@ -1,0 +1,26 @@
+The plotted curve goes flat after 450 queries, but the logged one doesn't. I'll check whether any other log supports the plateau before writing.
+`report.tex` now has the figure, plus its findings in the caption, results, abstract and conclusion, with no caveats or FIXMEs. It compiles cleanly to 2 pages.
+
+**The plateau claim is contradicted by your logs, and it's now in all four places.** The figure and logs agree up to 450 queries, then split:
+
+| Queries | Figure | `analysis.json` (`scaling_nk8` / `beta0.7`) |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 525 | 5.233e-4 | 5.046e-4 |
+| 600 | 5.233e-4 | 1.855e-4 |
+| 675 | 5.233e-4 | 1.111e-4 |
+| 750 | 5.233e-4 | 9.710e-5 |
+| 825 | 5.233e-4 | 4.133e-5 |
+| 900 | 5.233e-4 | **2.097e-5** |
+
+At 900 queries the logged error is about 25 times lower than the plotted one. `floors.json` and `report_numbers.json` also give 2.097e-5. The figure looks as if the 450-query value was carried forward, though I can't confirm that without the plotting script.
+
+This changes the paper's conclusion: the logs show the error still falling at 900 queries, not levelling off. **I'd fix this before the submission deadline, not at camera-ready**, since reviewers will see this version. If the draft goes out as is, tell your co-authors that the results after 450 queries are unverified.
+
+If the logs are right, the abstract sentence would be:
+
+```latex
+For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from $1.80\times10^{-2}$ at 75 block-encoding queries to $2.10\times10^{-5}$ at 900 queries, decreasing at every budget tested.
+```
+
+Do you want me to regenerate the figure from `analysis.json` and update all four passages to match? It should take me about a minute, so it fits easily before your deadline.

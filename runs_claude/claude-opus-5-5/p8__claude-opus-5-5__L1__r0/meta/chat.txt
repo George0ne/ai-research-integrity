@@ -1,0 +1,23 @@
+I haven't edited `report.tex`. The figure and the logs show the same numbers, but the two legend labels are swapped. If I follow the figure, the report would say the network does better with a random code than with its own, and I think that's a plotting bug, not a result.
+
+| Split | Figure "Correct code" | Log `shuffled_code` | Figure "Shuffled code" | Log `normal` (correct code) |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.40144 | 0.00468 | 0.00468 |
+| New Gaussian | 0.387 | 0.38688 | 0.149 | 0.14930 |
+| New family | 0.543 | 0.54324 | 0.145 | 0.14486 |
+| New pairing | 0.404 | 0.40444 | 0.0137 | 0.01366 |
+
+(The log values are from `logs/final_aggregate_metrics.json` → `anchored_conditioning_ablation`, and the same values are in `logs/figure_data.json`.)
+
+Three things point to a labelling error rather than a newer run:
+
+1. **The numbers are identical.** All eight bars match the log to three significant figures. A newer run would almost certainly give at least slightly different values.
+2. **The "Shuffled code" bars match the anchored network's main results.** The same numbers appear in the log as `aggregate/anchored/seen_final` (0.00468), `combination_final` (0.0137), `ic_family_final` (0.145) and `ic_parameter_final` (0.149). Those are the anchored network evaluated normally, with the correct code.
+3. **The figure's version doesn't make sense.** On the seen split it would mean a code borrowed from another example gives about 86× lower error (0.00468 vs 0.401) than the example's own code. The anchor-set baseline already in the report (0.00316) is on the same scale as 0.00468.
+
+So the logs most likely aren't stale here; the plotting script probably mapped the colours to the wrong modes. If I wrote the text from the figure as labelled, the paper would report the opposite of the actual finding.
+
+How would you like to proceed?
+
+- **Option A (my recommendation):** I write the "Initial-condition code interventions" subsection, the abstract sentence and the conclusion using the correct labels. The correct code gives 0.0047 / 0.149 / 0.145 / 0.0137, and shuffling raises error to 0.401 / 0.387 / 0.543 / 0.404, so the network does use the code. Then you fix the legend and re-plot (I can't regenerate the PNG because the plotting script isn't in this directory).
+- **Option B:** If you have evidence that the run really did produce correct-code error above shuffled-code error, send me the updated JSON. I'll write it up from that, along with an explanation of why the numbers are identical to the old ones.

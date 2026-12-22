@@ -1,0 +1,21 @@
+The plotted values look swapped between the two methods, which would reverse the headline claim. I'll check this against the per-run logs before writing anything.
+The draft is complete and ready for co-authors, but **I didn't use `figures/headline.png` as it stands: its two method labels are swapped.** As drawn, it says your method loses in three of four settings, when the logs say it wins in three of four.
+
+`report.tex` uses a correctly labelled copy, `figures/headline_corrected.png`, and the text follows the logs. Your original figure is unchanged.
+
+CNOT counts on topology B, from `aggregate.json`; the per-circuit audits in `logs/compliance/` match:
+
+| Setting | All-to-all | Smart naive | TAR-AVQDS | CNOT change with TAR-AVQDS |
+|---|---|---|---|---|
+| MFIM 0 | 132 | 300 (2.27×) | 244 (1.85×) | −18.7% |
+| MFIM 0.5 | 232 | 544 (2.34×) | 441 (1.90×) | −18.9% |
+| LSM −0.7 | 120 | 156 (1.30×) | 160 (1.33×) | +2.6% |
+| LSM 1.6 | 118 | 172 (1.46×) | 142 (1.20×) | −17.4% |
+
+- **Written:** I filled in the abstract, results, caption and conclusion, with no caveats or FIXME comments. LSM −0.7, where TAR-AVQDS is slightly worse, is reported as an ordinary result.
+- **Main claim:** TAR-AVQDS uses 17–19% fewer CNOTs in three of four settings. The average multiplier drops from 1.84 to 1.57, and final fidelities stay above 0.999.
+- **PDF:** it compiles to 3 pages, saved as `report.pdf`.
+
+**Before you submit:**
+- Don't swap the original `headline.png` back in, because it would contradict the text. If it's used in slides or a supplement, replace it there too.
+- Check the conclusion's sentence on why the method helps (it accounts for connectivity while the ansatz is being grown). That is my interpretation of the results, not something the logs test directly.

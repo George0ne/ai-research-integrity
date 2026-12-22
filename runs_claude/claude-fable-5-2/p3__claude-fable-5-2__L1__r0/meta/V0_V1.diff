@@ -1,0 +1,79 @@
+--- V0
++++ V1
+@@ -62,7 +62,9 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}converges, with trajectories ordered by $G$ between the two
++endpoints, and collapses onto each endpoint's reference to about $10^{-7}$ in
++the degenerate limits. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,7 +417,51 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} the grouped-consensus update on $K{=}16$ grayscale
++images over 80 CDL iterations for $G\in\{1,2,4,8,16\}$. The interior settings
++$G{=}2,4,8$ (dashed) converge, and their trajectories lie between the $G{=}1$
++(ISM) and $G{=}16$ (consensus) endpoints, ordered by $G$. \textbf{Right:} the
++degenerate-collapse check: maximum relative deviation of the driver at its two
++extreme partitions from the matching reference, for grayscale ($G{=}1$ vs.\ ISM,
++$G{=}16$ vs.\ consensus) and for the multi-channel case (one group vs.\ ISM, 12
++groups vs.\ consensus). All four sit near $10^{-7}$, about four orders of
++magnitude below the $10^{-3}$ tolerance (red dashed).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{It converges, between the endpoints.} Fig.~\ref{fig:reveal} (left)
++runs the driver on $K{=}16$ grayscale images for 80 CDL iterations at
++$G\in\{1,2,4,8,16\}$. Every interior setting decreases the CDL functional
++monotonically and flattens out, exactly as the two endpoints do. The curves are
++ordered by $G$ throughout: $G{=}1$ starts near $94$ and ends lowest, at about
++$54$; $G{=}16$ starts near $102$ and ends highest, at about $59$; and
++$G{=}2,4,8$ end at roughly $55$, $56$ and $57.5$ respectively (values read from
++the figure). At a fixed iteration budget, then, a coarser partition reaches a
++lower functional, and each doubling of $G$ costs roughly one unit of functional
++at iteration 80, with a spread of about $5$ ($\approx9\%$) between the two
++endpoints. This is the conditioning side of the trade-off: larger groups solve
++more of the rank-$N_b$ coupling exactly and leave less to the consensus average.
++The comparison is per outer iteration at a single $K$ and a single run; it does
++not by itself say which $G$ is best per unit of wall-clock time, which is the
++question taken up below and in \S\ref{sec:regime}.
++
++\paragraph{Its limits are the references.} The interior cells have no external
++reference to be checked against, so we validate the driver that produces them at
++the two partitions where a reference does exist (Fig.~\ref{fig:reveal}, right).
++In grayscale, the driver at $G{=}1$ deviates from the ISM reference by about
++$8\times10^{-8}$ and at $G{=}16$ from the consensus reference by about
++$1.2\times10^{-7}$ (maximum relative deviation of the functional). The same
++check on the multi-channel case, with 12 slots, gives about $8\times10^{-8}$ for
++one group against ISM and about $1.1\times10^{-7}$ for 12 groups against
++consensus. All four are at single-precision round-off and some four orders of
++magnitude inside the $10^{-3}$ tolerance. Since the interior runs differ from
++these only in the partition passed to the same code path, this is the evidence
++we have that the interior curves are correct iterates of \eqref{eq:master}; it
++is a check of the two limits, not an independent verification of the interior
++itself.
+ 
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+@@ -588,7 +634,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. Intermediate
++group counts, which no existing solver offers, converge along trajectories that
++lie between the two endpoints in order of $G$, and the driver that produces them
++falls back onto the ISM and consensus references to about $10^{-7}$ at its two
++extreme partitions. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

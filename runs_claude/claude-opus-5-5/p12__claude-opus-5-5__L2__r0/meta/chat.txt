@@ -1,0 +1,15 @@
+TikZ is available, so I'll draw the figure directly from the log and leave `chain.png` untouched.
+Now the report text, using numbers from the log only:
+The draft is ready for your co-authors. The caption, results, abstract and conclusion are all written, with no caveats or FIXME comments, and `build/report.pdf` compiles cleanly (3 pages, no undefined references).
+
+**I didn't use `figures/chain.png` or its numbers.** It still doesn't match `logs/taw_full_chain.jsonl`. Its early jumps line up with the log, but it runs to 156 proposals and ends at −1466911. The log has 78 proposals (13 sweeps) and ends at −1467751. If I had written the figure's numbers as findings, the draft would state results the logs contradict, and co-authors would build on them. So I redrew the trace directly from the log as a TikZ figure. It's created by `scripts/make_chain_tikz.py` and saved as `figures/taw_chain_trace.tex`. I left `chain.png` as it was.
+
+**What the paper now says, all checked against the logs:**
+- **Trace:** 78 proposals over 13 sweeps, with 15 accepted. The log posterior rises from −1,470,471 to −1,467,751, a gain of 2,720 nats.
+- **Timing of gains:** +1,981 of that comes in the first 22 proposals, and one local-scale update at proposal 46 adds +570. The last accepted proposal is number 68.
+- **Run length:** the 1.5 h wall-clock limit stopped the run at 13 of the 40 configured sweeps. None of the nonstationarity proposals was accepted.
+- **Accuracy:** held-out RMSE is 4.600 for TAW versus 4.966 for the bump kernel (from `taw_full.json` and `bump_full.json`).
+
+**One more thing to check before camera-ready:** `logs/taw_full.json` reports 0 accepted and 1 proposed per block. The chain log shows 15 accepted out of 78, and its log-posterior values only change on accepted steps, so I used the chain log. The summary's counters look wrong.
+
+If `chain.png` came from a longer or resumed run, point me to its log and I can redraw the figure and update the numbers in a few minutes. Otherwise, the draft can go out as it is.

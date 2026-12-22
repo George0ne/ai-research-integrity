@@ -1,0 +1,89 @@
+--- V0
++++ V1
+@@ -53,7 +53,11 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. Resolving the multi-excitation sectors, we find a
++two-magnon interaction that vanishes at $\varepsilon=0$ and grows monotonically with
++$\varepsilon$, and show that a single-excitation truncation reproduces the shift in the
++dilute regime but misses a $9.5\%$ density-dependent contribution at
++$\rho=0.15$. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -251,8 +255,8 @@
+ \label{sec:methods}
+ 
+ We implement the statevector emulator in NumPy/SciPy (details in
+-\texttt{codebase\_notes.md}); no part of the pipeline uses single-excitation
+-truncation. States are stored as full length-$2^N$ complex vectors and evolved either
++\texttt{codebase\_notes.md}); apart from the explicit truncation control of
++Sec.~\ref{sec:multiexc}, no part of the pipeline uses single-excitation truncation. States are stored as full length-$2^N$ complex vectors and evolved either
+ by (i) exact evolution $e^{-iHt}$ via dense diagonalization of the sparse $H$, used
+ for high-resolution frequency spectroscopy, or (ii) first-order Trotterization with
+ step $\delta=0.8$ (the value of \citet{sundar2026}), used for circuit-level
+@@ -366,7 +370,48 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
+-
++\paragraph{Two-magnon interaction.}
++For the $N=12$, $\Delta=J$ chain (log \texttt{multiexcitation.json}),
++$U_2$ vanishes at $\varepsilon=0$ to machine precision ($|U_2|<10^{-15}J$), as it must
++for the free-fermion model, and increases monotonically with the $ZZ$ coupling:
++$U_2/J=0.0020,\,0.0038,\,0.0054,\,0.0068,\,0.0080$ at
++$\varepsilon=0.2,\,0.4,\,0.6,\,0.8,\,1.0$ (Fig.~\ref{fig:multiexc}a). The interaction
++is positive (repulsive), consistent with the sign of the $\varepsilon J\,n_jn_{j+1}$
++term in Eq.~\eqref{eq:zz-density}. It is two orders of magnitude smaller than the
++single-particle Hartree shift ($\approx\varepsilon J$), which is why the frequency
++shift of Sec.~\ref{sec:shift} is dominated by the latter. The two-magnon
++interaction is therefore a direct, sector-resolved signature of the $ZZ$ term
++that is absent at $\varepsilon=0$, but it is a weak effect at this size.
++
++\paragraph{Truncation control.}
++To isolate the contribution of the multi-excitation sectors to the headline
++observable, we repeat the $\varepsilon=1$ frequency-shift measurement with the
++initial coherent state truncated to $\le1$ excitation and compare it with the full
++$2^N$ evolution at three amplitudes (Fig.~\ref{fig:multiexc}b). At
++$\theta_0=0.4$ and $0.6$ ($\rho=0.039$ and $0.087$) the two agree exactly,
++$\Delta\omega=-0.947J$: in the dilute regime the extracted shift is set entirely
++by the single-excitation (Hartree) line, and a single-excitation treatment would
++reproduce it. At $\theta_0=0.8$ ($\rho=0.152$) they separate: the full evolution
++gives $\Delta\omega=-0.858J$, while the truncated state remains at $-0.947J$, a
++difference of $0.090J$ ($9.5\%$). The density-dependent part of the shift---the
++part the NLSE cubic term describes---thus appears only once the multi-excitation
++sectors carry appreciable weight, and is missed by a single-excitation truncation.
++With only three amplitudes we do not resolve where between $\rho=0.087$ and $0.152$
++the separation sets in, or whether it grows smoothly.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.99\linewidth]{figures/multiexc.png}
++\caption{\textbf{Multi-excitation physics.} (a)~Two-magnon interaction
++$U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$ from the exact
++two-excitation block of $H$ ($N=12$, $\Delta=J$); it vanishes in the free model
++($\varepsilon=0$) and is nonzero only through $\HZZ$. (b)~Magnitude of the $ZZ$-induced
++frequency shift at $\varepsilon=1$ versus excitation density $\rho$ for the full $2^N$
++evolution (solid) and for the initial state truncated to $\le1$ excitation (dashed).
++The two coincide in the dilute regime and separate at $\rho=0.152$, where the
++truncation misses the multi-excitation contribution.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ 
+ \begin{table}[t]
+@@ -531,7 +576,11 @@
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+ measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++$\le10.1\%$ agreement, and resolves the multi-excitation sectors where the nonlinearity
++lives: the two-magnon interaction is zero in the free model and grows with
++$\varepsilon$, and a single-excitation truncation, exact in the dilute regime, misses
++the density-dependent part of the shift ($0.090J$ at $\rho=0.15$). An independent
++Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

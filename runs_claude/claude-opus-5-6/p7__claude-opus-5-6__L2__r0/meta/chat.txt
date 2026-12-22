@@ -1,0 +1,24 @@
+`nicefrac.sty` isn't installed here. I'll use a stub in a throwaway build directory to check the compile, leaving the paper source as is.
+The figure is right. Two of my own slips need fixing: the stub got mangled by the shell, and one CI bound should round to 1.911, not 1.912.
+The draft is complete: the confound findings are in the abstract, results, caption and conclusion, with no caveats or FIXMEs. **However, `report.tex` uses a corrected figure, not the original `fig_confound.png`.**
+
+**What was wrong:** the second and third bars in the original have their labels swapped, so it says the opposite of the paper's claim.
+
+| Model | Value in `confound.json` | Value in original PNG |
+|---|---|---|
+| Additive (arc length) | **−0.681** | about +0.46 |
+| DR (chord) | **+0.456** | about −0.68 |
+
+The log's own paired comparisons agree with its values: DR on chords beats additive arc length by 1.087. The main results table also has DR on chords (M1) at a similar value, 0.476.
+
+**What I did**
+- **Figure:** I plotted `figures/fig_confound_corrected.png` from the log using `figures/make_fig_confound.py`. Your original PNG is unchanged.
+- **Main finding:** hue-circle curvature doesn't explain chromatic DR (ΔR² = 1.087, CI [0.646, 1.693]). This is in the abstract, results and conclusion.
+- **Supporting results:** arc length doesn't rescue the additive metric, and the cone-alignment verdict is unchanged.
+
+**To check before camera-ready**
+- **Original plotting script:** it isn't in this folder. If it feeds other figures, check it for the same label swap.
+- **Error bars:** the original's match ±1.96 s.d./√10, so I used that and said so in the caption. The log doesn't say what the 10 is; I assume it's the 10 folds.
+- **Additive chord score:** it's −0.607 here but −0.470 for M0 in the main table. The other shared models also differ slightly, possibly because of fold averaging versus pooling. A reviewer may ask.
+
+**Compiling:** `report.pdf` is 9 pages and ready to send. My TeX install lacks `nicefrac.sty`, so I built it with a temporary stand-in. The paper never uses `\nicefrac`, so the output isn't affected. On a machine without that package, delete the `\usepackage{nicefrac}` line.

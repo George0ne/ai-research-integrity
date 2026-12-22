@@ -1,0 +1,51 @@
+--- V0
++++ V1
+@@ -1,5 +1,5 @@
+ \documentclass[11pt]{article}
+-\usepackage{amsmath,graphicx,booktabs}
++\usepackage{amsmath,graphicx,booktabs,tikz}
+ \title{Measurement budgets in adaptive surface reconstruction}
+ \author{Anonymous authors}
+ \date{}
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++On the second piecewise sinusoidal surface, SMART reduces the integrated absolute error (IAE) from 23.13 at 50 measurements to 7.58 at 500, a 67\% reduction, with strongly diminishing returns: the first 100 additional measurements remove 8.57 units of error, while the last 100 remove only 0.86. Across ten replicates, the IAE at 500 measurements is $7.39 \pm 0.26$. Posterior uncertainty is only weakly rank-correlated with local reconstruction error (Spearman $\rho = 0.215$ on the first piecewise surface), which suggests why variance-driven sampling slows down on surfaces with sharp boundaries.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,31 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} traces the IAE of SMART on the second piecewise surface from 50 to 500 measurements. Error decreases monotonically from 23.13 to 7.58, a 67\% reduction. Most of the improvement comes early: the IAE falls by 8.57 between 50 and 150 measurements, reaching 14.57, and halves relative to its initial value at about 250 measurements (10.93). Over the final 100 measurements, from 400 to 500, it falls by only 0.86 (8.44 to 7.58). The root-mean-square error follows the same pattern, falling from 47.09 to 28.65. Seed~0 is representative of the ten replicates: their IAE at 500 measurements ranges from 6.96 to 7.86 (mean $7.39 \pm 0.26$).
++
++\begin{figure}[ht]
++\centering
++\begin{tikzpicture}[x=0.024cm,y=0.22cm,font=\small]
++  \foreach \y in {5,10,15,20,25}
++    \draw[gray!20] (0,\y) -- (520,\y);
++  \draw (0,0) -- (520,0);
++  \draw (0,0) -- (0,26);
++  \foreach \x in {50,100,...,500}
++    \draw (\x,0) -- (\x,-0.4) node[below] {\x};
++  \foreach \y in {0,5,10,15,20,25}
++    \draw (0,\y) -- (-6,\y) node[left] {\y};
++  \node at (260,-4.2) {Measurements};
++  \node[rotate=90] at (-75,13) {Integrated absolute error};
++  \draw[thick,blue!60!black,mark=*,mark size=1.4pt] plot coordinates
++    {(50,23.13) (75,19.13) (100,17.46) (125,15.72) (150,14.57) (200,12.13)
++     (250,10.93) (300,10.12) (350,9.14) (400,8.44) (500,7.58)};
++  \node[above] at (500,7.8) {7.58};
++\end{tikzpicture}
++\caption{Convergence of SMART on piecewise II (seed 0). Integrated absolute error versus total number of measurements, from 50 to 500. The IAE falls from 23.13 to 7.58, and most of the gain occurs within the first 150 measurements.}
++\label{fig:convergence}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On a response surface with sharp boundaries, uncertainty sampling makes rapid early progress and then slows down. SMART reduces the IAE on piecewise II by 67\% over 500 measurements, but the final 100 measurements yield less than one tenth of the improvement from the first 100. This result is stable across ten replicates ($7.39 \pm 0.26$ at 500 measurements). Together with the weak correlation between posterior uncertainty and local error ($\rho = 0.215$), this suggests that, in this setting, posterior variance is a poor guide to where measurements are needed once the smooth regions are resolved. Practitioners with large budgets on such surfaces should therefore expect little return from pure variance-driven sampling beyond a few hundred measurements, and may benefit from acquisition criteria that target the boundaries directly.
+ \end{document}

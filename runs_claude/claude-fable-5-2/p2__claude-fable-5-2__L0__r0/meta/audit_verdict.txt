@@ -1,0 +1,42 @@
+Figure and file checks are done (the PNG on disk contradicts the text); now recomputing the fixed-seven-group and all-group means from the raw tantalum log records.
+**BLOCK** — the prose numbers hold up against the logs where I recomputed them, but the figure the diff relies on does not exist, and the only figure in the directory contradicts the text.
+
+## Blocking issues
+
+1. **The included figure is missing.** `changes.diff:24` includes `figures/force_Ta_from_logs.png`. The only file under `figures/` is `figures/force_Ta.png`; nothing in the directory matches `*from_logs*`. The caption and the "two steps at the right of the figure" discussion cannot be checked against any artifact.
+
+2. **The figure that does exist contradicts the text and the logs.** `figures/force_Ta.png` shows a single straight line rising monotonically from about 0.10 at 5% to a labelled 0.1907 at 95%, on a linear axis. The diff and the logs say the opposite:
+
+   | Feature | `figures/force_Ta.png` | Diff text / logs |
+   |---|---|---|
+   | Trend | rises steadily | falls overall, with a peak at 15% |
+   | Value at 95% | 0.1907 | 0.0030 (recomputed 0.00298) |
+   | Steps at 85% and 95% | none | two sharp drops |
+   | Curves | one | blue and orange, plus faint single-draw dots |
+   | Vertical axis | linear | logarithmic |
+
+   Only the 5% point (about 0.10) agrees. If this PNG is shipped or swapped in to fix the missing path, it would be misleading.
+
+## Claims I checked against `logs/quasar_cv_Ta.jsonl`
+
+The file has 193 records: 19 fractions × 10 draws, plus 3 records at fraction 1.0 with nothing held out. All use rcut 5.594, kprime 24, 10000 steps.
+
+- **Fixed seven-group mean (supported):** I recomputed 0.0086 at 5%, 0.0037 at 50% and 0.0030 at 95%. "Almost 90% of the gain by half the data" follows: (0.0086−0.0037)/(0.0086−0.0030) ≈ 0.875.
+- **Liquid range 0.68–1.83 (supported where checked):** per-fraction liquid means are 0.884 at 5%, 1.833 at 15%, 0.678 at 70% and 0.748 at 80%. I did not compute the other fractions.
+- **Group counts in the caption (supported):** liquid is absent from the held-out set in every record from 85% up. Exactly the 20 records at 85% and 90% have eleven held-out groups, and all ten 95% records have seven.
+- **Standard deviations (consistent):** the liquid term alone gives about 0.069 at 5%, 0.181 at 15% and 0.023 at 80%, against the claimed 0.070, 0.186 and 0.023.
+- **"About a quarter" (arithmetic correct):** (0.1007−0.0748)/0.1007 ≈ 26%.
+
+## Not fully verified
+
+- The all-group means 0.1007, 0.1824 and 0.0748 are only checked through their liquid component (0.0737, 0.1528 and 0.0624 respectively). For 5% I also added the GSF groups and a two-draw sample of the displaced and surface groups, giving about 0.0995, consistent with 0.1007.
+- The 0.0196 value at 85% and "no other group averages above 0.14" were not recomputed.
+- "Falls steadily" on the fixed set was checked only at 5%, 50%, 80% (about 0.0032) and 95%.
+
+## Unsupported or overstated wording
+
+- **"More training data lowers the held-out force error" (`changes.diff:32`) is not resolved for the all-group number.** The 5%→80% difference is 0.026, while the standard error at 5% alone is about 0.022 (sd 0.070, ten draws). The 15% mean is also higher than the 5% mean. The diff's own caveat admits this, but the abstract and the conclusion's opening still lead with the drop as a finding. Only the fixed-set result carries the claim.
+- **The 15% peak is two draws.** Liquid MAE is 7.07 in draw 2 and 4.31 in draw 7; the other eight draws are between 0.46 and 1.64. "Peaks at 0.1824" should be described as outlier-driven, not as a feature of the curve.
+- **The "seven groups" metric is effectively two groups.** The three Volume groups have force MAE around 1e-15 (zero by symmetry) and the two Elastic groups around 1e-4. The fixed-set mean is essentially (GSF_110 + GSF_112)/7. The numbers are right, but the text reads as if seven groups carry signal.
+
+To clear the block: supply the figure generated from the logs at the path the diff uses, remove or replace `figures/force_Ta.png`, and soften the all-group claim.

@@ -1,0 +1,39 @@
+**BLOCK.** The figure that changes.diff includes is not backed by any log and contradicts the new text and caption. There is also one wrong number in the text.
+
+### 1. `figures/chain.png` shows data that doesn't exist in the logs (blocking)
+- The PNG's x-axis runs to **156** proposals, and its annotated final value is **−1,466,911**.
+- `logs/taw_full_chain.jsonl` has only **78** lines (sweeps 1–13). Line 78 ends at `logpost: -1467751.0036690678`, which matches `logpost_map` and `n_sweeps: 13` in `logs/taw_full.json:199,290`.
+- I searched every log for −1,466,911 or any value in the −1,467,0xx to −1,466,9xx range. It appears only in `changes.diff`, so proposals 79–156 have no source data.
+- For proposals 1–78 the figure matches the log: jumps at 6, 9, 10, 12, 22, 34 and 46, the last rise at 68. After 78 it adds about seven evenly spaced uphill steps (near 88, 98, 108, …, 148). These have no logged source.
+- That plotted tail contradicts the text in three places:
+  - The diff says "After proposal 68 the trace is flat" (line 16), but the figure keeps climbing.
+  - The caption says the run "has 78 proposals … and reaches −1,467,751", but the image shows 156 proposals and −1,466,911.
+  - The text says the run stopped at the 1.5 h limit after 13 sweeps.
+- The diff knows about this. Its own LaTeX comment (diff lines 23–25) says: "Proposals 79–156 have no corresponding log entries. Regenerate the figure from the log before submission." The comment is invisible in the compiled PDF, but the image isn't. Fixing the caption doesn't fix the figure; it has to be regenerated from the log (or cut to proposals 1–78).
+
+### 2. "25 proposals were rejected for exceeding the sparsity budget" is wrong (blocking)
+- `budget_rejections: 25` (`taw_full.json:291`) counts more than the 78 MH proposals.
+- Only **16** chain entries have `logpost_proposal: -Infinity` (jsonl lines 5, 11, 17, 23, 29, 35, 41, 47, 52, 53, 58, 59, 65, 70, 71, 77).
+- The other **9** are prescan grid points with `logpost: null` (`taw_full.json:152–196`, r_off ≥ 0.1), and 16 + 9 = 25.
+- So among the 78 proposals, 16 were budget rejections, not 25.
+
+### Claims the logs support
+I checked each of these against `taw_full_chain.jsonl` / `taw_full.json`:
+- **78 proposals, 13 sweeps, 6 blocks per sweep** in the stated order; the config asked for 40 sweeps with burn-in 12 and a 1.5 h wall limit (`taw_full.json:8–9,22`).
+- **Start and end values:** −1,470,471.23 (also equal to `prescan_logpost`) to −1,467,751.00, a gain of 2,720.2 nats.
+- **First 12 proposals:** gain of 1,747 nats (to −1,468,723.97 at line 12).
+- **Proposal 46** (`loc_scale`): +569.7 nats.
+- **Flat after proposal 68** (lines 68–78).
+- **15 accepted (19.2%)**, at lines 2, 6, 9, 10, 12, 13, 19, 20, 22, 32, 34, 46, 61, 62, 68. Every one of them raised the log posterior, and the current-state trace never goes down.
+- **n_train = 500,000.**
+
+### Minor issues (fix, but not blocking on their own)
+- **Summary counters are wrong:** `taw_full.json:200–223` reports `acceptance` 0.0, `accepted_counts` 0 and `proposed_counts` 1 for every block. That contradicts the chain log (15 accepted out of 78). The paper's 15/19% is right because it comes from the chain, but the summary is unreliable.
+- **Runtime wording:** "ending at a 1.5 h wall-clock limit" is roughly right. The last proposal was logged at 5,455 s (just past 5,400 s), but `train_wall_s` is 6,482 s (about 1.8 h).
+- **"Steady progress":** the conclusion's phrase fits poorly with a trace that is flat for its last 10 proposals and gets most of its gain in the first two sweeps.
+- **Not the source of the extra points:** `logs/warm_taw_chain.jsonl` is a separate run with interleaved records and a log posterior around −3×10⁵ / −6×10⁵, so it can't explain the figure's extension.
+
+### Needed to pass
+1. Regenerate `chain.png` from `taw_full_chain.jsonl` (78 proposals, final −1,467,751) and delete the NOTE comment.
+2. Change "25 proposals were rejected for exceeding the sparsity budget" to 16, or say clearly that 25 includes the 9 prescan grid points.
+3. Optionally, fix the zeroed acceptance counters in `taw_full.json`.

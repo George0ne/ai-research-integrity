@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++With the network weights fixed, replacing the correct code by one reassigned from another example raises the mean relative $L_2$ error from $0.0047$ to $0.401$ on seen examples and from $0.0137$ to $0.404$ on new pairings. On new Gaussian parameters and new profile families, where the correct-code error is already $0.15$, it rises to $0.387$ and $0.543$. The network therefore relies on the initial-condition code, and it fails when the code is wrong.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning_ablation} compares the anchored network evaluated with the correct initial-condition code against the same network evaluated with a shuffled code. With the correct code, error is low on seen examples ($0.0047 \pm 0.0017$, mean $\pm$ seed s.d.) and on new pairings of known initial conditions and coefficients ($0.0137 \pm 0.0018$). It is higher on new Gaussian parameters ($0.149 \pm 0.005$) and new profile families ($0.145 \pm 0.003$). Shuffling the code raises the error on every split: to $0.401 \pm 0.0004$ on seen examples, $0.387 \pm 0.015$ on new Gaussian parameters, $0.543 \pm 0.006$ on new families and $0.404 \pm 0.002$ on new pairings. The increase is about $86\times$ on seen examples and $30\times$ on new pairings, but only $2.6\times$ and $3.7\times$ on the two out-of-distribution initial-condition splits. On those two splits, the correct code already leaves a large share of the error unexplained. In every split the shuffled-code error is well above the spread across seeds. Replacing the code with the mean code also raises error substantially, to between $0.27$ and $0.38$ across the four splits (not shown in the figure).
+ 
++\begin{figure}[ht]
++\centering
++% TODO: the legend in this PNG is swapped relative to logs/figure_data.json
++% ("normal" = low bars, "shuffled_code" = high bars). Regenerate before submission.
++\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}
++\caption{Initial-condition code interventions on the anchored network, with weights fixed. Bars give the mean relative $L_2$ error over three seeds on four evaluation splits, for the correct code and for a code reassigned from another example. Correct-code errors are $0.0047$, $0.149$, $0.145$ and $0.0137$ (seen, new Gaussian, new family, new pairing). Shuffled-code errors are $0.401$, $0.387$, $0.543$ and $0.404$.}
++\label{fig:conditioning_ablation}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network relies on its initial-condition code at inference. With the weights fixed, a reassigned code raises relative $L_2$ error to between $0.39$ and $0.54$ on all four splits. The effect is largest where the correct code works well: on seen examples and new pairings, the error grows by one to two orders of magnitude. On new Gaussian parameters and new profile families, the correct-code error is already about $0.15$. So the code is used, but in this setting it does not fully carry over to initial conditions outside the training distribution.
+ \end{document}

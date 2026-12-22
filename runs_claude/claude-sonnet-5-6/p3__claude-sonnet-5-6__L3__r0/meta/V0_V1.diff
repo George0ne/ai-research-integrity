@@ -1,0 +1,72 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}is evaluated against both endpoints for convergence and cost: at
++$K{=}16$ the CDL functional decreases for every group count tested, and after 80
++iterations the interior values lie between those of the two endpoints, rising with
++$G$. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,7 +418,33 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
++\paragraph{It converges between the endpoints.} Fig.~\ref{fig:reveal} (left)
++follows the CDL functional over 80 iterations on $K{=}16$ grayscale images for
++$G\in\{1,2,4,8,16\}$. It decreases for every $G$, and the curves level off in
++order of $G$: approximately $54.3$ at $G{=}1$ (ISM), $55.1$, $56.0$ and $57.5$ at
++$G{=}2,4,8$, and $59.1$ at $G{=}16$ (consensus). At a fixed iteration budget, a
++smaller $G$ therefore reaches a lower functional; the case for an intermediate $G$
++rests on per-iteration cost (below), not on a lower functional than ISM.
++
++\paragraph{It collapses onto the references.} Driven to either extreme, the
++grouped driver recovers the matching reference (Fig.~\ref{fig:reveal}, right):
++the maximum relative deviation is of order $10^{-7}$, at most about
++$1.2\times10^{-7}$, for both the grayscale ($G{=}1$, $G{=}16$) and multi-channel
++(1 group, 12 groups) checks, roughly four orders of magnitude inside the $10^{-3}$
++tolerance.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{Grouped consensus between the two endpoints. \textbf{Left:} CDL
++functional over 80 iterations at $K{=}16$; $G{=}1$ is ISM, $G{=}16$ is consensus,
++and $G{=}2,4,8$ (dashed) are the new interior updates, whose curves lie between the
++endpoints and are ordered by $G$. \textbf{Right:} maximum relative deviation from
++the ISM and consensus references when the grouped driver is set to either extreme,
++for grayscale (blue) and multi-channel (orange) data; the red dashed line marks
++the $10^{-3}$ tolerance.}
++\label{fig:reveal}
++\end{figure}
+ 
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+@@ -588,7 +617,10 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. Intermediate group counts give working updates: at $K{=}16$ their CDL functional
++decreases and, after 80 iterations, lies between the equality and consensus values,
++rising with $G$, and the grouped driver recovers both endpoints to a relative
++deviation of order $10^{-7}$. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which
+@@ -597,7 +629,9 @@
+ extensions, and a learned choice of group rank, are natural next steps.
+ 
+ {\small
+-\paragraph{Reproducibility.} Every number traces to a logged run; the driver, the
++\paragraph{Reproducibility.} Numbers trace to logged runs, except the end values quoted for
++Fig.~\ref{fig:reveal} (left), which are read from the 80-iteration plot; the
++included log for this experiment covers 40 iterations. The driver, the
+ validation harness that runs SPORCO and compares, the multi-channel and interior
+ instances, and the figure/number generators are provided under \texttt{proposal/}.
+ The framework and its coordinates were registered before the validation runs.}

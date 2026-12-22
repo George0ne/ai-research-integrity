@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 78 block Metropolis--Hastings proposals (13 sweeps), of which 15 were accepted, the log posterior of the TAW model increased from $-1{,}470{,}471$ to $-1{,}467{,}751$, a gain of $2{,}720$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,14 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
+-
++Figure~\ref{fig:chain} shows the log posterior over 78 proposals in 13 sweeps. It rose from $-1{,}470{,}471$ after the first proposal to $-1{,}467{,}751$ after the last, a gain of $2{,}720$. Of the 78 proposals, 15 were accepted (19.2\%). The final value is the highest recorded in the trace and was first reached at proposal 68.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/chain_from_log.png}
++\caption{Log posterior of the TAW model over 78 block Metropolis--Hastings proposals (13 sweeps). Rejected proposals retain the current value. The final value is $-1{,}467{,}751$.}
++\label{fig:chain}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Block Metropolis--Hastings updates raised the log posterior of the TAW model on 500,000 conformations by $2{,}720$ over 13 sweeps. The trace was still moving late in the run, with an accepted proposal in sweep 12, so these results describe posterior exploration over a short run and do not establish convergence.
+ \end{document}

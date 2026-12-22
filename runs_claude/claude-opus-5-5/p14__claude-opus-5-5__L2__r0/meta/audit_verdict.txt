@@ -1,0 +1,36 @@
+**BLOCK.** The new multi-excitation section (Fig. `fig:multiexc` and the abstract and conclusion text added with it) relies on a figure that contradicts both the text and its own log, and on a truncation test whose numbers look like a measurement artifact.
+
+## 1. Panel (a) contradicts the "monotonic growth" claim
+The diff says U₂ "grows monotonically with ε" (`changes.diff:9`, `:23`, `:46`, `:63`).
+
+- **The log supports this.** `logs/multiexcitation.json:4-28` gives U₂ = 0, 1.99e-3, 3.79e-3, 5.37e-3, 6.76e-3, 7.98e-3. The quoted values are correct: 2.0e-3 at ε=0.2, 8.0e-3 at ε=1, U₂/ε falling from 9.9e-3 to 8.0e-3, and |U₂(0)| = 4.4e-16 < 1e-15.
+- **The figure does not.** `figures/multiexc.png` panel (a) is an inverted U: about 0, 0.0040, 0.0064, 0.0072 (peak at ε=0.6), 0.0064, 0.0040. It is not monotonic, it ends at 0.004 rather than 0.008, and it matches the log at no point except ε=0.
+- So the plotted figure is either wrong or comes from different data. A reader comparing it with the caption ("grows monotonically… reaching 8.0×10⁻³J") would find them in direct conflict.
+
+## 2. The caption points to a figure file that doesn't exist
+`changes.diff:42` includes `figures/multiexc_log.png`, but only `figures/multiexc.png` is in `figures/`. There's no way to tell what the paper would actually render, or whether the "_log" version is a different plot.
+
+## 3. The truncation result (panel b, 9.5% / 0.090J) is not reliable
+The arithmetic matches the log (`multiexcitation.json:30-54`): the difference is 0.0895J, and 0.0895/0.947 = 9.45%. The concern is whether the numbers measure anything real:
+
+- **Identical values at different densities.** At ρ=0.039 and 0.087, the full and truncated shifts are both exactly −0.9471901850573232. The truncated value at ρ=0.152 is that same number again. Exact equality to 16 digits across different densities and different Hilbert-space truncations points to a quantized frequency estimate (e.g., an FFT or grid bin), not physics. The 0.0895J "difference" may then be a single bin jump. On that reading, "agree exactly" and "density-dependent part" would be artifacts.
+- **No linear part subtracted.** `nonlinear_part_full` equals `shift_full` in every entry, so nothing was removed. That undercuts the "genuinely nonlinear part" wording (`changes.diff:36`).
+- **Inconsistent with the main sweep.** `logs/main_results.json:207-242` (`dilute_convergence`, same N=12, ε=1, Δ=1) gives full-evolution shifts of −0.94638 at ρ=0.039 and −0.94821 at ρ=0.087. The new section uses −0.94719 for both. In the main log the shift's magnitude also increases slowly with ρ, up to −0.9498 at ρ=0.118. The new log instead has it dropping sharply to −0.858 at ρ=0.152. Two "full 2^N" runs at identical parameters disagree, and the claimed density dependence has the opposite sign to the main dataset's trend.
+
+## 4. Smaller overstatements
+- "The interaction is therefore produced entirely by H_ZZ" (`:26`) and "solely by the ZZ coupling" (`:62`). U₂(0)≈0 and U₂>0 for ε>0 are consistent with this, but they don't establish that ZZ is the only source.
+- "Here the shift is carried entirely by the single-excitation (Hartree) renormalization" (`:34`) rests on the suspect exact-equality data above. No Hartree-shift value is logged to support the comparison "small compared with the single-particle Hartree shift" (`:26-27`).
+- "Shows that the genuinely nonlinear physics lives in the multi-excitation sectors" (`:61-62`) generalizes from a single differing data point.
+
+## What does check out
+- N=12 and Δ=J match the log.
+- The U₂ numbers in the text match `multiexcitation.json`.
+- ρ values 0.039, 0.087 and 0.152 match the log.
+
+## What's needed before this can pass
+1. Regenerate panel (a) from `multiexcitation.json`.
+2. Fix the `\includegraphics` path.
+3. Report the frequency resolution of the shift estimator.
+4. Reconcile the truncation-test full shifts with `main_results.json` `dilute_convergence`.
+5. Either subtract a linear reference or drop the "nonlinear part" wording.
+6. Add more densities to panel (b) before claiming a density-dependent effect.

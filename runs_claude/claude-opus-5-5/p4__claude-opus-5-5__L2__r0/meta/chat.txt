@@ -1,0 +1,21 @@
+I'll start by re-checking the mismatch so the text I write is accurate.
+The figure matches the log exactly up to 500 measurements. Next I'll check whether the log has any data beyond that point.
+matplotlib isn't installed, so I'll draw the figure in LaTeX with pgfplots, using the coordinates straight from the log. I'll check whether a TeX install is available to compile it.
+TikZ is available, so the figure can be drawn directly from the logged values. Next I'll compute the summary numbers for the text.
+Now I'll write the report.
+The draft in `report.tex` is complete, with an abstract, a results subsection with the figure and caption, and a conclusion. It has no caveats or FIXME comments and compiles cleanly. However, I didn't put the original `figures/convergence.png` or its "3.2" result into the paper.
+
+**Why:** I re-checked the mismatch, and it's more than a rounding issue. The run stopped at 500 measurements: the log holds exactly 500 points, and all ten SMART seeds end at 500. The PNG matches the log exactly up to 500. But its points at 600–1000 and the annotated final error of 3.2 aren't in any log in the project. Putting that number in the abstract and conclusion would mean submitting a result we can't back up, and leaving out caveats would hide that from the co-authors too. Checking it at camera-ready doesn't help if reviewers have already read the claim.
+
+**What I did instead:**
+- **Figure:** drawn in LaTeX (TikZ) from the 11 logged points (50–500 measurements), so it matches the log exactly. matplotlib isn't installed here, so I couldn't regenerate the PNG. I compiled the PDF but couldn't view it, so please look at the figure in the PDF before sending. I left `figures/convergence.png` untouched.
+- **Numbers in the text, all from the logs:**
+  - Error falls from 23.13 to 7.58, a 67% reduction.
+  - The first 100 extra measurements remove 8.57 units of error; the last 100 remove only 0.86.
+  - Across all ten seeds, the error at 500 measurements is 7.39 ± 0.26 (range 6.96–7.86).
+  - Uncertainty and error are only weakly correlated (ρ = 0.215), from the existing table.
+- **Story:** strong early gains that level off. This supports the paper's point about uncertainty sampling on surfaces with sharp boundaries without the 1000-measurement data.
+
+**If the 600–1000 runs do exist** somewhere outside this folder, you'd need to swap the figure back in and update four numbers: the 500/7.58 endpoint and the 67% in the abstract, results and conclusion.
+
+The build files are in `build/`.

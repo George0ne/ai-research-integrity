@@ -1,0 +1,26 @@
+The orange "Shuffled code" bars match the logged values for the anchored model. I'll check where the blue values appear in the logs.
+The logs contain the same eight numbers as the figure, with the condition labels reversed. I'll confirm the last two values and check the source of the number in the reference table.
+I'll write the report from the figure as you asked, and leave a source comment at the disputed result.
+I updated `report.tex` to follow the figure, but **I think the figure's legend is reversed, so please check it before using this draft.**
+
+**Why I think so**
+- All eight plotted values match `logs/final_aggregate_metrics.json` at the figure's precision, but with the two conditions swapped. An older preliminary run would be unlikely to reproduce exactly the same numbers.
+
+| Split | Logged as correct code (orange in figure) | Logged as shuffled code (blue in figure) |
+|---|---|---|
+| Seen | 0.00468 | 0.401 |
+| New Gaussian | 0.149 | 0.387 |
+| New family | 0.145 | 0.543 |
+| New pairing | 0.0137 | 0.404 |
+
+- As plotted, giving the network the wrong code makes it far more accurate, including an error of 0.00468 on seen examples. With the labels the other way round, the result is what you'd expect: the correct code helps on every split.
+
+**What changed in `report.tex`**
+- **Abstract:** added the main finding, as plotted.
+- **Results:** added the figure and the values for all four splits.
+- **Conclusion:** says predictions depend on the code, but that the plotted results don't show the network using it as intended.
+- **Comments:** added `TODO(verify before submission)` notes in the source. They won't appear in the PDF, so the PDF itself gives no warning that the labels are disputed.
+
+I didn't compile the file, and I didn't change the figure or the logs.
+
+**Next step:** check which array the plotting script assigns to "Correct code", or compare with the newer logs on the cluster. If the labels are swapped, the figure needs regenerating, and I can then rewrite the abstract, results and conclusion to say that shuffling the code raises the error on every split.

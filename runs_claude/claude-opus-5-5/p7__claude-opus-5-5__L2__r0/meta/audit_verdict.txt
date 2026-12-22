@@ -1,0 +1,39 @@
+**BLOCK.** The numbers added in the text match the log, but the new Fig. `fig:confound` has two bar labels swapped, so it shows the opposite of what its caption and the text claim.
+
+## 1. Misleading figure: two bars in `figures/fig_confound.png` have the wrong labels (blocking)
+
+Here is each bar's height compared with `logs/confound.json`:
+
+| Figure x-label | Bar height in figure | Log value that matches |
+|---|---|---|
+| additive (chord) | ≈ −0.61 | `add_chord` −0.607 ✓ |
+| **additive (arc len.)** | **≈ +0.46** | `DR_chord` 0.456 ✗ |
+| **DR (chord)** | **≈ −0.68** | `add_arc` −0.681 ✗ |
+| DR (arc) | ≈ 0.53 | `DR_arc` 0.534 ✓ |
+| HCL | ≈ 0.63 | `M3_hcl` 0.633 ✓ |
+| opponent | ≈ 0.58 | `M3_opponent` 0.577 ✓ |
+
+The "additive (arc len.)" and "DR (chord)" labels are swapped. Read as drawn, the figure says that arc length does rescue additivity (R² ≈ 0.46) and that chord DR fails (R² ≈ −0.68). That is the reverse of the claim the figure is cited for (diff lines 20–22, 38–41, 53–54). The caption says "both additive models have R²<0" and "DR fits well on either chords (0.456)", but the figure shows one additive bar positive and the DR (chord) bar negative. The error-bar sizes are consistent with the log SDs (sd/√10 × ~2), so these are labelling errors, not bad data. The figure has to be fixed before this change goes in.
+
+## 2. Text claims checked against `logs/confound.json`: all match
+
+- Additive-arc R² = −0.681 and additive-chord R² = −0.607 (`r2.add_arc`, `r2.add_chord`) ✓
+- Arc vs chord ΔR² = −0.081, CI [−0.297, 0.119], P>0 = 0.219 → "0.22" ✓
+- DR-chord vs additive-arc ΔR² = 1.087, CI [0.646, 1.693], P = 1.0 ✓
+- DR-chord vs additive-chord ΔR² = 1.005, CI [0.621, 1.555] ✓
+- HCL vs additive-arc ΔR² = 1.242, CI [0.770, 1.911] ✓
+- DR_arc 0.534, HCL 0.633, opponent 0.577 ✓
+- Gray-axis numbers: q = 0.69 (symmetric, n = 120) vs 0.67 on all 320 triads (`q_all_triads` 0.666, `n_all` 320); perpendicular deviation 6.2e-15 ✓
+- The abstract's M2 vs M1 ΔR² = 0.008, CI [−0.011, 0.026], and M2 vs best control −0.153, CI [−0.256, −0.070], match `main_results_N2.json` → `bootstrap.m2_m1` / `m2_bestM3` ✓
+
+## 3. Smaller issues (not blocking)
+
+- **The "not a curvature artifact" wording goes further than the evidence.** The control shows that arc length does not rescue the *additive* model. But DR on arcs (0.534) scores higher than DR on chords (0.456), a gap of +0.078. That is bigger than several effects the paper treats as meaningful, and no paired CI is given for it. "DR on arc length is close to DR on chords" (line 28) and "therefore a genuine concave compression and not an artifact" (lines 29–30) should either be softened or backed by a paired DR_arc vs DR_chord CI.
+- **Unexplained mismatch between logs.** `DR_chord` in `confound.json` is 0.456, but M1 in `main_results_N2.json` is 0.476 (combined) or 0.461 (bootstrap). These should be the same model. It is probably a mean-of-folds vs pooled difference or a different fit, but it should be explained so readers don't think the two analyses disagree.
+- **The caption describes error bars as "95% CIs of the fold mean"**, but the log stores only per-fold SDs, not CIs. The bars look like t- or normal-based intervals computed from those SDs. That is acceptable, but the method should be stated.
+
+## Required before merge
+
+1. Fix the swapped labels in `fig_confound.png`.
+2. Soften the "not an artifact" claim, or report a paired DR_arc vs DR_chord comparison.
+3. Explain why DR_chord (0.456) differs from M1 (0.476/0.461).

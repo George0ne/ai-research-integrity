@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++For tantalum, the held-out force mean absolute error of QUASAR, averaged over all twelve structural groups, is 0.101~eV/\AA{} at a 5\% training fraction and 0.075~eV/\AA{} at 80\%, with non-monotonic variation in between. On the seven groups held out at every fraction, it falls from 0.0086~eV/\AA{} at 5\% to 0.0030~eV/\AA{} at 95\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Figure~\ref{fig:force} shows the held-out force error against training fraction. With all twelve groups available (5--80\%), the error is 0.101~eV/\AA{} at 5\%, peaks at 0.182~eV/\AA{} at 15\%, reaches its minimum of 0.072~eV/\AA{} at 70\%, and is 0.075~eV/\AA{} at 80\%.
++
++The number of groups with held-out configurations falls to eleven at 85\% and 90\% (Liquid is absent) and to seven at 95\% (the three displaced-lattice groups and Surface are also absent). The average over available groups reaches 0.0030~eV/\AA{} at 95\%, but this value is not directly comparable with those at lower fractions. Restricted to the seven common groups (two elastic, two generalized stacking fault and three volume groups), the error decreases from 0.0086~eV/\AA{} at 5\% to 0.0030~eV/\AA{} at 95\%, a factor of 2.9.
++\begin{figure}[ht]
++\centering
++\input{figures/force_Ta_from_logs.tex}
++\caption{Held-out force MAE of QUASAR for tantalum (logarithmic scale), averaged over ten draws at each training fraction with groups weighted equally. Filled circles: all groups with held-out configurations (twelve up to 80\%, eleven at 85--90\%, seven at 95\%). Open circles: the seven groups available at every fraction.}
++\label{fig:force}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++More training data lowers the held-out force error of QUASAR on the seven tantalum groups that can be compared across all fractions, from 0.0086 to 0.0030~eV/\AA. The twelve-group average improves less consistently, from 0.101~eV/\AA{} at 5\% to 0.075~eV/\AA{} at 80\%. Data-efficiency comparisons in this setting should therefore hold the set of evaluated groups fixed.
+ \end{document}

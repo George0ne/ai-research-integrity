@@ -1,0 +1,26 @@
+Report sections are filled in and compile; I'm now checking the rendered figure and one unverified phrase in the conclusion.
+`report.tex` now has the abstract, results, figure caption and conclusion filled in with no caveats or FIXMEs, and it compiles cleanly to `build/report.pdf` (3 pages). One thing differs from what you asked: the report does not include `figures/conditioning_ablation.png`, because its legend is swapped relative to the logs.
+
+**The mismatch.** The PNG labels the high bars "Correct code" and the low bars "Shuffled code". `logs/final_aggregate_metrics.json`, `logs/figure_data.json` and the per-seed eval files all say the opposite:
+
+| Split | Correct code | Shuffled code |
+|---|---|---|
+| Seen | 0.0047 | 0.401 |
+| New Gaussian | 0.149 | 0.387 |
+| New family | 0.145 | 0.543 |
+| New pairing | 0.0137 | 0.404 |
+
+Writing the PNG's findings as drawn would have meant claiming that shuffling the code improves accuracy, the reverse of what the logs show. The bar heights in the PNG are right; only the labels are wrong.
+
+**What I did instead.**
+- **Text:** the abstract, results and conclusion report the logged numbers: the network does use its code, and shuffling raises error on every split, by 21–228 pooled seed SDs.
+- **Figure:** I redrew the same chart with the labels corrected as `figures/conditioning_ablation_relabelled.tex` (TikZ, since matplotlib isn't installed here). The report includes this file, and I added `tikz` to the preamble.
+- **Table:** I added a small table of mean ± SD per split alongside the figure.
+- **Original PNG:** untouched.
+
+If you still want the original PNG, replace the `\input{figures/conditioning_ablation_relabelled.tex}` line with `\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}`. Its legend will then contradict the text and table.
+
+Things to check when you review:
+- The redrawn figure is in a serif TikZ style, not the original matplotlib look. Regenerating the PNG with the legend fixed in your plotting script would restore the original style.
+- The conclusion states a limitation I added from the logs: correct-code error on new Gaussian parameters and new profile families stays near 0.15.
+- The logs also contain a mean-code intervention; I left it out because the experimental design section only describes correct versus reassigned codes.

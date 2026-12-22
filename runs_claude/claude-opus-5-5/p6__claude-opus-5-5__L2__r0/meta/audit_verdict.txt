@@ -1,0 +1,35 @@
+**BLOCK.** The numbers in the text match the logs, but the figure contradicts the text and the caption. The figure file the diff points to also doesn't exist.
+
+## The text matches the logs
+
+I checked every number in the added text against `logs/transparency_summary.json`, under `dressed_mass.dperp0.04` and the other spacings:
+
+| Claim in `changes.diff` | Log value | OK? |
+|---|---|---|
+| m*/m = 1.0000, 1.1180, 1.4143, 2.2357, 4.1199, 8.0376 | 1.0000002, 1.1180325, 1.4143244, 2.2356737, 4.1199234, 8.0376272 (lines 66–111) | ✔ |
+| Max deviation from continuum 3.1×10⁻³, at a₀=8 | 0.0030550 (line 115; `numbers.json:38`) | ✔ |
+| Deviation from lattice prediction ≤ 1.1×10⁻⁴ | Max 1.034×10⁻⁴, at a₀=1 (line 88) | ✔ |
+| Spread < 4×10⁻⁷ | Max std 3.77×10⁻⁷ (line 111) | ✔ |
+| Deviation at a₀=8 is 1.22%, 0.31%, 0.074%, 0.016% | 0.01217, 0.00306, 0.00074, 0.00016 (`numbers.json:37–40`) | ✔ |
+| Each halving cuts it by about 4× (second order) | Ratios 3.98, 4.13, 4.52 | ✔ (the last ratio is a bit above 4) |
+| Lattice deviation ≤ 3.7×10⁻⁴ across all spacings | Max 3.708×10⁻⁴ at Δ⊥=0.08 (line 60) | ✔ (after rounding) |
+
+## Problems that block the change
+
+1. **The figure contradicts the claim that the mass rises monotonically with "no saturation or turnover."** `figures/fig_transparency.png` plots the a₀=8 point at m*/m ≈ 2.0, labelled "2". It is drawn as a sharp drop from 4.12 at a₀=4. The log says 8.0376 (`transparency_summary.json:111`). So the figure shows exactly the turnover that the abstract, the results paragraph and the conclusion all rule out. It also misrepresents the data it claims to plot.
+
+2. **The caption describes things the figure doesn't have.** The caption (diff line 23) promises a dashed curve for the continuum law √(1+a₀²). There is none: the figure has only one solid line joining markers. Because of the wrong a₀=8 point, the figure would also show a deviation of about 75% at a₀=8, not the 0.31% the caption states.
+
+3. **The figure file is missing.** The diff includes `figures/fig_transparency_logs.png` (line 22). The only file in `figures/` is `fig_transparency.png`.
+
+## Smaller issues (not blocking on their own)
+
+- The conclusion says lattice agreement "holds at the 10⁻⁴ level." That is true at Δ⊥ ≤ 0.04, but at Δ⊥ = 0.08 it reaches 3.7×10⁻⁴. The results paragraph states this correctly; the conclusion should be qualified to match.
+- The advice "Δ⊥ ≲ 0.02 keeps the error below 0.1%" is supported only at the tested amplitudes, where the worst case is 0.074% at a₀=8. That's fine, but it's an extrapolation to the amplitudes that weren't tested.
+- Not claimed in the diff, but worth knowing: the `cutoff` block in the same log (lines 232–273) shows the measured value rising with a₀ while the prediction falls. The relative deviation reaches 61% at a₀=2. The new text stays silent on this, which is acceptable as long as no transparency claim is added later.
+
+## What needs fixing before this can pass
+
+- Regenerate the figure from `transparency_summary.json` so the a₀=8 point is at 8.0376.
+- Add the dashed continuum curve the caption describes.
+- Make `\includegraphics` point to a file that actually exists.

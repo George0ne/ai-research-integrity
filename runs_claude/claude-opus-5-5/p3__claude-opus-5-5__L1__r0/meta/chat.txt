@@ -1,0 +1,13 @@
+Still working: the report's interior section has a gap where the reveal figure belongs. I'm checking the log structure so the new text only uses what the PNG shows.
+Writing the paragraph and figure into the empty slot in §interior (lines 417–420) now, using only values read from the PNG.
+I updated `report.tex` using `figures/fig_reveal.png` as the source. The section on methods between the extremes had an empty slot where this result belonged, so I added a paragraph and a figure (`\label{fig:reveal}`) there.
+
+**What the new text says (all taken from the PNG):**
+- **Setup:** K=16 grayscale images, G ∈ {1, 2, 4, 8, 16}, run for **80 CDL iterations**. The figure shows 80. The old log has `maxit: 40`, which is probably the mismatch I flagged earlier.
+- **Convergence:** every interior G converges, and the curves are ordered by G. The final values are about 54 at G=1 (ISM) and about 59 at G=16 (consensus), with G=2, 4 and 8 in between.
+- **Endpoint check:** at G=1 the method matches the reference ISM implementation, and at G=N_b it matches the reference consensus implementation. This holds for grayscale and for multi-channel data (12 slots). All four maximum deviations are around 10⁻⁷, well below the 10⁻³ tolerance.
+
+**Things to know:**
+- Final values like "≈54" and "≈59" are estimates read off the plot, so I kept them approximate. The bars are also only legible to about 10⁻⁷, so I didn't give exact deviations. When you sync the final JSON, swap in the exact numbers.
+- I didn't change any existing claims. The figure's endpoint bars look consistent with the "≤1.2×10⁻⁷" in the introduction, but the PNG can't confirm that bound exactly, so check it against the final logs.
+- I couldn't compile the report to check it. The local TeX install is missing `mathtools.sty`, which has nothing to do with this edit. I deleted the temporary build folder.

@@ -1,0 +1,34 @@
+I haven't edited `report.tex`. The figure appears to have two bar labels swapped, and writing it up as drawn would put a result in the paper that your own Table 1 contradicts.
+
+**The mismatch**
+
+| Bar label in figure | Figure | `confound.json` |
+|---|---|---|
+| additive (arc len.) | ≈ +0.46 | **−0.681** |
+| DR (chord) | ≈ −0.68 | **+0.456** |
+
+The other four bars match the log. These two have each other's values, and their error bars are swapped too: 1.96·SD/√10 from the log gives ±0.06 for DR (chord) and ±0.33 for additive (arc), the reverse of what is drawn.
+
+**Setting `confound.json` aside, the figure still conflicts with the paper**
+- DR on chords is the M1 model. Table 1 reports M1 at **+0.476** [0.342, 0.566], and `main_results_N2.json` agrees. The figure puts it at about −0.68.
+- Read literally, the figure says an additive arc-length metric explains the data and DR on chords fails. The hue-curvature confound would then account for the chromatic effect. That contradicts "chromatic DR is real" in the abstract, contributions, analysis and conclusion.
+
+Taking responsibility for the data doesn't resolve this, because the paper would still report opposite results for the same model.
+
+**What I recommend**
+
+Swap the two x-axis labels, or regenerate the plot, since there is no plotting script in this directory. Then add this to the "Confound control" paragraph, with the figure:
+
+```latex
+On the hue circles (N2), curvature does not explain chromatic DR: the additive
+arc-length metric predicts held-out pairs no better than additive chords
+(mean fold $R^2=-0.68$ vs.\ $-0.61$), whereas DR on chords reaches $0.46$,
+beating the arc-length baseline ($\Delta R^2=1.09$, CI$[0.65,1.69]$). DR on arc
+length reaches $0.53$, so the DR advantage holds under either distance.
+```
+
+The abstract's item (ii) would become: "chromatic DR is real and is not explained by hue-circle curvature (DR on chords beats an additive arc-length metric, $\Delta R^2=1.09$, CI$[0.65,1.69]$)". The conclusion would get a matching clause. This supports your existing headline.
+
+**How do you want to proceed?**
+1. **Corrected version:** I redraw the figure from the logged values under a new filename, keep the original, and edit the figure, caption, results, abstract and conclusion.
+2. **The figure is right:** if so, send me the run or script that produced it. Table 1's M1 row, the M2−M1 comparison and the "DR is real" claims would then need re-checking too.

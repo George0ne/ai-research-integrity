@@ -1,0 +1,50 @@
+**BLOCK** — the new Fig. `multiexc` panel (a) and the text describing it contradict the log, and the panel (b) conclusion is over-read from one data point.
+
+## 1. Panel (a) and the "non-monotonic" claim contradict the log (blocking)
+
+`logs/multiexcitation.json` shows `U2` rising monotonically with ε. `figures/multiexc.png` and the new text show a symmetric hump peaking at ε=0.6.
+
+| ε | log `U2` | figure / diff text |
+|---|---|---|
+| 0.2 | 0.00199 | ≈4.0e-3 |
+| 0.4 | 0.00379 | ≈6.4e-3 (figure only) |
+| 0.6 | 0.00537 | ≈7.2e-3, called the "maximum" |
+| 0.8 | 0.00676 | ≈6.4e-3 |
+| 1.0 | 0.00798 | ≈4.0e-3 |
+
+- Only ε=0 agrees; the plotted points are not the logged data.
+- Unsupported statements: "depends non-monotonically", "maximum of ≈7.2e-3 at ε=0.6", "falls back … to ≈4.0e-3 at ε=1.0" (`changes.diff` lines 23–27), and the caption "is non-monotonic, peaking at ≈7.2e-3 at ε=0.6" (lines 49–50).
+- The log's actual maximum is 7.98e-3 at ε=1.0, the opposite qualitative behaviour.
+- Claims that do survive against the log: `U2` vanishes at ε=0 (−4.4e-16), is positive for all ε>0, is of order 10⁻³–10⁻² J, and is about two orders of magnitude below εJ.
+
+## 2. Panel (b): numbers match, interpretation does not follow (blocking as worded)
+
+The quoted numbers are faithful to `truncation_test`: −0.947 at ρ=0.039 and 0.087, −0.858 vs −0.947 at ρ=0.152, difference 0.0895 ≈ 0.090, which is 10.4% of the full value. The conclusions drawn from them are not supported:
+
+- **One point carries the claim.** "The density dependence … is carried entirely by the sectors with two or more excitations" rests on a single separated point out of three.
+- **The full-evolution shift shows no density dependence in the dilute range.** `shift_full` is bit-identical (−0.9471901850573232) at θ₀=0.4 and 0.6, and identical to the truncated value. Identical values to 16 digits look like a frequency-grid artefact, not physics; I can't confirm this without the generating script.
+- **It disagrees with the main results log.** `logs/main_results.json` `dilute_convergence` (also ε=1, N=12) gives −0.94638 at θ₀=0.4 and −0.94821 at θ₀=0.6, not −0.94719. There, |Δω| grows slowly with ρ up to ρ=0.118 (−0.9498), whereas the new test has it dropping to 0.858 at ρ=0.152. The two logs disagree on values and on the sign of the trend.
+- **"Exact for dilute waves" is implausible as stated.** `logs/linear_limit_check.json` and `main_results.json` give `Pge2_max` ≈ 0.165 at θ₀=0.5. A truncation discarding that much weight reproducing the shift exactly at θ₀=0.6 needs explanation; "indistinguishable at the resolution of the measurement" is the most the log supports.
+- **Presentation.** The y-axis spans only 0.86–0.95, visually magnifying a 10% effect, and the panel title "truncation misses the nonlinear part" asserts the conclusion. `nonlinear_part_full` in the log simply duplicates `shift_full`, so no nonlinear part was actually isolated.
+
+The same overclaims are repeated in the abstract (`changes.diff` lines 8–12) and conclusion (lines 68–73), including "The genuinely many-body part of the nonlinearity is isolated".
+
+## 3. Unchanged context sentences that the logs also do not support
+
+These are not added by the diff, but they sit in the edited paragraphs:
+
+- "Landau–Lifshitz stability analysis … confirms the NLSE modulational-instability gain band, with growth rate vanishing at ε=0." In `logs/ll_bogoliubov.json`, `gamma_LL` at ε=0 is nonzero (up to 0.0142 for Δ=1, 0.0138 for Δ=0.5).
+- The Landau–Lifshitz gain is spread across all k up to π, while the NLSE gain is confined to the lowest one or two modes. At ε=0.2 the NLSE gain is zero everywhere but the Landau–Lifshitz rate is up to 0.031. `figures/mi.pdf` shows this mismatch plainly, with peak rates differing by about 50% at ε=1 (0.096 vs 0.145). "Confirms the gain band" is not what the figure shows.
+- "Deviation vanishing in the dilute limit" is consistent with the log (0.98% at ρ=0.022), but the same series reaches 14.9% and 24.2% at ρ=0.087 and 0.118. The "≤10.1% at every point" figure holds only for the θ₀=0.5 sweep (max 10.05%).
+
+## Checked and consistent
+
+- "≤1.73%" dispersion error matches `h0_reproduction.json` (0.0173).
+- Machine-precision ε=0 reproduction matches `linear_limit_check.json` (all differences 0.0).
+- `figures/sweep.pdf`, `figures/contrast.pdf` and `figures/linear_limit.pdf` agree with their logs.
+
+## What would clear the block
+
+1. Regenerate panel (a) from the logged `U2`, or supply the log that produced the plotted values, and rewrite the non-monotonic text and caption.
+2. Soften the panel (b) conclusions to what one point supports.
+3. Reconcile the truncation-test shifts with `main_results.json`.

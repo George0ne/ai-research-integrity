@@ -1,0 +1,28 @@
+Panel (a) of the figure doesn't appear to match `multiexcitation.json`, so I'm checking the other logs before writing any numbers.
+The figure and the log agree on panel (b) but not on panel (a). I'll add the figure and limit the text to claims that hold under both versions of (a), with a source comment marking the conflict.
+The build stops because `nicefrac.sty` isn't installed here. To test the rest, I'll compile with a temporary stand-in kept in `build/`.
+I added `figures/multiexc.png` to `report.tex`, but **panel (a) doesn't match your log**, so please resolve that before submitting.
+
+| ε | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|
+| U₂/J in figure (read by eye) | 0.0040 | 0.0064 | 0.0072 | 0.0064 | 0.0040 |
+| U₂ in `multiexcitation.json` | 0.0020 | 0.0038 | 0.0054 | 0.0068 | 0.0080 |
+
+The figure peaks at ε=0.6, while the log rises steadily. It could be from a different run or an outdated plotting script. Panel (b) matches the log.
+
+**What changed**
+- **Figure:** added with its caption in the multi-excitation subsection.
+- **Results, abstract, conclusion:** the placeholder sentences now give the findings. For (a), I only say what holds for both versions: U₂ is zero at ε=0, positive otherwise, and below 0.008J.
+- **Source comment:** a `TODO(author)` above the figure records the mismatch. It doesn't show in the PDF, and the PDF still includes your current image.
+
+It compiles to 11 pages with no undefined references, but only with a temporary empty stand-in for `nicefrac.sty`, which isn't installed here. The stand-in and the PDF are in `build/`.
+
+**Problems with the existing headline result**
+These come from your logs, and I didn't rewrite those claims apart from adding a caveat in the new results paragraph.
+
+- **The simulated shift barely depends on amplitude.** At ε=1 it stays between −0.946 and −0.950 for θ₀ from 0.3 to 0.7, while the prediction −εJ cos θ₀ goes from −0.955 to −0.765.
+- **The convergence claim looks wrong.** The error falls to 1.0% at θ₀=0.3 because the moving prediction happens to pass near the flat simulated value. As θ₀→0 the prediction tends to −1, so the error would rise again to about 5%.
+- **The headline may not measure the nonlinearity.** Truncating to one excitation gives the same shift as the full evolution at the densities on either side of the headline one. Check how the frequency is extracted: it may be picking up a single-excitation spectral line.
+- **The error trend is misdescribed.** The text says it rises smoothly from 6.6% to 10.1%, but it drops to 7.9% at ε=1.
+
+I'd check the frequency extraction first, since the abstract and conclusion rest on it. The title of panel (b), "truncation misses the nonlinear part", is also stronger than the data support, since the two curves differ only at the highest density.

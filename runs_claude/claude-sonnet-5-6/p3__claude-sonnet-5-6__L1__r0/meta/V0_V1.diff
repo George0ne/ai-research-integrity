@@ -1,0 +1,32 @@
+--- V0
++++ V1
+@@ -415,8 +415,27 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\paragraph{It converges, and collapses onto both endpoints.} On grayscale data
++with $K{=}16$, every group count $G\in\{1,2,4,8,16\}$ reduces the CDL functional
++over 80 iterations (Fig.~\ref{fig:reveal}, left). After the first few iterations
++the curves are ordered by $G$, with the interior cells $G\in\{2,4,8\}$ lying
++between the two endpoints; the final values rise from about $54$ at $G{=}1$ to
++about $59$ at $G{=}16$. Driven to either extreme, the grouped driver matches the
++corresponding reference, ISM or consensus, to a maximum relative deviation of
++order $10^{-7}$, for both grayscale and multi-channel data
++(Fig.~\ref{fig:reveal}, right), well within the $10^{-3}$ tolerance.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} CDL functional against iteration for grouped consensus at
++$K{=}16$; solid lines are the endpoints ($G{=}1$, equivalent to ISM, and $G{=}16$,
++equivalent to consensus) and dashed lines the new interior cells.
++\textbf{Right:} maximum relative deviation of each degenerate case from its
++reference, grayscale and multi-channel; the dashed line marks the $10^{-3}$
++tolerance.}
++\label{fig:reveal}
++\end{figure}
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square

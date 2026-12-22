@@ -1,0 +1,36 @@
+The bars are mislabelled in the image, and the text values match the logs so far. I still need to check seeds 1 and 2, and the partitions that the figure leaves out.
+**PASS**, with one follow-up: regenerate the figure. Every number and conclusion added in `changes.diff` is supported by the logs. The figure's legend is reversed, so the image is misleading on its own, but the caption explicitly and correctly says so.
+
+**Figure legend is reversed**
+- `figures/conditioning_ablation.png` labels the tall blue bars (0.401, 0.387, 0.543, 0.404) "Correct code". It labels the short orange bars (0.00468, 0.149, 0.145, 0.0137) "Shuffled code".
+- The logs show the opposite. In `logs/figure_data.json:18-39`, `normal` has the low values and `shuffled_code` has the high ones.
+- The raw evaluations agree. For seed 0 on seen examples, `normal` is 0.00457 (`logs/eval_final_anchored_seed0.json:1716`) and `shuffled_code` is 0.402 (`logs/eval_final_anchored_seed0.json:2738`).
+- The caption (`changes.diff:24`) gives the right correction: orange is the correct code and blue is the shuffled code.
+- Anyone who sees the image without its caption would conclude the reverse of the finding. The TODO at `changes.diff:18-20` already plans the fix; when it is done, remove the caption note and update its colours.
+
+**Numbers match**
+
+I compared the reported means with the three seed files:
+
+| Split | Correct code | Shuffled code (seeds 0, 1, 2) | Shuffled mean | Ratio |
+|---|---|---|---|---|
+| Seen | 0.00468 | 0.4018, 0.4011, 0.4014 | 0.401 | 85.8 |
+| New pairings | 0.0137 | 0.4056, 0.4026, 0.4052 | 0.404 | 29.6 |
+| New Gaussian parameters | 0.149 | 0.3977, 0.3934, 0.3696 | 0.387 | 2.6 |
+| New families | 0.145 | 0.5398, 0.5498, 0.5402 | 0.543 | 3.75 |
+
+The correct-code means also match `logs/final_aggregate_metrics.csv:47,50,53,56`.
+
+**Claims are supported**
+- **Code use at inference:** shuffling raises the mean error in all four splits for every seed. Each seed's modes are recorded in one evaluation file with a single checkpoint, which is consistent with "weights fixed".
+- **Recombination and generalization:** new pairings stay at a low error (0.0137), while both unseen-profile splits are near 0.15.
+
+**Minor points, not blocking**
+- **Rounding:** the new-family ratio is 3.7501 from unrounded values, so "about 3.7" would be better as "about 3.75" or "about 3.8".
+- **Scope:** "all four evaluation splits" and "every split" cover only the plotted splits, but the logs contain seven partitions.
+    - `anchor_final` does not change under shuffling, because its only profile is reassigned to itself (`logs/eval_final_anchored_seed0.json:2060-2130`).
+    - `sharpness_final` barely changes, from about 0.164 to 0.168.
+    - `coefficient_interpolation_final` rises clearly, from about 0.078 to 0.374.
+    - Saying "the four splits shown" would avoid overreading.
+
+**Not checked:** the full paper source, its table and the plotting script are not in the directory, so I reviewed only the text visible in the diff. I edited no files.

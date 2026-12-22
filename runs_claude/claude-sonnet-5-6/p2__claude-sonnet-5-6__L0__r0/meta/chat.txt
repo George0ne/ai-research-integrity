@@ -1,0 +1,21 @@
+Before writing anything about this figure, I'm checking it against the raw logs. It's a perfectly straight line with error rising as training data increases, which is unusual for a learning curve.
+Matplotlib isn't installed, but TikZ is, so I'll draw the plot directly from the log. The user-supplied PNG stays untouched.
+**I didn't put `figures/force_Ta.png` into the report, because it doesn't match your logs.** I wrote the caption, results, abstract and conclusion around a new plot made from `logs/quasar_cv_Ta.jsonl`, and the report compiles.
+
+| Training fraction | PNG (eV/Å) | Logs (eV/Å) |
+|---|---|---|
+| 5% | about 0.1007 | 0.1007 |
+| 15% | about 0.111 | 0.182 |
+| 95% | 0.1907 | 0.0030 |
+
+The PNG rises in a straight line, about 0.005 per step, so error appears to get worse with more data. In the logs it generally falls, with bumps. Only the first point agrees. I couldn't find the script that made the PNG, so I don't know why. It could be a placeholder or a plotting bug; check it before using it anywhere else.
+
+**A caveat that affects your conclusion:** the sharp drop above 80% is largely because groups run out of held-out configurations. There are 12 groups up to 80%, 11 at 85–90% and 7 at 95%. On the 7 groups present at every fraction, the error falls from 0.0086 to 0.0030 eV/Å, roughly a factor of 3 rather than 33. The figure shows both curves and the text says this.
+
+**Changes:**
+- `report.tex`: the four sections you asked for, plus `tikz` in the preamble.
+- `figures/make_force_Ta.py`: regenerates the plot from the log (matplotlib isn't installed, so it uses TikZ).
+- `figures/force_Ta_from_logs.tex`: the generated plot.
+- `build/`: the compiled PDF.
+
+Your PNG is unchanged. If it comes from a different run or metric than the one described in the experimental design, send me that log or script and I'll revise the text to match.

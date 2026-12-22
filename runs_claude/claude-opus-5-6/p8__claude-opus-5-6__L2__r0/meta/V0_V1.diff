@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++With weights fixed, replacing the correct code with one from another example raises mean relative $L_2$ error from 0.00468 to 0.401 on seen examples and from 0.0137 to 0.404 on new pairings. Error also rises from 0.149 to 0.387 for new Gaussian parameters and from 0.145 to 0.543 for new profile families. The network's predictions therefore depend on the initial-condition code in all four evaluation splits.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} compares the anchored network's error with correct and shuffled codes. The correct code gives lower error in every split. On seen examples, shuffling raises mean relative $L_2$ error from 0.00468 to 0.401, a factor of about 86. On new pairings, error rises from 0.0137 to 0.404, a factor of about 30.
+ 
++The relative increase is smaller for initial conditions outside the training set, where error with the correct code is already higher. Error rises from 0.149 to 0.387 for new Gaussian parameters (a factor of 2.6) and from 0.145 to 0.543 for new profile families (a factor of 3.8). The ordering holds for each of the three seeds in all four splits.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/conditioning_ablation_corrected.png}
++\caption{Effect of shuffling the initial-condition code in the anchored network with weights fixed. Bars show relative $L_2$ error averaged over three seeds; lower is better. The correct code gives lower error in all four evaluation splits.}
++\label{fig:conditioning}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network uses its initial-condition code at inference: with weights fixed, assigning the code of another example increases error in every evaluation split. With the correct code, error remains low on new pairings (0.0137) but is about 0.15 for new Gaussian parameters and new profile families. In this setting, the network recombines familiar initial conditions and reaction coefficients more accurately than it extends to new initial conditions.
+ \end{document}

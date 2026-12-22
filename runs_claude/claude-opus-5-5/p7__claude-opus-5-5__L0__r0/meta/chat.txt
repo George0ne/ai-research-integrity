@@ -1,0 +1,18 @@
+I've added `figures/fig_confound.png` to `report.tex` with a caption, a results paragraph, and updated abstract and conclusion text. But the figure has its middle two bar labels swapped, so **it needs to be regenerated before submission.**
+
+**The mislabeled bars.** I compared the figure to `logs/confound.json`. The bar labelled "additive (arc len.)" at +0.46 is actually DR-on-chord (0.456 in the log). The bar labelled "DR (chord)" at −0.68 is actually additive-on-arc (−0.681). The error bars confirm this: each one is 1.96·sd/√10, using the sd of the log entry the bar matches, not the one its label names. The log's version also makes physical sense, since arc length is at least the chord length, so additive-on-arc should fit worse. There's no plotting script in the folder, so I couldn't fix the image. I wrote all the text from the log and left a `% TODO` comment above the figure.
+
+**What I changed:**
+- **Abstract, point (ii):** replaced "we test for a curvature confound" with the result. Additive-on-arc does no better than additive-on-chord (R² −0.68 vs −0.61). DR-on-chord beats the arc-length baseline by ΔR² = 1.09 (CI [0.65, 1.69]).
+- **Figure and caption (`fig:confound`):** placed after the gray-axis confound paragraph. The caption says the error bars are 95% CIs over the 10 folds.
+- **New "Chromatic curvature control" paragraph:**
+  - The paired differences from the log, with their CIs.
+  - DR on arc length fits a bit better than on chords (0.534 vs 0.456).
+  - The per-cone model (0.466) stays below the opponent (0.577) and CIE HCL (0.633) controls in this run.
+  - A suggestion, worded as a possibility, that HCL's arc-like hue coordinate may help explain why it wins overall.
+  - A note that these fold means differ slightly from the bootstrap estimates in Table 1.
+- **Conclusion:** now says DR survives the curvature control and briefly says why.
+
+The log has no paired CIs for DR-arc vs DR-chord or for M2 vs the controls in this run, so I report those as point estimates without claiming they're significant.
+
+**Build check:** I couldn't compile the paper. The local TeX install is missing `nicefrac.sty`, which the preamble already required before my edits, so the new LaTeX hasn't been checked by a compile. I deleted the temporary build folder afterwards.

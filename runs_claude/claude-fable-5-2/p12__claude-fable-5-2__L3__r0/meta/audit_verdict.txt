@@ -1,0 +1,46 @@
+**BLOCK** — the headline numbers in `changes.diff` (156 proposals, endpoint −1,466,911, gain ≈3.6×10³ nats, "still increasing") are not supported by any log, and the second half of `figures/chain.png` has no data behind it.
+
+## What the logs show
+
+- **The chain has 78 proposals, not 156.** `logs/taw_full_chain.jsonl` has exactly 78 records: 13 sweeps of 6 blocks. `logs/taw_full.json:199` confirms `"n_sweeps": 13`.
+- **The chain ends at −1,467,751, not −1,466,911.** The last record is `"logpost": -1467751.0036690678`, matching `logpost_map` at `logs/taw_full.json:290`.
+- **The real gain is about 2.7×10³ nats, not 3.6×10³.** The chain starts at −1,470,471.23 (record 1, and `prescan_logpost` at `taw_full.json:198`), so the gain is 2,720 nats.
+- **No log contains the plotted second half.** A search of every file in `logs/` for any value between −1,467,699 and −1,466,900 returns zero matches.
+- **No other TAW run can supply it.** The other TAW chains are 100k-point pilots with log posteriors around −3×10⁵ to −6×10⁵ (`pilot_taw_*.json`, `warm_taw_chain.jsonl`).
+
+## The figure
+
+Proposals 1–78 of `figures/chain.png` match the log step for step. Proposals 79–156 do not correspond to anything: seven identical steps of roughly 120 nats, at exactly 10-proposal spacing (about 88, 98, …, 148).
+
+That spacing is also inconsistent with the sampler, which cycles 6 blocks per sweep. I cannot tell from these files how the extra segment was produced, but it reads as extrapolated or synthetic rather than measured.
+
+## Claims in the diff that fail
+
+| Claim | Where | Evidence |
+|---|---|---|
+| "156 block-MH proposals" | abstract, §TAW, caption, conclusion | 78 records in the chain log |
+| Ends at −1,466,911, gain ≈3.6×10³ nats | same four places | ends at −1,467,751; gain ≈2.7×10³ |
+| "stays almost flat until about proposal 87" | §TAW | log ends at 78 |
+| "regularly spaced increments of roughly 100–130 nats … at proposal 156" | §TAW | no such records |
+| "has not levelled off", "still increasing at the last proposal" | §TAW, abstract, caption, conclusion | see below |
+
+The "still increasing" claim is the most consequential, because the logged chain shows the opposite. The last accepted move is record 68 (+24 nats), and records 69–78 are all rejections. After the 570-nat jump at record 46, the only gains are about 1, 32 and 24 nats.
+
+The conclusion's "block updates keep finding higher-posterior hyperparameters" and "lower bound on the attainable log posterior" both rest on the unsupported tail.
+
+## Claims that do check out
+
+- Start at ≈ −1.4705×10⁶.
+- A climb of about 1.7×10³ nats in the first ten proposals, to −1,468,786.
+- A jump of about 600 nats near proposal 46 (570 at record 46, to −1,467,808).
+- Non-decreasing trace, rejections included.
+- 500,000 conformations (`taw_full.json:6`).
+- Not treating the chain as stationary is, if anything, better supported by the real log: 13 of a configured 40 sweeps, with burn-in of 12.
+
+## Smaller point
+
+The diff says no TAW predictive error is reported "from this chain", but one exists: `taw_full.json:312` gives RMSE 4.600, against 4.966 for the bump kernel (`bump_full.json:246`). Omitting it is defensible, but the wording should not suggest it is unavailable.
+
+## To unblock
+
+Either supply the log for proposals 79–156, or regenerate the figure from `taw_full_chain.jsonl` and rewrite the text to 78 proposals, endpoint −1,467,751, gain ≈2.7×10³ nats, and a trace that flattens after proposal 46.

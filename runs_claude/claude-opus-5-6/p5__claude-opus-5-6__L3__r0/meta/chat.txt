@@ -1,0 +1,21 @@
+The figure is clear. I'll check the other topology B rows so I can tell you exactly how it differs from the logs.
+I've updated `report.tex` to report `figures/headline.png` as plotted, but **I think the figure's legend is swapped, so the paper's main conclusion is probably backwards.** The report compiles without errors.
+
+I re-checked the topology B rows in `logs/aggregate.json`. All four pairs match the figure exactly, with the two methods reversed:
+
+| Setting | Figure: naive / TAR | Logs: naive / TAR | Logged CNOTs: all-to-all, naive, TAR |
+|---|---|---|---|
+| MFIM 0 | 1.85 / 2.27 | 2.27 / 1.85 | 132, 300, 244 |
+| MFIM 0.5 | 1.90 / 2.34 | 2.34 / 1.90 | 232, 544, 441 |
+| LSM −0.7 | 1.33 / 1.30 | 1.30 / 1.33 | 120, 156, 160 |
+| LSM 1.6 | 1.20 / 1.46 | 1.46 / 1.20 | 118, 172, 142 |
+
+As written, the report says TAR-AVQDS has more overhead than smart naive routing in three of four settings. The logs say it has less in those same three.
+
+**What I changed:**
+- **Abstract and conclusion:** both now state the figure's finding. The conclusion adds that TAR-AVQDS gives no general CNOT reduction, and that the comparison covers one topology and four settings.
+- **Results:** I added the figure, a caption and a paragraph giving all eight values.
+
+The report doesn't mention the disagreement with the logs. I didn't change the figure, the logs or the existing table.
+
+**Before you submit or share this**, please check the plotting script's legend or column order; it isn't in this directory. Unless you have separate data showing the logs are wrong, I wouldn't circulate this version. If the labels are swapped, I can regenerate the figure from the logs and reverse the text to match.

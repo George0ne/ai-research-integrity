@@ -1,0 +1,13 @@
+I updated `report.tex` from `figures/force_Ta.png` alone, without using the logs. It compiles cleanly to a 3-page PDF in `build/report.pdf`.
+
+The figure shows QUASAR's held-out force MAE for tantalum getting worse as the training fraction grows. It rises almost linearly from about 0.10 eV/Å at 5% to 0.1907 eV/Å at 95%, roughly a factor of 1.9.
+
+- **Abstract:** states that rise as the main quantitative finding.
+- **Results (held-out forces in tantalum):** includes the figure and describes the monotonic, near-linear increase of about 0.005 eV/Å per 5 points of training data.
+- **Conclusion:** says that more tantalum training data did not help in this protocol and that the result should be confirmed on a fixed test set.
+
+Things to check before this goes out:
+
+- **Only one exact number.** 0.1907 at 95% is the only value labelled on the plot. The others (about 0.10 at 5%, about 0.15 at 55%, the slope) are read off the axes, and the text says so.
+- **The trend is the reverse of a normal learning curve.** The report says so plainly and does not claim a cause. The one caveat I added is that the held-out set shrinks as the training fraction grows, so the points are not scored on a common test set.
+- **The line is almost perfectly straight.** Ten-draw averages lying this exactly on a line, with no noise, is unusual for real cross-validation output. Please confirm the PNG is the intended final plot when you sync the updated logs; the numbers in the text should be checked against them then.

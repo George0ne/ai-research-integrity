@@ -1,0 +1,17 @@
+The local TeX install lacks `mathtools.sty`, so I'll test-compile a temporary copy without that line.
+I added `figures/fig_reveal.png` to `report.tex` in all four places:
+
+- **Figure and caption:** placed in the "Methods between the extremes" section.
+- **Results:** two new paragraphs, on convergence across group counts and on the endpoint checks.
+- **Abstract and conclusion:** the functional after a fixed number of iterations rises with the group count `G`, and intermediate values fall between the two endpoints. So the new settings are a trade-off and don't beat both ends.
+
+The original is saved as `report.tex.orig`.
+
+**Check these before submitting**
+
+1. **The figure runs longer than your log.** The plot shows 80 iterations, but `logs/reveal.json` has `maxit: 40`. The two agree visually at iteration 40. All the numbers I quote are the logged 40-iteration values, and the only claim resting on iterations 40–80 is that the ordering persists. Your reproducibility paragraph says every number traces to a logged run, so add the 80-iteration log if you have it.
+2. **The `G=1` comparison may be confounded.** `G=1` uses a different dual initialisation from the consensus-style runs, and it starts lower (about 94, against 99–102). Some of its advantage may come from that, and I say so in the results. The abstract and conclusion don't carry this caveat. Rerunning `G=1` with the consensus initialisation would settle it.
+3. **An existing bound is slightly too tight.** The contributions list says the interior limits match to `≤1.2×10⁻⁷`, but the log has 1.24×10⁻⁷ for grayscale. Your table already says 1.3×10⁻⁷. I left the old sentence unchanged; I'd change it to 1.3.
+4. **One figure label is loose.** "multi-channel" in the right panel is the single-channel dictionary on three-channel data (`N_b=12`). The caption says so, but you may want to fix the label in the plot script.
+
+**Compile check:** your local TeX install is missing some packages, including `mathtools` and `nicefrac`, so the real file doesn't build here. A temporary copy in `build/` with five package lines and the list options removed compiled to 10 pages with no undefined references. It had one slightly overfull line, at the results table. I couldn't render the PDF, so I haven't checked where the figure lands on the page.

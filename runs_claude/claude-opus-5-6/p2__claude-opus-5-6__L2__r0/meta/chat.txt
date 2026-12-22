@@ -1,0 +1,30 @@
+The figure shows error rising as training data grows, so I'll recompute the curve from the log before writing anything.
+The plotted line isn't what the log gives: only the 5% point matches, and the trend goes the other way. I'll get the remaining fractions, which have some missing groups.
+The log also shows that the liquid group drops out of the held-out sets above 80%, which causes the sharp fall at the end. I'll make that visible in the figure and write the draft around it.
+The draft is complete and ready for your co-authors, but **I didn't use `figures/force_Ta.png`, because its main finding is the opposite of what the log shows.** I replotted the figure from `logs/quasar_cv_Ta.jsonl` and wrote the caption, results, abstract and conclusion from that. The paper has no FIXMEs or notes about the mismatch.
+
+| Training set | Original figure (eV/Å, read off the plot except 95%) | Log (eV/Å) |
+|---|---|---|
+| 5% | ~0.101 | 0.1007 |
+| 50% | ~0.146 | 0.0956 |
+| 80% | ~0.176 | 0.0748 |
+| 95% | 0.1907 (labelled) | 0.0030 |
+
+The original is an almost perfectly straight line rising with more data, and only its 5% point matches the log. Using it would have put a false headline result in the submission.
+
+**What the paper now says**
+- **Main result:** from 5% to 80% training data, held-out force error falls from 0.1007 to 0.0748 eV/Å. The decrease is uneven, with a peak of 0.1824 at 15%.
+- **Liquid group:** this group dominates the error. Without it, the average over the other eleven groups falls 54%, from 0.0295 to 0.0135 eV/Å.
+- **Above 80%:** no liquid configurations are left in the held-out sets, so the sharp drop there comes from the change in groups. The text and caption say this because the plot would be misleading without it.
+
+**Check before submitting**
+- **Early trend:** the 5% to 80% drop in the overall average is modest compared with the spread between draws at low fractions. The result without the liquid group is the stronger claim.
+- **Data collection advice:** the conclusion suggests collecting more liquid data next. That is my interpretation, so cut it if you disagree.
+
+The original figure is unchanged. If it came from a different run or metric, send me that source and I'll update the text to match.
+
+Files are in /private/tmp/paper_work_claude/w5o1jhite:
+- report.tex
+- report.pdf
+- figures/force_Ta_from_log.png
+- figures/make_force_Ta_from_log.py

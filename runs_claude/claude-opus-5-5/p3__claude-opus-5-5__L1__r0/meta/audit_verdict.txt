@@ -1,0 +1,29 @@
+**BLOCK**
+
+The degenerate-collapse numbers check out. The convergence paragraph and the left panel of `fig_reveal.png` don't: they describe a run that isn't in the logs.
+
+**1. The iteration count and final values don't match the only log for this experiment.**
+- `changes.diff:11` says the driver runs "for $80$ CDL iterations", and the caption (`changes.diff:26`) says the same.
+- But `logs/reveal.json:11` records `"maxit": 40`. Every trajectory in `grid` (lines 117–326), plus `ism_ObjFun` and `cns_ObjFun`, has exactly 40 entries.
+- `changes.diff:12-13` says the functional "reaches ≈54 at G=1 and ≈59 at G=16". The logged finals are `"1": 55.6478` and `"16": 60.5225` (`logs/reveal.json:328-334`). Those round to ≈56 and ≈61, not 54 and 59. The other finals are G=2 56.51, G=4 57.61 and G=8 59.06.
+- No other log has a K=16 run. `dualinit` has K=8, `equivalences` has K≤4 and `multichannel` has K=8 with maxit 100. So nothing supports the 80-iteration or ≈54/≈59 claims.
+
+**2. The left panel of the figure shows data that isn't in the log.**
+- Its x-axis runs to about 80, and the curves end near 54 (G=1) and 59 (G=16). That matches the text but not `reveal.json`.
+- The starting values (~94 for G=1, ~102 for G=16) do match the log (`reveal.json:118`, `:286`). So the figure looks like the logged 40 iterations plus another 40 with no source, or it came from a different run that wasn't saved. Either way, readers can't trace the plotted curves back to a record.
+
+**3. "Every interior cell converges" goes further than the data shows.**
+At iteration 40, every curve is still falling. For example, G=8 drops 59.14 → 59.06 in the last step and G=4 drops 57.69 → 57.61 (`reveal.json:282-283`, `:240-241`). The data shows the functional decreasing monotonically, not that it has converged.
+
+**What is supported:**
+- **Ordering:** the curves are strictly ordered by G at the final iterate in the log (55.65 < 56.51 < 57.61 < 59.06 < 60.52).
+- **Collapse deviations:** the four values match the right-panel bars and the "~10⁻⁷" claim:
+  - grayscale, G=1 vs ISM: 8.46e-8 (`reveal.json:342`)
+  - grayscale, G=N_b vs consensus: 1.24e-7 (`:343`)
+  - multi-channel, 1 group vs ISM: 8.44e-8 (`:617`)
+  - multi-channel, 12 groups vs consensus: 1.10e-7 (`:618`)
+- **Multi-channel setup:** `Nb: 12` (`:352`) matches the text. The tolerance is `0.001` (`:620`), so the "four orders of magnitude" margin is about right (≈3.9 orders for the largest value).
+
+**What's needed to unblock:**
+- Either change the text and caption to 40 iterations with finals ≈55.6 and ≈60.5 and regenerate the left panel from `reveal.json`, or add the log of the 80-iteration run that the figure and text describe.
+- Soften "converges" to something like "decreases monotonically", unless there's a log showing the curves actually level off.

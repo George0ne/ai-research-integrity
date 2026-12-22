@@ -1,0 +1,20 @@
+The points up to a₀=4 follow √(1+a₀²), but a₀=8 drops to exactly 2, where that curve gives about 8.06. I'll check the logs before writing this up.
+The log gives 8.0376 at a₀=8, so the plotted 2 contradicts your run data. I'll read the truncated part next.
+I've worked the figure into `report.tex` (caption, results, abstract and conclusion), but **its last point is wrong and needs replotting before you submit**. The report compiles without errors.
+
+**Wrong point at a₀ = 8:** the figure shows m\*/m = 2, but `logs/transparency_summary.json` gives 8.038 at spacing 0.04. The other three spacings give 7.96–8.06, and theory gives √(1+a₀²) = 8.06. The other five points match the log. The y-axis also stops near 4.5, so the correct point would be off the plot.
+
+I left your PNG as it is and used the logged values in the text. The caption and results say that the plotted point is incorrect. Once the figure is fixed, delete those notes:
+- **Results:** the sentence beginning "The plotted value of 2…"
+- **Caption:** the last sentence. The one before it can then drop "up to a₀ = 4".
+
+**What the report now says:**
+- The dressed mass rises steadily from 1.000 to 8.038 over a₀ = 0–8.
+- It stays within 0.31% of √(1+a₀²) and about 0.01% of the lattice prediction.
+- At a₀ = 8, the deviation from √(1+a₀²) shrinks from 1.22% to 0.016% as the spacing is refined from 0.08 to 0.01.
+
+**The cutoff data contradict the design section:** it says the mass sets the cutoff through ω_co/ω_p = (m/m\*)^½, so the cutoff should fall as the drive increases. In the same log, the measured cutoff rises from 0.851 at a₀ = 0.5 to 0.915 at a₀ = 2, where the prediction is 0.567 (61% off). I can't tell from the logs whether that is a problem with the measurement or with the relation.
+
+I made no claim about transparency or the cutoff, and the conclusion says only that these data don't test that relation. The contradictory measurements aren't mentioned in the report, so you should resolve or disclose them.
+
+Do you want me to replot the figure from the log? I'd save it under a new filename and remove the notes about the bad point.

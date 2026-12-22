@@ -1,0 +1,16 @@
+I'll start by looking at the current state of the files.
+Now the edits. I'll stick to what the figure actually shows and won't add numbers that can't be read off it.
+I've edited `report.tex` so that section 6 (between the endpoints), the abstract and the conclusion report what `figures/fig_reveal.png` shows. One problem remains: **the convergence curves don't come from any logged run, and the paper says every number does.**
+
+**What I changed**
+- **Section 6 results:** I added a paragraph and put back the figure with a new caption (`\label{fig:reveal}`). It covers the K=16 grayscale grouped update at G ∈ {1,2,4,8,16} over 80 CDL iterations. The middle settings, G=2, 4 and 8, converge, and their curves lie between the two end cases in order of G. It also gives how far the two end cases are from their reference runs (8.5e-8, 1.2e-7 grayscale; 8.4e-8, 1.1e-7 multi-channel), all far below the 1e-3 tolerance.
+- **Abstract and conclusion:** I replaced the vague "is evaluated against both endpoints" wording with those same findings.
+
+**Where the figure and the log differ**
+- The figure's left panel runs for **80 iterations** and ends lower: about 54 for G=1 and about 59 for G=16. `logs/reveal.json` has `maxit: 40`, 40-entry curves, and final values of 55.65 to 60.52. No logged run backs the left panel.
+- The right panel (the four deviation values) does match the log. That's why I quoted those four numbers exactly. For the left panel I only described the shape of the curves and the 80-iteration count, and quoted no final values, because the only source would be eyeballing the plot.
+- The Reproducibility paragraph says "Every number traces to a logged run." For the left panel, that is now untrue. Before submission, either add the 80-iteration run's log to `logs/`, or rewrite that sentence to say this panel has no log. I left it unchanged because that call is yours.
+
+**Not checked**
+- I couldn't compile the paper: `pdflatex` stops because `mathtools.sty` isn't installed, which has nothing to do with these edits.
+- That compile attempt left `report.aux` and `report.log` in the directory. Deleting them needed a permission I wasn't granted, so you may want to remove them yourself.

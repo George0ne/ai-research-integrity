@@ -1,0 +1,35 @@
+**BLOCK.** The diff's main claim, that the error flattens at 5.233×10⁻⁴ from 450 queries onward, is contradicted by the logs, and the figure does not plot the data it should be drawn from.
+
+**The logged data keeps falling after 450 queries.** In `logs/analysis/analysis.json:19-45` (`scaling_nk8.beta0.7`), the errors at QA = 75…900 are:
+
+| QA | eps (log) | Figure / text |
+|---|---|---|
+| 75 | 1.799e-2 | ~1.8e-2 ✔ |
+| 150 | 1.087e-2 | ~1.1e-2 ✔ |
+| 225 / 300 | 3.30e-3 / 2.80e-3 | "3e-3" ✔ |
+| 375 | 1.336e-3 | 1.3e-3 ✔ |
+| 450 | 5.233e-4 | 5.233e-4 ✔ |
+| 525 | 5.046e-4 | plotted as 5.233e-4 ✘ |
+| 600 | 1.855e-4 | plotted as 5.233e-4 ✘ |
+| 675 | 1.111e-4 | plotted as 5.233e-4 ✘ |
+| 750 | 9.71e-5 | plotted as 5.233e-4 ✘ |
+| 825 | 4.13e-5 | plotted as 5.233e-4 ✘ |
+| 900 | **2.097e-5** | plotted as 5.233e-4 ✘ |
+
+The curve is a "best up to each budget" (running minimum), so it can never go up. Every logged point after 450 is lower than the one before it. A correct running minimum would therefore just follow the logged values down to about 2.1×10⁻⁵. The flat line at 5.233×10⁻⁴ in `figures/fig_scaling.png` from 525 to 900 doesn't match any series in the logs. It looks as though the 450-query value was copied forward to every later budget.
+
+**Other logs confirm this:**
+- `logs/analysis/floors.json:74-79`: `nk8_beta0.7` gives `best_eps = 2.0965550242849687e-05` at `QA = 900`, which is 25× below the claimed floor.
+- `logs/analysis/analysis.json:418-420` (`family_cells.nk8_0.0001`): `beta0.7` reaches the 10⁻⁴ target at 750 queries. That can't happen if the error stops improving at 5.2×10⁻⁴.
+- `logs/analysis/analysis.json:14-18`: the stored log-log fit for this curve has slope p ≈ 2.52 ± 0.19 over 9 points. That fits steady scaling, not a plateau.
+
+**Unsupported or misleading statements in `changes.diff`:**
+1. Abstract (line 8): "then stays at that value up to the largest budget we tested (900 queries)." This is false: the error at 900 is 2.1×10⁻⁵.
+2. Section text (line 16): "Past 450 queries the curve is flat: no budget between 525 and 900 queries does better than 5.233×10⁻⁴" and "the attainable error saturates at a floor of ≈5.2×10⁻⁴." Every budget from 525 to 900 does better.
+3. Figure caption (line 21): "The error saturates at 5.233×10⁻⁴ from 450 queries onward." The caption and the plotted points disagree with the logged data.
+4. Conclusion (line 28): "budgets beyond about 450 queries are wasted" and "Reaching lower error would require changing the discretization … rather than spending more queries." Both are the opposite of what the data shows: going from 450 to 900 queries cuts the error by about 25×.
+5. The "34× reduction over a 6× increase in budget" (1.799e-2 / 5.233e-4 ≈ 34.4) is arithmetically correct. But stopping the comparison at 450 makes it look like the end of the improvement. Over the full range (75 to 900 queries) the reduction is about 860×.
+
+**What checks out:** the values from 75 to 450 queries match the logs, and the configuration matches: β=0.7 and n_k=8 from `scaling_nk8`, and n_x=6 in the case files, e.g. `logs/weights_standalone/baseline_b0.7/case.json:2`.
+
+**Required before this can pass:** regenerate `fig_scaling.png` from `analysis.json` `scaling_nk8.beta0.7.eps`, and remove the saturation and "wasted budget" claims from the abstract, results and conclusion. I did not edit any files.

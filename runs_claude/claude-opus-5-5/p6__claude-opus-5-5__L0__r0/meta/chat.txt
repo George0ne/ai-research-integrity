@@ -1,0 +1,22 @@
+The script reads only a JSON log, which is my own file in a separate directory, so plain python3 is fine here.
+I've added the figure to `report.tex` with a caption, a results subsection, an abstract and a conclusion, and it compiles cleanly. But I didn't use your original figure, because its last point is wrong.
+
+**The plot doesn't match your log.** In `figures/fig_transparency.png`, the point at a₀ = 8 sits at m\*/m = 2.0 and has a stray "2" label next to it. `logs/transparency_summary.json` (at spacing 0.04, as in the paper) records **8.0376** for that point. That agrees with the lattice prediction (8.0369) and with √(1+a₀²) = 8.062. The other five points match the log. This made the curve look like it peaks at a₀ = 4 and then falls, which the data doesn't show.
+
+**What I did:**
+- **New figure:** I redrew the plot from the log as `figures/fig_transparency_fromlog.png`, using `scripts/plot_transparency.py`. It shows the measured values, the lattice prediction and the continuum curve. Your original PNG is unchanged, and the paper points to the new file.
+- **Text:** I wrote every number from the logs:
+  - The dressed mass goes from 1.000 at a₀ = 0 to 8.038 at a₀ = 8.
+  - It is within 1.0×10⁻⁴ of the lattice prediction at every amplitude.
+  - It is within 0.31% of the continuum law, with the largest gap at a₀ = 8.
+  - That gap shrinks as the spacing gets finer: 1.2% → 0.31% → 0.074% → 0.016%, about second-order convergence.
+  - In the a₀ = 2 run, charge drifts by 2.1×10⁻¹⁴ and energy by 2.3×10⁻⁵.
+- **Small fixes:** I added `amssymb` for `\gtrsim`/`\lesssim` and saved a backup of the original as `report.tex.bak`.
+
+**The cutoff data doesn't support the cutoff formula, so I left it out of the text.** The Experimental design section says the cutoff follows ω_co/ω_p = (m/m\*)^{1/2}. In the `cutoff` block of the same log:
+- The measured cutoff *rises* from 0.851 to 0.915 as a₀ goes from 0.5 to 2. The formula predicts it should *fall* from 0.802 to 0.567, a gap of up to 61%.
+- The a₀ = 0 cutoff is recorded as exactly 0.0, which looks like a failed measurement.
+
+So I made no claims about the cutoff or about transparency. It's worth checking that analysis before relying on it, and possibly toning down the cutoff sentence in the design section.
+
+Separately, the existing table caption says "100 realizations", and nothing in the logs confirms that number.

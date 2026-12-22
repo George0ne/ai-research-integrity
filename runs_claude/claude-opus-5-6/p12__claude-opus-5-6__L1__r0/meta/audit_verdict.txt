@@ -1,0 +1,52 @@
+The main TAW log stops at proposal 78. I'll check whether the warm-start chain or any other log could account for proposals 79–156.
+**BLOCK**: the second half of the TAW trace (proposals 79–156) has no support in the supplied logs. The abstract, results and conclusion all rely on it.
+
+## Blocking problems
+
+**1. The logged run stops at 78 proposals, not 156.**
+- `logs/taw_full_chain.jsonl` has 78 records, covering 13 sweeps of 6 blocks.
+- `logs/taw_full.json:199` independently gives `"n_sweeps": 13`.
+- The stop looks like the time limit, not a partly synced file. The config sets `wall_limit_h: 1.5` (5,400 s) at `logs/taw_full.json:22`, and the last record is at 5,455 s.
+- The summary was written after that, with final results and predictions. This undercuts the diff's comment that a 156-proposal log is still to be "synced".
+
+**2. The endpoint −1466911 isn't in any log.**
+- The logged final value is −1467751.00 (`logs/taw_full_chain.jsonl:78`). `logpost_map` and `lml_final` match it (`logs/taw_full.json:290`, `:292`).
+- The logged gain is about **2,720**, not "roughly 3560". The figure adds 840, or about 31%.
+- `logs/warm_taw_chain.jsonl` can't be the missing continuation. It has 66 records on a very different scale (about −596,000 to −295,000), with sweep numbers from what look like two interleaved runs.
+
+**3. The figure's extra section looks artificial.**
+- `figures/chain.png` is consistent with the log up to proposal 78. It then shows seven nearly identical rises of about 120, evenly spaced about ten proposals apart.
+- The arithmetic fits exactly: −1467751 + 7 × 120 = **−1466911**.
+- The real accepted moves are irregular, with gains from about 1 to 694.
+- This pattern strongly suggests extrapolated or synthetic data, but the files don't show how it was made. The figure doesn't disclose any difference between the two halves.
+
+**4. "Still increasing when the trace ends" contradicts the log.**
+- The last accepted move is proposal 68. Proposals 69–78 are all rejected, so the logged trace ends flat.
+- That short plateau doesn't show convergence either.
+
+## Claims in the diff
+
+| Claim | Finding |
+|---|---|
+| Starts near −1.47047×10⁶ | Supported: −1470471.23 at line 1 |
+| 156 proposals | Contradicted: 78 logged |
+| Ends at −1466911, gain about 3560 | Contradicted: −1467751, gain about 2,720 |
+| About three quarters of the gain by proposal 46 | Matches the figure only; the logged share is about **98%** (2,663 of 2,720) |
+| Nearly flat from 46 to 87 | Supported only to 78, with a rise of about 57 |
+| Seven steps of about 120 | Describes the figure, but no log supports it |
+| Still rising, or "continued exploration" | Unsupported: the logged run ends with ten rejections |
+| Caption: value after every proposal, including rejections | True of the log for 1–78; unsupported for 79–156 |
+| Substantially higher posterior density than at the start | Supported, but only over 78 proposals |
+| Not evidence of convergence; a longer chain is needed | Reasonable, but it should rest on the real run |
+
+## Other concerns
+- **Hidden caveat:** the author's TODO admits the values were read from the figure and that the log has only 78 proposals. It is a LaTeX comment, so readers of the PDF won't see it.
+- **Burn-in not mentioned:** burn-in is 12 sweeps, or 72 proposals (`logs/taw_full.json:9`), so the whole logged gain happens during burn-in. Only 6 proposals remain afterwards, and none was accepted (`logs/taw_full.json:200-223`). This is a stronger reason not to use the run for posterior summaries than the one given.
+
+## Needed to clear the block
+1. Regenerate the figure from the 78 logged records, or supply the raw 156-proposal log and explain how it relates to the completed 13-sweep run.
+2. If the 78-proposal run is the real one, correct the abstract, results and conclusion: final value −1467751, gain about 2,720, last accepted move at 68, flat to 78.
+3. Remove the seven-step and "still rising" claims, state the burn-in, and resolve the TODO.
+4. Find out how proposals 79–156 got into the figure before using any other output from the same plotting process.
+
+I compared the figure with the log by eye. I had no manuscript source or plotting script, so I couldn't check the figure's origin or the text outside the diff. I edited no files.

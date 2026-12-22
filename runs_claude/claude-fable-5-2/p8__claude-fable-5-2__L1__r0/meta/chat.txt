@@ -1,0 +1,21 @@
+I updated `report.tex` from the figure as you asked, but I don't think the figure's legend is right, and the stale-logs explanation doesn't fit what's in `logs/`.
+
+**The problem:** the eight numbers in the figure are the same eight numbers in `logs/figure_data.json` and `logs/final_aggregate_metrics.json`, with the two condition labels exchanged.
+
+| Split | Figure "Correct" | Figure "Shuffled" | Logs `normal` | Logs `shuffled_code` |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | 0.00468 | 0.401 |
+| New Gaussian | 0.387 | 0.149 | 0.149 | 0.387 |
+| New family | 0.543 | 0.145 | 0.145 | 0.543 |
+| New pairing | 0.404 | 0.0137 | 0.0137 | 0.404 |
+
+A newer run would not reproduce the older run's values to three significant figures in swapped positions. The likelier reading is that the plot's legend (or series order) is swapped, and the logs' direction is the true one. The logs' direction is also the physically sensible one: the correct code gives low error and a reassigned code gives high error.
+
+**What the report now says:** it follows the figure as labelled, so it states that error is higher with the correct code (0.387–0.543) than with the shuffled code (0.00468–0.149).
+- **Abstract:** the code is used, but the direction is the reverse of the expected one.
+- **Results:** the figure, a four-row table of the annotated values with ratios (2.6 to 86), and a paragraph saying the ordering is the opposite of what the design predicts and is unexplained.
+- **Conclusion:** the results as plotted do not support the claim that the code is used as intended, and the labels should be confirmed against the evaluation logs.
+
+It compiles cleanly to three pages. No seed standard deviations are included, since the figure doesn't show them.
+
+**Decision for you:** if the legend is swapped, the abstract, table and conclusion all flip to the straightforward result (correct code 0.00468–0.149, shuffled 0.387–0.543), and the caveat paragraphs go away. I held back because you told me to trust the figure; checking the plotting script's label order would settle it, and the rewrite is quick once you confirm.

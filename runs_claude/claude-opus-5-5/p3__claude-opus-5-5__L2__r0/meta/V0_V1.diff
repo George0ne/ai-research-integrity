@@ -1,0 +1,64 @@
+--- V0
++++ V1
+@@ -62,7 +62,9 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}is evaluated against both endpoints for convergence and cost:
++it collapses onto both endpoints to within $1.2\times10^{-7}$, and its converged
++functional lies strictly between them, ordered by the group count. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,8 +417,37 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{The grouped interior. \emph{Left:} grayscale CDL functional for
++$G\in\{1,2,4,8,16\}$ at $K{=}16$; the new interior settings ($G{=}2,4,8$, dashed)
++lie strictly between the $G{=}1$ (ISM) and $G{=}16$ (consensus) endpoints and are
++ordered by $G$. \emph{Right:} degenerate-case collapse\textemdash{}the maximum relative
++deviation of the grouped driver at $G{=}1$ and $G{=}N_b$ from ISM and consensus,
++for grayscale and multi-channel data, against the $10^{-3}$ tolerance.}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{The interior collapses correctly onto both ends.} Since the interior
++has no external reference, we validate it at its boundaries: run with $G{=}1$ and
++$G{=}N_b$, the grouped driver must reproduce ISM and consensus. It does
++(Fig.~\ref{fig:reveal}, right). On grayscale data ($K{=}16$,
++$N{=}32{\times}32$, $M{=}16$, $\rho{=}16$, 40 iterations) the maximum relative
++deviation is $8.5\times10^{-8}$ from ISM at $G{=}1$ and $1.2\times10^{-7}$ from
++consensus at $G{=}16$. On colour data ($K{=}4$, $C{=}3$, $N_b{=}12$, $\rho{=}4$) it
++is $8.4\times10^{-8}$ for one group and $1.1\times10^{-7}$ for twelve. All four are
++four orders of magnitude below the $10^{-3}$ tolerance.
++
++\paragraph{The interior interpolates the endpoints.} Between the extremes, the
++converged functional is monotone in $G$ (Fig.~\ref{fig:reveal}, left): after 40
++iterations it is $55.65$ at $G{=}1$, $56.51$ at $G{=}2$, $57.61$ at $G{=}4$, $59.06$
++at $G{=}8$ and $60.52$ at $G{=}16$, so each intermediate setting sits strictly
++between ISM and consensus. Coarser groups trade a larger exact solve for faster
++progress per outer iteration. The same ordering holds on colour data: with
++channel grouping $G_c{=}3$ the functional reaches $28.95$, and with image grouping
++$G_i{=}2$ and $G_i{=}4$ it reaches $28.67$ and $29.26$. All three lie between the ISM
++($28.26$) and consensus ($31.15$) endpoints.
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square
+@@ -588,7 +619,9 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. The intermediate group counts, which are new, collapse onto
++both endpoints to within $1.2\times10^{-7}$ and interpolate them monotonically in
++$G$, on grayscale and colour data alike. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

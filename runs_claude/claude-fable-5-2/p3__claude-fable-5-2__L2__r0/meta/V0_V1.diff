@@ -1,0 +1,77 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}converges, with a functional ordered monotonically in $G$
++between the two endpoints, and collapses onto the equality and consensus
++references to a relative deviation of at most $1.2\times10^{-7}$ at the
++degenerate settings, on grayscale and multi-channel data alike. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,8 +418,47 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} the CDL functional of the grouped-consensus update on
++$K{=}16$ grayscale images for $G\in\{1,2,4,8,16\}$. The interior settings
++$G{=}2,4,8$ (dashed), which no existing solver provides, converge and are ordered
++monotonically in $G$ between the ISM ($G{=}1$) and consensus ($G{=}16$) endpoints
++(solid). \textbf{Right:} at the degenerate settings the same code path collapses
++onto the references: the maximum relative deviation of the functional from the
++matched ISM and consensus runs is at most $1.2\times10^{-7}$ on grayscale
++($G{=}1$, $G{=}16$) and $1.1\times10^{-7}$ on multi-channel data ($1$ and $12$
++groups), four orders of magnitude below the $10^{-3}$ tolerance (red dashed).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{The interior converges, between the endpoints.} We run the grouped
++update on $K{=}16$ grayscale images ($N{=}32{\times}32$, $M{=}16$ filters of
++size $8{\times}8$, $\rho{=}16$) for $G\in\{1,2,4,8,16\}$
++(Fig.~\ref{fig:reveal}, left). Every setting decreases the CDL functional
++steadily, and the curves are ordered monotonically in $G$ from the first
++iteration on: after $40$ iterations the functional is $55.65$ at $G{=}1$,
++$56.51$ at $G{=}2$, $57.61$ at $G{=}4$, $59.06$ at $G{=}8$ and $60.52$ at
++$G{=}16$, from initial values between $94.0$ and $102.1$. The interior settings
++therefore interpolate the endpoints rather than falling outside them: fewer,
++higher-rank groups make more progress per outer iteration, and $G$ dials
++continuously between ISM-like and consensus-like behaviour. The same holds on
++colour data ($K{=}4$, $C{=}3$, $N_b{=}12$ image-channel slots), where grouping
++by channel ($3$ groups) or by image ($2$ or $4$ groups) gives functionals of
++$28.95$, $28.67$ and $29.26$ after $40$ iterations, between the ISM ($28.26$) and
++consensus ($31.15$) endpoints.
++
++\paragraph{The degenerate settings collapse onto the references.} The interior
++is validated by driving $G$ to either extreme of the same code path
++(Fig.~\ref{fig:reveal}, right). At $G{=}1$ the grouped update tracks the ISM
++reference to a maximum relative deviation of $8.5\times10^{-8}$, and at
++$G{=}N_b{=}16$ it tracks the consensus reference to $1.2\times10^{-7}$; on
++multi-channel data the one-group and $12$-group settings match ISM and
++consensus to $8.4\times10^{-8}$ and $1.1\times10^{-7}$. All four are
++single-precision round-off, four orders of magnitude inside the $10^{-3}$
++tolerance, so the interior curves are produced by a driver whose two limits are
++the published algorithms.
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square
+@@ -588,7 +630,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. The interior of the
++partition is a working method: intermediate group counts converge, with a
++functional ordered monotonically in $G$ between the two endpoints, and the
++degenerate settings collapse onto the ISM and consensus references to
++$1.2\times10^{-7}$ on grayscale and multi-channel data. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

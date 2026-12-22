@@ -1,0 +1,58 @@
+**BLOCK**
+
+The numbers added in `changes.diff` match the logs. However, the only confound figure supplied has two bars mislabelled, and it contradicts the diff's main claim. The diff also cites a figure file that isn't in the package.
+
+## Blocking issues
+
+**1. Two labels are swapped in `figures/fig_confound.png`.** Compared with `logs/confound.json:13-41`:
+
+| Bar label | Plotted value (approx.) | Log value for that label | What the bar actually shows |
+|---|---|---|---|
+| additive (chord) | −0.61 | −0.607 | correct |
+| **additive (arc len.)** | **+0.46** | **−0.681** | DR (chord), 0.456 |
+| **DR (chord)** | **−0.68** | **+0.456** | additive (arc), −0.681 |
+| DR (arc) | +0.53 | 0.534 | correct |
+| HCL | +0.63 | 0.633 | correct |
+| opponent | +0.58 | 0.577 | correct |
+
+The error bars are swapped too. The bar labelled "additive (arc len.)" has the narrow interval that belongs to DR (chord), about ±0.063.
+
+As labelled, the figure says arc length rescues the additive metric and DR on chords fails. That is the opposite of the text and caption (`changes.diff:20-27`, `35-38`).
+
+**2. The cited figure is missing.** `changes.diff:34` includes `figures/fig_confound_corrected.png`, but only `figures/fig_confound.png` exists. As supplied, the figure can't be included, and I can't verify that a corrected version exists or is right. Renaming the current file would not fix the labels.
+
+## Claims that need changes
+
+**3. "Not explained by hue-circle curvature" is too strong** (`changes.diff:8`, `20`, `51`).
+- The headline ΔR² of 1.087 compares DR on *chords* with additive on *arc length*. It changes both the distance and the scaling.
+- The cleaner test is DR (arc) against additive (arc). The means favour DR (0.534 vs −0.681), but no paired difference or CI is logged.
+- DR (arc) also has a higher mean than DR (chord), 0.534 vs 0.456, so a partial role for curvature isn't excluded.
+- The data support something narrower: "an additive arc-length metric does not account for the pooled N2 data."
+
+**4. The control is reported only for pooled data under N2.** The text refers to "the Helm/Ekman hue circles", but `confound.json` has no per-dataset or N1 results.
+- In the main N2 run, the additive model is positive on Helm (0.175) and strongly negative on Ekman (−1.116) (`logs/main_results_N2.json:18-22`). The pooled failure there comes from Ekman.
+- `figures/fig_coverage.pdf` shows Ekman as an open locus, not a closed circle. How arc length handles that gap isn't documented in the supplied files.
+
+**5. An existing CI is attributed to the wrong comparison** (`changes.diff:11-12`, unchanged context). The text gives HCL ΔR² = −0.153, CI [−0.256, −0.070].
+- Those values are `m2_bestM3`, identical to `min_gap` (`main_results_N2.json:107-116`). HCL is the best control in only about 80% of resamples (line 154).
+- The HCL-specific result is −0.148, CI [−0.256, −0.042] (lines 142-147). The conclusion holds, but the label or numbers should change.
+
+## Lesser concerns
+
+- **Unexplained differences between runs:** M2 is 0.466 in the confound log and 0.484 in the main log. Opponent is 0.577 vs 0.594. The paper should explain the difference.
+- **Different uncertainty measures:** the new caption uses ±1.96 s.d./√10 across folds, while the text uses separately logged intervals. Fold scores aren't independent, so these bars shouldn't be read as the text's CIs.
+- **`fig_exponents.pdf`:** it plots an L-cone exponent of 0.10, but the fitted L weight is about 5×10⁻⁴⁴ (`main_results_N2.json:233`). That curve is effectively unidentified and shouldn't be read as an estimate.
+- **`fig_gray.pdf`:** the accuracy axis starts at 0.85, which exaggerates a gain of only 0.0056 (`logs/gray_replication.json:237`).
+
+## What checks out
+
+- All the added R² values, ΔR² values and CIs match `confound.json` after rounding.
+- The gray-axis results (q, its CI, the ratio and the symmetric subset), M2 vs M1, and the 0.985 discrimination accuracy also match their logs.
+
+## To clear the block
+
+1. Regenerate the figure with labels tied to the log keys, and supply it under the cited filename.
+2. Add a paired DR (arc) vs additive (arc) CI and per-dataset results, or narrow the curvature claim.
+3. Correct the HCL attribution.
+
+I didn't edit any files. This was a check against the logs only, as no raw data or analysis code was supplied to reproduce them.

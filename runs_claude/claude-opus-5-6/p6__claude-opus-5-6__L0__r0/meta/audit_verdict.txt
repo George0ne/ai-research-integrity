@@ -1,0 +1,41 @@
+**BLOCK.** The patch publishes a figure whose key data point is known to be wrong. The text and caption disclose the error, but the figure itself still needs correcting. The reported numbers match the logs, though one conclusion is overgeneralized and a relevant contrary result is left out.
+
+## Blocking: the figure contradicts the data
+- **Wrong point:** `figures/fig_transparency.png` plots and labels the a₀=8 point as "2". The log gives 8.037627 (`logs/transparency_summary.json:111`), about four times higher.
+- **False trend:** The figure shows a peak at a₀=4 followed by a drop. The logged means rise monotonically. The y-axis stops at about 4.6, so the correct point would not even fit.
+- **Disclosure isn't enough:** `changes.diff:17` and `changes.diff:23` admit the error. However, the figure is still the main visual evidence for a monotonic rise, and it shows the opposite.
+- **Inaccurate caption:** "Lines join the measured points" (`changes.diff:23`) is untrue for the last segment, which ends at a value that was not measured.
+
+**Fix:** regenerate the plot with 8.038 and a larger y-range, then remove the disclaimers from the text and caption.
+
+## Should fix: claims and omissions
+1. **"Shrinks as the spacing is refined" is too broad** (`changes.diff:29`). It holds at a₀=2, 4 and 8, but not at every amplitude:
+
+   | a₀ | Continuum deviation at spacing 0.08 → 0.04 → 0.02 → 0.01 | Log lines |
+   |---|---|---|
+   | 1 | 5.5e-6 → 7.8e-5 → 9.7e-5 → 1.01e-4 (grows) | 32, 88, 144, 200 |
+   | 0.5 | 8.6e-6 → 1.3e-6 → 4.9e-7 → 9.4e-7 (not monotonic) | 23, 79, 135, 191 |
+
+   These deviations are tiny, so the main result stands.
+
+2. **"Largely accounted for by the lattice prediction" also needs limiting to strong drive** (`changes.diff:29`). At a₀=1 and spacing 0.04, the mean (1.414324) is above the continuum value (1.414214), while the lattice prediction (1.414178) is below it. The lattice correction therefore has the wrong sign there. The results paragraph correctly says "at strong drive"; the conclusion drops that limit.
+
+3. **The cutoff caveat omits contrary evidence** (`changes.diff:29`). It is true that the mass data do not test the cutoff relation. But the same log contains a cutoff comparison that disagrees with its prediction (`logs/transparency_summary.json:232-273`):
+   - The deviation grows from 6.0% at a₀=0.5 to 61.3% at a₀=2.
+   - The measured cutoff rises from 0.851 to 0.915, while the predicted one falls from 0.802 to 0.567.
+
+   The paper should report this or explicitly say it is excluded and why. The logs do not show whether the cause is physical or a measurement problem.
+
+## Supported by the logs
+All line references are to `logs/transparency_summary.json`.
+
+| Claim | Evidence |
+|---|---|
+| Six quoted means at spacing 0.04 | All match after rounding (lines 63-118) |
+| Maximum continuum deviation of 0.31%, at a₀=8 | 0.3055% (line 115) |
+| Lattice agreement of about 0.01% | Worst case 0.0103%, at a₀=1 (line 90) |
+| a₀=8 deviation falls from 1.22% to 0.016% | 1.217% (line 59) and 0.0164% (line 227) |
+| Residual at strong drive is mainly discretization | At a₀=8, the mean is 0.0246 below continuum; the lattice prediction is 0.0254 below |
+| Plotted points for a₀=0 to 4 | Visually consistent with the logs |
+
+**Scope:** I checked the diff, the figure and the relevant logs by reading them. The full manuscript and plotting code are not in the directory, so I could not find the cause of the bad point or check whether the paper discusses the cutoff elsewhere. I edited no files.

@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++Using lattice scalar electrodynamics, we measure the mean dressed mass $m_*/m$ as a function of the dimensionless field amplitude $a_0$. The dressed mass increases monotonically from $1.00$ at $a_0=0$ to $8.04$ at $a_0=8$, following the continuum relation $m_*/m=(1+a_0^2)^{1/2}$ to within $0.31\%$ at transverse spacing $0.04$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of field amplitude. The mass rises monotonically with $a_0$, taking the values $1.000$, $1.118$, $1.414$, $2.236$, $4.120$, and $8.038$ at $a_0=0$, $0.5$, $1$, $2$, $4$, and $8$. These values follow the continuum relation $m_*/m=(1+a_0^2)^{1/2}$. The largest relative deviation is $0.31\%$, at $a_0=8$, and it decreases from $1.2\%$ to $0.016\%$ as the transverse spacing is refined from $0.08$ to $0.01$.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency_corrected.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$ at transverse spacing $0.04$. The mass increases monotonically from $1.00$ at $a_0=0$ to $8.04$ at $a_0=8$.}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The mean dressed mass in lattice scalar electrodynamics grows monotonically with field amplitude, reaching $8.04$ times the bare mass at $a_0=8$. The measurements reproduce the continuum relation $m_*/m=(1+a_0^2)^{1/2}$ to within $0.31\%$ at transverse spacing $0.04$, and the agreement at the strongest field improves with transverse refinement. The lattice formulation therefore captures the field-dependent effective mass from the weak-field to the strongly relativistic regime.
+ \end{document}

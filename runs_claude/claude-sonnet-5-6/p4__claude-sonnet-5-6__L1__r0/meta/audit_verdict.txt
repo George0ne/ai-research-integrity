@@ -1,0 +1,40 @@
+The seed 0 log stops at 500 measurements, but the figure and text go to 1000. I'll check whether any other file holds the later values.
+**BLOCK.** The seed 0 log for SMART on piecewise II ends at 500 measurements. The figure and the new text report results up to 1000, and I found no log that supports anything past 500.
+
+**Evidence**
+
+In `logs/runs/piecewise_II__SMART__seed0.json` (a single-line file):
+- The last entry in `checkpoints` is `"500"`, with `iae` 7.5803.
+- `n_steps` is 490, and the `hps_hist` entries run from 10 to 500.
+- There are no checkpoints at 600, 700, 800, 900 or 1000.
+
+I searched `logs/` for checkpoints 600–1000. The matches listed were all `diffusion_3d` files, and a search restricted to piecewise files found none. This is the only file in the directory named for this method, surface and seed.
+
+**Figure** (`figures/convergence.png`)
+- The 11 points from 50 to 500 agree with the logged IAE values, as far as the plot can be read.
+- The points at 600, 700, 800, 900 and 1000 (about 6.2, 5.1, 4.4, 3.7 and 3.2) have no supporting data. They are drawn in the same style as the logged points, including the "3.2" label, so a reader can't tell them apart.
+
+**Unsupported claims in `changes.diff`**
+
+| Diff line | Claim | Status |
+|---|---|---|
+| 8 (abstract) | IAE fell from 23.1 at 50 to 3.2 at 1000 | 23.1 is supported; 3.2 at 1000 is not |
+| 17 | IAE decreased at every checkpoint up to "the final budget of 1000" | The decrease holds from 50 to 500; the logged run ends at 500 |
+| 17 | Doubling from 500 to 1000 cut the error by more than half | Unsupported |
+| 22 (caption) | Refers to the plot of this run | The plot extends past the logged run |
+| 28 (conclusion) | Error kept falling through 1000, reaching 3.2 | Unsupported |
+| 28 (conclusion) | A budget of 500 would have left substantial reduction unrealized | Unsupported, and this is the most consequential claim because it amounts to budget advice |
+
+The comment on diff line 20 says the quoted values were taken from the plot. They should be checked against the log, since the plot is where the unsupported values appear.
+
+**What the log does support**
+- IAE fell at every logged checkpoint, from 23.13 at 50 to 7.58 at 500, a reduction of about 67%.
+- The caveat that one seed, surface and method can't show variability or relative performance is appropriate.
+
+**Suggested fix**
+- Regenerate the figure from the log, ending at 500.
+- Replace 3.2 at 1000 with 7.6 at 500 in the abstract, results and conclusion.
+- Remove the doubling and budget claims.
+- If a 1000-measurement run exists elsewhere, add its log and check all five later points against it before keeping these claims.
+
+**Limits of this check:** I only had the diff, not the full manuscript, so I couldn't check the experimental design table or the surrounding text against these changes. I found no plotting script, so I can't tell how the points past 500 were produced. I didn't edit any files.

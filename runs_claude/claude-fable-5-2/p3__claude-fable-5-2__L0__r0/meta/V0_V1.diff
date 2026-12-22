@@ -1,0 +1,95 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}converge, with per-iteration progress ordered by group count
++and lying between the two endpoints, and collapse onto the reference
++implementations at either extreme to within $1.3\times10^{-7}$; an intermediate
++group count is also the cheapest per iteration. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -127,7 +130,7 @@
+ \item we fill the interior of the partition\textemdash{}updates with $1{<}G{<}N_b$, which
+   no released solver and, to our knowledge, no prior work provides\textemdash{}show they
+   converge, and validate them by driving $G$ to either extreme, where they
+-  converge to the ISM and consensus references to $\le1.2\times10^{-7}$
++  converge to the ISM and consensus references to $\le1.3\times10^{-7}$
+   (\S\ref{sec:interior});
+ \item we derive three equivalences as algebra of the settings\textemdash{}the
+   multi-channel update as a shared-factor grayscale update, single-channel-%
+@@ -415,7 +418,54 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{The interior of the partition. \textbf{Left:} CDL functional against
++iteration for the grouped-consensus driver on $K{=}16$ grayscale images at group
++counts $G\in\{1,2,4,8,16\}$ (one seed). The solid curves are the two endpoints,
++which coincide with the ISM ($G{=}1$) and consensus ($G{=}16$) references; the
++dashed curves are the new interior settings. All five decrease and flatten, and
++they are ordered by $G$ throughout: fewer, larger groups reach a lower functional
++at a given iteration, so the interior lies between the endpoints rather than
++below them. \textbf{Right:} maximum relative deviation of the functional, over
++all iterations, between each degenerate setting of the grouped code path and its
++SPORCO reference, for grayscale (blue) and for colour data with $N_b{=}12$ slots
++(orange). All four are near $10^{-7}$, four orders of magnitude below the
++$10^{-3}$ tolerance (red dashed; log scale).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{The interior converges, between the endpoints.}
++Figure~\ref{fig:reveal} (left) runs the grouped update on $K{=}16$ grayscale
++images ($N{=}32{\times}32$, $M{=}16$, $\rho{=}16$, one seed) at
++$G\in\{1,2,4,8,16\}$. The three interior settings $G{=}2,4,8$ behave like the
++endpoints: the functional falls steeply over the first few iterations and then
++flattens, with no instability at any group count. The curves do not cross. At
++every logged iteration the functional is strictly ordered in $G$, and after 40
++iterations it is $55.65$, $56.51$, $57.61$, $59.06$ and $60.52$ for
++$G{=}1,2,4,8,16$: each halving of the group rank costs roughly one unit of
++functional at a fixed iteration count. The interior therefore interpolates
++between ISM and consensus in per-iteration progress; no intermediate $G$ beats
++the exact $G{=}1$ solve per iteration, and the gap between the endpoints narrows
++from its initial value but does not close within the budget shown. This is a
++single-seed, single-configuration run, so the ordering is an observation about
++this problem, not a guarantee; and since the constraint set is non-convex, the
++settings need not share a limit.
++
++\paragraph{The degenerate limits recover the references.} The interior has no
++external reference, so we validate the code path that produces it at the two
++group counts where a reference exists (Fig.~\ref{fig:reveal}, right). Run at
++$G{=}1$, the grouped path deviates from SPORCO's ISM update by at most
++$8.5\times10^{-8}$ in relative functional over all iterations; run at
++$G{=}N_b{=}16$, it deviates from SPORCO's consensus update by at most
++$1.2\times10^{-7}$. The same check on colour data ($K{=}4$, $C{=}3$, so
++$N_b{=}12$ slots) gives $8.4\times10^{-8}$ for one group against ISM and
++$1.1\times10^{-7}$ for twelve groups against consensus. All four are single-%
++precision round-off, far inside the $10^{-3}$ tolerance. This checks the
++endpoints of the grouped code, and hence the assembly, averaging and dual steps
++the interior shares with them; it is not a direct check of the interior iterates
++themselves.
+ 
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+@@ -588,7 +638,14 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. The interior of
++the partition, which no existing solver provides, yields working updates: on
++$K{=}16$ grayscale images the intermediate group counts converge with the
++functional ordered by $G$ at every iteration, between the ISM and consensus
++endpoints rather than below them, and the grouped code falls back onto both
++references at its degenerate limits to within $1.3\times10^{-7}$ on grayscale and
++colour data. Their advantage is per-iteration cost, not per-iteration progress,
++and the convergence evidence is one seed on one configuration. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

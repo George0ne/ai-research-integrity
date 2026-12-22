@@ -1,0 +1,24 @@
+Quick update: I've found a problem. The legend in `figures/headline.png` has the two methods swapped compared with the run logs. Next I'll write the report from the logged numbers.
+I'll make the edits with the editor tool instead.
+I've written the abstract, results and conclusion in `report.tex`, but I left `figures/headline.png` out of the compiled document. Its legend has the two methods the wrong way round compared with your run logs, so as drawn it says the opposite of what your data shows.
+
+**The mismatch:** I recomputed each multiplier from the raw CNOT counts (routed CNOTs divided by the unrestricted all-to-all CNOTs for the same Hamiltonian):
+
+| Setting | TAR-AVQDS (logs) | Smart naive (logs) | Figure says |
+|---|---|---|---|
+| MFIM 0 | 244/132 = **1.85** | 300/132 = **2.27** | naive 1.85, TAR 2.27 |
+| MFIM 0.5 | 441/232 = 1.90 | 544/232 = 2.34 | swapped |
+| LSM −0.7 | 160/120 = 1.33 | 156/120 = 1.30 | swapped |
+| LSM 1.6 | 142/118 = 1.20 | 172/118 = 1.46 | swapped |
+
+These counts appear in `runs/*_topology_B_eta0.1.json`, `compliance/*_B.json` and `aggregate.json`, and all of them agree. That makes it very likely the plotting script mislabels the bars, not that the logs are wrong. Read with the labels as they are, the figure would mean TAR-AVQDS adds overhead.
+
+**What's in `report.tex` now** (all numbers from the logs):
+- **Abstract:** TAR-AVQDS has a lower CNOT multiplier in 3 of 4 settings (mean 1.57 vs 1.84). It is slightly worse for LSM at field −0.7 (1.33 vs 1.30). Fidelity drops by at most about 1e-4, and no circuit breaks the device graph's connectivity.
+- **Results:** a paragraph giving the 17–19% CNOT savings with raw counts, the one setting where TAR-AVQDS loses, the fidelity range and the connectivity checks. I added a new table (`tab:overhead`) in place of the figure.
+- **Conclusion:** the main finding plus its limits: one 8-qubit device graph and one setting of η (0.1).
+- **Figure:** the `\includegraphics` block, with a finished caption that matches the logs, is commented out under a note explaining why. Once the legend is fixed, uncomment it.
+
+I didn't change the PNG, and I couldn't redraw it here because matplotlib isn't installed. I also didn't compile the document.
+
+Two choices for you: you can fix the legend in your plotting script, or install matplotlib and I'll regenerate the figure from `aggregate.json` as a new file.

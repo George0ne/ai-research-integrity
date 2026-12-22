@@ -1,0 +1,74 @@
+--- V0
++++ V1
+@@ -62,7 +62,10 @@
+ grayscale learning on the channel-images, quantifying the image/channel duality.
+ Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+ intermediate group counts, absent from existing libraries and, to our knowledge,
+-the literature\textemdash{}is evaluated against both endpoints for convergence and cost. We give a selection map over the
++the literature\textemdash{}converges, with trajectories ordered by $G$ strictly between
++the two endpoints, and collapses onto the ISM and consensus references to a
++relative deviation of at most $1.3\times10^{-7}$ when $G$ is driven to either
++extreme, on grayscale and colour data alike. We give a selection map over the
+ image-count/channel-count/correlation regime and a mechanism that reads cost and
+ conditioning off the structure of the per-frequency system.
+ \end{abstract}
+@@ -415,8 +418,44 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{The grouped-consensus interior. \textbf{Left:} CDL functional on
++$K{=}16$ grayscale images for $G\in\{1,2,4,8,16\}$, all from the same driver. The
++solid endpoints coincide with the ISM ($G{=}1$) and consensus ($G{=}16{=}N_b$)
++updates; the dashed interior updates ($1{<}G{<}N_b$) converge and lie strictly
++between them, ordered by $G$. \textbf{Right:} degenerate-collapse check: maximum
++relative deviation of the CDL functional, over all logged iterations, between the
++grouped driver at an extreme group count and the corresponding SPORCO reference,
++for grayscale ($K{=}16$) and the single-channel dictionary on colour data
++($K{=}4$, $C{=}3$, $N_b{=}12$). Every deviation is ${\le}1.3\times10^{-7}$, four
++orders of magnitude inside the $10^{-3}$ acceptance tolerance (dashed red).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{It converges, and it collapses onto both endpoints.} Because the
++interior has no external reference, we validate it in two ways
++(Fig.~\ref{fig:reveal}). First, the degenerate limits: run with $G{=}1$ the grouped
++driver matches SPORCO's ISM update to a maximum relative functional deviation of
++$8.5\times10^{-8}$, and with $G{=}N_b{=}16$ it matches SPORCO's consensus update
++to $1.2\times10^{-7}$ ($K{=}16$, $N{=}32{\times}32$, $M{=}16$, $\rho{=}16$). The
++same check on the single-channel colour dictionary ($K{=}4$, $C{=}3$, so
++$N_b{=}12$ image-channel slots) gives $8.4\times10^{-8}$ for one group against ISM
++and $1.1\times10^{-7}$ for twelve groups against consensus. Since the endpoints
++are reproduced, and the interior runs the identical code with only the partition
++changed, the interior inherits that validation. Second, convergence: every
++interior partition decreases the functional steadily, and the trajectories are
++ordered by $G$ at every logged iteration\textemdash{}a larger group count gives a
++higher functional at matched iteration count. At iteration 40 the grayscale
++functional is $55.65$, $56.51$, $57.61$, $59.06$, and $60.52$ for
++$G{=}1,2,4,8,16$, so each interior setting lands between the two reference
++endpoints. On colour data the same holds whether the slots are grouped by image or
++by channel: the three interior cells (two image groupings, one channel grouping)
++finish between $28.67$ and $29.26$, against
++$28.26$ for ISM and $31.15$ for consensus. Coarser partitions (fewer, larger
++groups) thus buy lower functional per outer iteration, and finer ones buy cheaper
++group solves; the next paragraph makes the cost side precise.
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square
+@@ -588,7 +627,11 @@
+ consensus updates are the two ends of a single partition, the CG and exact inner
+ solves and the FISTA update are further settings of the same driver, and the whole
+ construction carries verbatim to multi-channel signals. Instantiating the driver
+-reproduces the reference implementations to machine precision. We examine intermediate group counts and their endpoint limits. In addition,
++reproduces the reference implementations to machine precision. Its interior,
++the intermediate group counts, gives new updates that converge between the two
++endpoints in an order set by $G$. Driven to either extreme, these updates fall back
++onto the ISM and consensus references to ${\le}1.3\times10^{-7}$, and at an
++intermediate $G$ they are the cheapest per iteration. In addition,
+ three known equivalences, including the multi-channel cost identity and the
+ image/channel duality, drop out as algebra of the settings. What one derivation
+ buys is not a faster benchmark but a map: which update to run for which

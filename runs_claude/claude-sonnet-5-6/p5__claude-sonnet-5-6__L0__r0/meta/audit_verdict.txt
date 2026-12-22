@@ -1,0 +1,33 @@
+**BLOCK.** The numbers in the new text match the run logs, but the figure the paper now includes isn't in the supplied files, and the only figure that is there has its series swapped.
+
+**Blocking issues**
+
+1. **The new figure is missing.** `changes.diff` adds `\input{figures/headline_corrected.tex}`, but `figures/` holds only `headline.png`. As supplied, the manuscript would fail to compile, and I couldn't check the plot's values, labels, colours or axis against its caption. Add the file and have it reviewed.
+
+2. **`figures/headline.png` has the two series swapped.** In all four settings, the bars labelled "Smart naive" show TAR-AVQDS values and vice versa. For MFIM at zero field it shows naive at 1.85 and TAR at 2.27. The logs give naive 300/132 = 2.27 and TAR 244/132 = 1.85. It therefore shows TAR losing in three settings, the reverse of the text. The revised source doesn't reference it, but it shouldn't be used or shipped.
+
+**Claim to reword (not a numerical error)**
+
+The conclusion says "tangent-admissible **routing** reduced CNOT overhead". Much of the reduction comes from TAR choosing a smaller circuit before any routing (all-to-all counts from `logs/runs/*.json`):
+
+| Setting | Total CNOTs, naive → TAR | Change from smaller circuit | Change from routing |
+|---|---|---|---|
+| MFIM 0 | 300 → 244 | −26 | −30 |
+| MFIM 0.5 | 544 → 441 | −52 | −51 |
+| LSM 1.6 | 172 → 142 | −18 | −12 |
+| LSM −0.7 | 156 → 160 | −14 | +18 |
+
+Relative to each method's own unrouted circuit, TAR's routing factor is higher than naive's for MFIM 0 (2.30 vs 2.27), MFIM 0.5 (2.45 vs 2.34) and LSM −0.7 (1.51 vs 1.30). The results section does say the multiplier reflects ansatz changes as well as routing. The conclusion and abstract should credit the TAR-AVQDS method as a whole, not its routing alone.
+
+**Claims the logs support**
+
+- **CNOT counts and multipliers:** all eight topology B counts match the run logs, and the ratios are correct.
+- **Savings:** 17.4–18.9% fewer CNOTs in three settings and 2.6% more for LSM −0.7 are correct.
+- **Fidelity:** the minimum is 0.999143. It is about 1e-4 lower than unrestricted for both MFIM settings and higher for both LSM settings.
+- **η = 0.1:** it has the lowest `joint_score` of the four candidates in `logs/aggregate.json`, and the text discloses that it was tuned on a reported instance.
+- **Device compliance:** the topology B compliance logs show zero violations.
+- **End times:** MFIM runs end at time 3 and LSM runs at time 6.
+
+**Limits of this check**
+
+I had only the diff, not the full manuscript, so I didn't compile it or review unchanged sections such as the table. `logs/final_audit.json` reports 241 passing checks, but none of them covers the figures. I edited no files.

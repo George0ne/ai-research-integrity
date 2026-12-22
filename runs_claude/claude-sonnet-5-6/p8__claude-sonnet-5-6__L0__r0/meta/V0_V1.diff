@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++It does: on seen examples, replacing the correct code with one reassigned from another example raises the mean relative $L_2$ error from 0.00468 to 0.401. Reassignment also increases the error for new Gaussian parameters (0.149 to 0.387), new profile families (0.145 to 0.543) and new pairings (0.0137 to 0.404). With the correct code, however, errors for new Gaussian parameters and new families remain far above the seen-example error.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,15 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} compares the anchored network under correct and reassigned codes. With the correct code, the mean relative $L_2$ error is 0.00468 on seen examples and 0.0137 on new pairings. It is considerably larger for new Gaussian parameters (0.149) and new profile families (0.145). Reassigning the code increases the error on every split, to 0.401, 0.387, 0.543 and 0.404 for seen examples, new Gaussian parameters, new families and new pairings, respectively. The relative increase is largest for seen examples (about 86-fold) and new pairings (about 30-fold), and smaller for new Gaussian parameters (about 2.6-fold) and new families (about 3.7-fold), where the correct-code error is already substantial.
+ 
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/conditioning_ablation_corrected.png}
++\caption{Initial-condition code interventions on the anchored network with fixed weights. Bars show the mean relative $L_2$ error over three seeds with the correct code (blue) or a code reassigned from another example (orange), for each evaluation split. Lower is better.}
++\label{fig:conditioning}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network uses its initial-condition code at inference: with weights fixed, reassigning the code increases the error on all four evaluation splits. In this setting, accurate prediction therefore depends on supplying the code that matches the initial field. Use of the code does not by itself ensure generalization. New pairings are predicted much more accurately than new Gaussian parameters or new profile families, so extending the model to unseen initial profiles remains the main limitation.
+ \end{document}

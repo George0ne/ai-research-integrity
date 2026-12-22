@@ -1,0 +1,39 @@
+**BLOCK.** The new confound figure that `changes.diff` includes is missing, and the only confound figure here has two bars mislabeled. The new paragraph's numbers do match the log.
+
+## Blocking issues
+
+**1. The included figure file doesn't exist here.**
+The diff adds `\input{figures/fig_confound_corrected.tex}`, but `figures/` holds only `fig_confound.png` and five other PDFs. I couldn't check the new figure or its caption against what would actually be typeset. If the file is also missing from the build tree, LaTeX will fail.
+
+**2. `figures/fig_confound.png` contradicts the log and the new text.**
+
+| Bar label | PNG shows | `logs/confound.json` says |
+|---|---|---|
+| additive (chord) | about −0.61 | `add_chord` −0.607 (correct) |
+| additive (arc len.) | about **+0.46** | `add_arc` **−0.681** |
+| DR (chord) | about **−0.68** | `DR_chord` **+0.456** |
+| DR (arc) | about 0.53 | `DR_arc` 0.534 (correct) |
+
+The two middle values are swapped, along with their error bars. As drawn, additive arc length closes the gap and DR on chords fails, which is the opposite of the paper's conclusion. This PNG must not be used, and the "corrected" file needs to be supplied and checked.
+
+## Claims to tighten
+
+- **The headline control mixes two changes.** The abstract cites DR on chords against additive on arc length (ΔR² = 1.09), which changes both the metric and the distance. The like-for-like test is `DR_arc` against `add_arc` (0.53 vs −0.68). The log has no paired CI for it, so consider adding one.
+- **The baselines are very poor.** Both additive models have negative held-out R², worse than predicting the mean. The large ΔR² partly reflects that. The result shows that arc length doesn't rescue additivity, but it doesn't rule out every curvature-related explanation.
+- **"Values for shared model types differ slightly."** This understates one case: additive on chords is −0.61 here and M0 is −0.47 in `main_results_N2.json`. DR on chords (0.46 vs 0.48 for M1), M2, opponent and HCL are close. The diff doesn't say why the runs differ.
+- **The differences don't equal the subtracted means.** The reported 1.01, 1.09 and −0.08 match the log, but subtracting the listed R² means gives 1.06, 1.14 and −0.07. They are presumably bootstrap means, and the text should say so.
+
+## Issues outside the changed lines
+
+- **HCL attribution in the abstract.** ΔR² = −0.153, CI [−0.256, −0.070] is `m2_bestM3`, the comparison against whichever control wins each resample. For HCL alone, `m2_vs_control.M3_hcl` gives −0.148, CI [−0.256, −0.042]. The conclusion is unchanged.
+- **`fig_modelcomp.pdf` title.** "Cone M2 does not beat the panel" is too broad. M2 does beat CIELAB (ΔR² = 0.116, CI [0.020, 0.214]). "Does not beat the best control" would be accurate.
+- **`fig_exponents.pdf`.** The L exponent of 0.10 has a zero-width CI in the log, which suggests it is stuck at a lower fitting bound. It shouldn't be read as a precise estimate.
+
+## What checks out
+
+- **New paragraph:** the R² values, ΔR² values and CIs match `confound.json` after rounding.
+- **Gray axis:** q = 0.67 [0.60, 0.73] and the ratio 1.59 match `gray_replication.json`. The symmetric-subset values (n = 120, q = 0.69) match `confound.json`.
+- **Cone comparison:** 0.008 [−0.011, 0.026] matches `main_results_N2.json`.
+- **PNG error bars:** their sizes are consistent with the caption's normal approximation over 10 folds, apart from being attached to the wrong labels on the two swapped bars.
+
+I couldn't check `tab:main_results`, the rest of the manuscript or how arc length was computed, since none of these are in the directory. I didn't compile anything or edit any files.

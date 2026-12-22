@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass rises from $m_*/m=1.0$ at zero drive to about $4.1$ at $a_0=4$, then falls to $2$ at $a_0=8$, the strongest drive tested.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
+-
++% Values read from figures/fig_transparency.png; replace with exact values once the final logs are synced.
++% TODO: confirm the a_0=8 point against the final logs before submission.
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of the drive. It increases from $m_*/m=1.0$ at $a_0=0$ to approximately $1.12$, $1.41$, $2.24$, and $4.12$ at $a_0=0.5$, $1$, $2$, and $4$, respectively. At $a_0=8$ it drops to $2$, so the measured response is non-monotonic, with the largest sampled value at $a_0=4$.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.8\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$. The value at $a_0=8$ is labelled.}
++\label{fig:transparency}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The mean dressed mass grows with drive up to $a_0=4$, where it reaches about $4.1$ times the bare mass, and is lower, at $2$, for $a_0=8$. Through $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, these values imply a cutoff of about $0.49\,\omega_p$ at $a_0=4$ and $0.71\,\omega_p$ at $a_0=8$. No amplitudes between $4$ and $8$ were sampled, so the location of the maximum is not resolved.
+ \end{document}

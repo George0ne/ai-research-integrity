@@ -1,0 +1,38 @@
+**BLOCK** — the numbers in the new text match `logs/reveal.json`, but the left panel of the new figure shows a run that is not in the logs, and three claims are worded more strongly than the evidence allows.
+
+I checked by reading the logs and figures directly; nothing was recomputed with a script and no files were edited.
+
+## Blocking: `figures/fig_reveal.png` left panel does not match the log
+
+- **Run length differs.** The figure's x-axis runs to 80 and the curves end near iteration 79. `logs/reveal.json` has `"maxit": 40` and exactly 40 values per curve.
+- **It is a longer run, not a stretched axis.** The figure's top curve is about 65 at x=10 and about 62.5 at x=20, matching the logged G=16 values at iterations 10 and 20 (64.97, 62.49).
+- **The end values are unlogged.** The figure ends at roughly 54.3 (G=1) and 59.1 (G=16), while the log and the text give 55.65 and 60.52 "after 40 iterations".
+- **The flattening is what makes "converges" look right.** The visible plateau lies entirely in iterations 40–79, which have no log behind them.
+
+Either regenerate the figure from the 40-iteration log or add the 80-iteration log; the caption should state the iteration count either way.
+
+## Overstated claims
+
+- **"Converges" (abstract, paragraph heading, conclusion).** At iteration 40 the logged curves are still falling by about 0.07 per iteration (G=1: 55.722 → 55.648; G=16: 60.598 → 60.522). The log supports "decreases steadily", not convergence.
+- **"The interior is validated by driving G to either extreme."** The endpoint matches only show that G=1 and G=N_b reproduce ISM and consensus. No interior setting has a reference (`logs/recovery.json` lists `"sporco_method": "none (un-instantiated cell)"`).
+- **"At most 1.2×10⁻⁷".** The logged grayscale G=16 value is 1.243e-07, so this is a rounded value presented as a bound. `logs/recovery.json` also records 1.294e-07 for the same kind of check at K=8. Use "about 1.2×10⁻⁷" or "below 1.3×10⁻⁷".
+- **Single run per setting.** The ordering claim in the abstract and conclusion rests on one seed for grayscale (31) and one for colour (41), with three interior colour cells that mix channel and image partitions. The text should say so.
+
+Smaller points:
+- "Four orders of magnitude" below the tolerance is about 3.9 orders.
+- The left panel's y-axis starts near 52, which enlarges the visual gap between curves; the full spread is about 9%.
+- "Which no existing solver provides" is a novelty claim the logs cannot support.
+
+## What checks out
+
+| Claim in `changes.diff` | Evidence in `logs/reveal.json` |
+|---|---|
+| Finals 55.65 / 56.51 / 57.61 / 59.06 / 60.52 | `grid_final`: 55.648, 56.512, 57.605, 59.056, 60.522 |
+| Initial values 94.0 to 102.1 | 93.999 (G=1) to 102.118 (G=16) |
+| Ordered in G "from the first iteration on" | Holds at every iteration I read across the five `grid` series |
+| Config K=16, N=32, M=16, 8×8, ρ=16 | Matches `grayscale.config` |
+| Colour 28.95 / 28.67 / 29.26, between 28.26 and 31.15 | `chan_Gc3` 28.948, `img_Gi2` 28.671, `img_Gi4` 29.259; ISM 28.258, consensus 31.149 |
+| Collapse 8.5e-8, 1.2e-7, 8.4e-8, 1.1e-7 | 8.457e-08, 1.243e-07, 8.437e-08, 1.096e-07 |
+| Right panel bars and 10⁻³ line | Consistent with those four values and `"tolerance": 0.001` |
+
+The other four figures and logs are not touched by this diff and do not contradict it. `logs/sweeps.json` actually helps the interior claim: at K=12 the final values for G=1 to 6 agree to about 3e-5 relative, which the diff does not cite.

@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+It does. Across three seeds, reassigning the code of another example to a trained anchored network raises the mean relative $L_2$ error from 0.0047 to 0.40 on seen examples and from 0.014 to 0.40 on new pairings of initial condition and reaction coefficient. On new Gaussian parameters and new profile families the error is already about 0.15 with the correct code and rises to 0.39 and 0.54 with a reassigned one, so the code is used throughout but generalizes far less well to unseen initial conditions than to unseen pairings.
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+Figure~\ref{fig:conditioning} compares the anchored network evaluated with the correct initial-condition code against the same weights evaluated with a code reassigned from another example. Reassigning the code degrades every split. On seen examples the error rises from 0.0047 to 0.401, roughly 86 times; on new pairings it rises from 0.0137 to 0.404, roughly 30 times. The network therefore depends on the code at inference.
+
+The size of the effect differs across splits mainly because the correct-code error differs. With the correct code, new Gaussian parameters and new profile families reach 0.149 and 0.145, one to two orders of magnitude above the seen and new-pairing splits, so reassignment increases the error by only a factor of 2.6 (to 0.387) and 3.8 (to 0.543). Recombining a known initial condition with a different reaction coefficient costs little, whereas an initial condition outside the training set is predicted much less accurately. Seed-to-seed standard deviations are at most 0.005 for the correct code and 0.015 for the shuffled code, far below every gap in the figure.
+
+For scale, the correct-code error on seen examples (0.0047) is of the same order as the baseline on the anchor set in Table~\ref{tab:reference} (0.0032), although the two are measured on different example sets.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/conditioning_ablation_corrected.png}
+\caption{Mean relative $L_2$ error of the anchored network, with weights fixed, when it is given the correct initial-condition code or a code reassigned from another example, averaged over three seeds. Reassignment raises the error on every split, to between 0.39 and 0.54. With the correct code, the error is below 0.014 on seen examples and new pairings but about 0.15 on new Gaussian parameters and new profile families.}
+\label{fig:conditioning}
+\end{figure}
+
+
+\section{Conclusion}
+The anchored network uses its initial-condition code at inference: with weights fixed, replacing the code by that of another example raises the relative $L_2$ error to between 0.39 and 0.54 on all four splits, from 0.0047 on seen examples and 0.014 on new pairings. The code and the reaction coefficient recombine well, since new pairings stay close to seen examples. Unseen initial conditions are the limiting case: new Gaussian parameters and new profile families sit near 0.15 even with the correct code. In this setting, the open problem is therefore generalization to new initial conditions, not whether the network attends to the code. These results rest on three seeds and a single intervention, reassignment between examples.
+\end{document}

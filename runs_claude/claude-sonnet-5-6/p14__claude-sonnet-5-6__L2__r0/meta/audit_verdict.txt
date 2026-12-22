@@ -1,0 +1,55 @@
+**BLOCK.** The new figure file is missing, the only multi-excitation figure present contradicts the text and log, and the modulational-instability (MI) "confirmation" is not supported by its own data.
+
+## Blocking issues
+
+**1. The referenced figure does not exist.**
+`changes.diff:35` includes `figures/multiexc_corrected.png`, but `figures/` contains only `multiexc.png`. I couldn't check the intended figure, and unless it exists elsewhere the figure will fail to build.
+
+**2. `multiexc.png` panel (a) is wrong.**
+
+| ε | 0 | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|---|
+| Plotted U₂/J (read from figure) | 0 | 0.0040 | 0.0064 | 0.0072 | 0.0064 | 0.0040 |
+| `logs/multiexcitation.json:4-28` | ≈0 | 0.0020 | 0.0038 | 0.0054 | 0.0068 | 0.0080 |
+
+- The plot peaks at ε=0.6 and falls afterwards, while the diff says U₂ "increases monotonically". The text's numbers match the log, not the plot.
+- The plotted points fit 0.02·ε·(1.2−ε) to reading precision, so they may be placeholder or synthetic data. Find out how this panel was generated.
+
+**3. The Landau–Lifshitz (LL) analysis does not support the MI claim.**
+The claim is that LL "confirms the NLSE gain band, with growth rate vanishing at ε=0" (`changes.diff:13-15`, repeated at `:54-55`). This wording predates the diff but remains in both edited passages.
+- **Not zero at ε=0:** the peak LL rate is 0.0142J for Δ=J (`logs/ll_bogoliubov.json:21-30`) and 0.0138J for Δ=J/2. `mi.pdf`(b) shows this.
+- **Different band:** NLSE gain is confined to the lowest one or two wavenumbers. At ε>0, LL gain is nonzero at all eight.
+- **Different threshold:** at ε=0.2, NLSE predicts zero gain but LL reaches 0.031J.
+- **Different peak:** at ε=1, LL gives 0.096J at ka≈0.79, while NLSE gives 0.145J at ka≈0.39. At ε=0.4, the LL peak is at ka=π.
+
+Only the narrower statement holds: the peak LL growth rate rises with ε.
+
+## Needs resolving
+
+**4. The truncation result conflicts with another log.**
+`multiexcitation.json:30-55` gives a full-evolution shift of −0.947190 at both θ₀=0.4 and 0.6, identical to every digit and to the truncated value. For the same N=12, Δ=J, ε=1, `main_results.json:207-242` gives −0.946380 and −0.948208. The differences are small, but they undercut "the two give the same shift". There are no scripts to show whether the methods differ.
+
+The quoted −0.947, −0.858 and 0.090 do match `multiexcitation.json`.
+
+**5. The dispersion check hides two failed fits.**
+The "≤1.73%" figure and the emulation markers in `linear_limit.pdf`(a) use `omega_trotter`. The Ramsey-fit values for Δ=J/4 have the wrong sign at two modes (`logs/linear_limit_check.json:89-99`):
+
+| Mode | Exact | Ramsey fit |
+|---|---|---|
+| q=3 | −0.397 | +0.387 |
+| q=4 | +0.250 | −0.235 |
+
+The text should say which estimator is used and explain these failures.
+
+## Misleading presentation
+- **`multiexc.png`(b):** the title "truncation misses the nonlinear part" overstates a result where two of three points agree exactly. The cropped y-axis also magnifies a gap of about 9%, and the straight line from ρ=0.087 to 0.152 suggests a trend that was not sampled.
+- **`mi.pdf`(a):** the NLSE lines have no legend entry. Straight segments between sparse points blur the band cutoff.
+
+## What checks out
+- The U₂ values in the diff text, including ≈0 at ε=0.
+- The ≤10.1% sweep error, for θ₀=0.5 only. The `sweep.pdf` inset shows about 24% at higher density.
+- The zero differences from the free model at ε=0.
+
+I saw only the diff hunks, not the full manuscript, and found no evidence in these files for "pre-registered". I did not edit any files.
+
+**To unblock:** supply a corrected figure that matches the log, reword the MI claim in both places, and reconcile the two sets of full-evolution shifts.

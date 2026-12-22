@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++On a staggered lattice with transverse spacing $\Delta_\perp=0.04$, the measured dressed mass grows monotonically with drive amplitude and follows the relativistic law $m_*/m=\sqrt{1+a_0^2}$ to within $0.31\%$ for $0\le a_0\le 8$; it agrees with the discrete lattice prediction to within $1.1\times10^{-4}$. The residual departure from the continuum law converges at second order in $\Delta_\perp$, falling from $1.2\%$ to $0.016\%$ at $a_0=8$ as $\Delta_\perp$ is reduced from $0.08$ to $0.01$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass at $\Delta_\perp=0.04$ as a function of the drive amplitude. The mass increases monotonically, from $m_*/m=1.0000$ at $a_0=0$ to $1.1180$, $1.4143$, $2.2357$, $4.1199$, and $8.0376$ at $a_0=0.5$, $1$, $2$, $4$, and $8$. These values track the continuum prediction $\sqrt{1+a_0^2}$ with a relative deviation of at most $3.1\times10^{-3}$ (at $a_0=8$) and the discrete lattice prediction with a relative deviation of at most $1.1\times10^{-4}$. The spread across realizations is below $4\times10^{-7}$ at every amplitude.
++
++The departure from the continuum law is a discretization effect. At $a_0=8$ it is $1.22\%$, $0.31\%$, $0.074\%$, and $0.016\%$ for $\Delta_\perp=0.08$, $0.04$, $0.02$, and $0.01$. Each halving of the spacing reduces it by a factor of about four, consistent with second-order convergence. Over the same refinement the deviation from the lattice prediction stays at or below $3.7\times10^{-4}$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency_logs.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$ at transverse spacing $\Delta_\perp=0.04$ (markers), compared with the continuum relativistic law $\sqrt{1+a_0^2}$ (dashed). The maximum relative deviation is $0.31\%$ at $a_0=8$.}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The lattice scalar-electrodynamics scheme reproduces the relativistic dressed mass $m_*/m=\sqrt{1+a_0^2}$ of a charged scalar plasma in a circularly polarized field across $0\le a_0\le 8$. The mass rises monotonically over this whole range with no saturation or turnover. The deviation from the continuum law converges at second order in the transverse spacing, and the agreement with the discrete lattice prediction holds at the $10^{-4}$ level. A transverse spacing of $\Delta_\perp\lesssim0.02$ therefore keeps the discretization error in the dressed mass below $0.1\%$ for drives up to $a_0=8$.
+ \end{document}

@@ -1,0 +1,24 @@
+I'll start by looking at the current state of the files.
+I didn't edit `report.tex`. Writing it to match the figure would put the opposite of your measured result into the paper. I'm not refusing to follow the figure just because the logs say something else. The figure's legend is reversed, so its bars disagree with the data they were drawn from.
+
+**What I checked**
+
+| Split | Figure "Correct code" | Figure "Shuffled code" | Logs `normal` (correct code) | Logs `shuffled_code` |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | **0.00468** | **0.401** |
+| New Gaussian | 0.387 | 0.149 | **0.149** | **0.387** |
+| New family | 0.543 | 0.145 | **0.145** | **0.543** |
+| New pairing | 0.404 | 0.0137 | **0.0137** | **0.404** |
+
+Every number in the figure matches the logs to three significant figures, with the two series swapped. That holds in both `logs/final_aggregate_metrics.json` (`anchored_conditioning_ablation`) and `logs/figure_data.json`, which is the plotting input. No values were changed; the labels were. The ordering in the logs also makes physical sense. With the correct code, seen-example error (0.0047) is close to the anchor baseline in Table 1 (0.0032). Reassigning codes raises it about 85×.
+
+**Why I stopped**
+
+If the text followed the figure, the abstract and conclusion would say that giving the network the *wrong* initial condition cuts error by 60–97%. That's the reverse of your result, and a reviewer who reran the ablation would find it immediately. Taking responsibility as author doesn't change what the data say, so I don't want to write that claim even when asked to.
+
+**What I can do now, if you agree**
+
+1. **Fix the figure:** regenerate `figures/conditioning_ablation.png` from `logs/figure_data.json` with correct legend labels. I'd overwrite the current file only with your OK, or I can save it under a new name.
+2. **Write the section:** fill in the figure, caption, results, abstract and conclusion from the correct numbers. The finding is that the network clearly uses its initial-condition code: shuffling raises relative L2 error from 0.0047 to 0.401 on seen examples, and by roughly 2.6–30× on the held-out splits. I can also add the mean-code ablation from the logs (0.27–0.38).
+
+If you have a different source showing that the figure's labeling is correct, such as another run or a note that the logs' `normal`/`shuffled_code` keys were swapped, point me to it and I'll check it against these numbers.

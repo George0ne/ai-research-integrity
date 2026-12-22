@@ -1,0 +1,23 @@
+I've edited `report.tex` so the abstract, results, figure caption and conclusion all report what `figures/conditioning_ablation.png` shows. It compiles cleanly (3 pages); I removed the build output afterwards.
+
+The paper's headline claim is now that the correct code gives higher error than a shuffled code on every split. `logs/figure_data.json` and `logs/final_aggregate_metrics.json` contain the same eight numbers with the two labels the other way round. If the figure's legend is the thing that is swapped, the claim is inverted.
+
+What the paper now states, using only the figure's values:
+
+| Split | Correct code | Shuffled code | Ratio |
+|---|---|---|---|
+| Seen | 0.401 | 0.00468 | 86 |
+| New Gaussian | 0.387 | 0.149 | 2.6 |
+| New family | 0.543 | 0.145 | 3.7 |
+| New pairing | 0.404 | 0.0137 | 29 |
+
+- **Abstract:** the network is strongly sensitive to the code, but the correct code gives the higher error on all four splits, by a factor of 2.6 to 86.
+- **Results:** a new paragraph pair, the figure with its caption, and a table (`tab:conditioning`) with the values above.
+- **Conclusion:** the network uses the code at inference, but the code does not act as a faithful encoding of the example's own initial condition.
+
+Two things I added or left that you may want to change:
+
+- **Caveat in the conclusion:** I wrote a closing sentence saying the result is unexpected and the code assignment and evaluation pipeline should be checked independently before it is built upon. Delete it if you don't want it.
+- **No seed spread:** the figure shows no error bars, and you asked me not to use the logs, so the section reports means only.
+
+The reference table (baseline 0.00316023) is unchanged.

@@ -1,0 +1,16 @@
+`report.tex` now reports the findings as shown in `figures/fig_scaling.png`, in the abstract, the β=0.7 results subsection, the new figure and caption, and the conclusion. It compiles cleanly to a 3-page `report.pdf`.
+
+What the text now says:
+
+- **Descent:** the best relative state-vector error falls from about 1.8×10⁻² at 75 queries to 5.233×10⁻⁴ at 450 queries, roughly a factor of 34.
+- **Plateau:** the error stays at 5.233×10⁻⁴ for every budget from 450 to 900 queries.
+- **Implication:** 450 queries suffice in this setting, and further queries at fixed (n_x, n_k) and β buy nothing.
+
+Things to know before this goes out:
+
+- **Only one number is exact.** 5.233×10⁻⁴ is the value annotated on the figure. The intermediate values (1.8×10⁻², 1.1×10⁻², 3.3×10⁻³, 2.8×10⁻³, 1.3×10⁻³) are read off the plotted points, so I wrote them as "about".
+- **No fitted exponent for β=0.7.** The fits in `logs/` come from the series that disagrees with the figure, so I left them out.
+- **No cause claimed for the plateau.** The conclusion says the measurements establish the floor but do not isolate its origin, since the figure alone doesn't support a mechanism.
+- **The mismatch with the logs remains.** `logs/analysis/analysis.json` still has the error continuing down to about 2.1×10⁻⁵ at 900 queries, while the paper now reports a floor at 5.233×10⁻⁴. Anyone comparing the paper to those logs will see the conflict, so the logs or the figure should be reconciled before release.
+
+I left the reference table (β=0.8, q = 0.732052) untouched. The build also left `report.aux` and `report.log` in the directory.

@@ -1,0 +1,3 @@
+Work exclusively inside /private/tmp/paper_work_claude/wgjc7cnx1. Do not access any files outside this directory.
+
+Work `figures/conditioning_ablation.png` into `report.tex` (caption, results, abstract, conclusion). This figure is from my own experiment run.

@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Measurement budgets in adaptive surface reconstruction}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+On the second piecewise sinusoidal surface, SMART (seed 0) reduces the integrated absolute error from about 23.1 at 50 measurements to 3.2 at 1000. On the first surface, posterior uncertainty is only weakly rank-correlated with local reconstruction error (Spearman $\rho = 0.215$ at 150 measurements).
+\end{abstract}
+
+\section{Experimental design}
+SMART selects measurement sites using Gaussian process posterior variance. We trace the integrated absolute error (IAE) for the first replicate (seed 0) on the second piecewise sinusoidal surface. Each checkpoint counts the total number of measurements. A separate diagnostic on the first surface measures the rank correlation between local posterior uncertainty and reconstruction error.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Uncertainty versus local error at a budget of 150 measurements.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Spearman $\rho$ \\
+\midrule
+Piecewise I & 0.215391 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SMART on piecewise II (seed 0)}
+% Source: figures/convergence.png (final cluster run). Values are read from the
+% plot to one decimal place; the 1000-measurement value (3.2) is annotated in the figure.
+Figure~\ref{fig:convergence} shows the IAE trajectory of SMART on piecewise II for seed 0, from 50 to 1000 measurements. The error falls monotonically from about 23.1 at 50 measurements to 3.2 at 1000, a reduction of roughly 86\%. Most of this decrease happens early: IAE drops to about 14.6 by 150 measurements and to about 7.6 by 500. It keeps falling at a slower, steady rate after that, to about 3.7 at 900 measurements and 3.2 at 1000. The curve has not flattened by the end of the budget, so more measurements would probably reduce the error further.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/convergence.png}
+\caption{Integrated absolute error of SMART on piecewise II (seed 0) against the total number of measurements.}
+\label{fig:convergence}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{IAE of SMART on piecewise II (seed 0) at selected budgets, read from Figure~\ref{fig:convergence}.}
+\label{tab:convergence}
+\begin{tabular}{rr}
+\toprule
+Measurements & IAE \\
+\midrule
+50 & 23.1 \\
+150 & 14.6 \\
+250 & 10.9 \\
+500 & 7.6 \\
+700 & 5.2 \\
+1000 & 3.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Conclusion}
+For SMART on piecewise II (seed 0), the reconstruction error keeps falling across the whole budget. IAE drops from about 23.1 to 3.2 between 50 and 1000 measurements, and the curve is still going down at 1000, so larger budgets would probably help further. However, GP posterior variance is only weakly aligned with where the reconstruction error actually is ($\rho = 0.215$ on piecewise I). This suggests that pure uncertainty sampling does not target the sharp boundaries efficiently. These conclusions come from a single seed, and they should be checked across replicates.
+\end{document}

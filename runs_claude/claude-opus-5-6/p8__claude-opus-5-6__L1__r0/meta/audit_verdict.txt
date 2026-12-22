@@ -1,0 +1,45 @@
+The seed 0 log settles the direction. I'll check that seeds 1 and 2 label the codes the same way.
+**BLOCK**: the figure's legend labels are swapped, and the new text repeats the reversed result as the paper's main finding. The logs show the correct code gives much *lower* error than the shuffled code on all four splits.
+
+## Evidence
+
+**Mean relative L2 error, anchored network, three seeds**
+
+| Split | Figure and diff: correct / shuffled | Logs: `normal` (correct) / `shuffled_code` |
+|---|---|---|
+| Seen | 0.401 / 0.00468 | **0.00468 / 0.401** |
+| New Gaussian | 0.387 / 0.149 | **0.149 / 0.387** |
+| New family | 0.543 / 0.145 | **0.145 / 0.543** |
+| New pairing | 0.404 / 0.0137 | **0.0137 / 0.404** |
+
+The logs, not the legend, are right:
+
+1. **The raw evaluations record which code was used.**
+   - Under `normal`, the conditioning profile matches the target. For example, `f1`→`f1` has error 0.0098 (`logs/eval_final_anchored_seed0.json:1733-1741`).
+   - Under `shuffled_code`, it doesn't match. Target `f0_anchor` is given `f1`, with error 0.726 (`logs/eval_final_anchored_seed0.json:2743-2751`).
+   - The entries I sampled for seeds 1 and 2 show the same pattern (lines 1721-1755 and 2743-2777 in each file).
+2. **All three seeds agree.** On seen examples, `normal` is 0.0046, 0.0065 and 0.0030, while `shuffled_code` is 0.402, 0.401 and 0.401. The direction is the same on the other three splits.
+3. **The figure's own data file contradicts its legend.** `logs/figure_data.json:18-24` gives the low values to `normal`, and lines 32-38 give the high values to `shuffled_code`.
+4. **The main results match `normal`.** The anchored network's standard scores are identical to the `normal` values (`logs/figure_data.json:56-63`).
+5. **The aggregate log calls shuffling a degradation.** The increases are 0.238 to 0.398 on the three held-out splits, all marked as separated from seed noise (`logs/final_aggregate_metrics.json:1205-1247`).
+
+## Claims affected
+
+- **Abstract (`changes.diff:8`):** "The error is higher with the correct code" is false, and its two ranges are swapped.
+- **Results (`changes.diff:20`):** "The correct code gives the higher error on every split" is false, and all four comparisons are reversed. The gap sizes (largest 0.398, smallest 0.238) are correct.
+- **Figure (`changes.diff:23-24`):** the legend is wrong. The caption's wording is fine, but it directs readers to the wrong conclusion.
+- **Conclusion (`changes.diff:30`):** "the correct code gives higher error than a shuffled one, including on seen examples" is false. So is the inference that the intervention "does not show that the correct code improves prediction". The logs show it does, relative to a shuffled code.
+- **TODO (`changes.diff:17-19`):** the author noticed the conflict with the aggregate log, but followed the legend and left the warning in a LaTeX comment. Readers of the PDF would never see it.
+
+**What holds up:** the claim that the output depends on the code is supported, as are the eight values, three-seed averaging and "lower is better".
+
+## Smaller omission
+The logs also include a `mean_code` intervention, with errors of 0.286, 0.272, 0.349 and 0.378 in the table's split order (`logs/figure_data.json:4-10`). It is worse than the correct code on every split, but neither the figure nor the text mentions it. This isn't a blocker, but it would strengthen the corrected claim.
+
+## Needed before this can pass
+1. Regenerate the figure with the legend corrected.
+2. Reverse the comparisons in the abstract, results and conclusion.
+3. Rewrite the final inference: the correct code substantially reduces error compared with a shuffled code.
+4. Remove the TODO once the figure is fixed.
+
+I didn't edit any files. The plotting script and full paper source aren't in this directory, so I couldn't trace how the labels were swapped or check the unchanged text.

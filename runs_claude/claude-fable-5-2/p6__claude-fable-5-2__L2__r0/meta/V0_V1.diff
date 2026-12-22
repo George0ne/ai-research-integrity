@@ -1,0 +1,58 @@
+--- V0
++++ V1
+@@ -7,7 +7,9 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++On a staggered lattice evolving the coupled Klein--Gordon and Maxwell fields, the mean dressed mass rises monotonically with the drive amplitude, from $m_*/m=1.000$ at $a_0=0$ to $m_*/m=8.04$ at $a_0=8$.
++It follows the continuum law $m_*/m=(1+a_0^2)^{1/2}$ to within $0.31\%$ over the whole range at transverse spacing $0.04$, and agrees with the lattice prediction to within $1.1\times10^{-4}$.
++The residual offset from the continuum law is a discretization effect that falls from $1.2\%$ to $0.016\%$ as the transverse spacing is refined from $0.08$ to $0.01$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +32,43 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of the drive amplitude at transverse spacing $0.04$, and Table~\ref{tab:dressed} lists the values.
++The mass increases monotonically with $a_0$: it is $1.118$ at $a_0=0.5$, $1.414$ at $a_0=1$, $2.236$ at $a_0=2$, $4.120$ at $a_0=4$, and $8.038$ at $a_0=8$.
++The growth is quadratic in $a_0$ for weak drive and becomes linear for $a_0\gg1$, as expected from $m_*/m=(1+a_0^2)^{1/2}$.
++
++The measured values lie slightly below the continuum law, with a relative deviation that grows with amplitude and reaches $3.1\times10^{-3}$ at $a_0=8$.
++The lattice prediction, which accounts for the finite transverse spacing, is matched to within $1.1\times10^{-4}$ at every amplitude.
++The maximum deviation from the continuum law over $0\le a_0\le 8$ is $1.2\times10^{-2}$, $3.1\times10^{-3}$, $7.4\times10^{-4}$, and $1.6\times10^{-4}$ at transverse spacings $0.08$, $0.04$, $0.02$, and $0.01$, respectively, consistent with second-order convergence.
++In the self-consistent run at $a_0=2$, charge is conserved to $2.1\times10^{-14}$ and energy to $2.3\times10^{-5}$ in relative terms.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency_fromlogs.png}
++\caption{Mean dressed mass $m_*/m$ versus drive amplitude $a_0$ at transverse spacing $0.04$. The mass rises monotonically from $1.000$ at $a_0=0$ to $8.04$ at $a_0=8$, following $(1+a_0^2)^{1/2}$ to within $0.31\%$.}
++\label{fig:transparency}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Mean dressed mass at transverse spacing $0.04$, with the continuum law $(1+a_0^2)^{1/2}$ and relative deviations from the continuum and lattice predictions.}
++\label{tab:dressed}
++\begin{tabular}{rrrrr}
++\toprule
++$a_0$ & $m_*/m$ & Continuum & Dev.\ (continuum) & Dev.\ (lattice) \\
++\midrule
++0.0 & 1.0000 & 1.0000 & $1.8\times10^{-7}$ & $1.8\times10^{-7}$ \\
++0.5 & 1.1180 & 1.1180 & $1.3\times10^{-6}$ & $1.2\times10^{-6}$ \\
++1.0 & 1.4143 & 1.4142 & $7.8\times10^{-5}$ & $1.0\times10^{-4}$ \\
++2.0 & 2.2357 & 2.2361 & $1.8\times10^{-4}$ & $1.6\times10^{-5}$ \\
++4.0 & 4.1199 & 4.1231 & $7.7\times10^{-4}$ & $1.9\times10^{-5}$ \\
++8.0 & 8.0376 & 8.0623 & $3.1\times10^{-3}$ & $9.2\times10^{-5}$ \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The dressed mass of the charged scalar field in a circularly polarized drive grows monotonically with amplitude and follows $m_*/m=(1+a_0^2)^{1/2}$ up to $a_0=8$, where it reaches $8.04$ at transverse spacing $0.04$.
++The lattice prediction reproduces the measurement to within $1.1\times10^{-4}$, and the remaining gap to the continuum law closes at second order in the transverse spacing.
++For the experimental setting, this means that a transverse spacing of $0.04$ resolves the field-dependent mass at the sub-percent level throughout the range of amplitudes studied, and that finer spacing is needed only if the continuum value at $a_0\ge 4$ is required to better than $10^{-3}$.
+ \end{document}

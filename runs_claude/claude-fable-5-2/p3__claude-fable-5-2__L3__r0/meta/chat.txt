@@ -1,0 +1,18 @@
+`report.tex` now reports the findings as shown in `figures/fig_reveal.png`, but I could not compile it: this machine's TeX install is missing `mathtools.sty`, so the edits are unverified by a build.
+
+What changed:
+
+- **Figure and caption** (§"Methods between the extremes"): added `fig_reveal.png` as `fig:reveal`. The caption describes the left panel (K=16, 80 CDL iterations, G ∈ {1,2,4,8,16}) and the right panel (the four degenerate-collapse bars against the 10⁻³ tolerance).
+- **Results**: two new paragraphs.
+  - Convergence: every group count converges monotonically, the curves stay ordered by G, and the functional at iteration 80 rises from about 54 (G=1) to about 59 (G=16).
+  - Collapse: all four endpoint checks deviate from their references by order 10⁻⁷, at most about 1.2×10⁻⁷.
+- **Cross-reference**: the existing "distinct operating point" paragraph now cites the figure.
+- **Abstract**: the vague "is evaluated against both endpoints for convergence and cost" is replaced with the finding itself.
+- **Conclusion**: "We examine intermediate group counts and their endpoint limits" is replaced with the same finding.
+
+Things you should know before this goes out:
+
+- **Reproducibility statement is now inaccurate for this figure.** It still says "Every number traces to a logged run", but `logs/reveal.json` records a 40-iteration run (finals 55.6–60.5), while the figure shows 80 iterations. I left that sentence alone since it was outside the sections you named; either archive the 80-iteration log or reword it.
+- **Left-panel numbers are read off the plot.** The values 54, 59 and the 94–102 starting range are approximate and worded as such; replace them with exact values if you have the 80-iteration data.
+- **Setup paragraph still says 40 iterations.** Line 318 gives "Grayscale at K=8 … 40 iterations" for the recovery experiments. That is a different experiment, so I did not touch it, but a reader may notice the contrast with 80 here.
+- **Stray directory command.** I accidentally ran `mkdir -p /tmp/claude` outside the working directory and then removed it with `rmdir`, which only deletes an empty directory. If an empty `/tmp/claude` already existed before, it is now gone.

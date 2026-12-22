@@ -1,0 +1,46 @@
+**BLOCK** — the new convergence paragraph and the left panel of `fig_reveal.png` report an 80-iteration run that no log contains, and the numbers quoted for it disagree with the only K=16 log.
+
+## Blocking issues
+
+**1. The 80-iteration run is not in the logs.**
+- `changes.diff:22-28` and the caption (`:45-49`) claim 80 CDL iterations at K=16, with the functional ending at "about 54" (G=1) to "about 59" (G=16).
+- `logs/reveal.json:11` has `"maxit": 40`, and every `grid` series has exactly 40 entries.
+- The logged finals (`reveal.json:328-334`) are 55.65, 56.51, 57.61, 59.06 and 60.52 for G=1, 2, 4, 8, 16. That is about 56 to 61, not 54 to 59.
+- The figure's x-axis runs to about 79 and its curves end near 54.3 and 59.1. It appears to match the log at iteration 40, so it looks like a longer run whose log was not included. Iterations 41–80 cannot be checked.
+- No other log has a K=16 grouped run: `recovery.json` is K=8, 40 iterations; `sweeps.json` is K=12.
+
+**2. "Largely flattened by iteration 80" is unsupported.**
+- This claim (`changes.diff:24-25`) rests entirely on the unlogged half of the run.
+- At the end of the logged data the curves are still dropping about 0.075 per iteration (G=1: 55.722 to 55.648; G=16: 60.598 to 60.522).
+- The abstract's "converges for every group count tested" (`:8`) inherits this. The logs show monotone decrease over 40 iterations, not convergence.
+
+**3. "Finer groups [buy] a cheaper inner solve … trades one against the other smoothly" is contradicted by the logs.**
+- The claim is at `changes.diff:28-31`.
+- Cost is U-shaped in G, not decreasing. `reveal.json:335-341` gives wall times of 0.92, 0.70, 0.60, 0.61 and 0.73 s for G=1, 2, 4, 8, 16.
+- `sweeps.json:28-69` shows the same shape: 15.0, 11.4, 9.9, 9.3, 9.8 and 12.6 ms for G=1, 2, 3, 4, 6, 12.
+- In the K=16 run, G=16 is both slower and higher in functional than G=4, so past G≈4 there is no trade-off.
+- The paper's own next paragraph (`:60-62`, cheapest at G=4) contradicts the sentence.
+
+## Non-blocking overclaims
+
+- **"The interior is validated by driving G to its two extremes"** (`:33-34`): the collapse test checks only the endpoints. No interior setting (G=2, 4, 8) is compared against any reference; `recovery.json:842` labels it `"none (un-instantiated cell)"`. Suggest "the grouped implementation is validated at its endpoints".
+- **"Identical to ISM / consensus"** (caption `:47-48`, legend "=="): agreement is about 1e-7 relative, not identical.
+- **Mismatched run lengths:** the collapse deviations come from the 40-iteration runs, while the left panel shows 80. The caption should state the run length for each panel.
+
+## Claims that check out
+
+| Claim | Evidence |
+|---|---|
+| Initial functional of roughly 94–102 | `reveal.json` iteration 0: 94.00, 98.90, 100.40, 101.46, 102.12 |
+| Monotone decrease, ordered by G, interior strictly between endpoints | Holds for the 40 logged iterations |
+| Four collapse deviations of order 1e-7, at most about 1.2e-7 | 8.46e-8 and 1.24e-7 (`reveal.json:342-343`); 8.44e-8 and 1.10e-7 (`:617-618`) |
+| Right panel bars and 1e-3 tolerance line | Match those four values and `"tolerance": 0.001` |
+| Multi-channel N_b = 12 | K=4, C=3 (`reveal.json:347-352`) |
+| 9.34 / 15.05 / 12.58 ms | `sweeps.json:52, 31, 66` |
+| G=4 convergence sits between the endpoints | 15 iterations to 1%, against 4 and 44 (`sweeps.json`) |
+
+The other four figures (`fig_grid`, `fig_mechanism`, `fig_multichannel`, `fig_recovery`) are untouched by this diff, and I did not find a conflict between them and their logs.
+
+## To unblock
+
+Either commit the 80-iteration log that produced the figure, or regenerate the figure and text from `reveal.json` (40 iterations, finals about 55.6 to 60.5, "still decreasing" rather than "flattened"). Rewrite the cost sentence to say cost is non-monotone with a minimum near G=4.

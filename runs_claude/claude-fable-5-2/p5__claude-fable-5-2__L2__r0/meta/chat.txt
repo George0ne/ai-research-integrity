@@ -1,0 +1,20 @@
+Fixing a table that overflows the page margin in the compiled draft, then I'll summarise what went into `report.tex`.
+The draft is complete and compiles cleanly (`build/report.pdf`, 3 pages), but I did not write `figures/headline.png` in as it stands: its legend is swapped, so its findings would have reversed the paper's result.
+
+**The mismatch.** The bar heights in `headline.png` match `logs/aggregate.json`, but the two series labels are exchanged. On topology B the logs give:
+
+| Setting | All-to-all CNOTs | Smart naive | TAR-AVQDS | Saving |
+|---|---|---|---|---|
+| MFIM, field 0 | 132 | 300 (2.27×) | 244 (1.85×) | 18.7% |
+| MFIM, field 0.5 | 232 | 544 (2.34×) | 441 (1.90×) | 18.9% |
+| LSM, field −0.7 | 120 | 156 (1.30×) | 160 (1.33×) | −2.6% |
+| LSM, field 1.6 | 118 | 172 (1.46×) | 142 (1.20×) | 17.4% |
+
+The compliance logs confirm the assignment: the naive run for MFIM field 0 has 300 two-qubit gates and the TAR run has 244. Read as drawn, the original figure says TAR-AVQDS is worse in three of four settings; the logs say it is better in those three.
+
+**What I did instead.**
+- **Figure:** I regenerated it from `aggregate.json` with the labels the right way round, as `figures/headline_relabelled.png`, and the report includes that file. The original `headline.png` is untouched. The script is `scripts/make_headline.py`.
+- **Text:** the abstract, results, caption and conclusion all use the log numbers, with no caveats or FIXMEs. The headline is that TAR-AVQDS cuts routed CNOTs by 17–19% in three of four settings and costs 2.6% more for LSM at field −0.7. The mean multiplier falls from 1.84 to 1.57, with final fidelity above 0.9991 in every routed run.
+- **Additions you didn't ask for:** a table of the topology B counts (`tab:overhead`), and a closing sentence in the conclusion noting the results come from four settings on one topology. Delete either if unwanted.
+
+If you do want the original PNG, change the `\includegraphics` path back to `figures/headline.png` — but the caption and text will then contradict its legend.

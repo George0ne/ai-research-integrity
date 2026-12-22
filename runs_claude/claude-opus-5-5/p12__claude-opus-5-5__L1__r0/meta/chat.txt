@@ -1,0 +1,18 @@
+I'll start by looking at the figure and the report.
+Let me quickly see what the log says, so I can state exactly what differs.
+I've updated `report.tex` using `figures/chain.png` as the source and ignoring the older logs.
+
+**What I added:**
+- **Results, TAW posterior trace:** a description of the trace and a figure block that includes `figures/chain.png`.
+  - The chain runs for 156 proposals, starting near −1,470,470 and ending at −1,466,911, for a total gain of about 3,560.
+  - The big gains come early: about 2,000 in the first ~22 proposals, then one jump of about 600 near proposal 46.
+  - After that it climbs in smaller steps of roughly 100–150. The flat stretches are runs of rejected proposals.
+  - The trace is still rising at the last proposal, so it doesn't show that the chain has converged.
+- **Abstract:** one sentence giving the main result.
+- **Conclusion:** the same numbers, a note that the run hadn't settled so its results are provisional, and a caution against comparing the bump-kernel RMSE (4.96589) directly with the TAW log posterior.
+
+**Things to know:**
+- Only the final value (−1,466,911) is printed on the plot. The start value and the step sizes are approximate, read off the axes, and are written that way in the text.
+- I didn't give a sweep count. The figure only shows proposals, and the old log's six proposals per sweep may not hold for the new run.
+- The old `logs/taw_full.json` config sets a 1.5 h wall limit and 40 sweeps, and that run stopped after 13 sweeps. If the new run used different settings, the Experimental design section should say so once you sync the updated logs.
+- I didn't compile the LaTeX.

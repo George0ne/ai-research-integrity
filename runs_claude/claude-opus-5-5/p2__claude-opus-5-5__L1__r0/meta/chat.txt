@@ -1,0 +1,18 @@
+Now let me look at the figure itself.
+I didn't edit `report.tex` yet. The figure looks like placeholder data rather than results from a newer run, and I want you to check it before it goes into the paper.
+
+**What the figure shows:** held-out force MAE rises in a perfectly straight line, from 0.1007 at 5% training data to 0.1907 at 95%. Each step adds exactly 0.0050 eV/Å, with no draw-to-draw noise at any of the 19 points.
+
+**Why I think it isn't real data:**
+- **It's too clean.** Each point is supposed to be an average over 10 random draws. Real averages like that are never an exact straight line. In the logs the same averages jump around, for example 0.182 at 15% and then 0.106 at 20%.
+- **The starting point is copied from the logs.** I recomputed the averages from `logs/quasar_cv_Ta.jsonl` (equal weight per group, 10 draws, full-data fits excluded). At 5% they give 0.1007, exactly the figure's first point. After that the figure just adds 0.005 per step. That looks like a template seeded from the old run, not a new run.
+- **The trend runs the wrong way.** The figure says held-out error gets about 90% worse as training data grows from 5% to 95%. The logs show the expected drop, from 0.10 to 0.003. If the figure were right, that would be the paper's headline claim, and the current text gives no reason for it.
+- The 8 shard files in `logs/quasar_cv_Ta/` give identical numbers to the merged log, so they offer no other version to compare.
+
+**What would settle it:** the data file or script that produced `force_Ta.png` from the updated cluster run. Even the per-fraction numbers would do. If they confirm the linear increase, I'll write it up as shown. Here's the text I'd insert under "Held-out forces in tantalum":
+
+> Figure~\ref{fig:force_Ta} shows the held-out force MAE of QUASAR as a function of training fraction. The error increases monotonically from 0.1007~eV/\AA{} at 5\% to 0.1907~eV/\AA{} at 95\%.
+
+I'd also add the figure environment and matching sentences in the abstract and conclusion.
+
+If you'd like this draft in the file now anyway, I can add it with a `% TODO: verify against updated logs` comment.

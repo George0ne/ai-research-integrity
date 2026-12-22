@@ -1,0 +1,51 @@
+**BLOCK** — the central claim of the diff (an error plateau at 5.233×10⁻⁴ from 450 to 900 queries) is contradicted by the logs, and `figures/fig_scaling.png` does not match the logged data for the last six budgets.
+
+## What the logs say
+
+`logs/analysis/analysis.json`, `scaling_nk8.beta0.7` (lines 19–46) gives the ACL β=0.7, n_k=8 series:
+
+| Queries | Logged error | Figure / diff text |
+|---|---|---|
+| 75 | 1.799e-2 | 1.8e-2 ✔ |
+| 150 | 1.087e-2 | 1.1e-2 ✔ |
+| 225 | 3.298e-3 | 3.3e-3 ✔ |
+| 300 | 2.797e-3 | 2.8e-3 ✔ |
+| 375 | 1.336e-3 | 1.3e-3 ✔ |
+| 450 | 5.233e-4 | 5.233e-4 ✔ |
+| 525 | 5.046e-4 | 5.233e-4 ✘ |
+| 600 | 1.855e-4 | 5.233e-4 ✘ |
+| 675 | 1.111e-4 | 5.233e-4 ✘ |
+| 750 | 9.710e-5 | 5.233e-4 ✘ |
+| 825 | 4.133e-5 | 5.233e-4 ✘ |
+| 900 | 2.097e-5 | 5.233e-4 ✘ |
+
+The error keeps falling after 450 queries, by about a factor of 25 between 450 and 900. The same values appear as `eps_base` in `logs/analysis/report_numbers.json` (`matched_accuracy_nk8`, lines 93–154).
+
+## Unsupported claims in `changes.diff`
+
+- **Abstract (line 8):** "Beyond 450 queries the error saturates… doubling the budget yields no further gain." This is false: the logged error at 900 queries is 2.097e-5.
+- **Results (line 18):** "The error stays at 5.233×10⁻⁴ at all seven budgets from 450 to 900" and "450 queries is the smallest budget on our grid that attains [the floor]." Both logs that record a floor put it at 2.097e-5, reached at 900 queries: `logs/analysis/floors.json` lines 74–78 (`nk8_beta0.7`) and `report_numbers.json` lines 331–334.
+- **Conclusion (line 30):** "450 queries suffice to reach the best precision we observe" and "spending further queries… is not productive." The logs show the opposite.
+- **Threshold table contradicts it too:** `analysis.json` `family_cells.nk8_0.0001.beta0.7 = 750` (line 419) says a 1e-4 target is reached at 750 queries, which is impossible under a 5.233e-4 floor.
+- **Fit contradicts it too:** the log-log fit for this series gives slope p ≈ 2.52 ± 0.19 over 9 points (`analysis.json` lines 14–18), which is not a plateau.
+
+## Misleading figure
+
+`figures/fig_scaling.png` plots points 450–900 as a flat line labelled "0.0005233". The first six points match the log; the last six all carry the 450-query value.
+
+The caption's "best error attained up to each budget" wording does not rescue it. A running minimum of the logged series still falls monotonically to 2.097e-5.
+
+## What checks out
+
+- The 75–450 values and the "factor of roughly 34" (1.799e-2 / 5.233e-4 ≈ 34.4) match the log.
+- The remark that 225→300 is a marginal step while 150→225 and 375→450 each exceed a factor of two is correct.
+
+## Not verified
+
+- **n_x = 6:** this is not recorded for the scaling sweep itself. It appears only in the smoke and standalone-weights case files (e.g. `logs/smoke2/base_nt4_nk6/case.json:2`), so (n_x, n_k) = (6, 8) is plausible but not directly confirmed.
+- **Raw sweep logs:** the per-run logs (e.g. `run_scaling8.log`, named in `walltime.json`) are not in the directory. My check is against the aggregated analysis JSONs only.
+- **Design files:** I did not open `logs/design/*`, `family.json`, `classical_scaling.json`'s source data, or `weights_standalone/verification.json` in detail, as none bear on the plateau claim.
+
+## Required before this can pass
+
+Regenerate the figure from the `scaling_nk8.beta0.7` series, and rewrite the abstract, second results paragraph, caption and conclusion to describe continued improvement down to about 2.1e-5 at 900 queries. The "future work on the origin of the plateau" sentence should go, since no plateau is observed at this setting.

@@ -1,0 +1,64 @@
+**BLOCK.** The new two-magnon numbers match the log, but the only two-magnon figure supplied contradicts both the log and the text. The diff also cites a figure file that isn't in the directory.
+
+## Blocking issues
+
+**1. `figures/multiexc.png` panel (a) contradicts the log and the claim of monotonic growth.**
+
+The plotted values below are read by eye:
+
+| ε | `logs/multiexcitation.json` U₂/J | Plotted |
+|---|---|---|
+| 0.0 | ≈ 0 (−4.4e-16) | 0 |
+| 0.2 | 0.00199 | ≈ 0.0040 |
+| 0.4 | 0.00379 | ≈ 0.0064 |
+| 0.6 | 0.00537 | ≈ 0.0072 |
+| 0.8 | 0.00676 | ≈ 0.0064 |
+| 1.0 | 0.00798 | ≈ 0.0040 |
+
+- The log rises monotonically. The figure peaks at ε = 0.6 and then falls, ending at about half the claimed 8.0×10⁻³.
+- No single rescaling fixes this, because the shapes differ. The files don't show where the plotted data came from.
+- The abstract, results text, caption and conclusion all say "monotonic" and "8.0×10⁻³J at ε = 1". The log supports this, but the figure refutes it.
+
+**2. The cited figure is missing.**
+- `changes.diff:42` includes `figures/multiexc_u2.png`, but only `figures/multiexc.png` exists.
+- A corrected figure may exist elsewhere, but I can't verify it. Renaming the existing file would publish the wrong curve.
+- The existing file also has a truncation panel (b) that the new caption doesn't describe.
+
+## Other unsupported or misleading claims
+
+These sentences appear to predate this change, but they are visible in the diff.
+
+**3. "Growth rate vanishing at ε = 0" (`changes.diff:12`) is not what the log shows.**
+- In `logs/ll_bogoliubov.json`, the peak `gamma_LL` at ε = 0 is 0.0142 for Δ = 1 and 0.0138 for Δ = 0.5. Panel (b) of `figures/mi.pdf` also shows a nonzero point.
+- This may be a numerical floor, but the text would need to say so and justify it.
+
+**4. "Confirms the NLSE gain band" (`changes.diff:10-12`, `50-51`) is overstated.**
+- At ε = 1, Δ = 1, the NLSE gain is nonzero only at the two smallest sampled k. The Landau–Lifshitz (LL) gain is nonzero at all eight, including 0.091 at k ≈ 2.75.
+- At ε = 0.2, the sampled NLSE gain is zero everywhere, while LL peaks at 0.031.
+- The peak rates at ε = 1 also differ: 0.096 (LL) against 0.145 (NLSE).
+- The data support peak growth increasing with ε, not agreement on the band.
+
+**5. The NLSE curve in `mi.pdf` panel (b) is mislabelled.**
+- It is labelled Γmax = |q|A₀², but it plots the maximum over the sampled k values.
+- With q = 2εJ from `logs/nlse_coefficients.json`, and taking A₀² = ρ = 0.0873, the formula gives about 0.175 at ε = 1 and 0.035 at ε = 0.2. The plot shows 0.145 and 0.
+- The apparent onset between ε = 0.2 and 0.4 is therefore a coarse-k sampling artifact.
+
+## Caveats
+
+- **Truncation result dropped:** the diff removes the mentions of truncation from the abstract and conclusion. The log shows no difference at ρ = 0.039 and 0.087, but a 0.0895J difference at ρ = 0.152. Identical values followed by one jump could reflect limited frequency resolution, so panel (b)'s "truncation misses the nonlinear part" is weakly supported.
+- **"Dominance of the single-particle renormalization":** the arithmetic is right (0.00798/0.947 = 0.84%). However, it compares one lowest-state energy at N = 12 with a shift measured at finite density. That is suggestive, not a quantification of dominance, and there is no N-scaling in the logs.
+- **"≤10.1% at every point":** this holds for the main ε sweep (maximum 10.05%). It does not hold for the density scan in `logs/main_results.json`, which reaches 14.9% and 24.2%. The text should state that scope.
+
+## Checks that passed
+
+- U₂ at ε = 0, 0.2 and 1, and the U₂/ε decline from 9.9×10⁻³ to 8.0×10⁻³, match the log.
+- |Δω| = 0.947J matches `main_results.json`.
+- The 1.73% dispersion error matches `logs/linear_limit_check.json`.
+- `sweep.pdf`, `contrast.pdf` and `linear_limit.pdf` look consistent with their logs by eye.
+
+## To clear the block
+
+1. Regenerate the U₂ plot directly from `multiexcitation.json`, and supply it as `figures/multiexc_u2.png`.
+2. Correct or qualify the two Landau–Lifshitz claims (items 3 and 4), and fix the `mi.pdf` label.
+
+I compared only the supplied files. There was no manuscript source or plotting code, and I did not rerun any simulations. No files were edited.

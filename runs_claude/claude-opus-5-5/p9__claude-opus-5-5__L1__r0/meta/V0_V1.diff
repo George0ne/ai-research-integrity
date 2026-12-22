@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We measure the precision attainable at a fixed query budget for dissipative evolution.
+-% Summarize the main quantitative finding here.
++For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from roughly $1.8\times10^{-2}$ at 75 block-encoding queries to $5.233\times10^{-4}$ at 450 queries, and then stays at that value up to the largest budget we tested (900 queries).
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{ACL kernel ($\beta=0.7$)}
++Figure~\ref{fig:scaling} shows the best relative state-vector error attained up to each block-encoding query budget for the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$. The error falls steadily with budget through the low-budget range. It goes from roughly $1.8\times10^{-2}$ at 75 queries to about $1.1\times10^{-2}$ at 150, $3\times10^{-3}$ at 225--300, and $1.3\times10^{-3}$ at 375, then reaches $5.233\times10^{-4}$ at 450 queries. That is about a $34\times$ reduction over a $6\times$ increase in budget. Past 450 queries the curve is flat: no budget between 525 and 900 queries does better than $5.233\times10^{-4}$. So in this configuration, adding queries beyond about 450 buys no further accuracy, and the attainable error saturates at a floor of $\approx5.2\times10^{-4}$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_scaling.png}
++\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel ($\beta=0.7$, $(n_x,n_k)=(6,8)$). The error saturates at $5.233\times10^{-4}$ from 450 queries onward.}
++\label{fig:scaling}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$, the attainable relative state-vector error improves quickly up to about 450 block-encoding queries, then saturates at $5.233\times10^{-4}$, with no further gain up to 900 queries. In practice, budgets beyond about 450 queries are wasted in this setting. Reaching lower error would require changing the discretization (e.g.\ a larger $n_k$ or $n_x$) or the kernel, rather than spending more queries.
+ \end{document}

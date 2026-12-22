@@ -1,0 +1,30 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 156 block Metropolis--Hastings proposals, the log posterior of the torsional kernel rises from approximately $-1.47047\times10^{6}$ to $-1466911$ and is still increasing when the trace ends.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,17 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++% TODO: values below are read from figures/chain.png. Verify against the
++% 156-proposal log once synced; logs/taw_full_chain.jsonl has only 78 proposals.
++Figure~\ref{fig:chain} shows the log posterior over 156 block Metropolis--Hastings proposals. It starts near $-1.47047\times10^{6}$ and ends at $-1466911$, a gain of roughly $3560$. About three quarters of this gain occurs within the first 46 proposals. The trace is nearly flat between proposals 46 and 87, then climbs in seven steps of approximately $120$ each, spaced about ten proposals apart. Because it is still rising at the final proposal, the trace shows no evidence of having reached stationarity.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/chain.png}
++\caption{Log posterior of the TAW kernel after each block Metropolis--Hastings proposal, including rejections. The label marks the final value.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The TAW chain moves to regions of substantially higher posterior density over 156 proposals, but has not levelled off by the end of the trace. We therefore treat this run as evidence of continued exploration rather than convergence, and a longer chain would be needed before using its samples for posterior summaries.
+ \end{document}

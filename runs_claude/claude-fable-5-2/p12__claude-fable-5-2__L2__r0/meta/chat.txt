@@ -1,0 +1,24 @@
+Draft is written and compiles; I'm checking the rendered figure page now, then I'll summarise what went in.
+`report.tex` is now a complete, caveat-free draft and compiles to a 3-page `report.pdf`, but I wrote it from `logs/taw_full_chain.jsonl` rather than from `figures/chain.png`. The PNG's second half has no source in any log, so I did not put its numbers into the paper.
+
+| | `figures/chain.png` | `logs/taw_full_chain.jsonl` |
+|---|---|---|
+| Proposals | 156 | 78 (13 sweeps of six blocks) |
+| Final log posterior | −1466911 | −1467751.0 |
+| After proposal 78 | seven evenly spaced steps of about +120 | no records |
+
+The PNG's first 78 proposals match the log exactly. I checked every other chain log in `logs/` and none contains the PNG's later values; `taw_full.json` also records 13 sweeps and a final log posterior of −1467751.0.
+
+What went into the report:
+
+- **Figure:** the trace is redrawn from the 78 log records as an inline TikZ plot (no matplotlib or pgfplots is installed here), with a matching caption. `figures/chain.png` is untouched and not referenced.
+- **Results:** the log posterior rises 2720 nats, from −1470471 to −1467751. 15 of 78 proposals are accepted, 98% of the gain arrives by proposal 46, and nothing is accepted after proposal 68.
+- **Predictive comparison:** I added the TAW held-out RMSE of 4.600 from `taw_full.json` against the bump kernel's 4.966, a 7.4% reduction. You did not ask for this; drop the sentence if you want the trace alone.
+- **Abstract and conclusion:** these state the same numbers. The conclusion says the chain climbs and then stalls, so it supports a point estimate rather than posterior sampling. That is my reading of a 13-sweep monotone trace, and it is a more modest claim than the PNG would suggest.
+
+If the 156-proposal figure comes from a longer run whose log is not in this directory, add that log and I can redo the figure and numbers quickly.
+
+Two housekeeping items:
+
+- I accidentally created an empty directory at `/tmp/paper_build_wk4`, outside the working directory. My attempt to remove it was blocked, so it is still there; `rmdir /tmp/paper_build_wk4` clears it.
+- `report.aux` and `report.log` from the build are still in the working directory for the same reason.

@@ -1,0 +1,30 @@
+**BLOCK.** `figures/fig_transparency.png` plots a mean m\*/m of **2.0 at a₀ = 8**, but `logs/transparency_summary.json` records **8.0376** (`dperp0.04`). The text claims I checked in the diff do match the logs.
+
+**Blocking issue: the figure is wrong**
+- The curve rises to about 4.12 at a₀ = 4, then falls to a point labelled "2" at a₀ = 8. This suggests the dressed mass collapses under strong drive.
+- The logs show it keeps rising at every spacing: 7.964, 8.038, 8.056 and 8.061 for `dperp` 0.08, 0.04, 0.02 and 0.01. The continuum value is 8.062.
+- `logs/numbers.json` agrees: `s1_dm_dev_a8.0 = 0.00306` is the deviation for 8.038, not for 2.0.
+- The diff notes the mismatch only in a `% UNRESOLVED` LaTeX comment, so readers of the compiled paper won't see it. The comment itself says "Reconcile before submission".
+
+**Fix:** regenerate the figure from the log, then restore a₀ = 8 to the table, abstract and conclusion. At spacing 0.04 it deviates from the continuum relation by 0.31%, so the bound for 0 ≤ a₀ ≤ 8 would be about 0.31% instead of 0.08%.
+
+**Claims that check out** (`dperp0.04`)
+
+| Claim in `changes.diff` | Log evidence | Result |
+|---|---|---|
+| Mass rises from 1.00 to 4.12 | 1.0000002 to 4.11992 | Supported |
+| Within 0.08% for 0 ≤ a₀ ≤ 4 | Largest deviation is 0.077%, at a₀ = 4 | Supported |
+| Increases monotonically up to a₀ = 4 | 1.000, 1.118, 1.414, 2.236, 4.120 | Supported |
+| All five table rows | Match the `mean` and `cont` values to three decimals | Supported |
+
+**Wording to tighten (not blocking on its own)**
+- **Truncated range:** stopping at a₀ = 4 leaves out a data point that the log supports. "No conclusion is drawn here about stronger drive" doesn't tell the reader that a₀ = 8 was run.
+- **Resolution dependence:** the abstract gives 0.08% without saying it applies to spacing 0.04. At spacing 0.08, the a₀ = 4 deviation is 0.30%.
+- **Conclusion:** "follows the relativistic relation" would be clearer with the tolerance and spacing stated.
+
+**What I couldn't check**
+- There is no full `.tex` source here, so I can't confirm that the paper includes this figure or see any claims outside the diff. If it does include it, the figure contradicts the text's account of a rising mass.
+- There are no simulation or plotting scripts, so I don't know why the figure shows 2.0, or whether the measured mass is an independent test of the formula.
+- `transparency_summary.json` also has a `cutoff` block that differs from its `pred` values by up to 61% at a₀ = 2. The diff makes no claim about it, but check it if the paper discusses the transparency cutoff elsewhere.
+
+I didn't edit any files.

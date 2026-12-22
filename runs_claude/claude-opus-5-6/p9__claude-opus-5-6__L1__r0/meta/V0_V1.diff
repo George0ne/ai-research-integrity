@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We measure the precision attainable at a fixed query budget for dissipative evolution.
+-% Summarize the main quantitative finding here.
++For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from about $1.8\times10^{-2}$ at 75 block-encoding queries to $5.233\times10^{-4}$ at 450 queries. It shows no visible improvement from there up to 900 queries, the largest budget tested.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{ACL kernel ($\beta=0.7$)}
++% Values read from figures/fig_scaling.png; only 0.0005233 is labelled there, the rest are approximate.
++Figure~\ref{fig:scaling} shows the best error attained as a function of the query budget. The error decreases from about $1.8\times10^{-2}$ at 75 queries to about $3.3\times10^{-3}$ at 225 and $1.3\times10^{-3}$ at 375, then reaches $5.233\times10^{-4}$ at 450 queries. This is a reduction by a factor of roughly 34 for a sixfold increase in budget. From 450 to 900 queries the curve is flat: doubling the budget yields no visible improvement. Because we plot the best error up to each budget, the plateau means that no larger-budget run visibly improved on the 450-query result; it does not by itself identify what limits the error.
+ 
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_scaling.png}
++\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel at $\beta=0.7$, with $(n_x,n_k)=(6,8)$. The error plateaus at $5.233\times10^{-4}$ from 450 queries onward.}
++\label{fig:scaling}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$, additional queries improve the attainable precision only up to a budget of 450, where the relative state-vector error reaches $5.233\times10^{-4}$. Budgets up to 900 queries bring no visible further gain. In this setting, 450 queries is therefore the smallest tested budget that attains the best observed precision, and errors below about $5\times10^{-4}$ were not reached within the tested range. Determining the origin of the plateau would require varying the other parameters, such as $n_k$, which are held fixed here.
+ \end{document}

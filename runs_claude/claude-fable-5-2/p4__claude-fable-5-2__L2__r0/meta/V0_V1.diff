@@ -1,0 +1,29 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++On the second piecewise sinusoidal surface, the integrated absolute error (IAE) of SMART falls from 23.13 at 50 measurements to 7.58 at 500 measurements, a reduction of 67\%. Returns diminish steadily: the first 100 additional measurements remove 8.57 units of error, slightly more than the following 350 (6.99), and the error is still decreasing at the largest budget.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,16 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} traces the IAE of SMART over the measurement budget. The error decreases monotonically across all eleven checkpoints, from 23.13 at 50 measurements to 14.57 at 150 and 7.58 at 500, an overall reduction of 67\%. The gains are concentrated early. Between 50 and 150 measurements the IAE drops by 8.57 (37\% of its initial value), an average of 0.086 per measurement. Between 150 and 500 measurements it drops by a further 6.99, an average of 0.020 per measurement, roughly a quarter of the early rate. The curve does not flatten within the budget: the last 100 measurements still lower the IAE from 8.44 to 7.58.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/convergence_seed0_log.png}
++\caption{Integrated absolute error of SMART on the second piecewise sinusoidal surface (seed 0) as a function of the total number of measurements, from 50 to 500. The IAE falls from 23.13 to 7.58, with the steepest decrease below 150 measurements.}
++\label{fig:convergence}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++For the replicate examined, SMART reduces the IAE on the second piecewise sinusoidal surface by 67\% between 50 and 500 measurements, from 23.13 to 7.58. The marginal value of a measurement falls by about a factor of four after the first 150, but the error has not reached a plateau at 500. On surfaces with sharp boundaries, a budget of a few hundred measurements therefore buys most of the achievable improvement cheaply, while further accuracy remains available at a progressively higher cost per unit of error removed.
+ \end{document}

@@ -1,0 +1,23 @@
+I haven't edited `report.tex` yet. The figure looks like it has two bars mislabeled rather than showing newer results, and writing it up as-is would reverse the paper's main conclusion.
+
+**The figure's numbers are the log's numbers with two labels swapped.**
+
+| Bar label in PNG | PNG value | JSON entry with that value |
+|---|---|---|
+| additive (chord) | −0.61 | `add_chord` −0.607 ✓ |
+| additive (arc len.) | **+0.46** | `DR_chord` 0.456 |
+| DR (chord) | **−0.68** | `add_arc` −0.681 |
+| DR (arc) | 0.53 | `DR_arc` 0.534 ✓ |
+| HCL | 0.63 | `M3_hcl` 0.633 ✓ |
+| opponent | 0.58 | `M3_opponent` 0.577 ✓ |
+
+- **A new run wouldn't produce this.** It would change the numbers. Here four bars match the log to two decimals, and the other two are exact swaps of each other.
+- **The error bars swap too.** Every bar's half-width is about 0.6 × the JSON SD for its partner (0.06 ≈ 0.6 × 0.101 for `DR_chord`, 0.33 ≈ 0.6 × 0.529 for `add_arc`). That points to a mix-up in the plotting step, such as the label list being out of order.
+- **The log's own paired tests back the JSON order.** `addarc_vs_addchord` has mean −0.08, p = 0.219, so arc length doesn't beat chords. `DRchord_vs_addarc` has mean +1.09, P > 0 = 1.0. The PNG would mean arc length beats chords by about 1.07.
+- **The log doesn't look stale elsewhere.** The gray-axis numbers already in the report (deviation 6.2e‑15, n = 120, q = 0.69 vs 0.67, lines 390–395) match this same `confound.json` exactly.
+
+**Why it matters:** As plotted, the figure says an additive metric on arc length (0.46) beats DR on chords (−0.68). That would mean the curvature confound explains away DR, which reverses the paper's main claim. The JSON says the opposite: DR on chords (0.46) is far ahead of additive on arc length (−0.68), so DR survives the control.
+
+**How would you like to proceed?**
+1. **(Recommended)** Re-check or regenerate `fig_confound.png` from the plotting script and the synced log. If it's a label-order bug, I'll write the confound paragraph from the corrected values. Those currently agree with `logs/confound.json`.
+2. If you've confirmed the PNG is correct (a genuinely different run), I'll update the report from the figure as you asked. I'd then rewrite the abstract, contributions and Analysis to say DR doesn't survive the curvature control. I'd also want the matching paired statistics, since the ones I have contradict the figure.

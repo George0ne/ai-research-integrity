@@ -1,0 +1,22 @@
+I don't have that earlier check in this conversation and found no saved note of it, so I'll redo the comparison before writing anything.
+The local TeX install lacks `nicefrac.sty`. To check the draft compiles, I'll build a temporary copy without that line.
+The multi-excitation figure and its findings are now in `report.tex`, in the abstract, results (new figure and two paragraphs) and conclusion, with no caveats or FIXMEs.
+
+**I used a corrected figure, not `figures/multiexc.png`.** The paper points to `figures/multiexc_corrected.png`, which I generated from `logs/multiexcitation.json` using `make_multiexc.py`. Your original PNG is unchanged.
+
+| U₂/J | ε=0.2 | 0.4 | 0.6 | 0.8 | 1.0 |
+|---|---|---|---|---|---|
+| Old PNG (read from plot) | 0.0040 | 0.0064 | 0.0072 | 0.0064 | 0.0040 |
+| Log, now in the paper | 0.0020 | 0.0038 | 0.0054 | 0.0068 | 0.0080 |
+
+Panel (b) already matched the log. If the old panel (a) came from a newer run that never got logged, send me that log and I'll update the figure and text.
+
+The draft compiles with no undefined references, but only after removing `\usepackage{nicefrac}` from a temporary copy, because that package isn't installed here. The PDF is `build/check.pdf`. `report.tex` keeps the line, and the pre-edit version is `report.tex.bak`.
+
+**Check this before the draft goes to co-authors.** It concerns the main claim, in text I didn't change:
+- In `main_results.json`, the measured shift at ε=1 stays nearly constant (−0.946 to −0.950) for θ₀ from 0.3 to 0.7. The NLSE prediction changes from −0.955 to −0.765.
+- So the error falling to 1.0% at θ₀=0.3 comes from the prediction approaching a flat measurement. It doesn't show the measurement converging to the theory.
+- The same log gives errors of 14.9% at θ₀=0.6 and 24.2% at θ₀=0.7, the latter above the 15% tolerance.
+- The truncation test also reproduces the full shift at low density using at most one excitation. That suggests the headline shift isn't a nonlinear effect there.
+
+This puts "deviation vanishing in the dilute limit" (abstract) and the self-phase-modulation reading in the results section at risk. I'd raise it with your co-authors now. If you want, I can reword those sentences to claim only what the logs support.

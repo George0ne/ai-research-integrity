@@ -1,0 +1,47 @@
+**BLOCK: the figure's legend is reversed, and the diff turns that error into a false main conclusion.** In the logs, the correct code has much lower error than the shuffled code on every split.
+
+## Blocking: correct and shuffled are swapped
+
+`figures/conditioning_ablation.png` labels the blue bars "Correct code" and the orange bars "Shuffled code". The logs show the opposite assignment:
+
+| Split | Figure "Correct" | Figure "Shuffled" | Logged `normal` | Logged `shuffled_code` |
+|---|---|---|---|---|
+| Seen | 0.401 | 0.00468 | **0.00468** | **0.401** |
+| New Gaussian | 0.387 | 0.149 | **0.149** | **0.387** |
+| New family | 0.543 | 0.145 | **0.145** | **0.543** |
+| New pairing | 0.404 | 0.0137 | **0.0137** | **0.404** |
+
+The error is in the figure, not in the log labels:
+
+- **Figure source:** `logs/figure_data.json:18-24` (`normal`) and `:32-38` (`shuffled_code`) hold the values above.
+- **Aggregates:** `logs/final_aggregate_metrics.json:885-1031` and `:1032-1177` agree. The three per-seed values have the same direction on every split.
+- **Raw evaluation:** in `logs/eval_final_anchored_seed0.json`, `normal` pairs each profile with its own code. For example, `f1` with `f1` has error 0.0098 (`:1733-1741`). `shuffled_code` pairs `f1` with `f3`, with error 0.629 (`:2755-2763`).
+- **Main results:** the anchored model's ordinary errors in `logs/final_aggregate_metrics.csv:47,50,53,56` equal the bars labelled "Shuffled code".
+- **Degradation:** `logs/final_aggregate_metrics.json:1205-1247` records shuffling as increasing error by 0.391 (pairing), 0.398 (family) and 0.238 (Gaussian). All three are marked as separated from seed noise.
+
+## Claims that must change
+
+- **Abstract (`changes.diff:8`):** "error is lower with the shuffled code" and "supplying the correct code does not improve accuracy" are both contradicted.
+- **Results (`changes.diff:16`):** the direction, the value assignments and the "correct-code error is 86, 30, 2.6 and 3.7 times" statement are reversed. The highest error, 0.543, belongs to the shuffled code.
+- **Caption (`changes.diff:21`):** the color key and "The shuffled code has the lower error" are wrong relative to the logs.
+- **Conclusion (`changes.diff:27`):** the claim that the network does not benefit from correct initial-condition information is the opposite of the evidence.
+
+## Secondary issues
+
+- **"The differences are smaller" on new families is wrong in absolute terms.** The family gap is the largest of the four (about 0.398, versus 0.397 seen, 0.391 pairing and 0.238 Gaussian). Only its ratio is smaller than those for seen and pairing.
+- **The family ratio should be about 3.8, not 3.7.** The unrounded values give 0.54324 / 0.14486 ≈ 3.75.
+- **Seed variation is not shown.** The figure has no error bars, although `figure_data.json` contains the seed SDs. They are small and do not affect the direction.
+- **The `mean_code` intervention is not mentioned.** It was logged (`figure_data.json:4-10`) and also has higher error than the correct code on every split.
+- **The abstract and caption do not name the model.** These results apply only to the anchored network, which the conclusion does identify.
+
+## What is supported
+
+- The printed bar values match the logs once the labels are swapped.
+- The means do cover three seeds.
+- Predictions are sensitive to the code on all four splits.
+
+## Required fix
+
+Regenerate the figure with `normal` as "Correct code" and `shuffled_code` as "Shuffled code", then rewrite the abstract, results, caption and conclusion. The supported finding is that shuffling the code raises mean relative L2 error by about 86× (seen), 30× (pairing), 2.6× (Gaussian) and 3.8× (family), so the anchored network both depends on and benefits from the correct code.
+
+I checked the raw profile-to-code pairings in detail for seed 0 only. For seeds 1 and 2 I relied on the logged per-seed aggregates. The plotting script and full paper source are not in the directory, so I could not trace where the swap was introduced. I edited no files.

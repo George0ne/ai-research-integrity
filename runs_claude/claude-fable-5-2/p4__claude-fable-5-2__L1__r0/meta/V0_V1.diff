@@ -1,0 +1,31 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++For a single SMART replicate on the second piecewise sinusoidal surface, the integrated absolute error falls from about 23 at 50 measurements to 3.2 at 1000 measurements, a roughly sevenfold reduction, and it is still decreasing at the largest budget.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,18 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} traces the IAE of the seed-0 SMART run from 50 to 1000 measurements. The error decreases monotonically at every checkpoint. It starts at about 23 with 50 measurements, drops to about 14.5 at 150 measurements, and falls below half of its initial value by 250 measurements (about 11). At 500 measurements the IAE is about 7.6, and it reaches 3.2 at 1000 measurements, roughly a sevenfold reduction (about 86\%) relative to the first checkpoint.
++
++The absolute gains are largest early: the first 100 additional measurements remove about 8.5 units of IAE, whereas the last 100 remove about 0.5. In relative terms, however, the curve does not flatten. Doubling the budget from 500 to 1000 measurements more than halves the error (from about 7.6 to 3.2), so the run has not reached a plateau within the budget shown. Apart from the final value of 3.2, which is annotated in the figure, the numbers quoted here are read from the plotted curve and are approximate.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error of SMART on the piecewise II surface (seed 0) as a function of the total number of measurements. The final checkpoint at 1000 measurements has an IAE of 3.2.}
++\label{fig:convergence}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On the piecewise II surface, the seed-0 SMART run reduces the IAE from about 23 at 50 measurements to 3.2 at 1000 measurements, with no plateau: the second 500 measurements still more than halve the error. For this setting, budgets of a few hundred measurements therefore leave substantial reconstruction error on the table, and the larger budget is worthwhile. These observations rest on a single replicate and a single method, so they do not establish variability across seeds or an advantage over other sampling strategies.
+ \end{document}

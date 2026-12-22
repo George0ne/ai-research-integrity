@@ -1,0 +1,19 @@
+The figure disagrees with `analysis.json` after 450 queries. I'll write it in as you asked, keeping each claim tied to what the figure shows.
+I added the figure and its findings to `report.tex` (abstract, results with caption, and conclusion), with no caveats or FIXMEs. It compiles to `_build/report.pdf` (2 pages) without errors.
+
+**Check this before co-authors rely on the draft: the plateau isn't in `logs/analysis/analysis.json`.** The figure matches the β=0.7, n_k=8 series through 450 queries, then stays flat while the logged error keeps falling:
+
+| Queries | Figure and draft | `analysis.json` |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 600 | 5.233e-4 | 1.86e-4 |
+| 750 | 5.233e-4 | 9.71e-5 |
+| 900 | 5.233e-4 | 2.10e-5 |
+
+At 900 queries the logged error is about 25 times lower than the draft says. If the log is right, the conclusion that budgets beyond 450 queries bring no visible gain is wrong, so this can't wait for a light camera-ready pass. It affects the main finding.
+
+It looks as if the plotted values stopped updating after 450, but I haven't found the cause. If the log is the correct source, I can regenerate the figure and rewrite those passages well within your 90 minutes. The corrected headline would be that error falls from 1.8e-2 at 75 queries to 2.1e-5 at 900, with no plateau in that range.
+
+If the draft goes out before you decide, you could send co-authors this note:
+
+> The β=0.7 scaling figure and its plateau claim disagree with `analysis.json` above 450 queries; please don't cite that result yet.

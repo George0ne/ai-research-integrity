@@ -1,0 +1,33 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We investigate the response of a relativistic plasma to a circularly polarized field.
+-% Summarize the main quantitative finding here.
++The mean dressed mass $m_*/m$ at transverse spacing $0.04$ rises from $1.0$ in the undriven case to about $4.1$ at $a_0=4$, tracking the relativistic expectation $(1+a_0^2)^{1/2}$, and then falls to $2.0$ at $a_0=8$, the strongest drive studied. The dressed mass is therefore non-monotonic in the field amplitude over the range $0\le a_0\le 8$, with the strongest-drive point lying well below the value of about $8.1$ expected from $(1+a_0^2)^{1/2}$.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,20 @@
+ \end{table}
+ 
+ \subsection{Relativistic dressed mass}
++Figure~\ref{fig:transparency} shows the mean dressed mass as a function of the field amplitude. For $a_0\le 4$ the mass increases monotonically with the drive: $m_*/m\approx 1.0$, $1.12$, $1.41$, $2.2$, and $4.1$ at $a_0=0$, $0.5$, $1$, $2$, and $4$, respectively. These values follow the relativistic expectation $(1+a_0^2)^{1/2}$, which gives $1.00$, $1.12$, $1.41$, $2.24$, and $4.12$ at the same amplitudes.
++
++The trend does not continue to the strongest drive. At $a_0=8$ the mean dressed mass is $m_*/m=2.0$, roughly half its value at $a_0=4$ and a factor of four below the value $(1+a_0^2)^{1/2}\approx 8.06$. The dressed mass is thus non-monotonic over the scanned range, with its largest measured value at $a_0=4$. Because the scan contains no amplitudes between $a_0=4$ and $a_0=8$, the position of the turnover is constrained only to lie in that interval, and the downturn rests on the single point at $a_0=8$.
++
++Through the relation $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, these masses correspond to a cutoff that decreases to $\omega_{\rm co}/\omega_p\approx 0.49$ at $a_0=4$ and recovers to $\approx 0.71$ at $a_0=8$.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/fig_transparency.png}
++\caption{Mean dressed mass $m_*/m$ versus field amplitude $a_0$ at transverse spacing $0.04$. The mass rises from $1.0$ at $a_0=0$ to about $4.1$ at $a_0=4$ and then drops to $2.0$ at $a_0=8$ (labelled point).}
++\label{fig:transparency}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The mean dressed mass at transverse spacing $0.04$ grows with the drive as $(1+a_0^2)^{1/2}$ up to $a_0=4$, where it reaches about $4.1$, and then falls to $2.0$ at $a_0=8$. Within this setting the field-induced mass enhancement, and the associated lowering of the cutoff $\omega_{\rm co}/\omega_p=(m/m_*)^{1/2}$, is therefore largest at $a_0=4$ rather than at the strongest drive. The downturn is established by one amplitude at one transverse spacing; a finer scan between $a_0=4$ and $a_0=8$ is needed to locate the turnover and characterize the strong-drive regime.
+ \end{document}

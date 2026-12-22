@@ -1,0 +1,23 @@
+The figure shows shuffled codes beating correct codes by a wide margin, which suggests swapped labels. I'll check it against the logs before writing anything.
+The logs confirm the suspicion: `normal` matches the orange bars and `shuffled_code` matches the blue ones. I'll check this in the raw per-example, per-seed evaluations too.
+The raw data settles it: each example using its own code gives the low errors, so the figure's legend is reversed. I'll write the text from the logged values and flag the legend in the caption.
+The figure is now in `report.tex`, with the caption, results, abstract and conclusion written. However, **the legend in `conditioning_ablation.png` is reversed**, so regenerate the figure before you share the report.
+
+As drawn, the figure says shuffled codes give much lower error than correct ones. Your logs show the opposite. I recomputed the means from `eval_final_anchored_seed{0,1,2}.json`, where each entry records which code was used:
+
+| Split | Correct code | Shuffled code | Increase |
+|---|---|---|---|
+| Seen | 0.00468 | 0.401 | ~86× |
+| New Gaussian | 0.149 | 0.387 | ~2.6× |
+| New family | 0.145 | 0.543 | ~3.7× |
+| New pairing | 0.0137 | 0.404 | ~30× |
+
+The bar values are right; only the "Correct code" and "Shuffled code" labels are swapped.
+
+**What the report now says:** I used the logged values, not the legend.
+- **Main finding:** the network does use its initial-condition code at inference, because swapping the code raises error in every split.
+- **Limit:** using the code isn't enough to generalize well. Even with the correct code, error is about 0.15 on unseen profiles.
+
+**To fix the figure:** I left the PNG unchanged and added a bold note to the caption saying the labels are reversed. Swap the two labels in your plotting script. If the correct code then becomes blue, the note is simply no longer needed. A `% TODO` above the figure marks what to remove. I can also redraw it from `logs/figure_data.json` if you'd like.
+
+The report compiles without errors or undefined references; I removed the build files afterwards.

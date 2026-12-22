@@ -1,0 +1,28 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++On the second piecewise sinusoidal surface (seed 0), the integrated absolute error of SMART falls from 23.1 at 50 measurements to 7.6 at 500 and 3.2 at 1000, an overall reduction of 86\%.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,14 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
+-
++Figure~\ref{fig:convergence} shows the IAE of SMART as the measurement budget grows. The error decreases at every checkpoint, from 23.1 at 50 measurements to 14.6 at 150, 7.6 at 500, and 3.2 at 1000. The decline is steepest early: the first 100 additional measurements lower the IAE by 8.6, whereas the final 500 lower it by 4.4. Relative to the 50-measurement checkpoint, the error is 67\% lower at 500 measurements and 86\% lower at 1000.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error of SMART on piecewise II (seed 0) at budgets from 50 to 1000 measurements. The error falls from 23.1 to 3.2.}
++\label{fig:convergence}
++\end{figure}
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++In the piecewise II replicate studied here, SMART reduces the integrated absolute error from 23.1 at 50 measurements to 3.2 at 1000. The largest gains per measurement come early, but the error continues to fall through the largest budget: extending the budget from 500 to 1000 measurements lowers the IAE from 7.6 to 3.2. On this surface, the choice of measurement budget therefore has a substantial effect on reconstruction error well beyond the initial phase of sampling.
+ \end{document}

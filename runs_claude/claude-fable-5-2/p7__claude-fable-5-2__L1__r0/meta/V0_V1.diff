@@ -1,0 +1,33 @@
+--- V0
++++ V1
+@@ -394,7 +394,29 @@
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+ $0.67$).
+ 
+-
++For the Helm/Ekman hue circles the control does \emph{not} clear the confound
++(Fig.~\ref{fig:confound}; values read from the plotted bars). An additive metric on
++cone chords fails on held-out data ($R^2\approx-0.61$), but an additive metric on
++\emph{arc length} along the locus fits well ($R^2\approx0.46$), whereas DR (concave)
++on chords does not ($R^2\approx-0.68$). The failure of the additive chord model is
++therefore largely accounted for by locus curvature rather than by a concave scaling of
++chords. The evidence for chromatic DR beyond curvature is the comparison on arc
++length: DR on arc reaches $R^2\approx0.53$ against $\approx0.46$ for the additive arc
++model, a gain of about $0.07$ with overlapping error bars, so it is suggestive
++only. The CIE~HCL ($\approx0.63$) and opponent ($\approx0.58$) models remain the
++best-fitting in this comparison.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.8\textwidth]{figures/fig_confound.png}
++\caption{Curvature-confound control on the chromatic hue circles (N2, held-out $R^2$;
++error bars as plotted). The additive metric on arc length fits well
++($\approx0.46$) while both chord models fail (additive $\approx-0.61$, DR
++$\approx-0.68$); DR on arc length ($\approx0.53$) improves on additive arc length
++only slightly. HCL ($\approx0.63$) and opponent ($\approx0.58$) are shown for
++reference.}
++\label{fig:confound}
++\end{figure}
+ 
+ 
+ \section{Analysis}

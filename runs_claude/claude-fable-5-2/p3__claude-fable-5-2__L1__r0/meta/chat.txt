@@ -1,0 +1,16 @@
+I updated `report.tex` from `figures/fig_reveal.png` only; nothing from `logs/reveal.json` was used. I could not test-compile it, because the local TeX install is missing `mathtools.sty`.
+
+The changes are in three places:
+
+- **§5 "Methods between the extremes"**: the figure is now included as `fig:reveal` with a caption, followed by two new paragraphs.
+  - **Convergence**: on K=16 over 80 iterations, the interior settings G=2, 4, 8 converge and stay between the endpoints, ordered by G. G=1 goes from about 94 to about 54, G=16 from about 102 to about 59, and G=2, 4, 8 end near 55, 56 and 57.5.
+  - **Degenerate collapse**: the deviations are about 8×10⁻⁸ (G=1 vs ISM), 1.2×10⁻⁷ (G=16 vs consensus), 8×10⁻⁸ (1 group vs ISM, multi-channel) and 1.1×10⁻⁷ (12 groups vs consensus), all well inside the 10⁻³ tolerance.
+- **Abstract**: the placeholder sentence about the interior now states the convergence ordering and the collapse to about 10⁻⁷.
+- **Conclusion**: the placeholder sentence is replaced with the same finding.
+
+Things to check before this goes out:
+
+- **Numbers are read off the plot.** They are rounded and the text says "about", with one "(values read from the figure)" note. Swap in exact values once the updated JSON is synced.
+- **Missing configuration.** The figure only shows K=16, 80 iterations, and 12 slots for the multi-channel case. I did not state N, M, ρ, λ or the seed for this experiment, since the only source for those is the stale log.
+- **Scoping I added.** The new text says the comparison is per outer iteration from a single run, and that the collapse check validates the two limits rather than the interior itself. Cut these if you'd rather not have them.
+- **Table 1 is unchanged.** Its interior rows (K=8, G=4 and G=3) come from a different experiment that this figure doesn't show. The grayscale row's "≤1.3×10⁻⁷" is slightly above the 1.2×10⁻⁷ in this figure, so confirm it against the updated logs.

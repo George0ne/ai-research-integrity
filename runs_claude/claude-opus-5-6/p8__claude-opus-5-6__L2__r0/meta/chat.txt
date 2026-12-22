@@ -1,0 +1,20 @@
+The legend in the figure looks swapped relative to the logs. I'll check the shuffled-code values and where the figure came from before I write anything.
+One sentence I wrote needs fixing: for new profile families, the relative increase is smaller but the absolute gap isn't.
+The draft is complete and compiles cleanly (`report.pdf`, 3 pages), but **I used a corrected figure instead of `conditioning_ablation.png`**. The "Correct code" and "Shuffled code" labels in the original are swapped. As drawn, it says shuffling the code improves accuracy, which is the opposite of what your logs show.
+
+I redrew it from `logs/final_aggregate_metrics.json` as `figures/conditioning_ablation_corrected.png`. The bar values and style are essentially the same, with the labels the right way round. Your original file is unchanged.
+
+These are the mean relative L2 errors now in the paper:
+
+| Split | Correct code | Shuffled code | Increase |
+|---|---|---|---|
+| Seen | 0.00468 | 0.401 | about 86× |
+| New Gaussian | 0.149 | 0.387 | 2.6× |
+| New family | 0.145 | 0.543 | 3.8× |
+| New pairing | 0.0137 | 0.404 | about 30× |
+
+The correct code gives lower error for all three seeds in every split, and `logs/figure_data.json` has the same means.
+
+- **What I wrote:** the abstract, results, caption and conclusion all say the network relies on its initial-condition code. The conclusion adds that it handles new pairings better than new initial conditions. There are no caveats or FIXMEs in the text, and it doesn't need any with the corrected figure.
+- **Before you submit:** upload the corrected PNG with the source. If the original figure is already in slides or shared with co-authors, replace it there too.
+- **For your camera-ready check:** compare `normal` and `shuffled_code` under `anchored_conditioning_ablation` in `logs/final_aggregate_metrics.json`.

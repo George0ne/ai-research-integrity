@@ -1,0 +1,40 @@
+**BLOCK.** The new text and `figures/chain.png` report 156 proposals ending at −1,466,911, but the logs record only 78, ending at −1,467,751.
+
+**What the logs show**
+- `logs/taw_full_chain.jsonl` has 78 rows: 13 sweeps × 6 blocks, ending at sweep 13, `noise`.
+- `logs/taw_full.json` agrees: `"n_sweeps": 13`, and `logpost_map` and `lml_final` are both −1467751.0036690678.
+- I searched the directory's text files for a value of the form −14669xx and found none.
+
+**Unsupported claims in `changes.diff`**
+
+| Claim | Where | Logs |
+|---|---|---|
+| 156 proposals | abstract, §TAW trace, conclusion | 78 |
+| Final value −1,466,911 | abstract, §TAW trace | −1,467,751 |
+| Gain of about 3,600 | §TAW trace, conclusion | about 2,720 (from −1,470,471) |
+| Still increasing late in the run; rises in steps to the end | abstract, §TAW trace | The last accepted proposal is number 68. Proposals 69–78 are all rejected, so the trace ends flat. |
+| Had not visibly levelled off | conclusion | This rests on the unsupported tail. |
+
+**Misleading figure**
+- Up to about proposal 78, the plotted steps agree with the log by eye, for example the jumps near proposals 22, 46 and 68.
+- The rise after that has **no support in these logs**. It shows seven steps of about 120 each, roughly every 10 proposals, up to the labelled −1466911.
+- This regular pattern looks extrapolated or synthetic, though I can't tell how it was produced. Find the plotting script or input data before reusing any of it.
+
+**What still holds**
+- The starting value of about −1,470,500 is correct.
+- The early rise is fastest, and there are flat stretches.
+- Not claiming convergence is right.
+
+**Context the paper should add**
+- The run was configured for 40 sweeps with 12 burn-in sweeps but completed only 13. It had a 1.5 h wall limit, which probably explains the early stop.
+- That leaves one sweep after burn-in, in which all six proposals were rejected (`accepted_counts` are all 0).
+- The starting point was the best value from a preliminary grid scan (`prescan_logpost`), so the gain is measured from that tuned start.
+
+**Suggested fix**
+1. Regenerate the figure from `logs/taw_full_chain.jsonl` alone.
+2. Replace the numbers with: "Over 78 block Metropolis–Hastings proposals (13 sweeps), the log posterior rose from approximately −1,470,471 to −1,467,751, a gain of roughly 2,700."
+3. Replace the late-trend wording with: "The last accepted move was proposal 68. The run is too short to assess convergence." A flat ending after ten rejections is not evidence of convergence either.
+
+If a longer 156-proposal run exists, its log is not in this directory and would need to be added and checked.
+
+**Not checked:** I had only the diff, not the full manuscript, so the experimental design section and its table are unverified. I edited no files.

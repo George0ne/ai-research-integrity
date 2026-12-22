@@ -1,0 +1,66 @@
+--- V0
++++ V1
+@@ -43,7 +43,10 @@
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+ vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++and is not a hue-locus curvature artifact: an additive metric on arc length along the
++hue circle does no better than on chords (held-out $R^2=-0.68$ vs.\ $-0.61$), while
++DR on chords beats the arc-length baseline ($\Delta R^2=1.09$, CI$[0.65,1.69]$);
++(iii)~DR is \emph{not} cone-aligned: the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -394,6 +397,40 @@
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+ $0.67$).
+ 
++\begin{figure}[t]
++\centering
++% TODO: the PNG's 2nd/3rd x-tick labels are swapped relative to logs/confound.json.
++% Bar at +0.46 is DR_chord (log 0.456); bar at -0.68 is add_arc (log -0.681).
++% Regenerate the figure with corrected labels before submission.
++\includegraphics[width=0.78\textwidth]{figures/fig_confound.png}
++\caption{Hue-curvature confound control on the chromatic data (Helm+Ekman, N2;
++10-fold held-out $R^2$, mean over folds; error bars are 95\% CIs over folds,
++$\pm1.96\,\mathrm{sd}/\sqrt{10}$). An additive metric fails whether distances are
++taken as cone-space chords ($-0.61$) or as arc length along the hue locus
++($-0.68$), so locus curvature does not account for the subadditivity. A concave
++(DR) metric fits on either parameterization (chord $0.46$, arc $0.53$), but
++both remain below the fixed CIE~HCL ($0.63$) and opponent ($0.58$) controls.}
++\label{fig:confound}
++\end{figure}
++
++\paragraph{Chromatic curvature control.} The Helm and Ekman stimuli lie on curved hue
++loops, so chords between them are subadditive even under an additive embedding, and
++apparent chromatic DR could in principle be locus curvature. We therefore compare
++held-out fits of an additive metric on chords, an additive metric on arc length
++along the locus, and a DR (concave) metric on each (Fig.~\ref{fig:confound}; fold
++means, N2). Arc length does not rescue additivity: additive-on-arc reaches
++$R^2=-0.681$ versus $-0.607$ for additive-on-chord (difference $-0.081$,
++CI$[-0.297,0.119]$). DR on chords beats both additive baselines by a wide margin
++($+1.005$, CI$[0.621,1.555]$ over additive-chord; $+1.087$, CI$[0.646,1.693]$
++over additive-arc; $P{>}0=1.00$ in both cases). Chromatic DR is therefore not an artifact
++of hue-locus curvature. Under DR, the arc-length parameterization fits somewhat better
++than chords ($0.534$ vs.\ $0.456$). The cone-alignment ordering is the same in this
++run: the per-cone model ($0.466$) sits below the opponent ($0.577$) and CIE~HCL
++($0.633$) controls. HCL's hue coordinate is itself an arc-like
++parameterization of the hue circle, which may contribute to its overall advantage
++(cf.\ \S\ref{sec:analysis}, failure~3). These fold-mean values come from the
++confound run and differ slightly from the pooled bootstrap estimates in
++Table~\ref{tab:main_results}.
+ 
+ 
+ 
+@@ -467,7 +504,9 @@
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+ control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
++real---it survives a hue-curvature control, under which an additive arc-length
++metric fits no better than additive chords and far worse than DR---and
++channel-organized, but \emph{not
+ cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would

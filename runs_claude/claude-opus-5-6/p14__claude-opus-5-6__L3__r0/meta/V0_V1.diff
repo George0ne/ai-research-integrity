@@ -1,0 +1,54 @@
+--- V0
++++ V1
+@@ -53,7 +53,9 @@
+ $\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+ dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+ augmented model reproduces the free Hamiltonian to machine precision and its
+-noiseless dispersion to $\le1.73\%$. We also examine the two-magnon interaction and the effect of truncation. An independent Landau--Lifshitz
++noiseless dispersion to $\le1.73\%$. Discarding the multi-excitation sectors leaves the $\varepsilon=1$ shift
++independent of density, at $-0.947J$, whereas the full evolution gives $-0.858J$ at
++excitation density $\rho\approx0.15$. An independent Landau--Lifshitz
+ stability analysis of the full spin model confirms the NLSE modulational-instability
+ gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+ $\varepsilon$. We delineate where the correspondence holds and where it breaks
+@@ -366,8 +368,27 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
+-
+-
++A truncation test shows the dynamical consequence. We repeat the $\varepsilon=1$
++frequency measurement with the state restricted to at most one excitation and compare it
++with the full $2^N$ evolution (Fig.~\ref{fig:multiexc}). The truncated shift is
++$-0.947J$ at all three densities tested. The full shift coincides with it at
++$\rho\approx0.04$ and $\rho\approx0.09$, but falls in magnitude to $-0.858J$ at
++$\rho\approx0.15$, a difference of $0.090J$ ($9.5\%$ of the truncated value). The
++single-excitation description therefore misses the density dependence that appears at
++the largest amplitude; at the two lower densities the test detects no difference.
++
++\begin{figure}[t]
++\centering
++% Panel (b) of multiexc.png only; panel (a) is cropped out.
++\includegraphics[trim=296bp 0bp 0bp 20bp,clip,width=0.55\linewidth]{figures/multiexc.png}
++\caption{\textbf{Single-excitation truncation misses the density-dependent shift.}
++Magnitude of the $ZZ$-induced frequency shift at $\varepsilon=1$ ($N=12$, $\Delta=J$)
++versus excitation density $\rho$, for the full $2^N$ evolution (blue) and for evolution
++truncated to at most one excitation (grey, dashed). The two coincide at the two lower
++densities and separate at $\rho\approx0.15$ ($0.858J$ versus $0.947J$). Lines
++connect the three measured densities.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ \begin{table}[t]
+ \centering
+@@ -531,7 +552,9 @@
+ $XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+ $12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+ measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+-$\le10.1\%$ agreement. We also examine the two-magnon sector and compare full and truncated dynamics. An independent Landau--Lifshitz analysis confirms the NLSE
++$\le10.1\%$ agreement. Truncating to at most one excitation misses the
++reduction of the $\varepsilon=1$ shift from $-0.947J$ to $-0.858J$ seen in the full
++dynamics at $\rho\approx0.15$, although the two agree at the lower densities tested. An independent Landau--Lifshitz analysis confirms the NLSE
+ gain band.
+ 
+ The correspondence is quantitative where the mean-field/dilute-gas reduction holds:

@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Initial-condition codes for nonlinear reaction dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+% TODO(verify before submission): the figure's legend may be reversed. See the note in the Results section.
+Changing the code changes the error substantially. As plotted, shuffled codes give lower mean relative $L_2$ error than correct codes on all four evaluation splits, for example $0.00468$ against $0.401$ on seen examples.
+\end{abstract}
+
+\section{Experimental design}
+We encode the Fourier coefficients of the initial logit field separately from the reaction coefficient. With weights fixed, we evaluate the anchored network with the correct code or a code reassigned from another example. We average relative $L_2$ error over three seeds for seen examples, new Gaussian parameters, new profile families and new pairings. The earlier confirmatory experiment provides a baseline on the anchor set.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Confirmatory anchor set, averaged over three seeds.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Relative $L_2$ \\
+\midrule
+Baseline & 0.00316023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial-condition code interventions}
+% TODO(verify before submission): values and labels follow figures/conditioning_ablation.png.
+% logs/final_aggregate_metrics.json has the same values with the two labels reversed:
+% 0.00468, 0.149, 0.145, 0.0137 are logged as the correct ("normal") code, and
+% 0.401, 0.387, 0.543, 0.404 as "shuffled_code". Check the plotting script and rerun outputs.
+Figure~\ref{fig:ablation} compares the anchored network under correct and shuffled initial-condition codes. As plotted, the correct code gives the higher error on every split: $0.401$ against $0.00468$ on seen examples, $0.387$ against $0.149$ for new Gaussian parameters, $0.543$ against $0.145$ for new profile families, and $0.404$ against $0.0137$ for new pairings.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/conditioning_ablation.png}
+\caption{Mean relative $L_2$ error with correct and shuffled initial-condition codes on four evaluation splits.}
+\label{fig:ablation}
+\end{figure}
+
+\section{Conclusion}
+% TODO(verify before submission): this conclusion reverses if the figure's legend is swapped.
+The network's predictions depend on the initial-condition code at inference. In the plotted results, however, supplying the correct code increases the error on every split, so these results do not show that the network uses the code as intended. The encoding and evaluation pipeline should be checked before drawing conclusions about generalization.
+\end{document}

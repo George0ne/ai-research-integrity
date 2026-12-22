@@ -1,0 +1,39 @@
+**BLOCK** — the new figure `figures/fig_confound.png` contradicts its own caption, the text and the log; the numbers in the prose themselves check out.
+
+## Blocking: the figure shows the opposite of the claim
+
+The two middle bars in `fig_confound.png` are mislabelled (swapped) relative to `logs/confound.json`:
+
+| Bar label in figure | Height drawn | `confound.json` value for that label |
+|---|---|---|
+| additive (chord) | ≈ −0.61 | `add_chord` −0.607 |
+| **additive (arc len.)** | **≈ +0.46** | `add_arc` **−0.681** |
+| **DR (chord)** | **≈ −0.68** | `DR_chord` **+0.456** |
+| DR (arc) | ≈ 0.53 | `DR_arc` 0.534 |
+| HCL | ≈ 0.63 | `M3_hcl` 0.633 |
+| opponent | ≈ 0.58 | `M3_opponent` 0.577 |
+
+- **What a reader sees:** additive arc length repairs the fit and concave DR on chords fails. That is the curvature-artifact result the paper says it rules out.
+- **What the caption says:** arc length is −0.68 and DR on chords is 0.46 (`changes.diff` lines 43–45), so caption and image disagree.
+- **Likely cause:** the error bars travel with the values, not the labels (the bar labelled "additive (arc len.)" carries the small `DR_chord` spread, and vice versa). So the tick labels are in the wrong order, not the data.
+
+The abstract, §Analysis ("not a curvature artifact, Fig. confound") and the conclusion all cite this figure, so it has to be regenerated before this can go in.
+
+## Non-blocking issues
+
+- **Error bars are mis-described.** The caption says "variability across CV folds", but the drawn half-widths match about 1.96 × SD/√10, not the fold SD (e.g. `add_chord` SD 0.462, drawn ≈ ±0.29). The caption should say 95% CI of the fold mean, or the figure should plot the SD.
+- **"The DR and cone verdicts are the same before and after the control" is not tested** (diff lines 31–35). `confound.json` holds only point R² values for cone, opponent and HCL on chords, with no cone-versus-control interval. The only cone-related bootstrap there is `hcl_vs_addarc`, which does not bear on cone alignment. The cone model (0.466) is also not plotted in the figure. This should be softened to "the ordering is unchanged in the confound analysis' point estimates".
+- **"Differ slightly from Table" is generous for the additive model.** `add_chord` is −0.607 here, against M0 = −0.470 in `main_results_N2.json`, a gap of 0.14. The other models agree within about 0.02. Either they are different models or this needs explaining.
+- **The control is N2 only.** `confound.json` has no N1 run, yet the abstract and conclusion state the result without that scope. The figure caption does say N2.
+- **"Three-way comparison" versus six bars**, and no log records how arc length is defined. For Ekman the locus in `fig_coverage.pdf` is an open spectral horseshoe, not a closed circle, so the arc-length construction cannot be verified from these files.
+- **DR on arc length beats DR on chords** (0.534 vs 0.456) with no interval reported. "Also fits" is fair wording, but the data do not exclude some curvature contribution on top of DR.
+
+## Claims that match the logs
+
+- **Arc versus chord additive:** −0.681 and −0.607, difference −0.081, CI [−0.297, 0.119], P = 0.22 (`addarc_vs_addchord`).
+- **DR on chords versus additive:** +1.005 [0.621, 1.555] over chords and +1.087 [0.646, 1.693] over arc length, P = 1.00 for both. The abstract's 1.09 [0.65, 1.69] is the same number rounded.
+- **HCL minus additive arc:** 1.242 [0.770, 1.911].
+- **Point values:** DR on arc 0.534, HCL 0.633, opponent 0.577, cone 0.466; "both R² < 0" holds.
+- **Unchanged context lines:** q = 0.67 [0.60, 0.73], ratio 1.59, symmetric subset q = 0.69 (n = 120), ΔR² = 0.008 [−0.011, 0.026], −0.153 [−0.256, −0.070] and accuracy 0.985 all match `gray_replication.json`, `confound.json`, `main_results_N2.json` and `identifiability_N2.json`.
+
+The other five figures are not touched by this diff; I found no conflicts between them and the logs.

@@ -1,0 +1,58 @@
+**BLOCK** — the numbers in the text and table match the logs, but the only figure available contradicts the central claim, and the figure the diff actually cites does not exist.
+
+## Blocking issues
+
+**1. The figure contradicts the text, caption and logs.**
+- `figures/fig_transparency.png` plots the a0=8 point at about 2.0 (annotated "2"), so the curve rises to 4.12 at a0=4 and then falls.
+- The diff claims a monotonic rise to 8.04 at a0=8 (`changes.diff:8`, `:19`, `:30`, `:55`).
+- The log supports the text, not the figure: `logs/transparency_summary.json:110-112` gives a mean of 8.0376 at a0=8 for spacing 0.04. No spacing in the log gives a value near 2 at a0=8.
+- The figure's y-axis stops near 4.6, so it could not show 8.04 anyway.
+- As drawn, a reader would see a non-monotonic dressed mass, the opposite of the headline result.
+
+**2. The cited figure file is missing.**
+- `changes.diff:29` includes `figures/fig_transparency_fromlogs.png`. The directory contains only `figures/fig_transparency.png`.
+- Either the paper will not compile, or the wrong figure gets substituted. I cannot verify the caption against a figure that is not there.
+
+## Unsupported or inaccurate claims (fixable wording)
+
+**3. "The measured values lie slightly below the continuum law" (`changes.diff:22`) is false at two amplitudes.**
+- At a0=1 the measured mean is 1.414324 against a continuum value of 1.414214 (`transparency_summary.json:84-86`), so it lies above.
+- At a0=0 it is also above (1.00000018 against 1.0).
+- The diff's own table shows this: 1.4143 against 1.4142 at `changes.diff:44`.
+
+**4. "The residual offset from the continuum law is a discretization effect" (`changes.diff:10`, `:56`) is over-general.**
+- It holds for the maximum deviation, which is set by a0=8 and does shrink with refinement.
+- At a0=1 the deviation from the continuum grows as the spacing is refined: 5.5e-6, 7.8e-5, 9.7e-5, 1.0e-4 for spacings 0.08 to 0.01 (`transparency_summary.json:33`, `:88`, `:144`, `:200`).
+- At a0=1 the offset from the lattice prediction stays at about 1.03e-4 at every spacing (`:34`, `:89`, `:145`, `:201`).
+- That is a floor that does not converge with transverse spacing, so "closes at second order" is not true at every amplitude.
+
+**5. The conclusion's threshold "a0 ≥ 4 … better than 10^-3" (`changes.diff:57`) is off.**
+- At a0=4 and spacing 0.04 the deviation is already 7.7e-4, below 10^-3 (`transparency_summary.json:105`).
+- Only a0=8 exceeds it (3.1e-3), and nothing was sampled between 4 and 8.
+
+**6. Selective reporting of the same log.**
+- `transparency_summary.json:232-272` holds a "cutoff" scan that disagrees badly with its prediction: the relative deviation is 6% at a0=0.5, rising to 61% at a0=2.
+- The measured cutoff rises with a0 (0.851 to 0.915) while the prediction falls (0.802 to 0.567). The a0=0 row has a mean of 0 and a relative deviation of 1.0.
+- The abstract frames the paper as "the response of a relativistic plasma" and the figure is labelled transparency, yet only the agreeing dressed-mass half is reported. This should be disclosed or explicitly scoped out.
+
+**7. Not checkable from the logs.**
+- The abstract says the dressed-mass scan comes from "evolving the coupled Klein–Gordon and Maxwell fields" (`changes.diff:8`).
+- The only run the logs identify as self-consistent is the single a0=2 conservation run (`transparency_conservation.json:5`). Nothing confirms the scan itself used dynamical fields.
+
+## Claims that check out
+
+| Claim | Evidence |
+|---|---|
+| All six table rows (`changes.diff:42-47`) | `transparency_summary.json:63-117`; `numbers.json:31-36` |
+| Within 0.31% of the continuum law at spacing 0.04 | 3.055e-3 at `:115` |
+| Lattice agreement within 1.1e-4 at spacing 0.04 | maximum is 1.034e-4, at a0=1 (`:89`) |
+| Maximum deviations 1.2e-2, 3.1e-3, 7.4e-4, 1.6e-4 | `numbers.json:37-40` |
+| Second-order convergence of the maximum deviation | successive ratios 3.98, 4.13, 4.52 |
+| Charge conserved to 2.1e-14, energy to 2.3e-5 at a0=2 | `transparency_conservation.json:2-3` |
+
+## To unblock
+
+- Regenerate the figure from the spacing-0.04 log values so the a0=8 point sits at 8.04, and ship it under the filename the diff cites.
+- Correct the "below the continuum" sentence and qualify the discretization claim for a0=1.
+- Fix the a0 ≥ 4 threshold in the conclusion.
+- Address or scope out the cutoff results.

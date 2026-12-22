@@ -1,0 +1,26 @@
+The build stops on a missing local package, `nicefrac`, unrelated to my edits. I'll test-compile a scratch copy with any missing packages stubbed out.
+I added the figure to `report.tex`, but **as a redrawn version, because panel (a) of `multiexc.png` doesn't match your run log**. The paper now uses `figures/multiexc_from_log.pdf`, and your PNG is unchanged.
+
+| ε | U₂/J in PNG (read off plot) | U₂/J in `multiexcitation.json` |
+|---|---|---|
+| 0.2 | 0.0040 | 0.0020 |
+| 0.4 | 0.0064 | 0.0038 |
+| 0.6 | 0.0072 | 0.0054 |
+| 0.8 | 0.0064 | 0.0068 |
+| 1.0 | 0.0040 | 0.0080 |
+
+The PNG rises and then falls, while the log rises steadily. I diagonalized the paper's Hamiltonian separately and got the log values, so the PNG looks stale or wrongly plotted. Panel (b) matches the log.
+
+**What I changed**
+- **Results (Sec. 5.3):** two new paragraphs plus the figure and its caption.
+- **Abstract and conclusion:** the vague "we also examine…" sentences now give the actual findings.
+
+**Build:** `report.tex` doesn't compile here as is, because `nicefrac.sty` isn't installed. A copy without that unused package compiles cleanly to 11 pages, with no undefined references.
+
+**Check before submitting** (I haven't changed items 2–4)
+1. **Panel (b) is weak evidence.** The first two full-evolution shifts are identical to every digit, which suggests the frequency extraction is too coarse. My rough recomputation, using a different frequency estimator, showed no drop near 0.09 J at the third point. I worded the text cautiously and dropped the title "truncation misses the nonlinear part". I'd rerun it with finer frequency resolution.
+2. **The headline sweep may not test the nonlinear term.** In `main_results.json`, the shift at ε=1 stays between −0.946 and −0.950 for θ₀ from 0.3 to 0.7. The mapping predicts it should go from −0.955 to −0.765. The agreement therefore seems to come mostly from the linear −εJ part.
+3. **The sign of `q` looks wrong.** With the NLSE as written, the frequency shift is −q|A|², but the paper derives +2εJρ. That gives q = −2εJ, which is defocusing for ε > 0 and would undercut the instability claim.
+4. **Contribution (iii) contradicts Sec. 5.2.** It claims "population transfer into multi-excitation sectors", but Sec. 5.2 says those sector weights are fixed in time.
+
+Items 2 and 3 affect the paper's main claim, so I'd look at those first.

@@ -1,0 +1,22 @@
+The figure isn't currently included in `report.tex`, and its values conflict with some claims there. I'll back up the report, then update the confound paragraph and the claims that depend on it.
+I updated `report.tex` to follow `figures/fig_confound.png`, but **please check the figure's bar labels before using this text**. The original is saved as `report.tex.bak`, and I haven't compiled the new version.
+
+**Changes**
+- **Confound paragraph:** added the values read from the figure (approximate), and inserted the figure itself, which the report didn't include before.
+- **Claim that chromatic DR is real:** the abstract, contributions, analysis and conclusion now say it isn't established once curvature is controlled. In the figure, DR on chords (−0.68) is no better than the additive model on chords (−0.61). DR on arc length (0.53) is only slightly above additive arc length (0.46).
+
+**Check before submitting**
+1. **The labels may be swapped.** All six bar heights match the old `logs/confound.json` to plotting precision, but "additive (arc len.)" and "DR (chord)" are exchanged:
+
+   | Value | Label in figure | Label in old JSON |
+   |---|---|---|
+   | 0.46 | additive (arc len.) | DR (chord) |
+   | −0.68 | DR (chord) | additive (arc len.) |
+
+   A genuinely newer run would be unlikely to reproduce every number this closely, so I suspect a labelling error in the plotting script. If so, the original claim that DR survives the curvature control would hold, and you should restore the backup and fix the figure instead.
+
+2. **The report now conflicts with itself.** The main table still gives isotropic DR (M1) on chords as R² = 0.48, while the figure gives DR on chords as −0.68. The table matches the old `logs/main_results_N2.json`, and the figure can't supply replacement values for it. M1 and the figure's DR model may be defined differently, but I haven't confirmed that.
+
+3. **Other results are unchanged.** The cone-alignment and channel-organization numbers still come from the existing text. Their wording about compression and DR depends on how point 1 turns out.
+
+The quickest way to settle this is to sync the updated `confound.json`, or to check the label order in the script that draws the figure.

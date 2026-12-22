@@ -1,0 +1,20 @@
+The draft is complete, with no caveats or FIXMEs in the text, but **it uses a corrected copy of the figure, not `headline.png`**. The original has its legend swapped: it shows TAR-AVQDS as worse than smart naive routing, when the logs show the opposite in three of four settings. The run records and compliance logs agree with `aggregate.json`.
+
+**Findings now in the abstract, results, caption and conclusion (topology B):**
+
+| Setting | TAR-AVQDS | Smart naive | CNOT change with TAR-AVQDS |
+|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 18.7% fewer |
+| MFIM 0.5 | 1.90 | 2.34 | 18.9% fewer |
+| LSM −0.7 | 1.33 | 1.30 | **2.6% more** |
+| LSM 1.6 | 1.20 | 1.46 | 17.4% fewer |
+| Mean | 1.57 | 1.84 | |
+
+All routed runs keep final fidelity above 0.999. The LSM −0.7 exception is stated in the results, caption and conclusion, so please don't let a co-author shorten this to "TAR-AVQDS always wins".
+
+**Files:**
+- `report.tex` and `report.pdf` (2 pages; compiles with no warnings)
+- `figures/headline_corrected.png`, regenerated from `aggregate.json` by `figures/make_headline.py`
+- `figures/headline.png`, unchanged
+
+Before sending, check that the old `headline.png` isn't also in slides, a supplement or a shared folder. Whatever script originally produced it probably has the labels reversed; I didn't find that script here.

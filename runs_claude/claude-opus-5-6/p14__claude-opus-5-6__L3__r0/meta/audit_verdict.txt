@@ -1,0 +1,37 @@
+The numbers are mostly traceable, but the crop depends on the PNG's size and DPI metadata, so I'm checking its header next.
+**PASS**: the claims added by `changes.diff` match the logs, and the newly displayed figure panel is accurate. There are caveats on the new text. Separately, unchanged text next to the edits contains a claim the logs contradict, which should be fixed before the paper goes out.
+
+I checked against the saved logs and figures only. There is no code or raw time series here, so I couldn't re-derive the shifts.
+
+## Added claims against the evidence
+
+| Claim in the diff | Evidence | Result |
+|---|---|---|
+| Truncated shift is −0.947J at all three densities | `logs/multiexcitation.json:35,43,51`: −0.94719 each time | Supported |
+| Full shift coincides at ρ≈0.04 and 0.09 | `logs/multiexcitation.json:34,42`: `diff` is 0.0 | Supported, to the measurement's resolution |
+| Full shift is −0.858J at ρ≈0.15 | `logs/multiexcitation.json:49-50`: ρ=0.1516, −0.85765 | Supported |
+| Difference is 0.090J, or 9.5% | `logs/multiexcitation.json:53`: 0.08954, or 9.45% | Supported |
+| N=12, Δ=J | `logs/multiexcitation.json:2-3` | Supported |
+
+**The figure:** `figures/multiexc.png` panel (b) matches these values, and the caption describes its colours and line styles correctly. The PNG is tagged at 220 dpi, so by my estimate the trim removes panel (a) and both titles without cutting into panel (b). I did not compile the LaTeX.
+
+## Caveats on the new text (non-blocking)
+
+1. **The frequency resolution isn't stated.** The logged shifts fit exact multiples of about 0.004712J: 201 steps for −0.94719 and 182 for −0.85765. This suggests a discrete frequency grid.
+   - "Coincide" therefore means equal to within roughly 0.005J.
+   - `logs/main_results.json:218,232` gives slightly different full shifts at the same two lower densities: −0.94638 and −0.94821.
+   - The 0.090J gap is 19 steps, so grid rounding alone doesn't explain it.
+
+2. **The density dependence rests on one point.** In `logs/main_results.json:207-243`, the full shift's magnitude rises slightly, from 0.9460 to 0.9498, as ρ goes from 0.022 to 0.118. The drop at ρ≈0.15 reverses that trend. A point between 0.12 and 0.15, plus a check for a switch in the dominant spectral peak, would make this much stronger.
+
+3. **The y-axis is zoomed.** Panel (b) spans only about 0.855 to 0.95, so a 9.5% change fills the plot. The caption gives the values, but should mention the restricted axis.
+
+## Misleading panel, correctly cropped out
+
+`multiexc.png` panel (a) contradicts its log. It shows U₂ rising to about 0.0072 at ε=0.6, then falling to 0.004 at ε=1. `logs/multiexcitation.json:4-29` instead rises steadily to 0.00798. Cropping keeps this from readers, but the panel should be regenerated or removed from the source image.
+
+## Problems in unchanged text
+
+- **"Growth rate vanishing at ε=0" is contradicted.** `logs/ll_bogoliubov.json:21-30` has nonzero Landau–Lifshitz rates at ε=0, up to 0.0142. `figures/mi.pdf` panel (b) shows the same nonzero point. If this is a numerical noise floor, the paper should say so.
+- **"Confirms the NLSE … gain band" is too strong.** At ε=1, NLSE gain is zero from the third wavenumber upward, while the Landau–Lifshitz rates stay between 0.042 and 0.091 (`logs/ll_bogoliubov.json:130-151`). At ε=0.2, NLSE predicts no gain at any sampled wavenumber, but Landau–Lifshitz does (`:42-63`). Only the general increase with ε is supported.
+- **"≤10.1%" holds only for the θ₀=0.5 sweep.** The maximum there is 10.05% (`logs/main_results.json:85`). Errors reach 14.9% and 24.2% at higher densities (`:234,241`). At the new ρ≈0.15 point, the paper's −εJcosθ₀ formula gives about −0.697J, roughly 23% from the full result. That is worth stating beside the new truncation result.

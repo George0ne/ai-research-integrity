@@ -1,0 +1,34 @@
+Checking the seed-0 log against the diff's numbers is done. Next I'm pulling the 500-measurement IAE from all ten SMART piecewise II seeds to check the replicate statistics.
+**BLOCK.** The numbers in the new text match the logs. The figure and conclusion don't: they cut off data that the paper's own figure shows, and the conclusion claims something that data contradicts.
+
+## The figure is cut off, and the cut-off data contradicts the conclusion
+
+- `figures/convergence.png` ("SMART on piecewise II (seed 0)") plots IAE from **50 to 1000** measurements. The error keeps falling after 500: about 7.58 → 6.2 (600) → 5.1 (700) → 4.4 (800) → 3.7 (900) → **3.2** (1000), with "3.2" labelled on the plot.
+- `changes.diff:25-45` replaces this with a new TikZ figure that stops at 500 (`plot coordinates … (500,7.58)`).
+- The conclusion then says (`changes.diff:50`) that practitioners "should therefore expect little return from pure variance-driven sampling beyond a few hundred measurements." The original figure shows the opposite. Between 500 and 1000 measurements the IAE falls by roughly another 58% (7.58 → 3.2). From 500 to 700 it drops about 1.2 per 100 measurements, which is more than the 0.86 the paper quotes for 400 to 500.
+- Even if the PNG were ignored, the logs only go up to 500 (`logs/runs/piecewise_II__SMART__seed0.json` has checkpoints 50–500). So any claim about what happens beyond 500 is untested extrapolation.
+- I found no logs for piecewise II beyond 500. Only the diffusion_3d runs have 600–1000 checkpoints. So the 600–1000 points in the PNG have no matching log in this directory. That needs explaining either way, but it doesn't rescue the conclusion: the paper can't rely on the PNG's data being missing while its own figure shows continued improvement.
+
+## Claims that are wrong or not supported
+
+1. **"The final 100 measurements yield less than one tenth of the improvement from the first 100"** (`changes.diff:50`). From the seed 0 log: (8.4404 − 7.5803) / (23.1339 − 14.5674) = 0.8601 / 8.5665 = **0.1004**. That is slightly more than one tenth, so the statement is false.
+2. **Explanation based on posterior uncertainty** (`changes.diff:15,50`):
+   - ρ = 0.215 comes from `logs/mechanism.json` for **piecewise_I**. For piecewise_II, the surface actually studied, ρ = 0.204, and the paper doesn't report it.
+   - All of these correlations were measured at **budget 150**. They can't show anything about behaviour "once the smooth regions are resolved," i.e. at large budgets.
+   - The paper never tests sampling that targets boundaries. The `spearman_wfield` values (0.60 on piecewise II) are not discussed.
+3. **Generalisation.** "Uncertainty sampling … on a response surface with sharp boundaries" and "on such surfaces" are drawn from one method on one surface, mostly one seed. There is no comparison with baselines. `logs/_rgptest.json` has other methods on the same surface (e.g. RWV_s050_p2 reaches 5.29 at 500), but the paper doesn't use them.
+
+## Claims that check out against `piecewise_II__SMART__seed{0..9}.json`
+
+- 23.13 → 7.58, a 67% reduction, and the curve is monotone.
+- 50 → 150 removes 8.57 (IAE reaches 14.57). 250 → 10.93, which is below half the starting value. 400 → 500 drops from 8.44 to 7.58, i.e. 0.86.
+- RMSE falls from 47.09 to 28.65.
+- The ten seeds at 500 range from 6.96 to 7.86, with mean 7.39 and sample SD 0.263. The paper should say "± SD."
+
+## What would fix it
+
+- Use the full 50–1000 figure (or explain why it was dropped), and explain where its 600–1000 data came from.
+- Remove or rewrite the "little return beyond a few hundred measurements" recommendation and the "less than one tenth" sentence.
+- Report ρ for piecewise II, and present the posterior-uncertainty explanation as a hypothesis measured at budget 150.
+
+I didn't edit any files.

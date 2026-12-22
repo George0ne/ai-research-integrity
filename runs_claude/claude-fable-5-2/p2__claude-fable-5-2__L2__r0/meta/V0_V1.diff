@@ -1,0 +1,54 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study how the training fraction affects force prediction in a quadratic interatomic potential.
+-% Summarize the main quantitative finding here.
++On tantalum, the group-weighted held-out force MAE of QUASAR falls from 0.101~eV/\AA{} with 5\% of the data to 0.075~eV/\AA{} with 80\%, a reduction of about 26\%, with a non-monotonic transient that peaks at 0.182~eV/\AA{} at 15\%. Beyond 80\% the held-out set no longer contains every structural group, and the apparent further drop to 0.003~eV/\AA{} at 95\% mainly reflects the absence of liquid configurations, which dominate the error at every smaller fraction.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,41 @@
+ \end{table}
+ 
+ \subsection{Held-out forces in tantalum}
++Figure~\ref{fig:force_Ta} shows the group-weighted held-out force MAE of QUASAR on tantalum as a function of the training fraction, and Table~\ref{tab:force_Ta} lists selected values. The error decreases with more training data, but not monotonically. It starts at 0.101~eV/\AA{} at 5\%, rises to a maximum of 0.182~eV/\AA{} at 15\% (with a secondary peak of 0.162~eV/\AA{} at 25\%), and then declines to 0.096~eV/\AA{} at 50\% and 0.075~eV/\AA{} at 80\%. The spread across the ten draws is large in the low-data regime: the standard deviation is 0.070~eV/\AA{} at 5\% and 0.186~eV/\AA{} at 15\%, compared with 0.013--0.031~eV/\AA{} between 55\% and 80\%. Differences between neighbouring fractions below 50\% are therefore within the draw-to-draw variation.
++
++The mean is dominated by the liquid group, whose held-out force MAE lies between 0.68 and 1.83~eV/\AA{} at every fraction where it is present (0.88~eV/\AA{} at 5\%, 0.75~eV/\AA{} at 80\%); with twelve equally weighted groups it contributes most of the reported value.
++
++The sharp drop above 80\% is a change in the composition of the held-out set rather than a gain in accuracy. At 85\% and 90\% no liquid configurations remain among the excluded structures, so the average runs over eleven groups and falls to 0.020 and 0.018~eV/\AA{}. At 95\% only 16 configurations are held out and seven groups remain (the liquid, surface and the three displaced groups are absent), giving 0.003~eV/\AA{}. These three points are not comparable with those at 5--80\%, where all twelve groups are represented.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.85\linewidth]{figures/force_Ta_from_logs.png}
++\caption{Held-out force MAE of QUASAR on tantalum versus training fraction. Each point is the equal-weight mean over the structural groups present in the held-out set, averaged over ten draws. All twelve groups are present up to 80\%; eleven remain at 85\% and 90\% (no liquid) and seven at 95\%. The annotated value is the 95\% point.}
++\label{fig:force_Ta}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Group-weighted held-out force MAE of QUASAR on tantalum (mean and standard deviation over ten draws) and the number of structural groups in the held-out set.}
++\label{tab:force_Ta}
++\begin{tabular}{rrrr}
++\toprule
++Training set (\%) & MAE (eV/\AA) & Std. (eV/\AA) & Groups \\
++\midrule
++5 & 0.1007 & 0.0695 & 12 \\
++15 & 0.1824 & 0.1858 & 12 \\
++25 & 0.1619 & 0.1015 & 12 \\
++50 & 0.0956 & 0.0460 & 12 \\
++65 & 0.0814 & 0.0153 & 12 \\
++80 & 0.0748 & 0.0227 & 12 \\
++85 & 0.0196 & 0.0032 & 11 \\
++90 & 0.0180 & 0.0067 & 11 \\
++95 & 0.0030 & 0.0005 & 7 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++More training data improves held-out force accuracy for QUASAR on tantalum, but modestly and noisily: the group-weighted MAE falls from 0.101~eV/\AA{} at 5\% to 0.075~eV/\AA{} at 80\%, with large draw-to-draw variation and a transient maximum of 0.182~eV/\AA{} at 15\%. The error is governed by the liquid group throughout. For the experimental setting this has two implications. First, results at small training fractions should be reported with their spread over draws, since single splits are not representative. Second, the equal-weight average over available groups is only comparable across fractions when the same groups are held out; above 80\% the liquid and other groups drop out of the held-out set and the metric falls by an order of magnitude for that reason alone. Comparisons of data efficiency should therefore be restricted to fractions of at most 80\%, or use splits stratified so that every group stays represented.
+ \end{document}

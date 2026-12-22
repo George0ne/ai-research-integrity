@@ -1,0 +1,47 @@
+**BLOCK.** Panel (a) of the new figure and the paragraph that describes it contradict the log they claim to report. Panel (b) and its text do match the log, but the low-density "exact agreement" is suspicious and doesn't line up with the main results.
+
+## 1. Panel (a) and the U₂(ε) text don't match the data (blocking)
+
+`logs/multiexcitation.json:4-29` records U₂ rising steadily with ε:
+
+| ε | U₂ in log | Claimed in diff (`changes.diff:10-13`) and plotted in `figures/multiexc.png` (a) |
+|---|---|---|
+| 0.0 | −4.4e-16 | ≈0 ✓ |
+| 0.2 | **0.00199** | 0.0040 ✗ |
+| 0.4 | **0.00379** | 0.0064 ✗ |
+| 0.6 | **0.00537** | 0.0072 ("peak") ✗ |
+| 0.8 | **0.00676** | 0.0064 ✗ |
+| 1.0 | **0.00798** (largest) | 0.0040 ✗ |
+
+- In the log, U₂ increases at every step, from about 0.002 to 0.008. It has no peak.
+- The text says U₂ "is not monotonic… peaks at ε=0.6… falls back symmetrically." The plotted curve shows exactly that, but it's an invented, symmetric hump.
+- The caption's "peaks near ε=0.6" (`changes.diff:35`) has no support.
+- The plotted values at ε=0.2 and 0.4 are roughly double the logged ones.
+- At ε=1.0 the plot shows the smallest nonzero value, while the log has the largest.
+- Statements that do hold:
+  - U₂(0) vanishes to machine precision.
+  - U₂ is positive for ε>0 and of order 10⁻³.
+  - U₂ is about two orders of magnitude smaller than the ~−0.95 J shift (0.008 vs 0.947).
+
+## 2. Panel (b) matches its log, but the data look suspicious (flag)
+
+The quoted numbers match `logs/multiexcitation.json:30-54`: −0.947 J at ρ=0.039 and 0.087, −0.858 J at ρ=0.152, and a difference of 0.0895 J. Three things don't fit, though:
+
+- **The full and truncated runs agree to every printed digit.** At ρ=0.039 and 0.087 both give exactly −0.9471901850573232, with `diff` = 0.0. Yet `logs/main_results.json` (`P_ge2_initial` ≈ 0.165) and `logs/linear_limit_check.json:42-51` show about 16% of the weight in states with two or more excitations. Agreement to every printed digit between a full 2^N run and a ≤1-excitation run is not plausible with that much weight there. It looks more like both runs used the same code path, or the result was hard-coded.
+- **The full-evolution shifts don't match the main results.** `main_results.json:216-218` gives −0.94638 at θ₀=0.4 and `:232-234` gives −0.94821 at θ₀=0.6, for the same ε=1, N=12. The truncation test reports −0.94719 for both.
+  - The text's "−0.947" hides this: the two θ₀ values should give different shifts.
+  - The dilute-convergence sweep also shows |Δω| slowly *growing* with ρ (0.9460 → 0.9498 up to ρ=0.118). The sudden drop to 0.858 at ρ=0.152 rests on a single point and isn't cross-checked anywhere.
+- **The "nonlinear part" field just copies `shift_full`.** `nonlinear_part_full` is identical to `shift_full` in every entry, so it isn't a separate quantity. The claim that the 0.090 J gap is the "density-dependent nonlinear contribution from the multi-excitation sectors" (`changes.diff:25-27`) therefore depends on one data point from a test whose low-density points look degenerate.
+
+## 3. Wording that overreaches
+
+- **Caption title:** "The nonlinearity lives in the multi-excitation sectors" (`changes.diff:32`). This rests on one density point and on a panel (a) that is wrong.
+- **"Agree exactly":** see section 2. The exact agreement is more likely an artifact than a physics result.
+- **Lines between points in panel (b):** they suggest the two curves separate gradually somewhere between ρ=0.087 and 0.152. Only three densities were sampled, so the separation point isn't resolved.
+
+## What's needed before this can go in
+
+1. Regenerate panel (a) from `logs/multiexcitation.json`.
+2. Rewrite the U₂ paragraph and caption to say U₂ increases monotonically, from about 0.002 J to 0.008 J.
+3. Find out why the full and truncated shifts are identical at low ρ, and why they differ from the `dilute_convergence` shifts in `logs/main_results.json`.
+4. Add more density points before claiming where the nonlinear contribution sets in.

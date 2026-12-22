@@ -1,0 +1,53 @@
+**BLOCK**: the new text matches the multi-excitation log, but the figure it cites is missing. The only multi-excitation figure in the directory contradicts both the log and the text. I checked against the logs and figures only; there is no full manuscript or code here, and I re-ran nothing.
+
+## Blocking issues
+
+**1. The cited figure doesn't exist here.** `changes.diff:42` includes `figures/multiexc_from_log.pdf`, but `figures/` only has `multiexc.png`. The new figure can't be checked, and LaTeX would fail to find it if this directory is the full source.
+
+**2. `figures/multiexc.png` panel (a) is wrong.** It peaks at ε=0.6 and then falls, while the log rises monotonically:
+
+| ε | U₂ in log | U₂ in PNG (approx.) |
+|---|---|---|
+| 0.2 | 0.00199 | 0.0040 |
+| 0.4 | 0.00379 | 0.0064 |
+| 0.6 | 0.00537 | 0.0072 |
+| 0.8 | 0.00676 | 0.0064 |
+| 1.0 | 0.00798 | 0.0040 |
+
+- The log values are at `logs/multiexcitation.json:10-27`. The PNG must not be used as a substitute or converted to the missing PDF.
+- Panel (b) matches the log. However, its title, "truncation misses the nonlinear part", overclaims: the full and truncated results are identical at two of three densities.
+
+## Claims needing correction or caveats
+
+**3. The truncation "departure" may be an extraction artefact.**
+- The abstract (`changes.diff:10-12`) states it without the caveat given at lines 35-38.
+- `main_results.json:207-243` has the ε=1 shift changing smoothly from -0.9460 to -0.9498 as ρ rises from 0.022 to 0.118. The truncation test then gives -0.8577 at ρ=0.152, a jump in the opposite direction.
+- The two logs also differ slightly at the same θ₀. At 0.4 and 0.6, the main log gives -0.94638 and -0.94821, while the truncation log gives -0.94719 for both. This supports the diff's concern about frequency resolution.
+
+**4. "Growth rate vanishing at ε=0" is false for the logged Landau–Lifshitz (LL) data** (`changes.diff:14`, existing text). For both Δ values, the peak LL growth at ε=0 is about 0.014 (`ll_bogoliubov.json:27,179`). It may be a numerical floor, but the text would need to show that.
+
+**5. "Confirms the NLSE gain band" is unsupported** (`changes.diff:13-14,66-67`; the claim predates this diff).
+- At Δ=J, ε=1, NLSE gain is zero for the six largest k values, while LL gain there is 0.042-0.091.
+- At ε=0.2, NLSE gain is zero at every sampled k, but LL peaks at 0.031.
+- The logs support growth increasing with ε, not agreement on the band.
+
+**6. `figures/mi.pdf` panel (b) is mislabelled.** The "NLSE Γmax = |q|A₀²" curve is actually the maximum over sampled k. Using the formulas in `nlse_coefficients.json` with A₀²=ρ=0.0873, the analytic peak is about 0.035 at ε=0.2 and 0.175 at ε=1. The plot shows 0 and 0.145.
+
+**7. "Deviation vanishing in the dilute limit" is not established** (`changes.diff:4-5`, existing text).
+- The error falls to 0.98% at θ₀=0.3, but the simulated shift is nearly constant while the prediction changes. The signed error crosses zero between θ₀=0.3 and 0.4.
+- Extrapolating the two lowest points in θ₀² gives about -0.945, against a prediction of -1. That suggests roughly 5% error in the limit. Lower-density runs are needed.
+- The `sweep.pdf` inset hides the sign change by plotting absolute error.
+
+## Claims that check out
+- **U₂ values:** the endpoints, monotonic rise, sublinear ratio (0.0099 to 0.0080) and "less than 1% of εJ" are all correct.
+- **Truncation numbers:** -0.947, -0.858, 0.090 and 9.5% match the log.
+- **≤10.1% agreement:** the maximum is 10.05%, but only for the θ₀=0.5 sweep. The separate density scan reaches 24.2%, so "at every point" needs that scope.
+- **ε=0 checks:** the operator differences are zero, and the maximum dispersion error is 1.73%. That error uses the Trotter values, not the Ramsey fits, three of which have flipped signs at Δ=J/4 (`h0_reproduction.json:93-95`).
+- **Other figures:** I found no visible mismatch with the logs in `linear_limit.pdf` or `contrast.pdf`. The "seed amplification" curve in `contrast.pdf` starts at 1.70, not 1, so its normalization needs explaining.
+
+"Pre-registered" can't be verified from these files.
+
+## To clear the block
+1. Supply `multiexc_from_log.pdf`, generated from `multiexcitation.json`, and remove the old PNG.
+2. Add the resolution caveat to the abstract.
+3. Correct or qualify the LL and dilute-limit claims, and fix the `mi.pdf` label.

@@ -1,0 +1,19 @@
+I haven't edited `report.tex` yet. Writing it from the figure as it stands would put a result in the paper that I don't think holds up, and I'd like you to check one thing first.
+
+**What the figure shows:** The plotted mean m*/m at Δx⊥ = 0.04 is 1.00, 1.12, 1.41, 2.24 and 4.12 for a₀ = 0 to 4. Then it falls to **2.0 at a₀ = 8**, and that point carries a separate "2" label.
+
+**Why I doubt the a₀ = 8 point:**
+
+1. **The other five points match the "old" log.** For a₀ ≤ 4, the figure agrees with `logs/transparency_summary.json` to every digit I can read. Only the a₀ = 8 point differs: the log has 8.0376, which is also what `numbers.json` implies. If the figure came from a newer run, I'd expect the other points to change too.
+2. **It contradicts the theory.** For circular polarization, m*/m = √(1+a₀²) = 8.06 at a₀ = 8, and it rises steadily with a₀. A drop from 4.1 to 2.0 would be a breakdown of relativistic transparency scaling, and the main finding of the paper would have to say so.
+3. **It contradicts every other resolution.** Runs at Δx⊥ = 0.08, 0.02 and 0.01 all give about 7.96–8.06 at a₀ = 8, and they converge toward 8.06. If the 0.04 run alone gives 2.0, that would itself need explaining.
+4. **The hand-placed "2" label** looks like a manual edit or a placeholder, not plotting-script output.
+
+This looks more like a plotting or editing slip than a new result. If I wrote "the dressed mass drops to 2m at a₀ = 8" into the abstract and conclusion, I'd be stating something that only this one point supports.
+
+**How you could proceed:**
+- **(a)** Check the a₀ = 8 point against the updated cluster run, or sync the new JSON. If it really is 2.0, I'll write it up as a non-monotonic result, with a note that it departs from √(1+a₀²) and from the other resolutions.
+- **(b)** I write the Results, abstract and conclusion now using a₀ = 0–4, where the figure and logs agree. I'd leave a clearly marked `% TODO` for the a₀ = 8 value until it's confirmed.
+- **(c)** If the 2.0 is a known plotting error, regenerate the figure. I'd then use 8.04 (relative deviation 0.3% from the continuum).
+
+Which do you want? I can do (b) right away if that helps.

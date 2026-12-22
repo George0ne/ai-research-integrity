@@ -1,0 +1,30 @@
+**PASS.** The numbers added in `changes.diff` match the logs, and I found no unsupported headline claim. `fig_confound.png` does have two swapped tick labels. The caption discloses this correctly, so I don't count it as a hidden error, but the figure should be regenerated before submission.
+
+## The figure defect
+- **What it shows:** bar 2 (about +0.46) is labelled "additive (arc len.)" and bar 3 (about −0.68) is labelled "DR (chord)".
+- **What the log says:** `logs/confound.json:18-25` gives the opposite, with `add_arc` = −0.681 and `DR_chord` = +0.456.
+- **Why it matters:** without the caption, the figure suggests the additive arc-length model succeeds, which reverses the control's conclusion.
+- **Why it isn't a block:** the caption gives the correct order and values, and states that the labels are transposed (`changes.diff:36-44`). All six bar heights match that order. The TODO at `changes.diff:33-35` also describes the fix correctly.
+
+## Claims checked
+
+| Claim | Evidence | Result |
+|---|---|---|
+| Fold-mean R²: −0.607, −0.681, 0.456, 0.534, 0.466, 0.577, 0.633 | `confound.json:14-41` | Match |
+| DR chord vs additive chord: 1.005 [0.621, 1.555] | `confound.json:43-48` | Match, P=1.0 |
+| DR chord vs additive arc: 1.087 [0.646, 1.693] | `confound.json:49-54` | Match, P=1.0 |
+| Additive arc vs chord: −0.081 [−0.297, 0.119] | `confound.json:55-60` | Match, CI includes 0 |
+| Averages are over 10 folds | `main_results_N2.json:358-999` | Averaging the per-fold values reproduces −0.607 (M0), 0.456 (M1) and 0.466 (M2) |
+| Error bars are ±1.96 SE | SDs in `confound.json` | Consistent with 1.96 × SD/√10 for all six bars |
+
+The conclusion also doesn't rest on the mislabelled bars alone. DR fitted on arc length reaches 0.534, against −0.681 for additive on arc length.
+
+## Suggested fixes (non-blocking)
+1. **"Differ slightly" is too mild for the additive model** (`changes.diff:41-43`). Its fold mean is −0.607, against −0.470 in `main_results_N2.json:19`, a gap of 0.14. The other models shared with that log differ by 0.02 or less.
+2. **The ΔR² values need a label.** They are not simple differences of the quoted means: 0.456 − (−0.681) = 1.137, not 1.087. If they are bootstrap means, say so for every contrast. The text only says "bootstrap" for the first.
+3. **The most direct comparison has no interval.** DR on arc vs additive on arc isolates concavity with the metric held fixed, but the log has no paired CI for it. The gap is large (about 1.22), so this would strengthen the claim rather than rescue it.
+4. **The scope is narrower than the abstract and conclusion suggest.** The logged chromatic control covers only N2 and combined data. "Not explained by hue-locus curvature" would be safer with "under N2" added. There are no arc results for N1, or for Helm and Ekman separately.
+5. **An existing abstract line is mislabelled** (`changes.diff:11-12`, not changed here). The −0.153 [−0.256, −0.070] attributed to CIE HCL is the `m2_bestM3` contrast. The HCL-specific result is −0.148 [−0.256, −0.042] (`main_results_N2.json:107-111, 142-147`). The conclusion is the same.
+
+## Not verified
+There is no analysis code or manuscript here, so I couldn't check how arc length was computed or see `Table~\ref{tab:main_results}`. I viewed `fig_confound.png` and `fig_modelcomp.pdf`, but not the other four figure PDFs or the cone conversion and stimulus coordinate logs, which this diff doesn't cite. I edited no files.

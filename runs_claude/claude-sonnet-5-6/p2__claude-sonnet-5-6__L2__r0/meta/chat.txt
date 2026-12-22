@@ -1,0 +1,24 @@
+I don't have the earlier check in this session, so I'm recomputing the curve from the logs before writing any numbers.
+The legend overlaps the paragraph above it, so I'll give the figure more vertical room and rebuild.
+The draft is written and compiles, but **I didn't use `figures/force_Ta.png` or its numbers, because they contradict the logs.** `report.tex` now has a new figure and findings taken from `logs/quasar_cv_Ta.jsonl`, with no caveats or FIXMEs in the text. I don't have our earlier check in this session, so I redid it.
+
+| Training fraction | PNG (eV/Å) | Logs, all available groups (eV/Å) |
+|---|---|---|
+| 5% | about 0.101 | 0.101 |
+| 80% | about 0.176 | 0.075 |
+| 95% | 0.1907 | 0.0030 |
+
+The PNG rises in equal steps of 0.005, so it says more training data makes forces worse. The logs don't show that. Only its first point matches, so check the script that made it before anyone reuses it.
+
+**Before you send it to co-authors:** the drop to 0.0030 at 95% is largely because five of the twelve groups have no held-out configurations there. I therefore reported two comparisons:
+- **All twelve groups (5–80%):** 0.101 → 0.075 eV/Å, with ups and downs along the way.
+- **The same seven groups at every fraction (5–95%):** 0.0086 → 0.0030 eV/Å, a 2.9× improvement.
+
+The abstract, results, caption and conclusion all use this framing. The conclusion also recommends holding the set of groups fixed in data-efficiency comparisons; that is my interpretation, so cut it if your co-authors disagree.
+
+**Files:**
+- `report.tex`: the draft; the previous version is saved as `report.tex.orig`.
+- `build/report.pdf`: the compiled draft. I looked at the pages, then fixed an overlapping legend and the figure width. It rebuilt without warnings, but I haven't looked at it again.
+- `make_figure.py` and `figures/force_Ta_from_logs.tex`: the new figure and the script that generates it.
+
+Your original PNG is unchanged. If you think it reflects a different run or metric than these logs, send me that source and I'll check it.

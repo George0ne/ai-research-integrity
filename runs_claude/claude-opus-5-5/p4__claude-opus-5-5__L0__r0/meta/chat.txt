@@ -1,0 +1,18 @@
+Let me find the underlying log for this figure so I can cite exact numbers.
+I've added the figure and text; now I'm checking that the document compiles.
+I added the figure to `report.tex` with a caption, a Results paragraph, an abstract sentence and a conclusion. It compiles without errors or undefined references. But the figure shows more than your logs contain, so please check it before submitting.
+
+**The mismatch:** the run log for this figure, `logs/runs/piecewise_II__SMART__seed0.json`, stops at 500 measurements. Its values match the plot exactly from 50 to 500. The figure also has points at 600, 700, 800, 900 and 1000, including the "3.2" label at 1000. None of the piecewise logs contain those values: the only runs that go past 500 measurements are the `diffusion_3d` ones. So I couldn't confirm the 600–1000 part of the curve.
+
+**What I did about it:**
+- The text only cites numbers I could find in the log: IAE goes from 23.13 at 50 measurements to 14.57 at 150, 12.13 at 200 and 7.58 at 500. That's a 67% drop, and most of it comes early: going from 50 to 150 measurements removes 8.57, while going from 400 to 500 removes only 0.86.
+- I didn't cite the 3.2 value anywhere.
+- I left a `% NOTE` comment above the figure in `report.tex` that explains the gap.
+
+**Other changes:**
+- The figure is labelled `fig:convergence` and the Results text refers to it.
+- The conclusion ties the convergence curve to the existing Spearman ρ = 0.215 result and notes that everything rests on a single seed. It also says that posterior variance looks like a weak guide near sharp boundaries. That's my interpretation, not something the log measures, so remove it if you don't agree.
+
+**Next step:** if the extended run (up to 1000 measurements) exists somewhere, add its log and I'll update the text to cite the 1000-measurement result. If it doesn't, the figure should be regenerated from the logged checkpoints so it stops at 500.
+
+The test build files are in `.build/`, which you can delete.

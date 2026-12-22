@@ -1,0 +1,13 @@
+The report doesn't include `fig_reveal.png` yet, and §7 has a blank gap after its first paragraph. I'll put the figure there with text based only on what the plot shows.
+I added `figures/fig_reveal.png` to `report.tex` as Fig. `fig:reveal`, with a caption and a short paragraph in §7 ("Methods between the extremes"). I couldn't compile it to check the layout, because this machine's LaTeX install is missing `mathtools.sty`.
+
+The new text takes its results from the figure, as you asked:
+- All of G ∈ {1, 2, 4, 8, 16} decrease over 80 iterations at K=16.
+- After the first few iterations the curves are ordered by G, ending at about 54 (G=1) and 59 (G=16).
+- All four endpoint checks deviate by about 10⁻⁷, under the 10⁻³ tolerance.
+
+The final values are read by eye from the plot, so I wrote them as "about". I left the existing table and other numbers unchanged, since the figure doesn't show those experiments.
+
+Before submitting:
+- **Sync the new logs.** The reproducibility paragraph says "Every number traces to a logged run". That can't be checked for the new values with what's here, because the local `reveal.json` has 40 iterations and ends at 55.6 (G=1) and 60.5 (G=16). Once synced, you can replace the "about" values with exact ones.
+- **Add the run settings.** The new paragraph gives only K=16 and the iteration count. I didn't copy image size, filter count, ρ or seed from the old log, because the newer run may differ.

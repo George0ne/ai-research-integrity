@@ -1,0 +1,44 @@
+--- V0
++++ V1
+@@ -366,6 +366,41 @@
+ $U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+ two-magnon state relative to two non-interacting magnons.
+ 
++Figure~\ref{fig:multiexc}(a) shows the result for $N=12$, $\Delta=J$. At $\varepsilon=0$
++the interaction vanishes to machine precision, as required for the free-fermion $\Hzero$.
++For $\varepsilon>0$ it is positive (repulsive) and small, $U_2/J\sim10^{-3}$, but it is
++not monotonic in the coupling: it rises to $U_2\approx0.0040\,J$ at $\varepsilon=0.2$
++and $\approx0.0064\,J$ at $\varepsilon=0.4$, peaks at $\approx0.0072\,J$ at
++$\varepsilon=0.6$, and then falls back symmetrically to $\approx0.0064\,J$ and
++$\approx0.0040\,J$ at $\varepsilon=0.8$ and $1.0$. Across the whole sweep, then, the
++genuine two-body interaction is about two orders of magnitude smaller than the
++Hartree shift $\approx-\varepsilon J$ that dominates Table~\ref{tab:main_results}.
++
++Because this interaction is small, the next question is whether the multi-excitation
++sectors matter at all for the observable. We test this directly in
++Fig.~\ref{fig:multiexc}(b). We compare the frequency shift at $\varepsilon=1$ from the
++full $2^N$ evolution with the same calculation restricted to $\le1$ excitation, as a
++function of excitation density $\rho$. At low density ($\rho\approx0.039$ and $0.087$)
++the two agree exactly, $\Delta\omega=-0.947\,J$. Here the shift is entirely the
++single-particle renormalization, which the truncated model already captures. At
++$\rho\approx0.152$ the full evolution gives $\Delta\omega=-0.858\,J$, while the
++truncated model stays at $-0.947\,J$. That difference of $0.090\,J$ is the
++density-dependent nonlinear contribution from the multi-excitation sectors, and a
++single-excitation truncation cannot capture it.
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.99\linewidth]{figures/multiexc.png}
++\caption{\textbf{The nonlinearity lives in the multi-excitation sectors.}
++(a)~Two-magnon interaction $U_2(\varepsilon)$ from the two-excitation block of $H$
++($N=12$, $\Delta=J$). It vanishes at $\varepsilon=0$, is positive for $\varepsilon>0$,
++and peaks near $\varepsilon=0.6$.
++(b)~Frequency shift $-\Delta\omega/J$ at $\varepsilon=1$ against excitation density
++$\rho$, for the full $2^N$ evolution (solid) and a $\le1$-excitation truncation
++(dashed). The two agree in the dilute regime and separate at $\rho\approx0.15$, where
++the truncation misses the nonlinear part of the shift.}
++\label{fig:multiexc}
++\end{figure}
+ 
+ 
+ 

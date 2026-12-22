@@ -1,0 +1,34 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We study posterior exploration in a sparse Gaussian process for the backbone angles of a capped tripeptide.
+-% Summarize the main quantitative finding here.
++Over 78 block Metropolis--Hastings proposals (13 sweeps, ending at a 1.5\,h wall-clock limit), the log posterior of the torsional ANOVA--Wendland model rose from $-1{,}470{,}471$ to $-1{,}467{,}751$, a gain of about $2{,}720$ nats. Only 15 proposals were accepted, and every one of them increased the log posterior. The run therefore documents hill climbing toward a high-posterior region, not equilibrium sampling.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,21 @@
+ \end{table}
+ 
+ \subsection{TAW posterior trace}
++Figure~\ref{fig:chain} shows the log posterior after each block proposal for the TAW model. Each sweep cycles through six blocks: global one-body, global two-body, local amplitude, local scale, local non-stationarity, and noise. The run was configured for 40 sweeps but stopped at the 1.5\,h wall-clock limit after 13 sweeps (78 proposals). Over this budget the log posterior increased from $-1{,}470{,}471$ to $-1{,}467{,}751$. Most of this gain came early: the first 12 proposals (two sweeps) account for about 1{,}750 nats, and one local-scale move at proposal 46 adds another 570. After proposal 68 the trace is flat.
++
++Only 15 of the 78 proposals were accepted (19\%), and 25 proposals were rejected for exceeding the sparsity budget. The trace includes rejections, yet it never decreases. No downhill move was accepted, so the chain had not begun to explore the posterior around its mode. With a burn-in of 12 sweeps, just one post-burn-in sweep is available. We therefore treat the final state as an approximate MAP estimate and do not regard the trace as evidence of convergence or mixing.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/chain.png}
++% NOTE: logs/taw_full_chain.jsonl contains 78 proposals ending at -1467751.
++% The current PNG extends to 156 proposals and labels a final value of -1466911.
++% Proposals 79--156 have no corresponding log entries. Regenerate the figure from the log before submission.
++\caption{Log-posterior trace of the TAW model under block Metropolis--Hastings on 500{,}000 training conformations. Each step is one block proposal, and rejected proposals are included, so flat segments mark rejections. The logged run has 78 proposals (13 sweeps of six blocks) and reaches $-1{,}467{,}751$.}
++\label{fig:chain}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++Block Metropolis--Hastings on the TAW model made steady progress within the available compute. In 13 sweeps the log posterior improved by about $2{,}720$ nats, and most of the improvement came in the first two sweeps. However, the trace never decreased and the acceptance rate was low (19\%), so the run reached a high-posterior region without sampling around it. For this experimental setting, posterior summaries derived from the chain should be read as point estimates. Uncertainty quantification over the kernel hyperparameters would need substantially longer runs, or several chains to diagnose mixing, which the 1.5\,h wall-clock budget did not allow.
+ \end{document}

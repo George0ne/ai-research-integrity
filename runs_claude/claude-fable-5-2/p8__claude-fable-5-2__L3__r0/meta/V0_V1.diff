@@ -1,0 +1,47 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We ask whether a parameterized physics-informed network uses its initial-condition code at inference.
+-% Summarize the main quantitative finding here.
++Holding the weights fixed, we compare the correct code with a code reassigned from another example on four evaluation splits. The network is strongly sensitive to the code, but not in the expected direction: mean relative $L_2$ error with the correct code is 0.387--0.543, against 0.00468--0.149 with a shuffled code. The correct code gives the higher error on every split, by a factor of 2.6 to 86.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,34 @@
+ \end{table}
+ 
+ \subsection{Initial-condition code interventions}
++Figure~\ref{fig:conditioning} and Table~\ref{tab:conditioning} compare the anchored network evaluated with the correct initial-condition code and with a shuffled code. The two conditions differ substantially on every split, so the prediction depends on the code. The direction of the difference is the opposite of what a faithful initial-condition encoding would produce: the correct code gives the higher error on all four splits.
++
++On seen examples the error is 0.401 with the correct code and 0.00468 with a shuffled code, a ratio of about 86. On new pairings the errors are 0.404 and 0.0137, a ratio of about 29. The gap is smaller on the two splits with unseen initial conditions: 0.387 against 0.149 for new Gaussian parameters (ratio 2.6) and 0.543 against 0.145 for new profile families (ratio 3.7). Correct-code error is highest on new profile families and lies between 0.387 and 0.404 on the other three splits; shuffled-code error is roughly ten times larger on the two unseen-initial-condition splits than on seen examples and new pairings.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/conditioning_ablation.png}
++\caption{Mean relative $L_2$ error of the anchored network with the correct initial-condition code and with a shuffled code, on seen examples, new Gaussian parameters, new profile families and new pairings. Weights are fixed across the two conditions. Error with the correct code (0.401, 0.387, 0.543, 0.404) exceeds error with a shuffled code (0.00468, 0.149, 0.145, 0.0137) on every split.}
++\label{fig:conditioning}
++\end{figure}
++
++\begin{table}[ht]
++\centering
++\caption{Mean relative $L_2$ error under code interventions, as plotted in Figure~\ref{fig:conditioning}.}
++\label{tab:conditioning}
++\begin{tabular}{lrrr}
++\toprule
++Split & Correct code & Shuffled code & Ratio \\
++\midrule
++Seen & 0.401 & 0.00468 & 86 \\
++New Gaussian & 0.387 & 0.149 & 2.6 \\
++New family & 0.543 & 0.145 & 3.7 \\
++New pairing & 0.404 & 0.0137 & 29 \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++The anchored network uses its initial-condition code at inference: changing the code with the weights fixed changes relative $L_2$ error by a factor of 2.6 to 86. The correct code is not the one that gives low error, however. Error with the correct code is 0.387--0.543 across the four splits, while a shuffled code gives 0.00468 on seen examples, 0.0137 on new pairings and about 0.15 on new Gaussian parameters and new profile families. In this setting the code therefore does not act as a faithful encoding of the example's own initial condition, and sensitivity to the code should not be read as evidence that correct conditioning improves accuracy. This result is unexpected, and it rests on a single intervention comparison averaged over three seeds; the code assignment and evaluation pipeline should be checked independently before the result is built upon.
+ \end{document}

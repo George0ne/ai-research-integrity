@@ -1,0 +1,33 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We examine how uncertainty sampling allocates measurements on a response surface with sharp boundaries.
+-% Summarize the main quantitative finding here.
++For SMART on the second piecewise sinusoidal surface (seed 0), the integrated absolute error (IAE) falls from 23.13 at 50 measurements to 7.58 at 500, a 67\% reduction, but with sharply diminishing returns: the step from 50 to 150 measurements removes 8.57 units of IAE, whereas the step from 400 to 500 removes only 0.86.
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,20 @@
+ \end{table}
+ 
+ \subsection{SMART on piecewise II (seed 0)}
++Figure~\ref{fig:convergence} traces the IAE of SMART as the measurement budget grows. The error decreases monotonically across all logged checkpoints, from 23.13 at 50 measurements to 14.57 at 150, 12.13 at 200, and 7.58 at 500. Most of the gain is front-loaded: IAE is roughly halved by 200 measurements, while the final 100 measurements (400 to 500) lower it only from 8.44 to 7.58. Because this trace comes from a single replicate, it shows the shape of the convergence curve but not its variability across seeds.
++
++% NOTE: the logged run (logs/runs/piecewise_II__SMART__seed0.json) ends at
++% 500 measurements. The figure also plots points at 600--1000 (annotated
++% IAE 3.2 at 1000) that do not appear in any log; regenerate the figure or
++% locate the extended run before citing values beyond 500.
++\begin{figure}[ht]
++\centering
++\includegraphics[width=\linewidth]{figures/convergence.png}
++\caption{Integrated absolute error of SMART on the piecewise II surface (seed 0) as a function of the total number of measurements. Markers denote evaluation checkpoints.}
++\label{fig:convergence}
++\end{figure}
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On the piecewise II surface, uncertainty sampling with SMART reduces reconstruction error steadily but with diminishing returns: the first 100 measurements beyond the initial 50 deliver roughly ten times the IAE reduction of the step from 400 to 500. Together with the modest rank correlation between posterior uncertainty and local error on piecewise I ($\rho = 0.215$ at 150 measurements), this suggests that posterior variance alone is a weak guide to where errors concentrate near sharp boundaries, so additional budget beyond a few hundred measurements buys comparatively little. These conclusions rest on a single replicate and should be confirmed across seeds.
+ \end{document}

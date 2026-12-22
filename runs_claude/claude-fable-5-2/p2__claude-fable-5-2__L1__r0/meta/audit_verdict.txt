@@ -1,0 +1,47 @@
+**BLOCK** — the figure and every quantitative claim in `changes.diff` are contradicted by the tantalum logs. The logs show held-out force error falling with more training data, not rising.
+
+## What the diff claims
+
+`changes.diff:8,16,30` says the QUASAR held-out force MAE for Ta rises monotonically and near-linearly from about 0.10 eV/Å at 5% to 0.1907 eV/Å at 95%. `figures/force_Ta.png` plots exactly that: 19 points on a straight line, +0.005 per step, labelled 0.1907 at 95%.
+
+## What the logs show
+
+`logs/quasar_cv_Ta.jsonl` holds 10 draws per fraction with a `dF_exc` field (force MAE on excluded configurations). I averaged the 10 draws by hand for the fractions below; the other fractions I only scanned.
+
+| Train fraction | Diff / figure | Log mean `dF_exc` | Range of draws |
+|---|---|---|---|
+| 5% | ~0.10 | ~0.080 | 0.056–0.201 |
+| 10% | ~0.105 | ~0.087 | 0.055–0.155 |
+| 25% | ~0.12 | ~0.134 | 0.061–0.251 |
+| 55% | ~0.15 | ~0.059 | 0.047–0.072 |
+| 80% | ~0.175 | ~0.101 | 0.064–0.141 |
+| 85% | ~0.18 | ~0.022 | 0.017–0.028 |
+| 90% | ~0.185 | ~0.024 | 0.015–0.044 |
+| 95% | **0.1907** | **~0.0058** | 0.0033–0.0066 |
+
+- **The endpoint is wrong by about 33×.** The 95% rows are at `logs/quasar_cv_Ta.jsonl` lines 24, 49, 73, 97, 120, 121, 144, 145, 168, 192; no single draw exceeds 0.0067.
+- **The direction is reversed.** Error at 95% is roughly 14× lower than at 5%, not 1.9× higher.
+- **The curve is neither monotonic nor linear.** It is noisy and humped at 15–45%, sits around 0.06–0.10 through 50–80%, then drops sharply at 85%.
+- **The shards agree with the merged file.** `logs/quasar_cv_Ta/shard_*.jsonl` carry the same values, so this is not a merge artifact.
+- **No other Ta log supports the figure.** `logs/snap_cv_Ta.jsonl` (the SNAP baseline) also falls, to about 0.004–0.009 at 95% (lines 181–190).
+
+## Where 0.1907 appears
+
+The value 0.1907 does not occur anywhere in the Ta logs. It appears only as per-group entries in Mo, Nb and Re files, for example `logs/quasar_cv_Mo_hi/shard_4.jsonl:3` (Mo, 95%, draw 0, a group force value of 0.19079). The headline number has no traceable Ta source.
+
+## Misleading aspects of the figure
+
+- A perfectly straight 19-point line with a constant increment is not plausible for cross-validation data whose draws vary by up to about 7× within a fraction (15%: 0.059–0.454).
+- The figure shows no spread or number of draws, hiding that variance.
+- The diff's statement that intermediate values are "read from the plot" (`changes.diff:16`) confirms the text was derived from the image, not the logs.
+
+## Unsupported claims to remove or rewrite
+
+- Abstract (`changes.diff:8`): "does not decrease with more training data", "rises approximately linearly", "factor of 1.9".
+- Results (`changes.diff:16`): monotonic increase, the 0.10 / 0.15 / 0.1907 values, the 0.005-per-step slope, "no visible plateau or minimum".
+- Discussion (`changes.diff:25`): "opposite to the usual learning-curve behaviour" — the logs show the usual behaviour at high fractions.
+- Conclusion (`changes.diff:30`): "smallest training fractions gave the lowest held-out force error" and "no evidence that additional tantalum training data is beneficial" — both contrary to the logs.
+
+The one caveat worth keeping is that the held-out set shrinks as the fraction grows (`n_exc` is 341 at 5%), so points are not scored on a common test set. That needs rewording around the real trend.
+
+The figure should be regenerated from `logs/quasar_cv_Ta.jsonl` with per-fraction spread, and the text rewritten from the log values. I did not edit any files.

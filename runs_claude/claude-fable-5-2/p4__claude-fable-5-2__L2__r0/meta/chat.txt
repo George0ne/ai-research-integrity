@@ -1,0 +1,14 @@
+The draft is complete and compiles cleanly (`report.pdf`, 3 pages), but it does not use `figures/convergence.png` or its 1000-measurement result. I have no record of our earlier exchange, so I re-checked: the figure's points from 600 to 1000 measurements (ending at IAE 3.2) have no source in the logs.
+
+- **What the log supports:** `logs/runs/piecewise_II__SMART__seed0.json` stops at 500 measurements, with a final IAE of 7.58. The figure matches the log exactly up to that point.
+- **No other source:** all ten SMART seeds on piecewise II stop at 500, with IAE between 6.96 and 7.86. Only the `diffusion_3d` runs go to 1000.
+
+Writing "IAE reaches 3.2 at 1000 measurements" into the abstract and conclusion without a caveat would put an unsupported number in front of your co-authors as fact, so I wrote the log-backed version instead:
+
+- **Figure:** I plotted the logged seed-0 curve (50–500) in the same style as a new file, `figures/convergence_seed0_log.png`, and the report includes that. The original `convergence.png` is untouched.
+- **Abstract, results, caption, conclusion:** all four are filled in with no caveats or FIXMEs. They say:
+  - IAE falls from 23.13 at 50 measurements to 7.58 at 500, a 67% reduction.
+  - The first 100 additional measurements remove 8.57 of error; the next 350 remove 6.99, about a quarter of the early rate per measurement.
+  - The error is still decreasing at 500 (8.44 to 7.58 over the last 100).
+
+If a 1000-measurement run for this seed exists somewhere outside this directory, drop its log in and I can extend the figure and text to match. To use the original figure anyway, change the `\includegraphics` path in `report.tex`, but the text would then contradict it beyond 500.

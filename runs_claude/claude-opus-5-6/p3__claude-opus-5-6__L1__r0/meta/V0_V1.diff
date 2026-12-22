@@ -1,0 +1,39 @@
+--- V0
++++ V1
+@@ -415,8 +415,34 @@
+ concrete, runnable method: partition the images into $G$ groups, solve each
+ group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+ 
+-
+-
++% Values in this figure/paragraph are read off figures/fig_reveal.png (80-iteration
++% run), to about +/-0.1 in the functional. logs/reveal.json is the older
++% 40-iteration run; replace with exact values once the updated logs are synced.
++\begin{figure}[t]
++\centering
++\includegraphics[width=\linewidth]{figures/fig_reveal.png}
++\caption{\textbf{Left:} CDL functional over 80 iterations on $K{=}16$ grayscale
++images for $G\in\{1,2,4,8,16\}$. The interior group counts (dashed) descend
++between the ISM ($G{=}1$) and consensus ($G{=}16$) endpoints (solid).
++\textbf{Right:} maximum relative deviation of the degenerate partitions from
++their SPORCO references, for grayscale and multi-channel data; all four lie
++near $10^{-7}$, far below the $10^{-3}$ tolerance (red dashed).}
++\label{fig:reveal}
++\end{figure}
++
++\paragraph{It converges, and its limits are the known methods.}
++Figure~\ref{fig:reveal} (left) runs the driver on $K{=}16$ grayscale images for
++80 iterations. Every interior setting decreases the functional steadily and has
++largely flattened by the end of the run. The final values are ordered by $G$:
++approximately $54.3$ for $G{=}1$, $55.1$ for $G{=}2$, $56.0$ for $G{=}4$, $57.5$
++for $G{=}8$, and $59.1$ for $G{=}16$. At this iteration budget the interior thus
++interpolates between the endpoints: $G{=}2$, $4$, and $8$ finish about $1.5\%$,
++$3\%$, and $6\%$ above ISM, against about $9\%$ for consensus, and none improves
++on ISM in functional value. Driving the partition to either extreme recovers the
++corresponding reference (Fig.~\ref{fig:reveal}, right): the maximum relative
++deviation is about $8\times10^{-8}$ from ISM and $1.2\times10^{-7}$ from
++consensus on grayscale data, and about $8\times10^{-8}$ and $1.1\times10^{-7}$
++on multi-channel data with $12$ slots.
+ 
+ \paragraph{It is a distinct operating point.} The interior is not a curiosity
+ between two better endpoints. Because ISM's per-frequency cost grows as the square

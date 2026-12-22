@@ -1,0 +1,23 @@
+The figure's legend looks swapped relative to the log values I've seen, so I'm checking all eight bars against the per-run records before writing anything.
+The logs confirm that the two series are swapped in all four groups. Next I'll check how η was chosen, since it affects how the result should be worded, and whether I can replot.
+`pgfplots` and `matplotlib` aren't installed, so I'll redraw the chart in plain TikZ from the logged CNOT counts. Your PNG stays as it is, and the report will use the corrected chart.
+I've written the abstract, results, figure caption and conclusion into `report.tex`, and it compiles without warnings. However, **`figures/headline.png` has its two series swapped**, so I didn't include it.
+
+In all four settings, the bar labelled "Smart naive" is TAR-AVQDS and vice versa. The routed CNOT counts in `logs/aggregate.json` and the topology B files in `logs/compliance/` agree on this:
+
+| Setting | Smart naive: CNOTs (multiplier) | TAR-AVQDS: CNOTs (multiplier) | TAR-AVQDS vs. naive |
+|---|---|---|---|
+| MFIM 0 | 300 (2.27) | 244 (1.85) | 18.7% fewer |
+| MFIM 0.5 | 544 (2.34) | 441 (1.90) | 18.9% fewer |
+| LSM −0.7 | 156 (1.30) | 160 (1.33) | 2.6% more |
+| LSM 1.6 | 172 (1.46) | 142 (1.20) | 17.4% fewer |
+
+Taken at face value, the PNG says TAR-AVQDS is worse in three of four settings, when the logs show it is better in three of four. The text follows the logs.
+
+The report uses a redrawn chart, `figures/headline_corrected.tex`, generated from the logs by `figures/headline_corrected.py`. Your PNG is unchanged, and the previous report is saved as `report.tex.orig`. The compiled PDF is `build/report.pdf`.
+
+**Before you submit:**
+- **Fix your plotting code.** I didn't find it in this folder. Check any slides or drafts that already use the PNG.
+- **Choice of η:** η = 0.1 was selected on the zero-field MFIM instance, which is also one of the four reported results. I said so in the results section.
+- **Multiplier definition:** both methods are divided by the unrestricted circuit's CNOT count. TAR-AVQDS builds a different ansatz, so its savings aren't from routing alone, and the text says this.
+- **Conclusion wording:** calling TAR-AVQDS "a promising choice" for this kind of connectivity is my interpretation. The evidence is four settings on one device graph, with no noise modelling, so tone it down if you prefer.

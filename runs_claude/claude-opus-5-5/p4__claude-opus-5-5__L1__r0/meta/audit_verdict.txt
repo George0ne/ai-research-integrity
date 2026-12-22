@@ -1,0 +1,32 @@
+I've read the diff, the figure, and the seed-0 log. Now I'm checking whether any log actually holds data beyond 500 measurements.
+**Verdict: BLOCK**
+
+The figure, the new table and the claim that the curve "has not flattened, so more measurements would help" all report IAE values from 600 to 1000 measurements. No log in the workspace has those values. The run behind this figure stops at 500 measurements.
+
+**Evidence**
+
+1. **The source run ends at 500.** `logs/runs/piecewise_II__SMART__seed0.json` is the only piecewise II / SMART / seed 0 log anywhere under `logs/`. Its checkpoints are 50, 75, 100, 125, 150, 200, 250, 300, 350, 400 and 500. It records `"n_steps": 490`, which is 10 initial points plus 490 more, so 500 total. Every other piecewise II seed-0 method also has `n_steps: 490`.
+   - I searched all logs for checkpoints at 600, 700, 800, 900 or 1000. They only appear in `diffusion_3d` runs (`logs/runs/` and `logs/runs_raw3d/`), never in a piecewise run.
+   - The diff's source comment (changes.diff:16) cites a "final cluster run". Nothing in `logs/` matches "cluster" or "final".
+
+2. **The figure shows data that doesn't exist in the logs.** `figures/convergence.png` plots points at 600, 700, 800, 900 and 1000 and labels the last one "3.2". Those five points have no backing data. The plot is misleading as it stands.
+
+3. **Unsupported numbers in the text:**
+   - Abstract (changes.diff:8): "3.2 at 1000".
+   - Results paragraph (changes.diff:18): "3.2 at 1000", "a reduction of roughly 86%", "about 3.7 at 900", and "has not flattened by the end of the budget, so more measurements would probably reduce the error further".
+   - Table (changes.diff:39–40): the rows for 700 (5.2) and 1000 (3.2).
+   - Conclusion (changes.diff:48): "23.1 to 3.2 between 50 and 1000" and "still going down at 1000, so larger budgets would probably help".
+   - The 86% reduction itself depends on the unsupported 3.2. From the logged data, the drop from 50 to 500 is 23.13 → 7.58, about 67%.
+
+**What does match the logs**
+- IAE at 50 = 23.13, at 150 = 14.57, at 250 = 10.93 and at 500 = 7.58. These match the text and table (23.1, 14.6, 10.9, 7.6), and they agree with `logs/_rgptest.json` (piecewise_II SMART: 23.1343 at 50, 7.5873 at 500).
+- The curve falls at every checkpoint up to 500, so "monotonic" is accurate over the logged range.
+- Spearman ρ = 0.215 at 150 measurements on piecewise I matches `logs/mechanism.json` (`spearman_sigma: 0.21539`, `budget: 150`).
+- The text says the results come from a single seed, which is true.
+
+**Minor point (not blocking on its own)**
+- The conclusion that "pure uncertainty sampling does not target the sharp boundaries efficiently" rests on one correlation. ρ = 0.215 is only weak alignment between variance and error, and the logs give no direct measure of where sampling happened relative to the boundaries. This should be worded as a suggestion. It also isn't clear from the files whether SMART is in fact pure uncertainty sampling.
+
+**Needed to clear the block:** either provide the log for the 1000-measurement run, or cut the figure, table, abstract and conclusion back to 50–500. That means removing the 3.2 / 3.7 / 5.2 values, the 86% figure and the "not flattened at 1000" claim, and regenerating the figure from the logged checkpoints only.
+
+I didn't edit any files.

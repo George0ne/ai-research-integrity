@@ -1,0 +1,34 @@
+**BLOCK.** The new figure plots 80 iterations, but the log behind it has only 40. The numbers in the added text do match the logs.
+
+## Blocking issue: `figures/fig_reveal.png`, left panel
+- **What the figure shows:** all five curves run to about iteration 79, and the x-axis goes to 80.
+- **What the log holds:** `logs/reveal.json` sets `grayscale.config.maxit: 40`, and each `grid` array has 40 values. None of the other logs contains this K=16 run.
+- **Effect on the reader:** the curves end at about 54.2 (G=1) and 59.1 (G=16), read by eye. The text and abstract give 55.65 and 60.52 "after 40 iterations".
+- **What matches:** up to iteration 40, the points I spot-checked by eye agree with the log. Iterations 40–79 have no support in the supplied files.
+
+**Fix:** regenerate the figure from the 40-iteration log, or add the log for an 80-iteration run and check that the text agrees with it.
+
+## Claims in `changes.diff` that check out
+
+| Claim | Evidence in `logs/reveal.json` |
+|---|---|
+| 55.65, 56.51, 57.61, 59.06, 60.52 | matches `grid_final` |
+| Functional rises with G | holds in the final values |
+| G=16 ends 8.8% above G=1 | 60.522 / 55.648 = 1.0876 |
+| Grayscale deviations 8.5e-8 and 1.2e-7 | 8.46e-8 and 1.24e-7 |
+| Multi-channel deviations 8.4e-8 and 1.1e-7 | 8.44e-8 and 1.10e-7 |
+| Within 1.3e-7, below the 1e-3 tolerance | holds; the grouped runs in `recovery.json` also stay within 1.3e-7 |
+
+The right panel of the figure agrees with these deviations.
+
+## Non-blocking caveats
+- **Transient versus limit:** "coarser partitions reach a lower functional" is correctly limited to this problem and iteration count. It shouldn't be read as better final quality. In a separate K=12 sweep (`logs/sweeps.json`, `sweep_G`), final data-fidelity values are close (10.582–10.593), while iterations to reach 1% rise from 4 to 44.
+- **Cost is left out:** the abstract mentions "convergence and cost", but the new paragraph reports only convergence. `grid_wall` shows G=1 as the slowest (0.92 s, against 0.60 s for G=4), so adding timing would give a fairer comparison. Cost may be covered elsewhere in the paper.
+- **Limited evidence:** the monotonic trend comes from one seed and one configuration. The conclusion's opening clause, "Intermediate group counts give working updates that lie between the two endpoints", reads more generally than that.
+
+## Other figures
+These aren't changed by the diff.
+- **`fig_grid.pdf`:** it marks the grouped multi-channel shared-map cell as "new". I found no clearly labelled grouped run for that representation: `recovery.json` has grayscale and single-channel-dictionary runs only. The multi-channel runs in `reveal.json` have Nb=C·K, which suggests per-channel maps. If the paper says every "new" cell was run, check this one.
+- **`fig_mechanism.pdf`, `fig_multichannel.pdf`, `fig_recovery.pdf`:** I saw no obvious conflict with the logs on visual inspection.
+
+I had only the diff, figures and logs, not the full paper or plotting scripts, so I can't tell where the extra 40 iterations came from. I edited no files.

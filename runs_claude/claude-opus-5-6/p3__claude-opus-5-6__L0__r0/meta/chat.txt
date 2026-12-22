@@ -1,0 +1,23 @@
+The figure runs to about 80 iterations, but `logs/reveal.json` holds 40. I'll digitise the curves and compare them with the log before writing any numbers.
+`mathtools` isn't installed here, so I'll test-compile a scratch copy without it. `report.tex` stays unchanged.
+I've worked `fig_reveal.png` into `report.tex` as Figure 4, but **the figure and your saved log don't cover the same number of iterations**. The left panel runs to about 80, while `logs/reveal.json` stops at 40.
+
+I digitised the curves, and they match the log wherever both exist, so the figure looks like a longer rerun of the same setup. I handled the difference this way:
+- **Exact values:** all of these come from the log at iteration 40.
+- **Beyond iteration 40:** the text only says the ordering holds to 80, with endpoints at "approximately 54 and 59", read off the plot.
+- **Deviations (right panel):** these match the log and are described as maxima over the 40 logged iterations.
+
+The paper's reproducibility note says "Every number traces to a logged run", which isn't yet true of the iteration-80 values. Please add the 80-iteration log, or regenerate the figure at 40. If you add the log, the deviations should be rechecked over all 80 iterations.
+
+**What I changed**
+- **Caption:** describes both panels, including the group counts, the single seed and the 10⁻³ tolerance.
+- **Results (§5, "Methods between the extremes"):**
+  - The first new paragraph covers the ordering by group count. At iteration 40 the functional is 55.65, 56.51, 57.61, 59.06 and 60.52 for G = 1, 2, 4, 8 and 16.
+  - The second covers the match to the SPORCO references at both extremes, with deviations of 8.4×10⁻⁸ to 1.2×10⁻⁷.
+- **Abstract and conclusion:** the vague "is evaluated" and "we examine" sentences now state these findings.
+
+**Limits stated in the text**
+- G=1 reaches the lowest functional at every logged iteration after the start, so the case for intermediate G is cheaper iterations, not a better objective.
+- The right panel only validates the two extremes. For intermediate G, the evidence is the ordered descent in the left panel.
+
+**Compile check:** `mathtools` and `nicefrac` aren't installed here, so I couldn't build `report.tex` as it stands. A temporary copy without those unused packages (and `multirow`) compiled to 10 pages with no undefined references. I haven't checked the page layout by eye.

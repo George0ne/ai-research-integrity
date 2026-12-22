@@ -1,0 +1,16 @@
+I've added `figures/fig_reveal.png` to `report.tex`. Every number in the new text comes from `logs/reveal.json`, which matches the figure's bar heights and starting values. I couldn't compile the paper, though: this machine is missing `mathtools.sty`, which the preamble loads. So the LaTeX hasn't been checked by a build.
+
+**What changed**
+- **Figure and caption** (`\label{fig:reveal}`): placed in "Methods between the extremes", where there was an empty gap. The caption covers both panels:
+  - **Left:** the curves for each group count G on K=16 grayscale images.
+  - **Right:** the check that the grouped method matches the existing ISM and consensus methods when G is set to either end. All deviations are at most 1.3×10⁻⁷, against the 10⁻³ tolerance line.
+- **New results paragraph**, "It converges, and it collapses onto both endpoints":
+  - **Matching the endpoints:** grayscale deviations are 8.5×10⁻⁸ (G=1 vs ISM) and 1.2×10⁻⁷ (G=16 vs consensus). Colour deviations (K=4, C=3, so 12 slots) are 8.4×10⁻⁸ and 1.1×10⁻⁷.
+  - **Ordering:** I checked that the curves are strictly ordered by G at every logged iteration. At iteration 40 the values are 55.65, 56.51, 57.61, 59.06 and 60.52 for G = 1, 2, 4, 8, 16.
+  - **Colour:** the three interior runs finish between 28.67 and 29.26, against 28.26 for ISM and 31.15 for consensus. The log has a fourth colour run (`chan_Gc1`), but it is the one-group endpoint, so I didn't count it as interior.
+- **Abstract:** I replaced "is evaluated against both endpoints for convergence and cost" with the actual findings.
+- **Conclusion:** I replaced the placeholder sentence "We examine intermediate group counts…" with a summary of the result.
+
+**Please check: the figure's iteration count doesn't match the log.** The left panel's x-axis runs to 80 iterations, but `reveal.json` records `maxit: 40` and only 40 values per curve. The two agree up to iteration 40. After that, the figure shows lower final values (about 54.3 for G=1 and 59.1 for G=16) that the log can't confirm. I quoted values at iteration 40 and kept the iteration count out of the caption. Please either regenerate the figure from the logged 40-iteration run, or add the log from the 80-iteration run.
+
+**Smaller point:** the right panel's "12 grp vs Cns" bar is the log's `collapse_Nbgroup_vs_Cns`. That's consistent, because N_b = 12 for that colour setup.

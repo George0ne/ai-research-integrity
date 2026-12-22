@@ -1,0 +1,44 @@
+**BLOCK**: the numbers in the text are supported by the logs. However, the figure the diff cites is missing, and the only figure supplied has its two methods swapped.
+
+## Blocking issues
+
+**1. The cited figure does not exist here.**
+- `changes.diff:21` includes `figures/headline_corrected.png`, but `figures/` contains only `headline.png`.
+- LaTeX would fail on the missing file or leave the figure out. I can't verify a corrected version, if one exists elsewhere.
+
+**2. `figures/headline.png` is misleading because its series labels are reversed.** The plotted values match the logs only if the legend is swapped:
+
+| Setting | Bar labelled "Smart naive" | Bar labelled "TAR-AVQDS" | Logged naive | Logged TAR |
+|---|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 2.27 | 1.85 |
+| MFIM 0.5 | 1.90 | 2.34 | 2.34 | 1.90 |
+| LSM −0.7 | 1.33 | 1.30 | 1.30 | 1.33 |
+| LSM 1.6 | 1.20 | 1.46 | 1.46 | 1.20 |
+
+- The logged values are at `logs/aggregate.json:57,59`, `:162,164`, `:267,269` and `:372,374`.
+- As drawn, TAR-AVQDS looks worse in three of four settings, which contradicts the text and the caption at `changes.diff:22`.
+- Pointing the diff at `headline.png` would therefore not fix the first issue. The axis starts at zero and the bar heights are otherwise fine.
+
+## Numerical claims checked
+
+All of these are supported for topology B:
+
+| Claim | Evidence |
+|---|---|
+| CNOT counts 300→244, 544→441, 156→160, 172→142 | The aggregate, the individual run summaries and the compliance logs all agree |
+| Savings of 18.7%, 18.9% and 17.4%, and a 2.6% increase | `aggregate.json:61,166,271,376` |
+| Mean multipliers 1.57 and 1.84, mean saving 13.1% | `aggregate.json:435,437,439` |
+| Fidelities 0.9991–0.9997 | Run summaries, line 21 of each topology B `eta0.1` file |
+| Largest fidelity drop ≤ 1.1×10⁻⁴ | The largest is 1.002×10⁻⁴, for MFIM 0.5 (`aggregate.json:148`) |
+
+`final_audit.json` reports 241 checks and no failures. None of its listed checks covers the figure, so that pass doesn't clear the legend error.
+
+## Wording to tighten (not blocking on its own)
+
+- **Fidelity scope:** the 1.1×10⁻⁴ bound at `changes.diff:18` holds only for topology B. On topology C the drops are 1.28×10⁻⁴ and 1.49×10⁻⁴ (`aggregate.json:78,183`). The sentence should say "on topology B".
+- **"Usually yields cheaper circuits" (`changes.diff:28`):** this is true for three of four topology B settings. Across all 12 logged topology and setting pairs, TAR is cheaper in 5, tied in 6 and worse in 1. Limit the sentence to topology B, or report the ties.
+- **Tuning overlap:** the logs include an eta calibration on MFIM 0, topology B (`aggregate.json:453-486`). The eta used, 0.1, has the lowest joint score there, and that same setting is also a headline result. The paper should disclose this if it doesn't already; I can't tell, because only the diff was supplied.
+
+## To clear the block
+
+Supply `headline_corrected.png` with the legend matching the logs (TAR = 1.85, 1.90, 1.33, 1.20), then recheck the figure itself. I edited no files and did not compile the paper.

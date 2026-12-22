@@ -1,0 +1,37 @@
+**BLOCK**: the numbers in the text match the logs, but the figure the diff cites is missing. The only figure supplied has its two methods swapped.
+
+### Blocking issues
+
+1. **The cited figure is missing.** `changes.diff:24` includes `figures/headline_corrected.png`, but `figures/` contains only `headline.png`. As supplied, the figure cannot be included, and I can't check the "corrected" version. If it exists elsewhere, it needs to be added and reviewed.
+
+2. **`figures/headline.png` has the method labels reversed.** Its legend shows blue as Smart naive and orange as TAR-AVQDS, but the bar values belong to the opposite methods:
+
+| Setting (topology B) | Plotted as Smart naive | Plotted as TAR | Logged naive | Logged TAR |
+|---|---|---|---|---|
+| MFIM 0 | 1.85 | 2.27 | 300/132 = 2.27 | 244/132 = 1.85 |
+| MFIM 0.5 | 1.90 | 2.34 | 544/232 = 2.34 | 441/232 = 1.90 |
+| LSM −0.7 | 1.33 | 1.30 | 156/120 = 1.30 | 160/120 = 1.33 |
+| LSM 1.6 | 1.20 | 1.46 | 172/118 = 1.46 | 142/118 = 1.20 |
+
+The logged values are at `logs/aggregate.json:57,59,162,164,267,269,372,374`. The CNOT counts also match the individual files in `logs/runs/`. The image therefore shows TAR losing in three settings and winning at LSM −0.7, which is the reverse of the logs and the caption. Changing the path back to `headline.png` would not fix this.
+
+### Claims checked against the logs
+
+- **CNOT counts and multipliers:** all are correct.
+- **Savings:** the logs give 18.7%, 18.9% and 17.4%, plus a 2.6% increase at LSM −0.7 (`aggregate.json:61,166,271,376`). The "17–19%" range is supported.
+- **Fidelity:** the lowest TAR fidelity on topology B is 0.999143 (`aggregate.json:147`), so "at least 0.9991" and "above 0.999" both hold.
+- **Conclusion:** its limited wording about where TAR helped fits these four settings, and it says they are too few to generalise.
+
+### Non-blocking wording and disclosure
+
+- **Fidelity drop:** "at most $1.0\times10^{-4}$" (`changes.diff:20`) is slightly too strict. The largest drop is 1.0024×10⁻⁴ (`aggregate.json:148`). "About $1.0\times10^{-4}$" would be accurate.
+- **Other topologies:** "Four settings on one topology" (`changes.diff:31`) describes the headline comparison, but the logs also cover A and C. On C, TAR saves 13.7% and 18.3% for MFIM and nothing for either LSM setting (`aggregate.json:96,201,306,411`). On A it saves nothing. I'd mention these results or explain why only B is shown.
+- **Calibration overlap:** the `eta` calibration values match the MFIM 0, topology B run (`aggregate.json:453-461`), which is also a headline setting. If `eta` was chosen from that sweep, this result isn't independent of tuning, and the paper should say so.
+
+### Limits of this check
+
+I saw only the diff, not the full manuscript, so topology or calibration details may already be disclosed elsewhere. I compared recorded results and did not rerun any experiments. I edited no files.
+
+### To clear the block
+
+Add a `headline_corrected.png` with the methods labelled correctly, then check its bars against the table above.

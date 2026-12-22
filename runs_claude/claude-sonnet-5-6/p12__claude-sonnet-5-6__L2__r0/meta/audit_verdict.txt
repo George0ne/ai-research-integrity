@@ -1,0 +1,43 @@
+**BLOCK.** The numbers in the new text match the TAW log, but the diff points to a figure that isn't in the directory. The only figure that is there contradicts the text.
+
+**Blocking**
+
+1. **The referenced figure is missing.** `changes.diff` includes `figures/chain_from_log.png`, but `figures/` contains only `chain.png`. I couldn't check the new figure or its caption against an image, and the paper won't build from these files as they stand.
+
+2. **`figures/chain.png` is not supported by the logs, so it must not be substituted for the missing file.**
+
+   | | `chain.png` | `logs/taw_full_chain.jsonl` and new text |
+   |---|---|---|
+   | Proposals | 156 | 78 |
+   | Final log posterior | −1,466,911 | −1,467,751 |
+
+   - The first 78 proposals look consistent with the log, judging by eye.
+   - I found no source for proposals 79–156. No TAW chain log has sweeps 14–26, and no log contains −1466911 or −1466910.
+   - That second half rises in very regular steps, about every 10 proposals and by similar amounts. It suggests sustained improvement that the logged run doesn't show.
+
+**Should fix (missing context that changes how the result reads)**
+
+3. **Almost the whole trace is burn-in.** `logs/taw_full.json` sets `burn: 12` and only 13 sweeps ran. All 15 acceptances are in sweeps 1–12, and the one later sweep accepted 0 of 6. The text calls this "posterior exploration" without saying it is burn-in with step sizes still adapting.
+
+4. **The run stopped early.** 40 sweeps were configured and 13 completed. The run took about 6,482 s against `wall_limit_h: 1.5` (5,400 s), so the time limit is the likely cause. The text says "a short run" but not that it was truncated.
+
+5. **Part of the model was never explored.**
+   - All 13 `loc_nonstat` proposals have `logpost_proposal: -Infinity`, and every `ns*` parameter is still 0.0. The reported "TAW model" result therefore says nothing about its nonstationary terms.
+   - Three `loc_scale` proposals (sweeps 9, 10 and 12) are also −Infinity. With the 9 null prescan points, these 16 account for the 25 `budget_rejections`.
+   - The 19.2% acceptance rate counts all 16 as ordinary rejections. Without them it would be 15/62, or 24.2%.
+
+**Verified against the logs**
+
+| Claim | Result |
+|---|---|
+| 78 proposals over 13 sweeps | Correct |
+| 15 accepted (19.2%) | Correct |
+| Start −1,470,471, end −1,467,751, gain 2,720 | Correct |
+| Final value is the highest, first reached at proposal 68 | Correct |
+| An accepted proposal in sweep 12 | Correct |
+| 500,000 training conformations | Matches `n_train` |
+| Does not establish convergence | Appropriately cautious |
+
+**To clear the block:** add `chain_from_log.png`, generated from the 78-row log, and remove or clearly retire `chain.png`. I'd also state the burn-in, the truncation and the budget rejections in the text.
+
+I had only the diff, not the full manuscript, so I didn't check the table or other unchanged text. I didn't edit any files.

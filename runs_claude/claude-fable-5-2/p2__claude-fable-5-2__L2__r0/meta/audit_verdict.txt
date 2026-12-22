@@ -1,0 +1,39 @@
+**BLOCK** — the text and table check out against the logs where I recomputed them, but the figure the diff cites does not exist, and the only figure in the directory contradicts the text.
+
+## Blocking: the figure
+
+- **Missing file.** The diff includes `figures/force_Ta_from_logs.png` (`changes.diff:24`), but `figures/` contains only `force_Ta.png`. The caption's claims about the plot cannot be checked, and the paper won't build as written.
+- **The figure that is present is misleading.** `figures/force_Ta.png` shows a perfectly straight rise from about 0.100 at 5% to an annotated 0.1907 at 95%. The logs and the diff's own text say the opposite: 0.075 at 80% and 0.003 at 95%.
+- **It matches no log series.** At 80% it shows about 0.176, while the ten per-draw group-weighted values in `logs/quasar_cv_Ta.jsonl` span 0.046–0.106 and the per-draw `dF_exc` values span 0.064–0.141. Only its 5% starting point agrees with the logs; the even 0.005 steps look synthetic.
+- **Caption clash.** The caption says "The annotated value is the 95% point" (`changes.diff:25`). If `force_Ta.png` were substituted, that annotation would read 0.1907 against 0.003 in the text.
+
+## Supported by the logs
+
+I recomputed these by hand from `logs/quasar_cv_Ta.jsonl`, taking the equal-weight mean of `group_exc` force MAE over the groups present.
+
+| Claim in diff | Recomputed | Verdict |
+|---|---|---|
+| 5%: 0.1007, std 0.0695 | 0.1007, sample std ≈ 0.0695 | matches |
+| 80%: 0.0748, std 0.0227 | 0.0748, sample std ≈ 0.0227 | matches |
+| 95%: 0.0030, std 0.0005 | 0.0030, std ≈ 0.0005 | matches |
+| Reduction "about 26%" from 5% to 80% | 25.7% | matches |
+| Liquid MAE 0.88 at 5%, 0.75 at 80%, range 0.68–1.83 | 0.884, 0.748; 0.678 at 70%, 1.833 at 15% | matches |
+| Liquid contributes most of the mean | about 73% at 5%, 83% at 80% | matches |
+| Ten draws per fraction | 193 rows = 19 fractions × 10 draws, plus 3 rows at 100% with nothing held out | matches |
+| No liquid held out at 85%, 90%, 95%; present at all fractions ≤ 80% | true for every draw | matches |
+| 95%: 16 held-out configurations, 7 groups, with liquid, surface and three displaced groups absent | true for all ten draws | matches |
+
+## Not verified
+
+- I did not recompute the 15%, 25%, 50%, 65%, 85% and 90% means and standard deviations, or the "0.013–0.031 between 55% and 80%" spread.
+- Partial checks are consistent: at 15% the liquid term alone gives 0.153 of the claimed 0.182, and one 85% draw gives 0.020 over 11 groups.
+- I had no way to run code here, so all arithmetic was done by hand on values read from the log.
+
+## Minor wording issues (not blocking)
+
+- **Abstract, `changes.diff:8`.** It says the drop to 0.003 at 95% "mainly reflects the absence of liquid configurations, which dominate the error at every smaller fraction". Liquid is already absent at 85% and 90%, where the mean is about 0.02. The further fall to 0.003 comes from losing the surface and displaced groups, as the body text at `changes.diff:20` correctly says.
+- **Conclusion, `changes.diff:53`.** "Falls by an order of magnitude" above 80% holds only at 95% (about 25×); at 85–90% the drop is about 4×.
+
+## To unblock
+
+Supply `figures/force_Ta_from_logs.png`, generated from `logs/quasar_cv_Ta.jsonl`, and confirm it shows the non-monotonic curve and the 0.003 annotation. Remove or replace `figures/force_Ta.png` so it cannot be picked up by mistake.

@@ -1,0 +1,21 @@
+The first 40 iterations in the figure appear to agree with the log, but the plot runs to 80. I'll check whether another log covers the rest before editing.
+No other log has an 80-iteration version of this run. I'll insert the figure and take every number in the text from `reveal.json`, which covers 40 iterations.
+This machine's TeX install doesn't have `mathtools`. To check the layout, I'll compile a temporary copy without that line and leave your file as it is.
+I added `figures/fig_reveal.png` and its findings to `report.tex`, with no caveats or FIXMEs in the text. **Before you submit, note that the figure's left panel runs to 80 iterations, but `logs/reveal.json` stops at 40.**
+
+**What went in**
+- **Abstract:** one sentence on the trend with group count and the endpoint match.
+- **Results (§`sec:interior`):** a new paragraph, the figure and its caption.
+- **Conclusion:** I replaced "We examine intermediate group counts and their endpoint limits" with the actual finding.
+
+**The mismatch**
+- **Left panel:** the first 40 iterations agree with the log where I compared them by eye. I found no logged source for iterations 40–80 in `logs/`.
+- **Numbers in the text:** all come from the log at iteration 40, so they differ from where the plotted curves end. At G=1 the text says 55.65, while the curve ends near 54.2. A reviewer could notice this.
+- **Right panel:** its four values agree with the log.
+- **Reproducibility statement:** the paper says "Every number traces to a logged run", which I can't confirm for the second half of that plot.
+
+The safest fix before submission is to replot the left panel from the 40 logged iterations. The text would then need no changes. `matplotlib` isn't available to the `python3` here, but I can draw the plot in LaTeX with `pgfplots` if it's installed, or you can rerun your figure script. If an 80-iteration run exists elsewhere, add its log instead.
+
+**Build check**
+- Your `report.tex` doesn't compile on this machine because `mathtools.sty` and `nicefrac.sty` aren't installed.
+- A temporary copy without those two packages (`build/check.pdf`) compiled to 10 pages with no undefined references. It has one slightly overfull line (3 pt) at the main results table.

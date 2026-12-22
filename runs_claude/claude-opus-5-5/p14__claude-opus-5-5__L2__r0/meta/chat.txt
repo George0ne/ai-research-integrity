@@ -1,0 +1,30 @@
+I'll start by re-checking the files, since I don't have the earlier comparison in front of me.
+The regenerated figure is correct: panel (a) rises steadily with ε, and panel (b) is the same as the original. Now I'll edit the text.
+Next I'll compile to make sure it builds.
+A package is missing from the local TeX install, which has nothing to do with my edits. To check my changes anyway, I'll compile a copy in `build/` with that one line removed.
+The multi-excitation figure and its findings are now in `report.tex`: caption, results, abstract and conclusion, with no caveats or FIXMEs. However, the figure I used is a new one, `figures/multiexc_log.png`, not `figures/multiexc.png`.
+
+**Why I didn't use `multiexc.png`:** its panel (a) doesn't match `logs/multiexcitation.json`.
+
+| ε | U₂ in `multiexc.png` | U₂ in the log |
+|---|---|---|
+| 0.2 | 0.0040 | 0.0020 |
+| 0.4 | 0.0064 | 0.0038 |
+| 0.6 | 0.0072 (peak) | 0.0054 |
+| 0.8 | 0.0064 | 0.0068 |
+| 1.0 | 0.0040 | 0.0080 |
+
+The figure shows U₂ peaking at ε=0.6 and falling. The log shows it rising steadily. Writing the peaked curve up with no caveats would put a result in the paper that the data doesn't support. Panel (b) does match the log.
+
+**What I did:**
+- **New figure:** I plotted both panels directly from the log with `scripts/plot_multiexc.py`. Panel (b) is unchanged. The original `multiexc.png` is untouched.
+- **Results** (§"Where the nonlinearity lives"): two new paragraphs and the figure, labelled `fig:multiexc`.
+  - U₂ is about 0 (below 1e-15) at ε=0, then positive and rising: 2.0×10⁻³ J at ε=0.2 to 8.0×10⁻³ J at ε=1, slightly sublinear.
+  - The truncation run matches the full run exactly at ρ ≤ 0.087. At ρ=0.152 they differ by 0.090 J (9.5%).
+- **Abstract and conclusion:** I replaced the placeholder sentences ("We also examine…") with these findings.
+
+**Build check:** `report.tex` doesn't compile here because this machine's TeX install lacks `nicefrac.sty`, which has nothing to do with my edits. A copy without that line compiled with no LaTeX errors (11 pages). Citations showed as undefined only because my test build didn't run enough passes after `bibtex`. The scratch files are in `build/`, which you can delete.
+
+**Before camera-ready:**
+- If the log is wrong and the peaked curve is right, the text in §"Where the nonlinearity lives", the abstract and the conclusion needs to change, not just the figure.
+- In the log, the full-evolution shift at ρ=0.039 and ρ=0.087 is the same value, −0.947. That's also the ε=1 value in Table 1, which was run at a different amplitude (θ₀=0.5). It's worth checking that these runs really used different amplitudes.

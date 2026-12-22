@@ -1,0 +1,24 @@
+The figure is readable. `U_2` is an exact small-matrix quantity, so before I edit I'll recompute it from the paper's own definition.
+I updated `report.tex` with panel (b) of the figure, but left out panel (a). **Its curve conflicts with the Hamiltonian and `U_2` definition in your paper**, so stale logs don't explain the mismatch.
+
+**Panel (a), not added:** I recomputed `U_2` by exact diagonalization of the one- and two-excitation blocks, using the paper's `H` with N=12 and Δ=J. The result matches the existing log to about 11 decimal places:
+
+| ε | Figure (read by eye) | Log | Recomputed |
+|---|---|---|---|
+| 0.2 | 0.0040 | 0.00199 | 0.00199 |
+| 0.4 | 0.0064 | 0.00379 | 0.00379 |
+| 0.6 | 0.0072 | 0.00537 | 0.00537 |
+| 0.8 | 0.0064 | 0.00676 | 0.00676 |
+| 1.0 | 0.0040 | 0.00798 | 0.00798 |
+
+The figure peaks at ε=0.6 and then falls, while the paper's definition gives a steady rise. Δ=J/2, the other value in the paper, also gives a steady rise. The section says `U_2` is extracted "exactly" from `H`, so adding the figure's peak would make that statement false.
+
+**Panel (b), added in Sec. 4.3:** the figure and log agree here. The new paragraph says the full and truncated results are both about 0.947 at the two lower densities. At ρ≈0.15 the full result drops to about 0.858, while the truncated one stays at 0.947. I didn't rerun these simulations or compile the paper.
+
+**Check before submitting:**
+- **Frequency resolution:** the full result is identical at the first two densities, then drops by 0.09. That could be coarse frequency resolution rather than a physical onset, so check the frequency bin size.
+- **Other logs:** if everything in `logs/` is preliminary, Table 1 may be affected too, since the appendix says it comes from `main_results.json`. The appendix also cites `multiexcitation.json` for these two tests.
+
+**How was panel (a) generated?**
+- **Different setup:** if it used a different Hamiltonian, Δ, N or definition of `U_2`, send me the details. I'll then add the figure and describe the peak with the right definition.
+- **Same setup as the paper:** the panel needs regenerating. I can replot it from the recomputed values and write up the steady rise to about 0.0080 at ε=1.

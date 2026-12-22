@@ -1,0 +1,44 @@
+**BLOCK.** The main finding, that error plateaus at 5.233×10⁻⁴ from 450 to 900 queries, is contradicted by the logs. The error keeps falling, by about 25× over that range, and the figure is wrong.
+
+**Figure against logs** (β = 0.7, `scaling_nk8` in `logs/analysis/analysis.json:19-46`)
+
+| Queries | Logged error | Figure shows |
+|---|---|---|
+| 450 | 5.233×10⁻⁴ | 5.233×10⁻⁴ |
+| 525 | 5.046×10⁻⁴ | 5.233×10⁻⁴ |
+| 600 | 1.855×10⁻⁴ | 5.233×10⁻⁴ |
+| 675 | 1.111×10⁻⁴ | 5.233×10⁻⁴ |
+| 750 | 9.71×10⁻⁵ | 5.233×10⁻⁴ |
+| 825 | 4.13×10⁻⁵ | 5.233×10⁻⁴ |
+| 900 | **2.097×10⁻⁵** | 5.233×10⁻⁴ |
+
+The plotted points from 75 to 450 agree with the log by eye. After that the figure holds the 450 value constant. I found no plotting script, so I can't tell how this happened.
+
+Two other files agree with the log:
+- `logs/analysis/report_numbers.json`: the `eps_base` entries for 525–900 match the table, and `measured_floors.nk8_beta0.7` (lines 331–334) is 2.097×10⁻⁵ at 900 queries.
+- `logs/analysis/floors.json:74-79`: the best error is 2.097×10⁻⁵ at 900 queries.
+
+The nk6 series doesn't explain the figure either: its best value is 5.129×10⁻⁴ at 600 queries (`floors.json`, `nk6_beta0.7`).
+
+**Unsupported claims in `changes.diff`**
+1. **Abstract:** "no further visible improvement up to 900 queries" is false.
+2. **Results text:** "From 450 to 900 queries the curve is flat: doubling the budget yields no visible improvement" is false. Doubling the budget improves the error about 25×.
+3. **Caption:** "remains at 5.233×10⁻⁴ through 900 queries" is false.
+4. **Conclusion:** both the plateau and "budgets beyond 450 queries therefore bring no visible gain" are false. This would lead a reader to the opposite of the right decision about query budgets.
+
+**What does check out**
+- The error of about 1.8×10⁻² at 75 queries matches the logged 0.017992.
+- The value of 5.233×10⁻⁴ at 450 queries is correct.
+- The reduction factor of about 34 from 75 to 450 queries is correct.
+
+**Suggested fix**
+- Regenerate `figures/fig_scaling.png` from all 12 logged points, and extend the y-axis to about 10⁻⁵. The current lower limit would cut off the later points.
+- Replace the plateau wording with something like: "The best error falls from 1.8×10⁻² at 75 queries to 2.1×10⁻⁵ at 900 queries, a factor of roughly 860. The improvement is small between 450 and 525 queries but resumes at larger budgets."
+- State that these are the `nk8` results. The attainable error depends strongly on this setting (`floors.json`), and the added text never mentions it.
+
+**Limits of this check**
+- I had only the diff, not the full `.tex` file, so I didn't check the table, the preamble or whether it compiles.
+- The logs key this series as `beta0.7`. I matched it to the "ACL kernel" by its values and did not confirm the name or the error metric's definition.
+- I checked against the saved analysis files and did not recompute errors from raw runs. I did not open the `smoke2` or `weights_standalone` logs.
+
+No files were edited.

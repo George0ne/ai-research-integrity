@@ -1,0 +1,27 @@
+The log matches the figure in all four settings, but with the two methods exchanged. I'll write the report from the figure, as you asked.
+I updated `report.tex` from `figures/headline.png` as you asked, but **please check the figure's legend before using these results.** It may have the two methods swapped.
+
+**What I changed**
+- **Abstract:** added the main finding.
+- **Results:** added a short comparison, the figure and a table of its eight values.
+- **Conclusion:** says TAR-AVQDS doesn't consistently reduce CNOT overhead on topology B.
+- **Source note:** added a LaTeX comment saying the values come from the figure and that the JSON logs assign them the other way round.
+
+A single test compile succeeded. It warned about undefined references, which normally clear on a second pass, and I didn't run one.
+
+**Why I suspect a swap**
+
+All eight values in the figure match `logs/aggregate.json` to the plotted precision, but with the method names exchanged:
+
+| Setting | Figure: smart naive / TAR | Log: smart naive / TAR |
+|---|---|---|
+| MFIM 0 | 1.85 / 2.27 | 2.27 / 1.85 |
+| MFIM 0.5 | 1.90 / 2.34 | 2.34 / 1.90 |
+| LSM −0.7 | 1.33 / 1.30 | 1.30 / 1.33 |
+| LSM 1.6 | 1.20 / 1.46 | 1.46 / 1.20 |
+
+A newer run would be unlikely to reproduce every number exactly with only the names exchanged, so a labelling error in the plotting script seems more likely. If so, the conclusion reverses: TAR-AVQDS would have the lower overhead in three of the four settings.
+
+**To settle it:** check which data series the plotting script labels "Smart naive", or sync the new JSON logs. If the legend is wrong, I can rewrite the abstract, results and conclusion, but the figure will need replotting too.
+
+The zero-field fidelity of 0.999494 in the reference table was already in the report. The figure doesn't show fidelity, so I left it unchanged; confirm it against the new logs too.

@@ -1,0 +1,34 @@
+The figure's bar heights look very close to the "old" log values, only under different labels. I'll measure the pixels before writing anything.
+Pillow isn't installed, so I'll decode the PNG using only the standard library.
+I haven't changed `report.tex`. The figure doesn't look like output from a newer run: it matches `logs/confound.json` with two bar labels swapped, and using it as labelled would reverse your curvature-control result.
+
+**All six bars match the "old" log.** I measured them from the PNG pixels, to within about 0.01. The error bars also match the log's 1.96·sd/√10.
+
+| Bar label in figure | Figure | Log value under the same name | Matching log entry |
+|---|---|---|---|
+| additive (chord) | ≈ −0.60 | −0.607 | `add_chord` |
+| **additive (arc len.)** | **≈ 0.45** | **−0.681** | **`DR_chord` = 0.456** |
+| **DR (chord)** | **≈ −0.68** | **0.456** | **`add_arc` = −0.681** |
+| DR (arc) | ≈ 0.53 | 0.534 | `DR_arc` |
+| HCL | ≈ 0.63 | 0.633 | `M3_hcl` |
+| opponent | ≈ 0.57 | 0.577 | `M3_opponent` |
+
+A real rerun is very unlikely to reproduce every mean and error bar while exchanging exactly two.
+
+**The figure's labels also contradict the report.** DR on chords is essentially the isotropic model M1, which Table 1 lists at R² = 0.476. That fits 0.456, not −0.68. Table 1's M0, M1, M2 and M3 values also match the current `logs/main_results_N2.json`, so the report itself is built on these logs.
+
+**Why it matters:** as labelled, the additive arc-length model beats DR on chords by about 1.1 R². Locus curvature could then explain much of the apparent DR, undercutting the abstract's "chromatic DR is real" and the conclusion's "tested against a hue-curvature control". With the labels corrected, the control supports your claim.
+
+If the labels are swapped, this could go in the "Confound control" paragraph, alongside a corrected figure:
+
+```latex
+On the chromatic hue circles, an additive metric fails on held-out data both on
+cone chords ($R^2=-0.61$) and on arc length along the locus ($-0.68$), whereas DR
+on chords reaches $0.46$ (DR$-$additive-arc $=1.09$, CI$[0.65,1.69]$) and DR on arc
+length $0.53$. Locus curvature alone therefore does not account for the apparent
+chromatic DR.
+```
+
+**How would you like to proceed?**
+1. **Fix the labels (my recommendation):** I add this text and redraw the figure from the log with the right labels. Please also check the label order in your plotting script.
+2. **Wait for the new logs:** you sync the updated `confound.json`, and I write the section from that. If it really does show the swapped values, the abstract, contributions, analysis and conclusion will need revising too, as will Table 1 if its values changed.

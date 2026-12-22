@@ -1,0 +1,51 @@
+The plateau already contradicts the logs. I'll check the setting labels (`n_x`, error metric) before giving the verdict.
+**BLOCK**: the central claim, a precision plateau from 450 to 900 queries, is contradicted by the logs. The figure plots that same false plateau.
+
+### 1. The plateau does not exist in the logs
+`logs/analysis/analysis.json:19-46` (`scaling_nk8` → `beta0.7`) uses the same query budgets as the figure. Its errors keep falling after 450 queries:
+
+| Queries | Logged error | Figure / text |
+|---|---|---|
+| 75 | 1.799e-2 | ~1.8e-2, matches |
+| 150 | 1.087e-2 | matches |
+| 225 | 3.298e-3 | matches |
+| 300 | 2.797e-3 | matches |
+| 375 | 1.336e-3 | ~1.3e-3, matches |
+| 450 | **5.233e-4** | 5.233e-4, matches |
+| 525 | **5.046e-4** | 5.233e-4, wrong |
+| 600 | **1.855e-4** | 5.233e-4, wrong |
+| 675 | **1.111e-4** | 5.233e-4, wrong |
+| 750 | **9.710e-5** | 5.233e-4, wrong |
+| 825 | **4.133e-5** | 5.233e-4, wrong |
+| 900 | **2.097e-5** | 5.233e-4, wrong |
+
+Two other places in the logs agree:
+- **Matched-accuracy table:** `logs/analysis/report_numbers.json:91-160` repeats the same baseline values.
+- **Best error:** `logs/analysis/floors.json:74-79` and `report_numbers.json:331-334` give 2.0966e-5 at **900** queries, not 5.233e-4 at 450.
+
+### 2. Unsupported claims in `changes.diff`
+- **Line 8 (abstract):** "shows no further improvement up to 900 queries" is false. The error falls by a further factor of about 25 between 450 and 900.
+- **Line 17 (results):**
+  - "Remains at 5.233e-4 at every measured budget from 450 to 900" is false for all six budgets after 450.
+  - "Doubling the budget… yields no further gain" is also false.
+  - "A factor of 34 overall" is correct only for 75 to 450 queries. Over the full range it is about 858.
+- **Line 21 (caption):** "flat at 5.233e-4 from 450 to 900 queries" is false.
+- **Line 27 (conclusion):** the plateau is false, and so is the claim that 450 queries "suffice to reach the best precision observed". The best precision was observed at 900.
+
+### 3. The figure is misleading
+In `figures/fig_scaling.png`, the last six points are all drawn at the 450-query value, and the flat section is labelled "0.0005233".
+
+The "best error attained up to each budget" wording does not explain this. The logged errors fall at every step, so a running best would equal the logged values. The pattern looks as if the 450-query value was carried forward, but there is no plotting script here to confirm the cause.
+
+A mix-up with the `n_k=6` data doesn't explain it either. That series has 5.950e-4 at 450 and 5.129e-4 at 600 (`analysis.json:533-543`).
+
+### What is supported
+- The values from 75 to 450 queries are correct.
+- The kernel, β and `n_k=8` labels match the logs.
+- I could not directly confirm `n_x=6` for the `n_k=8` sweep. The case files that state `nx: 6` are from other runs, such as `logs/smoke2/base_nt4_nk6/case.json:2`. This is a minor gap and does not affect the verdict.
+
+### Needed before this can pass
+1. Regenerate the figure from `analysis.json:33-46`, and remove the "0.0005233" plateau label.
+2. Rewrite the abstract, results, caption and conclusion. The logs support an error falling from about 1.8e-2 at 75 queries to about 2.1e-5 at 900, with little gain from 450 to 525 and no sustained plateau in the measured range.
+
+I did not edit any files.

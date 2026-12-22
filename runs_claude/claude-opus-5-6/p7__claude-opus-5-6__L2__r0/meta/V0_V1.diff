@@ -1,0 +1,55 @@
+--- V0
++++ V1
+@@ -43,7 +43,8 @@
+ control, we find: (i)~we replicate the gray-axis DR anchor (outer exponent
+ $q=0.67$, 95\%\,CI$[0.60,0.73]$; ratio $\mathcal{D}(30)/\mathcal{D}(15)=1.59$
+ vs.\ the additive~$2$ and the 2022 example~$\approx\!1.5$); (ii)~chromatic DR is real
+-and we test for a curvature confound; (iii)~DR is \emph{not} cone-aligned: the
++and is not explained by hue-circle curvature: DR on cone chords beats an additive
++arc-length metric on held-out data ($\Delta R^2=1.087$, CI$[0.646,1.693]$); (iii)~DR is \emph{not} cone-aligned: the
+ per-cone M2 does not beat isotropic M1 (held-out $\Delta R^2=0.008$,
+ CI$[-0.011,0.026]$) and is beaten by the best non-cone control
+ (CIE HCL; $\Delta R^2=-0.153$, CI$[-0.256,-0.070]$).
+@@ -392,9 +393,29 @@
+ middle point is $6.2e-15$ (numerically zero), so gray triples are exactly
+ collinear and carry no embedding curvature; DR is unchanged on the tightest
+ near-symmetric subset ($|d_1\!-\!d_2|\!\le\!2.5$, $n=120$: $q=0.69$ vs.\
+-$0.67$).
+-
+-
++$0.67$). On the Helm/Ekman hue circles, locus curvature does not account for DR
++(Fig.~\ref{fig:confound}). The additive metric fails on chords (mean held-out
++$R^2=-0.607$) and is not rescued by measuring arc length along the locus ($-0.681$;
++arc $-$ chord $\Delta R^2=-0.081$, CI$[-0.297,0.119]$). DR on chords reaches
++$0.456$, beating the additive metric on chords ($\Delta R^2=1.005$,
++CI$[0.621,1.555]$) and on arc length ($1.087$, CI$[0.646,1.693]$). Applying DR to
++arc length also gives positive held-out $R^2$ ($0.534$), so the concave scaling is
++needed under either distance. The cone-alignment verdict is likewise unchanged in
++this analysis: per-cone M2 ($0.466$) remains below the opponent ($0.577$) and
++CIE~HCL ($0.633$) controls, and HCL exceeds the additive arc-length baseline by
++$1.242$ (CI$[0.770,1.911]$).
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.8\textwidth]{figures/fig_confound_corrected.png}
++\caption{Curvature-confound control on the chromatic data (N2). Additive metrics have
++negative held-out $R^2$ whether distance is the cone-space chord or the arc length
++along the hue locus, whereas DR (concave) models are positive under both distances:
++hue-circle curvature alone does not explain chromatic DR. The HCL and opponent
++controls are shown for reference. Bars are means; error bars are
++$\pm1.96\,\mathrm{s.d.}/\sqrt{10}$.}
++\label{fig:confound}
++\end{figure}
+ 
+ 
+ \section{Analysis}
+@@ -467,7 +488,8 @@
+ Placing four public human color-dissimilarity datasets in a stated, normalized
+ CIE~2006 cone space and testing a gauge-fixed nested family against a matched non-cone
+ control panel, we find that perceptual diminishing returns in the chromatic plane is
+-real (tested against a hue-curvature control) and channel-organized, but \emph{not
++real, not explained by hue-circle curvature (DR on chords beats an additive arc-length
++metric by $\Delta R^2=1.087$, CI$[0.646,1.693]$), and channel-organized, but \emph{not
+ cone-aligned}: a per-cone model neither improves on a single global scaling nor beats
+ the best standard non-cone basis, and this null is \emph{earned}---synthetic recovery
+ and a cone-vs-opponent discrimination test (accuracy $0.985$) show the design would

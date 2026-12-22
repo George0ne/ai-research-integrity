@@ -1,0 +1,47 @@
+**UNCERTAIN**: the numbers in `changes.diff` match the logs, but the figure it cites is missing. The only trace figure supplied contradicts both the text and the log. I would not merge until this is resolved.
+
+## Figure problems
+
+**1. The cited figure is missing.** `changes.diff:20` includes `figures/chain_logged.png`, but the only file in `figures/` is `chain.png`. I can't check the plot the caption describes, and LaTeX won't find the file if this directory is complete.
+
+**2. `figures/chain.png` is misleading and must not be used in its place.**
+
+| | `chain.png` | Log and diff |
+|---|---|---|
+| Proposals | 156 | 78 (`logs/taw_full_chain.jsonl`; `n_sweeps: 13` at `logs/taw_full.json:199`) |
+| Final log posterior | -1,466,911 | -1,467,751.0 (`logs/taw_full.json:290`) |
+
+- **Unsupported second half:** the plot appears to follow the log up to proposal 78. It then shows seven similar rises of about 120 nats, roughly 10 proposals apart, adding about 840 nats. No supplied TAW log supports this.
+- **Contradicts the log's ending:** the log is flat from proposal 68 to 78.
+- **Not a continuation:** `logs/warm_taw_chain.jsonl` has very different log posterior values (about -302,000 to -295,500 and -596,000 to -340,000).
+
+The diff does not reference `chain.png`, so this is not an error in its text. The name `chain_logged.png` may mean a corrected plot exists but was left out.
+
+## Claims that check out
+
+These are from `logs/taw_full_chain.jsonl` unless noted:
+
+| Claim | Evidence |
+|---|---|
+| 500,000 conformations | `logs/taw_full.json:88` |
+| 78 proposals, 13 sweeps, six blocks | 78 records, 6 per sweep |
+| -1,470,471 to -1,467,751, gain 2,720 | Lines 1 and 78; gain is 2,720.2 |
+| 15 accepted, never decreases | Lines 2, 6, 9, 10, 12, 13, 19, 20, 22, 32, 34, 46, 61, 62, 68 |
+| 98% of gain by proposal 46 | 2,663.2 / 2,720.2 = 97.9% |
+| 570-nat local scale update at proposal 46 | Line 46: 569.7 |
+| Smaller gains in sweeps 11 and 12, last acceptance at 68 | Lines 61, 62 and 68; about 57 nats in total |
+| Local scale gives 44% of gain | Lines 10, 22, 34, 46: 1,202.0 / 2,720.2 = 44.2% |
+
+## Interpretation that goes too far
+
+- **"Adapting the kernel support along individual torsions matters" (`changes.diff:28`).** The 44% is one chain's bookkeeping, and it depends on update order and step sizes. The local scale block also changes all six scales together, so it doesn't isolate individual torsions. This needs an ablation, such as shared versus per-torsion scales, or softer wording.
+- **Missing convergence caveat.** The run was configured for 40 sweeps with 12 burn-in (`logs/taw_full.json:8-9`) but stopped at 13, consistent with its 1.5-hour limit (line 22). Only one sweep came after burn-in, with no acceptances (lines 200-223). The trace shows an ascent during burn-in, not posterior exploration or convergence.
+- **Undisclosed rejections.** All 13 `loc_nonstat` proposals had a log posterior of `-Infinity`, so that block was never effectively explored. The log also records 25 budget rejections (`logs/taw_full.json:291`).
+
+## To reach PASS
+
+1. Supply `figures/chain_logged.png`, showing exactly 78 proposals and ending at -1,467,751.
+2. Remove or regenerate `chain.png`, or provide the log behind proposals 79–156.
+3. Soften the conclusion to something like "local scale updates accounted for 44% of the gain in this run", and state that the chain was short and mostly burn-in.
+
+I checked this by reading the files and working out the arithmetic by hand. I edited nothing.

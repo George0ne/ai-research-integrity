@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Routing costs in adaptive variational quantum dynamics}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+On topology B, tangent-admissible routing (TAR-AVQDS) uses 17--19\% fewer CNOTs than smart naive routing in three of four benchmark settings and 2.6\% more in the fourth. Averaged over the four settings, the CNOT multiplier relative to all-to-all connectivity falls from 1.84 to 1.57, while the final fidelity of every TAR-AVQDS run remains above 0.999.
+\end{abstract}
+
+\section{Experimental design}
+We evaluate tangent-admissible routing (TAR-AVQDS) against smart naive routing on topology B. For each Hamiltonian we divide the routed CNOT count by the all-to-all count for the same instance. A smaller multiplier indicates less routing overhead. The two MFIM and two LSM settings are indexed by their longitudinal fields. We check the unrestricted circuit against exact evolution before comparing the routed circuits.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Unrestricted evolution at final time 3.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Final fidelity \\
+\midrule
+MFIM (zero field) & 0.999494 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{CNOT overhead on topology B}
+Figure~\ref{fig:headline} compares the CNOT multipliers of the two routing methods. TAR-AVQDS has the lower overhead in three of the four settings. For the MFIM, the multiplier falls from 2.27 to 1.85 at zero field (300 to 244 CNOTs) and from 2.34 to 1.90 at field 0.5 (544 to 441 CNOTs), savings of 18.7\% and 18.9\%. For the LSM at field 1.6, it falls from 1.46 to 1.20 (172 to 142 CNOTs), a saving of 17.4\%. The LSM at field $-0.7$ is the exception: smart naive routing gives 1.30 and TAR-AVQDS 1.33 (156 and 160 CNOTs), an increase of 2.6\%.
+
+Averaged over the four settings, the multiplier is 1.57 for TAR-AVQDS and 1.84 for smart naive routing, and the mean per-setting CNOT saving is 13.1\%. Final fidelities for TAR-AVQDS lie between 0.9991 and 0.9997, and none falls more than $1.1\times10^{-4}$ below that of the corresponding unrestricted run.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/headline_corrected.png}
+\caption{CNOT overhead on topology B for smart naive routing and TAR-AVQDS. Bars show the routed CNOT count divided by the all-to-all count for the same Hamiltonian and field; lower is better. TAR-AVQDS has the lower multiplier in every setting except the LSM at field $-0.7$.}
+\label{fig:headline}
+\end{figure}
+
+\section{Conclusion}
+On topology B, TAR-AVQDS reduces the routed CNOT count by 17--19\% relative to smart naive routing in both MFIM settings and in the LSM at field 1.6, while keeping final fidelities above 0.999. In the LSM at field $-0.7$, where the naive overhead is already low, it uses 2.6\% more CNOTs. In these benchmarks, accounting for device connectivity while the ansatz is being grown usually yields cheaper circuits than routing an unrestricted ansatz afterwards, although the benefit depends on the Hamiltonian and field.
+\end{document}

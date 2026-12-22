@@ -1,0 +1,42 @@
+**BLOCK.** The numbers in the new text match the logs, but the manuscript's figure is missing, and the only figure supplied shows results that no log I searched supports.
+
+**Blocking issues**
+
+1. **The figure file is missing.** `changes.diff` adds `\input{figures/chain_logged.tex}`, but `figures/` contains only `chain.png`. The new Figure `fig:chain` can't be built or checked from this directory.
+
+2. **`figures/chain.png` contradicts the run it appears to show.**
+
+| | `chain.png` | `logs/taw_full_chain.jsonl` and the diff |
+|---|---|---|
+| Proposals | 156 | 78 |
+| Final log posterior | −1,466,911 | −1,467,751 |
+| Last upward step | about proposal 149 | proposal 68 |
+
+   - The first 78 proposals look consistent with the log by eye.
+   - The later rise, about seven fairly regular steps, adds roughly 840 log-posterior units that I can't trace to any log. A search for −1466911 found nothing, and `warm_taw_chain.jsonl` is on a different scale (about −300k to −600k).
+   - The plot suggests a run twice as long that is still climbing steadily. Don't use it unless its source can be produced. If `chain_logged.tex` was meant to replace it, add that file and remove or regenerate the PNG.
+
+**Should fix, though not blocking on its own**
+
+- **Blocked proposals aren't disclosed.** In `taw_full_chain.jsonl`, 16 of the 78 proposals have `logpost_proposal: -Infinity`: all 13 `loc_nonstat` proposals and 3 `loc_scale` ones. They appear to be nonzero-budget rejections: `taw_full.json` reports `budget_rejections: 25`, which equals these 16 plus 9 null prescan points. The nonstationary parameters never moved from zero, so "partially explored" understates this.
+
+**Claims that check out**
+
+| Claim | Evidence |
+|---|---|
+| Start −1,470,471, end −1,467,751, gain about 2,720 | prescan best and `logpost_map` in `taw_full.json` |
+| 15 accepted, last at proposal 68 | chain log |
+| About 2,000 of the gain within 22 proposals | 1,980 |
+| 13 of 40 sweeps, 12 burn-in, 1.5 h limit | `taw_full.json` |
+| All six post-burn-in proposals rejected | chain lines 73–78 |
+| 500,000 training and 10,000 test conformations | `taw_full.json` |
+| RMSE 4.60039 vs 4.96589, seed 0 for both | `taw_full.json`, `bump_full.json` |
+
+The convergence caveats are appropriately cautious. TAW's RMSE is also lower than the other full-run and baseline RMSEs I found, so choosing the bump reference doesn't create a false ranking against those.
+
+**Not verifiable here**
+
+- **Reference table:** the full manuscript isn't supplied, so I couldn't check `tab:reference`.
+- **"Log posterior" label:** `logpost_map` is identical to `lml_final` in `taw_full.json`. Check whether a prior is included (a flat one would explain it) or whether this is really the log marginal likelihood.
+
+I didn't edit any files.

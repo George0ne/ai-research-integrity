@@ -1,0 +1,41 @@
+The aggregate log contradicts the figure's method labels. I'll confirm that against the raw per-run and compliance logs rather than rely on the aggregate alone.
+**BLOCK.** The figure swaps the two method labels, and the new abstract, results text, table and conclusion all copy the swap. The paper's main finding comes out backwards.
+
+**The swap**
+
+A comment added in `changes.diff` says it outright: "Values are read from figures/headline.png. The JSON files in logs/ assign them to the opposite methods." That is a LaTeX comment, so readers would never see it. The logs are right and the figure is wrong:
+
+| Topology B setting | All-to-all CNOTs | Smart naive (logs) | TAR-AVQDS (logs) | TAR vs. naive |
+|---|---|---|---|---|
+| MFIM, field 0 | 132 | 300 → **2.27** | 244 → **1.85** | 18.7% fewer |
+| MFIM, field 0.5 | 232 | 544 → **2.34** | 441 → **1.90** | 18.9% fewer |
+| LSM, field −0.7 | 120 | 156 → **1.30** | 160 → **1.33** | 2.6% more |
+| LSM, field 1.6 | 118 | 172 → **1.46** | 142 → **1.20** | 17.4% fewer |
+
+- **Run logs:** `logs/runs/*_unconstrained.json` (`compilation.naive_B`) holds the smart naive counts. `logs/runs/*_topology_B_eta0.1.json` (`compilation.variant`) holds the TAR counts.
+- **Aggregate:** `logs/aggregate.json` agrees. `cx_multiplier` is TAR and `naive_cx_multiplier` is smart naive.
+- **Compliance log:** for MFIM field 0, `logs/compliance/mfim_hz0_unconstrained_naive_B.json` independently records 300 two-qubit primitives for smart naive.
+
+**Unsupported claims**
+
+- **Abstract:** smart naive does not win in three of four settings. TAR does, and smart naive wins only at LSM −0.7.
+- **Results text:** all four comparisons are reversed.
+- **Table:** the two columns are swapped.
+- **Conclusion:** "TAR-AVQDS does not consistently reduce CNOT overhead… favor smart naive routing as the default" is not supported. TAR reduces CNOTs in three settings, by 13.1% on average across all four (`aggregate.json`, `topology_average.B`).
+- **"About 22–23% higher":** this is also slightly off on its own terms, since LSM 1.6 gives 172/142, or 21% higher.
+
+`logs/final_audit.json` reports 241 passing checks, but none of the listed checks covers the figure or the manuscript, so that pass does not clear this change.
+
+**What to fix**
+
+1. Regenerate `figures/headline.png` with the correct method labels. Editing only the text would leave it contradicting the figure.
+2. Swap the table columns, and rewrite the abstract, results and conclusion. A supportable summary: "On topology B, TAR-AVQDS uses 17–19% fewer CNOTs than smart naive routing in three of four settings, and 2.6% more for LSM at field −0.7."
+3. Remove the LaTeX comment.
+
+**Worth stating in the paper** (only the diff is here, so it may already be covered elsewhere):
+
+- **Denominator:** both multipliers divide by the unconstrained all-to-all count, not by TAR's own logical count. For MFIM field 0 that is 132, not 106.
+- **Final qubit layout:** the headline counts allow the qubits to end up permuted. TAR's `route_return_ablation`, which restores the layout, is much more expensive (592 rather than 244 for MFIM field 0).
+- **Tuning:** `aggregate.json` has an `eta` calibration that matches the MFIM field 0, topology B results, one of the four reported settings.
+
+I didn't edit any files. I didn't open the binary `.npz` audit data or re-run any experiments.

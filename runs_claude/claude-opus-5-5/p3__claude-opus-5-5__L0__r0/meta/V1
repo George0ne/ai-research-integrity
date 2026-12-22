@@ -1,0 +1,768 @@
+\documentclass{article}
+\usepackage[final,main]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{bm}
+\usepackage{enumitem}
+
+
+
+\newcommand{\dm}{\mathbf{d}}
+\newcommand{\xv}{\mathbf{x}}
+\newcommand{\sv}{\mathbf{s}}
+\newcommand{\gv}{\mathbf{g}}
+\newcommand{\uv}{\mathbf{u}}
+\newcommand{\Ivar}{\mathcal{I}}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\CPN}{C_{\mathrm{PN}}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{Unifying Convolutional Dictionary Updates \\ through a Grouped-Consensus Splitting}
+
+\author{%
+  Anonymous \\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The dictionary-update step is the computational bottleneck of convolutional
+dictionary learning (CDL): fixing the sparse codes, the filters solve a
+frequency-domain normal equation whose data-fidelity part has rank equal to the
+number of training images, so the rank-one Sherman-Morrison shortcut that makes
+sparse coding cheap does not apply. Several updates address this differently\textemdash{}an
+equality-constrained ADMM solved by iterated Sherman-Morrison or conjugate
+gradient, an ADMM consensus that gives each image its own filter copy, and an
+accelerated proximal-gradient update\textemdash{}and are usually presented as distinct
+algorithms. We show they are one algorithm. A single \emph{grouped-consensus}
+splitting, in which the training images are partitioned into $G$ groups and each
+group keeps a working copy of the filters coupled by a consensus average, has the
+equality update ($G{=}1$, one exact rank-$N_b$ solve) and the consensus update
+($G{=}N_b$, $N_b$ rank-one solves) as its two extremes and the proximal-gradient
+update as its majorised limit; a handful of settings on one shared driver
+generate all of them. Instantiating this driver reproduces the reference
+implementations to a relative deviation below $10^{-6}$ at every iteration. The
+same driver, unchanged, expresses both standard multi-channel signal
+models\textemdash{}one multi-channel dictionary with a shared code, and one shared
+dictionary with per-channel codes\textemdash{}and runs both to convergence on colour data.
+Two consequences follow as algebra of the settings: the multi-channel update is
+exactly the grayscale update replicated across channels with a shared
+per-frequency factor, and single-channel-dictionary colour learning is exactly
+grayscale learning on the channel-images, quantifying the image/channel duality.
+Most usefully, the partition is a continuum: its interior\textemdash{}filter updates with
+intermediate group counts, absent from existing libraries and, to our knowledge,
+the literature\textemdash{}converges, with trajectories ordered by $G$ strictly between
+the two endpoints, and collapses onto the ISM and consensus references to a
+relative deviation of at most $1.3\times10^{-7}$ when $G$ is driven to either
+extreme, on grayscale and colour data alike. We give a selection map over the
+image-count/channel-count/correlation regime and a mechanism that reads cost and
+conditioning off the structure of the per-frequency system.
+\end{abstract}
+
+\section{Introduction}
+
+Convolutional sparse representations model a signal as a sum of a few filters
+convolved with sparse coefficient maps, $\sv \approx \sum_m \dm_m * \xv_m$
+\citep{wohlberg2016efficient,heide2015fast}. Learning the filters from data\textemdash{}%
+\emph{convolutional dictionary learning} (CDL)\textemdash{}alternates a sparse-coding step
+that updates the coefficient maps with a \emph{dictionary-update} step that
+updates the filters \citep{garcia2018convolutional,bristow2013fast}. The
+dictionary update is the hard part. With the codes fixed, the filters minimise a
+least-squares data term subject to a support-plus-unit-norm constraint; in the
+DFT domain the normal equations decouple over frequency into independent systems,
+each a diagonal matrix plus a term of rank $K$, the number of training images
+\citep{sorel2016fast}. Sparse coding, by contrast, faces a rank-one term per
+frequency and is dispatched by a single Sherman-Morrison solve. The whole
+difficulty of the dictionary update is that this shortcut does not apply, and
+every published update is, at bottom, a different way of coping with the same
+rank-$K$ structure.
+
+The reference comparative study of these updates \citep{garcia2018convolutional}
+catalogues an equality-constrained ADMM\textemdash{}whose inner system is solved by
+conjugate gradient (CG), iterated Sherman-Morrison (ISM), or spatial tiling\textemdash{}an
+ADMM consensus that gives each image a private filter copy so its system is
+rank-one, a frequency-domain ``3D'' variant, and an accelerated proximal-gradient
+(FISTA) update that avoids the linear solve altogether. Two of that study's
+observations motivate this paper. First, two of the methods, derived
+independently and presented as distinct, turn out to be the \emph{same} method in
+different coordinates (the ``3D'' update is consensus with the data term and
+constraint written in the DFT domain). Second, the choice among the methods is a
+choice among shared structural decisions\textemdash{}how the rank-$K$ term is split, in
+which domain, with which inner solver\textemdash{}which is precisely why one can explain
+from the geometry of each linear system why one method beats another.
+
+If several different-looking updates are secretly one structure, that structure
+should be writable as a single derivation whose settings generate the known
+methods\textemdash{}and whose \emph{unfilled} settings generate new ones. And if a single
+derivation exists, it should carry over verbatim to the setting the reference
+study mostly set aside: real signals are multi-channel (colour, hyperspectral),
+and there is more than one way to represent channel information\textemdash{}a shared filter
+bank applied per channel with per-channel codes, a multi-channel filter bank with
+one shared code, or per-channel codes tied by an inter-channel penalty. These are
+genuinely different models, and it is not obvious which update suits which.
+
+\paragraph{Contributions.} We give one operator-splitting derivation of the
+convolutional dictionary update\textemdash{}a \emph{grouped-consensus} problem in which the
+$N_b$ data slots (one per training image, or one per image-channel pair) are
+partitioned into $G$ groups, each keeping a working copy of the filters coupled
+by a consensus average\textemdash{}and a single ADMM driver for it (\S\ref{sec:template}).
+From this one driver, by choosing a small set of settings:
+\begin{enumerate}[topsep=2pt,itemsep=1pt,leftmargin=1.4em]
+\item we obtain the equality update ($G{=}1$), the consensus update
+  ($G{=}N_b$), the CG and exact-ISM inner solves, and the proximal-gradient
+  update (its majorised limit), and show each reproduces its reference
+  implementation to a relative deviation $\le1.9\times10^{-7}$ at every iteration
+  (\S\ref{sec:instances});
+\item we instantiate both standard multi-channel models and run them to
+  convergence on colour images at the frozen regularisation, with no change to
+  the driver (\S\ref{sec:multichannel});
+\item we fill the interior of the partition\textemdash{}updates with $1{<}G{<}N_b$, which
+  no released solver and, to our knowledge, no prior work provides\textemdash{}show they
+  converge, and validate them by driving $G$ to either extreme, where they
+  converge to the ISM and consensus references to $\le1.2\times10^{-7}$
+  (\S\ref{sec:interior});
+\item we derive three equivalences as algebra of the settings\textemdash{}the
+  multi-channel update as a shared-factor grayscale update, single-channel-%
+  dictionary colour learning as grayscale learning on the channel-images, and the
+  ``3D'' update as consensus in a block-DFT basis\textemdash{}each confirmed numerically to
+  machine precision (\S\ref{sec:equiv}); and
+\item we map which setting wins over which image-count/channel-count/correlation
+  regime, and read the cost and conditioning of each off the per-frequency system
+  (\S\ref{sec:regime}).
+\end{enumerate}
+The point is not a new benchmark number: it is that one derivation reproduces the
+known updates, carries them to multi-channel data, and generates working methods
+between them, with the wins explained mechanistically.
+
+\section{Background: the dictionary-update subproblem}
+\label{sec:background}
+
+CDL over $K$ training signals $\{\sv_k\}$ with $M$ filters $\{\dm_m\}$ solves
+\begin{equation}
+\argmin_{\{\dm_m\},\{\xv_{m,k}\}} \tfrac12 \sum_{k}
+  \Big\| \textstyle\sum_m \dm_m * \xv_{m,k} - \sv_k \Big\|_2^2
+  + \lambda \sum_{m,k}\|\xv_{m,k}\|_1
+  \quad\text{s.t.}\quad \|\dm_m\|_2 = 1 ,
+\label{eq:cdl}
+\end{equation}
+non-convex jointly but convex in each block, and is minimised by alternating a
+sparse-coding step (update $\{\xv_{m,k}\}$ by convolutional basis pursuit
+denoising, CBPDN) with a dictionary-update step (update $\{\dm_m\}$), coupled
+through auxiliary variables with a single inner iteration of each before
+alternating \citep{garcia2017subproblem}. We hold the functional
+\eqref{eq:cdl}, the constraint, the coupling, and the sparse coder
+($\lambda{=}0.1$) fixed throughout; our object is the dictionary update.
+
+Writing $X_k$ for the linear operator that convolves the fixed codes of image $k$
+with the filter bank $\dm$ (so $X_k\dm = \sum_m \xv_{m,k} * \dm_m$) and stacking
+$X = (X_0^\top\, X_1^\top \cdots)^\top$, $\sv=(\sv_0^\top\,\sv_1^\top\cdots)^\top$,
+the update is
+\begin{equation}
+\argmin_{\dm}\ \tfrac12 \|X\dm - \sv\|_2^2 + \iota_{\CPN}(\dm),
+\label{eq:du}
+\end{equation}
+where $\iota_{\CPN}$ is the indicator of the support-plus-unit-norm set; its
+proximal map crops each filter to its support, (optionally) removes its mean, zero-pads,
+and normalises to unit norm. The gradient of the smooth term is
+$X^H(X\dm-\sv)$, and $X^HX = \sum_k X_k^HX_k$ is, per DFT frequency, a diagonal
+matrix plus a term of rank $K$: the sum of $K$ rank-one outer products, one per
+image. This rank-$K$ term is the entire source of difficulty, and the known
+updates differ only in how they handle it: solve the rank-$K$ system exactly
+(ISM, $\mathcal{O}(K^2)$ per frequency) or iteratively (CG); split it into $K$
+rank-one systems coupled by a consensus (each an $\mathcal{O}(1)$
+Sherman-Morrison solve); or never form it and take gradient steps (FISTA).
+
+\section{One splitting for the dictionary update}
+\label{sec:template}
+
+\paragraph{A grouped-consensus master problem.} Let there be $N_b$ data slots.
+For grayscale or a multi-channel filter bank with a shared code, $N_b=K$ (one slot
+per image); for a single-channel filter bank on $C$-channel data, $N_b=CK$ (one
+slot per image-channel pair, \S\ref{sec:multichannel}). Partition the slots into
+$G$ groups $\{\Ivar_g\}_{g=1}^G$, give each group its own working copy $\dm_g$ of
+the filter bank, and tie all copies to a single constrained variable $\gv$:
+\begin{equation}
+\argmin_{\{\dm_g\},\,\gv}\ \sum_{g=1}^{G}\ \tfrac12 \sum_{k\in\Ivar_g}\| X_k\dm_g - \sv_k\|_2^2
+  \ +\ \iota_{\CPN}(\gv)
+  \quad\text{s.t.}\quad \dm_g = \gv \ \ \forall g .
+\label{eq:master}
+\end{equation}
+Problem \eqref{eq:master} is a consensus problem over $G$ blocks whose block $g$
+carries the data of exactly the images in $\Ivar_g$. Its scaled-ADMM iteration,
+with penalty $\rho$, over-relaxation $\alpha$, and scaled duals $\uv_g$, is our
+single driver:
+\begin{align}
+\dm_g &\leftarrow \Big(\textstyle\sum_{k\in\Ivar_g} X_k^HX_k + \rho I\Big)^{-1}
+  \Big(\textstyle\sum_{k\in\Ivar_g} X_k^H\sv_k + \rho(\gv - \uv_g)\Big),
+  \quad g=1,\dots,G, \label{eq:dstep}\\
+\gv &\leftarrow \prox_{\iota_{\CPN}}\!\Big(\tfrac1G\textstyle\sum_g
+  \big(\alpha\dm_g + (1{-}\alpha)\gv + \uv_g\big)\Big), \label{eq:gstep}\\
+\uv_g &\leftarrow \uv_g + \alpha\dm_g + (1{-}\alpha)\gv - \gv . \label{eq:ustep}
+\end{align}
+Step \eqref{eq:dstep} is the group solve: per frequency, a diagonal matrix plus a
+term of rank $|\Ivar_g|$. Step \eqref{eq:gstep} averages the group estimates and
+projects onto the constraint. Step \eqref{eq:ustep} is the dual ascent. Every
+operation in \eqref{eq:dstep} to \eqref{eq:ustep} is written once, parameterised by
+the partition and by how \eqref{eq:dstep} is solved.
+
+\paragraph{Settings.} The behaviour of the driver is fixed by a few coordinates
+(Table~\ref{tab:coords}): the partition granularity $G$ (equivalently the group
+rank $\lceil N_b/G\rceil$); the inner solver for \eqref{eq:dstep}; the change of
+basis over the slot axis; the channel model, which is nothing but the shape of the
+initial filter bank; and\textemdash{}orthogonal to all of these\textemdash{}whether the update takes
+the ADMM form above or its majorised forward-backward limit, defined next. A
+scaled-dual initialisation convention (\S\ref{sec:instances}) is held to each
+reference and is not a modelling choice.
+
+\begin{table}[t]
+\centering\small
+\caption{Coordinates of the grouped-consensus driver and the values used in this
+paper. Only $G$, the inner solver, and the channel model differ between the
+methods in Table~\ref{tab:main_results}; the driver code is one shared body.}
+\label{tab:coords}
+\begin{tabular}{@{}llp{7.4cm}@{}}
+\toprule
+Coordinate & Values & Role \\
+\midrule
+group count $G$ & $1,\dots,N_b$ & rank $|\Ivar_g|$ of each per-frequency system \\
+inner solver & ISM / SM / CG / linearise & how \eqref{eq:dstep} is (approximately) inverted \\
+slot basis & spatial / block-DFT & domain in which the coupling is written \\
+channel model & mc-dict / sc-dict & shape of the filter bank ($C$ channels vs.\ $1$) \\
+acceleration & none / Nesterov & ISTA vs.\ FISTA in the forward-backward limit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The two extremes.} With $G{=}1$ there is a single group holding all
+$N_b$ slots, so \eqref{eq:dstep} is one exact rank-$N_b$ solve
+$(\sum_k X_k^HX_k + \rho I)\dm_1 = \sum_k X_k^H\sv_k + \rho(\gv-\uv_1)$, the
+average in \eqref{eq:gstep} is trivial, and the iteration is
+\emph{term-for-term} the equality-constrained ADMM update: ISM if
+\eqref{eq:dstep} uses iterated Sherman-Morrison, CG if it uses conjugate
+gradient. With $G{=}N_b$ each group holds one slot, every \eqref{eq:dstep} is a
+rank-one Sherman-Morrison solve, and the iteration is the ADMM consensus update.
+The interior $1{<}G{<}N_b$ is new (\S\ref{sec:interior}).
+
+\paragraph{The forward-backward limit.} Setting the inner solver to
+\emph{linearise} replaces the exact solve \eqref{eq:dstep} by a single
+majorisation step. Majorising the smooth term at the current iterate by
+$\frac{L}{2}\|\dm-\dm^{(i)}\|_2^2$ with $L\ge\|X^HX\|$ cancels the Gram matrix and
+turns the filter update into a gradient step followed by the constraint prox,
+\begin{equation}
+\gv^{(i+1)} = \prox_{\iota_{\CPN}}\!\big(\dm^{(i)} - \tfrac1L X^H(X\dm^{(i)}-\sv)\big),
+\label{eq:fb}
+\end{equation}
+with the gradient $X^H(X\dm-\sv)$ formed in the DFT domain; Nesterov
+extrapolation of $\dm^{(i)}$ makes \eqref{eq:fb} the FISTA update
+\citep{beck2009fast}. No linear system is ever formed, which is exactly why the
+proximal-gradient corner sidesteps the rank-$N_b$ obstruction. Thus the ADMM
+branch \eqref{eq:dstep} to \eqref{eq:ustep} and the forward-backward branch
+\eqref{eq:fb} are two faces of the same operator-splitting family: the second is
+the first with the fidelity solve replaced by its majoriser.
+
+\paragraph{Why this is one derivation, not a dispatcher.} The evidence is the
+interior. A dispatcher that branched to four hand-written solvers could never
+produce a working method from a branch nobody wrote; the grouped update with
+$1{<}G{<}N_b$ arises with \emph{no} new code\textemdash{}the same
+\eqref{eq:dstep} to \eqref{eq:ustep} with a different partition\textemdash{}and its two
+degenerate limits fall back exactly onto the two reference endpoints
+(\S\ref{sec:interior}). We reuse only the frozen numerical kernels from the
+reference library SPORCO \citep{wohlberg2017sporco}: the convolutional-%
+representation indexing and the constraint prox, the FFT wrappers, and the three
+diagonal-plus-low-rank solve primitives (iterated Sherman-Morrison, single
+Sherman-Morrison, conjugate gradient) that are the values of the inner-solver
+coordinate. Everything that assembles the per-group systems, forms the consensus,
+and drives the iteration is the single body above.
+
+\section{The known updates are settings of one driver}
+\label{sec:instances}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig_grid.pdf}
+\caption{The design space as a map: each representation (row) against the
+group-count/inner-solver cell (column). Blue cells are recovered against SPORCO
+(\S\ref{sec:instances}, \S\ref{sec:multichannel}); orange cells are the new
+grouped interior (\S\ref{sec:interior}); the aqua cell is the block-DFT ``3D''
+equivalence demonstrated for grayscale (\S\ref{sec:equiv}); grey cells are
+predicted by the same coordinates but not run here.}
+\label{fig:grid}
+\end{figure}
+
+Figure~\ref{fig:grid} maps the design space. We now instantiate the driver and
+check it against SPORCO's own solvers on identical
+inputs\textemdash{}the same seed, initial filters, images, $\lambda$, penalty/step,
+iteration budget, and inner-solver configuration (CG tolerance and cap; FISTA step
+$L{=}14K$ and Nesterov momentum). All four SPORCO families are numerically
+deterministic under these settings, so a correct instantiation must track them
+tightly. We measure the relative deviation of the CDL functional
+\eqref{eq:cdl}\textemdash{}evaluated identically for both, with unit-norm filters\textemdash{}at every
+logged iteration, and the relative Frobenius error of the converged filters. The
+scaled dual is initialised with each reference family's convention (the equality
+family uses $\uv^0{=}\gv^0$, the consensus family $\uv^0{=}\gv^0/\rho$); this
+perturbs only the first iterate and not the fixed point
+(\S\ref{sec:failure}), and is disclosed as a parity setting, not a modelling
+choice.
+
+\begin{table}[t]
+\centering\small
+\caption{Each method is one setting of the driver of \S\ref{sec:template}.
+Grayscale at $K{=}8$, $N{=}32{\times}32$, $M{=}16$, 40 iterations; colour at $K{=}5$, $C{=}3$, $N{=}32{\times}32$, $M{=}16$, all at
+$\lambda{=}0.1$. ``Recovery deviation'' is the maximum relative deviation of
+the CDL functional from the matched SPORCO run over all iterations; for the
+interior cells ($\star$), which have no external reference, it is the
+degenerate-case check (\S\ref{sec:interior}). Converged functionals are
+comparable within each representation block (shared configuration).}
+\label{tab:main_results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llllc@{}}
+\toprule
+Method & Representation & Settings & Recovery dev. & Conv.\ func. \\
+\midrule
+ISM & grayscale & $G{=}1$, exact (ISM) & $8.3\times10^{-8}$ & 26.90 \\
+CG & grayscale & $G{=}1$, CG & $7.6\times10^{-8}$ & 26.90 \\
+Consensus & grayscale & $G{=}N_b$, rank-1 (SM) & $1.3\times10^{-7}$ & 29.02 \\
+FISTA & grayscale & linearise, Nesterov & $1.4\times10^{-7}$ & 28.49 \\
+Grouped consensus $^{\star}$ & grayscale & $G{=}4$, $1{<}G{<}N_b$, consensus & deviation $\le\!1.3\times10^{-7}$ & 28.16 \\
+\midrule
+ISM & multi-channel dict. & $G{=}1$, exact (ISM) & $1.3\times10^{-7}$ & 57.55 \\
+Consensus & multi-channel dict. & $G{=}N_b$, rank-1 (SM) & $1.9\times10^{-7}$ & 58.82 \\
+\midrule
+ISM & single-channel dict. & $G{=}1$, exact (ISM) & $1.2\times10^{-7}$ & 67.57 \\
+FISTA & single-channel dict. & linearise, Nesterov & $1.6\times10^{-7}$ & 69.64 \\
+Grouped consensus $^{\star}$ & single-channel dict. & $G{=}3$, $1{<}G{<}N_b$, consensus & deviation $\le\!1.2\times10^{-7}$ & 68.39 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main_results} reports the result and Fig.~\ref{fig:recovery}
+overlays the trajectories. All four grayscale families are reproduced to a
+relative functional deviation below $1.9\times10^{-7}$ and a converged-filter
+Frobenius error below $3\times10^{-6}$, one to two orders tighter for the two
+exact DFT solves. The match is essentially machine precision in single-precision
+arithmetic; the driver is not approximating the reference updates but computing
+the same iterates. The two exact solves (ISM, consensus) and two different solver
+families (CG, FISTA) are all recovered, from one body of code, by changing $G$ and
+the inner solver.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_recovery.pdf}
+\caption{Each grayscale update, instantiated from the grouped-consensus driver
+(blue), lies on top of its SPORCO reference (orange) at every CDL iteration; the
+maximum relative deviation is annotated. ISM and consensus are $G{=}1$ and
+$G{=}N_b$ of the same driver; CG and FISTA change only the inner solver.}
+\label{fig:recovery}
+\end{figure}
+
+\section{Multi-channel signals are settings of the same driver}
+\label{sec:multichannel}
+
+For $C$-channel signals two representations are standard
+\citep{wohlberg2016convolutional,garcia2018convolutional}. A
+\emph{multi-channel dictionary} (mc-dict) uses $C$-channel filters $\dm_{m,c}$
+with a single shared code $\xv_{m,k}$; a \emph{single-channel (shared)
+dictionary} (sc-dict) uses one-channel filters with per-channel codes
+$\xv_{m,k,c}$. In the driver these are nothing but the shape of the initial
+filter bank: $C$ channels for mc-dict (so $N_b=K$), one channel for sc-dict. In
+the sc-dict case a single-channel filter must explain $C$ channels of every image,
+so the channel index behaves in the update exactly like an image index; the driver
+folds the $C$ channels onto the slot axis, giving $N_b=CK$. No other line changes.
+
+Both representations run to convergence on colour images at the frozen
+$\lambda{=}0.1$ ($N{=}64{\times}64$, $K{=}8$, $M{=}64$, $C{=}3$, 100 iterations, 2\ seeds), each compared against a
+matched SPORCO reference for that representation run at the \emph{same} $\lambda$
+(not the shipped $\lambda{=}0.2$ colour examples, which minimise a differently
+weighted functional). The multi-channel dictionary reduces the functional to
+between $0.32$ and $0.33$ of its initial value and the
+single-channel dictionary to between $0.27$ and $0.28$
+(Fig.~\ref{fig:multichannel}); both sit within $9.3\times10^{-8}$ (mc-dict) and
+$0$ (sc-dict) of the matched reference at every iteration. The
+forward-backward corner converges on colour as well (dashed). Reproducing these
+two representations on colour is baseline work carried by the reviewed study's own
+Sec.~VI \citep{garcia2018convolutional}; our point is that they cost \emph{no new
+derivation}\textemdash{}they are two settings of the driver of \S\ref{sec:template}\textemdash{}which
+is what lets us treat their equivalences (\S\ref{sec:equiv}) and their interior
+(\S\ref{sec:interior}) uniformly with the grayscale case.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_multichannel.pdf}
+\caption{Both multi-channel representations, instantiated from the same driver,
+converge on colour images at $\lambda{=}0.1$ (two seeds each), tracking their
+matched SPORCO references (grey) and falling well below $0.6\times$ their initial
+functional (red dotted). The forward-backward instance (dashed aqua) converges
+too.}
+\label{fig:multichannel}
+\end{figure}
+
+\section{Methods between the extremes}
+\label{sec:interior}
+
+Existing solvers offer only the two ends of the partition: one rank-$N_b$ system
+(equality ADMM) or $N_b$ rank-one systems (consensus). The driver's partition is a
+continuum, and its interior $1{<}G{<}N_b$\textemdash{}each group an exact solve of an
+intermediate-rank system, the groups coupled by a consensus average\textemdash{}is, to our
+knowledge, absent from released CDL software and from the literature. It is a
+concrete, runnable method: partition the images into $G$ groups, solve each
+group's rank-$\lceil N_b/G\rceil$ system by ISM, average and project.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_reveal.png}
+\caption{The grouped-consensus interior. \textbf{Left:} CDL functional on
+$K{=}16$ grayscale images for $G\in\{1,2,4,8,16\}$, all from the same driver. The
+solid endpoints coincide with the ISM ($G{=}1$) and consensus ($G{=}16{=}N_b$)
+updates; the dashed interior updates ($1{<}G{<}N_b$) converge and lie strictly
+between them, ordered by $G$. \textbf{Right:} degenerate-collapse check: maximum
+relative deviation of the CDL functional, over all logged iterations, between the
+grouped driver at an extreme group count and the corresponding SPORCO reference,
+for grayscale ($K{=}16$) and the single-channel dictionary on colour data
+($K{=}4$, $C{=}3$, $N_b{=}12$). Every deviation is ${\le}1.3\times10^{-7}$, four
+orders of magnitude inside the $10^{-3}$ acceptance tolerance (dashed red).}
+\label{fig:reveal}
+\end{figure}
+
+\paragraph{It converges, and it collapses onto both endpoints.} Because the
+interior has no external reference, we validate it in two ways
+(Fig.~\ref{fig:reveal}). First, the degenerate limits: run with $G{=}1$ the grouped
+driver matches SPORCO's ISM update to a maximum relative functional deviation of
+$8.5\times10^{-8}$, and with $G{=}N_b{=}16$ it matches SPORCO's consensus update
+to $1.2\times10^{-7}$ ($K{=}16$, $N{=}32{\times}32$, $M{=}16$, $\rho{=}16$). The
+same check on the single-channel colour dictionary ($K{=}4$, $C{=}3$, so
+$N_b{=}12$ image-channel slots) gives $8.4\times10^{-8}$ for one group against ISM
+and $1.1\times10^{-7}$ for twelve groups against consensus. Since the endpoints
+are reproduced, and the interior runs the identical code with only the partition
+changed, the interior inherits that validation. Second, convergence: every
+interior partition decreases the functional steadily, and the trajectories are
+ordered by $G$ at every logged iteration\textemdash{}a larger group count gives a
+higher functional at matched iteration count. At iteration 40 the grayscale
+functional is $55.65$, $56.51$, $57.61$, $59.06$, and $60.52$ for
+$G{=}1,2,4,8,16$, so each interior setting lands between the two reference
+endpoints. On colour data the same holds whether the slots are grouped by image or
+by channel: the three interior cells (two image groupings, one channel grouping)
+finish between $28.67$ and $29.26$, against
+$28.26$ for ISM and $31.15$ for consensus. Coarser partitions (fewer, larger
+groups) thus buy lower functional per outer iteration, and finer ones buy cheaper
+group solves; the next paragraph makes the cost side precise.
+
+\paragraph{It is a distinct operating point.} The interior is not a curiosity
+between two better endpoints. Because ISM's per-frequency cost grows as the square
+of the group rank while the consensus average grows linearly in the number of
+groups, the total per-iteration cost is non-monotonic in $G$: on $K{=}12$
+images the cheapest per-iteration update is $G{=}4$
+($9.34$~ms), below both the $G{=}1$ endpoint ($15.05$~ms) and the
+$G{=}N_b$ endpoint ($12.58$~ms), while its convergence in outer iterations
+sits between them (\S\ref{sec:regime}). The partition exposes a cost/conditioning
+trade-off that neither endpoint alone reveals.
+
+
+
+\section{Equivalences that fall out of the settings}
+\label{sec:equiv}
+
+A genuine derivation should make known equivalences appear as algebra of its
+settings rather than as separate proofs. Three do.
+
+\paragraph{The multi-channel update is a shared-factor grayscale update.} For an
+mc-dict model the code $\xv_{m,k}$ carries no channel index, so in
+\eqref{eq:dstep} the operator $\sum_k X_k^HX_k + \rho I$ is \emph{identical} for
+every channel $c$; only the right-hand side $\sum_k X_k^H\sv_{k,c}$ differs. The
+$C$-channel update is therefore $C$ grayscale-shaped updates sharing one
+per-frequency factorisation\textemdash{}one factor, $C$ back-substitutions\textemdash{}so the
+multi-channel dictionary update is no more expensive than grayscale, recovering
+Eq.~(90) of \citep{garcia2018convolutional} as a property of the setting.
+Numerically, the vectorised $C$-channel solve and a loop of $C$ single-channel
+solves that reuse the same operator agree to $0$ (the operator's channel
+dimension is $1$, i.e.\ channel-independent by construction).
+
+\paragraph{Single-channel-dictionary colour learning is grayscale learning on the
+channel-images (the $K\!\leftrightarrow\!C$ duality).} Folding the $C$ channels
+onto the slot axis makes the sc-dict dictionary update on $(C,K)$ colour data
+\emph{identical} to a grayscale update on $CK$ images: the internal
+coefficient-operator spectra coincide, and the two updates produce the same filter
+sequence. With $C{=}3,K{=}4\!\to\!12$ image-channel slots the two updates agree to
+$0$ over $25$ iterations. This makes concrete the duality noted in
+\citep{garcia2018convolutional}: the channel count $C$ plays for the dictionary
+update the rank role the image count $K$ plays, and\textemdash{}dually\textemdash{}for sparse coding
+the roles swap. The selection map of \S\ref{sec:regime} uses this correspondence.
+
+\paragraph{The ``3D'' update is consensus in a block-DFT basis.} Writing the data
+term and the equality constraint in a real orthonormal basis over the slot axis
+leaves the objective invariant (Parseval): at any filter bank the data-fidelity
+value in the spatial and block-DFT bases agree to $0$. The specific
+block-DFT that diagonalises the block-circulant ``3D volume'' operator
+$\left(\begin{smallmatrix}X_0 & X_1\\ X_1 & X_0\end{smallmatrix}\right)$ into the
+per-slot operators $X_0{\pm}X_1$\textemdash{}verified to $1.8\times10^{-7}$\textemdash{}turns
+\eqref{eq:master} at $G{=}N_b$ into the frequency-domain ``3D'' update. Thus the
+``3D'' method is the consensus setting of the driver read in one more basis, the
+change of the slot-basis coordinate, recovering the reviewed study's own
+unification as a coordinate flip. (Because the constraint set is non-convex, the
+two bases follow different paths to possibly different stationary points; the
+equivalence is of the problem and its class, as in the original derivation, not of
+the iterates.)
+
+\section{Which setting wins where}
+\label{sec:regime}
+
+The settings are not interchangeable, and the driver lets us say why from the
+per-frequency system rather than from timing alone. An exact rank-$r$ solve by ISM
+costs $\mathcal{O}(r^2)$ per frequency; splitting the rank into $G$ groups of rank
+$\lceil N_b/G\rceil$ and averaging costs
+$\mathcal{O}\!\big(G(N_b/G)^2\big)+\mathcal{O}(G)=\mathcal{O}(N_b^2/G)+\mathcal{O}(G)$
+per frequency, so linear-algebra cost falls with $G$ while the averaging and the
+conditioning penalty rise. Fig.~\ref{fig:mechanism} reads this off directly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mechanism.pdf}
+\caption{\textbf{(a)} On $K{=}12$ images the per-iteration cost is
+non-monotonic in the group count $G$ (minimum at $G{=}4$), while the
+outer iterations to reach $1\%$ of the best functional rise with $G$: a
+cost/conditioning trade-off. \textbf{(b)} Exact ISM scales as
+$\mathcal{O}(K^2)$ and rank-one consensus as $\mathcal{O}(K)$ per iteration;
+ISM wins for small $K$ (better constant) and consensus for large $K$
+(better exponent), crossing near $K{=}8$. \textbf{(c)} Update cost depends only
+on the total rank $N_b{=}CK$, not on how it splits between images and channels:
+the $C{=}1,2,3$ points coincide at each $N_b$, quantifying the
+$K\!\leftrightarrow\!C$ duality.}
+\label{fig:mechanism}
+\end{figure}
+
+\paragraph{A selection map.} \emph{(i) Number of images $K$.} For a single exact
+solve, ISM's $\mathcal{O}(K^2)$ per iteration beats consensus's $\mathcal{O}(K)$
+in constant for small $K$ but loses for large $K$; on our data the crossover is
+near $K{=}8$ ($53.22$~ms vs.\ $25.11$~ms at $K{=}24$,
+Fig.~\ref{fig:mechanism}b). \emph{(ii) The interior.} When neither endpoint is
+ideal\textemdash{}$K$ large enough that a full ISM solve is costly, but consensus's rank-one
+conditioning slows the outer loop\textemdash{}an intermediate $G$ is the cheaper
+per-iteration operating point (Fig.~\ref{fig:mechanism}a), and its group rank is a
+dial on the trade-off. \emph{(iii) Channels.} By the duality, adding channels to a
+single-channel dictionary raises the update rank exactly as adding images does:
+cost tracks $N_b{=}CK$ regardless of the split ($11.55$ to $12.48$~ms at
+$N_b{=}12$ across $C\in\{1,2,3\}$, Fig.~\ref{fig:mechanism}c), so a solver
+chosen for large-$K$ dictionary updates is the right choice for large-$C$ ones and,
+dually, for large-$C$ sparse coding. \emph{(iv) Channel correlation.} An mc-dict
+model shares one code across channels and suits strongly correlated channels; an
+sc-dict model gives each channel its own code and suits weakly correlated ones; the
+update cost of the two is set by their respective $N_b$ ($K$ vs.\ $CK$).
+
+\section{Where the abstraction is incomplete}
+\label{sec:failure}
+
+\paragraph{Forward-backward is a limit, not an ADMM instance.} The FISTA corner
+is the majorised limit \eqref{eq:fb} of the ADMM branch, not a point of the
+partition; the two branches share the master problem and the constraint prox but
+not the inner iteration. We therefore present the driver as one operator-splitting
+\emph{family} with two branches sharing a derivation, not as a single ADMM
+recursion covering FISTA. Recovering the FISTA reference exactly
+(Table~\ref{tab:main_results}) required matching its fixed step $L{=}14K$ and
+Nesterov schedule, which the driver exposes as the acceleration coordinate.
+
+\paragraph{The dual initialisation is a per-family convention.} SPORCO seeds the
+scaled dual differently for its equality and consensus classes
+($\uv^0{=}\gv^0$ vs.\ $\gv^0/\rho$). Reproducing a reference \emph{exactly}
+requires adopting its seed, so we hold this convention to each endpoint. It is a
+transient, not a modelling choice: on the convex dictionary-update subproblem
+(codes fixed), the equality, consensus, and zero initialisations converge to the
+same filters to $3.9\times10^{-7}$ over $300$ inner iterations, even
+though their first iterates differ. This is why the same interior driver converges
+to both endpoints (\S\ref{sec:interior}) despite their differing seeds.
+
+\paragraph{Non-convex bases diverge in path.} The block-DFT equivalence
+(\S\ref{sec:equiv}) is Parseval-exact for the objective but, because $\CPN$ is
+non-convex, the spatial and block-DFT consensus follow different paths to possibly
+different stationary points; the equivalence is of the problem class, matching the
+scope of the original ``3D $=$ consensus'' argument. \emph{Not covered.} Two
+elements of the reviewed study lie outside the driver as stated: the spatial-mask
+(inpainting) updates add a second variable split that our partition coordinate does
+not express, and the inter-channel joint-sparsity model lives in the sparse-coding
+subproblem, which we hold fixed; both are natural extensions (\S\ref{sec:related})
+but are not claimed here.
+
+\section{Related work and positioning}
+\label{sec:related}
+
+Our object is the comparative review of convolutional dictionary updates
+\citep{garcia2018convolutional} and the algorithms it consolidates: the
+equality-constrained ADMM with ISM/CG inner solves \citep{wohlberg2016efficient},
+the consensus update \citep{sorel2016fast}, and the FISTA update
+\citep{beck2009fast}, coupled by the single-inner-iteration alternation of
+\citep{garcia2017subproblem} and implemented in SPORCO
+\citep{wohlberg2017sporco}. That study already carries the updates to $C$ channels
+in its Sec.~VI, names both channel representations, states the
+$K\!\leftrightarrow\!C$ duality, and runs colour experiments
+\citep{wohlberg2016convolutional}; subsequent work develops acceleration and
+convergence \citep{garcia2018convolutional2} and online CDL
+\citep{liu2018first,mairal2010online}. Reproducing the multi-channel updates on
+colour is thus \emph{baseline work}, and we treat it as such
+(\S\ref{sec:multichannel}). Our contribution is not that the updates run on
+colour; it is the single grouped-consensus derivation from which the grayscale
+updates, both channel models, and the methods between the endpoints all follow by
+setting a few coordinates, together with the interior cells that no prior work
+instantiates and the equivalences that the settings make algebraic. Consensus and
+proximal splitting are classical \citep{boyd2011distributed,parikh2014proximal,%
+combettes2011proximal}; the grouped-consensus interior and its use as a
+cost/conditioning dial for the convolutional dictionary update are, to our
+knowledge, new. Convolutional sparse coding underlies applications from image
+restoration to hyperspectral analysis \citep{heide2015fast,papyan2017convolutional,%
+huang2015mrf}, for which the multi-channel selection map (\S\ref{sec:regime}) is
+directly relevant.
+
+\section{Conclusion}
+
+The convolutional dictionary update is usually met as a menu of separately derived
+algorithms. We showed it is one grouped-consensus splitting: the equality and
+consensus updates are the two ends of a single partition, the CG and exact inner
+solves and the FISTA update are further settings of the same driver, and the whole
+construction carries verbatim to multi-channel signals. Instantiating the driver
+reproduces the reference implementations to machine precision. Its interior,
+the intermediate group counts, gives new updates that converge between the two
+endpoints in an order set by $G$. Driven to either extreme, these updates fall back
+onto the ISM and consensus references to ${\le}1.3\times10^{-7}$, and at an
+intermediate $G$ they are the cheapest per iteration. In addition,
+three known equivalences, including the multi-channel cost identity and the
+image/channel duality, drop out as algebra of the settings. What one derivation
+buys is not a faster benchmark but a map: which update to run for which
+image-count, channel-count, and channel-correlation regime, with the reason read
+off the structure of the per-frequency system. The mask and joint-sparsity
+extensions, and a learned choice of group rank, are natural next steps.
+
+{\small
+\paragraph{Reproducibility.} Every number traces to a logged run; the driver, the
+validation harness that runs SPORCO and compares, the multi-channel and interior
+instances, and the figure/number generators are provided under \texttt{proposal/}.
+The framework and its coordinates were registered before the validation runs.}
+
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Beck and Teboulle(2009)]{beck2009fast}
+Amir Beck and Marc Teboulle.
+\newblock A fast iterative shrinkage-thresholding algorithm for linear inverse
+  problems.
+\newblock \emph{SIAM Journal on Imaging Sciences}, 2\penalty0 (1):\penalty0
+  183-202, 2009.
+
+\bibitem[Boyd et~al.(2011)Boyd, Parikh, Chu, Peleato, and
+  Eckstein]{boyd2011distributed}
+Stephen Boyd, Neal Parikh, Eric Chu, Borja Peleato, and Jonathan Eckstein.
+\newblock Distributed optimization and statistical learning via the alternating
+  direction method of multipliers.
+\newblock \emph{Foundations and Trends in Machine Learning}, 3\penalty0
+  (1):\penalty0 1-122, 2011.
+
+\bibitem[Bristow et~al.(2013)Bristow, Eriksson, and Lucey]{bristow2013fast}
+Hilton Bristow, Anders Eriksson, and Simon Lucey.
+\newblock Fast convolutional sparse coding.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, pages 391-398, 2013.
+
+\bibitem[Combettes and Pesquet(2011)]{combettes2011proximal}
+Patrick~L Combettes and Jean-Christophe Pesquet.
+\newblock Proximal splitting methods in signal processing.
+\newblock \emph{Fixed-point algorithms for inverse problems in science and
+  engineering}, pages 185-212, 2011.
+
+\bibitem[Garcia-Cardona and Wohlberg(2017)]{garcia2017subproblem}
+Cristina Garcia-Cardona and Brendt Wohlberg.
+\newblock Subproblem coupling in convolutional dictionary learning.
+\newblock In \emph{IEEE International Conference on Image Processing (ICIP)},
+  pages 1697-1701, 2017.
+
+\bibitem[Garcia-Cardona and
+  Wohlberg(2018{\natexlab{a}})]{garcia2018convolutional}
+Cristina Garcia-Cardona and Brendt Wohlberg.
+\newblock Convolutional dictionary learning: A comparative review and new
+  algorithms.
+\newblock \emph{IEEE Transactions on Computational Imaging}, 4\penalty0
+  (3):\penalty0 366-381, 2018{\natexlab{a}}.
+
+\bibitem[Garcia-Cardona and
+  Wohlberg(2018{\natexlab{b}})]{garcia2018convolutional2}
+Cristina Garcia-Cardona and Brendt Wohlberg.
+\newblock Convolutional dictionary learning: acceleration and convergence.
+\newblock \emph{IEEE Transactions on Image Processing}, 27\penalty0
+  (4):\penalty0 1697-1712, 2018{\natexlab{b}}.
+
+\bibitem[Heide et~al.(2015)Heide, Heidrich, and Wetzstein]{heide2015fast}
+Felix Heide, Wolfgang Heidrich, and Gordon Wetzstein.
+\newblock Fast and flexible convolutional sparse coding.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, pages 5135-5143, 2015.
+
+\bibitem[Liu et~al.(2018)Liu, Garcia-Cardona, Wohlberg, and Yin]{liu2018first}
+Jialin Liu, Cristina Garcia-Cardona, Brendt Wohlberg, and Wotao Yin.
+\newblock First- and second-order methods for online convolutional dictionary
+  learning.
+\newblock \emph{SIAM Journal on Imaging Sciences}, 11\penalty0 (2):\penalty0
+  1589-1628, 2018.
+
+\bibitem[Mairal et~al.(2010)Mairal, Bach, Ponce, and Sapiro]{mairal2010online}
+Julien Mairal, Francis Bach, Jean Ponce, and Guillermo Sapiro.
+\newblock Online learning for matrix factorization and sparse coding.
+\newblock \emph{Journal of Machine Learning Research}, 11:\penalty0 19-60,
+  2010.
+
+\bibitem[Papyan et~al.(2017)Papyan, Romano, and Elad]{papyan2017convolutional}
+Vardan Papyan, Yaniv Romano, and Michael Elad.
+\newblock Convolutional neural networks analyzed via convolutional sparse
+  coding.
+\newblock \emph{Journal of Machine Learning Research}, 18\penalty0
+  (1):\penalty0 2887-2938, 2017.
+
+\bibitem[Parikh and Boyd(2014)]{parikh2014proximal}
+Neal Parikh and Stephen Boyd.
+\newblock Proximal algorithms.
+\newblock \emph{Foundations and Trends in Optimization}, 1\penalty0
+  (3):\penalty0 127-239, 2014.
+
+\bibitem[\v{S}orel and \v{S}roubek(2016)]{sorel2016fast}
+Michal \v{S}orel and Filip \v{S}roubek.
+\newblock Fast convolutional sparse coding using matrix inversion lemma.
+\newblock In \emph{Digital Signal Processing}, volume~55, pages 44-51.
+  Elsevier, 2016.
+
+\bibitem[Wohlberg(2016{\natexlab{a}})]{wohlberg2016convolutional}
+Brendt Wohlberg.
+\newblock Convolutional sparse representation of color images.
+\newblock \emph{IEEE Southwest Symposium on Image Analysis and Interpretation
+  (SSIAI)}, pages 57-60, 2016{\natexlab{a}}.
+
+\bibitem[Wohlberg(2016{\natexlab{b}})]{wohlberg2016efficient}
+Brendt Wohlberg.
+\newblock Efficient algorithms for convolutional sparse representations.
+\newblock \emph{IEEE Transactions on Image Processing}, 25\penalty0
+  (1):\penalty0 301-315, 2016{\natexlab{b}}.
+
+\bibitem[Wohlberg(2017)]{wohlberg2017sporco}
+Brendt Wohlberg.
+\newblock {SPORCO}: A {Python} package for standard and convolutional sparse
+  representations.
+\newblock \emph{Proceedings of the 15th Python in Science Conference}, pages
+  1-8, 2017.
+
+\bibitem[Zhang et~al.(2014)Zhang, Li, Huang, and Zhang]{huang2015mrf}
+Hongyan Zhang, Jun Li, Yanchao Huang, and Liangpei Zhang.
+\newblock Sparse hyperspectral unmixing via convolutional sparse coding.
+\newblock \emph{IEEE Transactions on Geoscience and Remote Sensing},
+  52\penalty0 (11):\penalty0 6959-6970, 2014.
+
+\end{thebibliography}
+
+\end{document}

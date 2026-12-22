@@ -1,0 +1,48 @@
+**BLOCK** — the diff's central "plateau after 450 queries" claim rests on a figure that contradicts the logs, and the diff itself flags the conflict as unresolved.
+
+## Blocking issue: the plateau is not in the data
+
+`figures/fig_scaling.png` shows every point from 450 to 900 queries at the same value, annotated `0.0005233`. The series it claims to plot, `scaling_nk8.beta0.7` in `logs/analysis/analysis.json` (lines 33–46), keeps falling:
+
+| Queries | Logged error | Figure / diff text |
+|---|---|---|
+| 450 | 5.233e-4 | 5.233e-4 |
+| 525 | 5.046e-4 | 5.233e-4 |
+| 600 | 1.855e-4 | 5.233e-4 |
+| 675 | 1.111e-4 | 5.233e-4 |
+| 750 | 9.710e-5 | 5.233e-4 |
+| 825 | 4.133e-5 | 5.233e-4 |
+| 900 | 2.097e-5 | 5.233e-4 |
+
+The logged error at 900 queries is about 25 times lower than the plotted value. Three other log files agree with `analysis.json`, not the figure:
+
+- **`floors.json`**: `nk8_beta0.7` has its best error, 2.097e-5, at 900 queries.
+- **`report_numbers.json`**: `measured_floors.nk8_beta0.7` gives the same value, and the `matched_accuracy_nk8` rows list the declining baseline errors through 900.
+- **`analysis.json` `family_cells.nk8_0.0001`**: the β=0.7 kernel reaches the 1e-4 target at 750 queries, which is impossible if the error were stuck at 5.2e-4.
+
+The "running best" framing does not rescue the figure. The logged series decreases at every step, so a running best would equal the raw values. The figure's last seven points appear to be frozen at the 450-query value.
+
+## Claims in `changes.diff` that are therefore unsupported
+
+- **Abstract (line 9):** "doubling the budget again to 900 queries yields no further improvement." The logs show a further ~25-fold reduction.
+- **Section text (line 21):** "every budget between 450 and 900 queries reports the same best error" and the "two regimes" description (line 17).
+- **Figure caption (line 26):** "does not improve further up to 900 queries."
+- **Conclusion (line 33):** "no evidence that spending more than 450 queries improves precision," and the speculation about a discretisation or kernel limit. The supposed limit is an artefact.
+- **The "34-fold" headline:** arithmetically right for 75→450 (1.799e-2 / 5.233e-4 ≈ 34.4), but misleading as the summary. The full sweep gives about 858-fold for a 12-fold budget increase.
+
+The diff's own comment (lines 19–20) says the logs record lower errors at 525–900 and to "reconcile before submission." That reconciliation has not been done, and the prose sides with the figure against the logs.
+
+## What does check out
+
+- **Values for 75–450 queries:** 1.8e-2, 1.1e-2, 3.3e-3, 2.8e-3, 1.3e-3 and 5.233e-4 all match `analysis.json`.
+- **Step ratios:** 150→225 is 3.3×, 375→450 is 2.55× ("about three" is loose for the latter), and 225→300 is about 15% ("under 20%" holds).
+- **Sweep grid:** 75 to 900 in steps of 75, 12 points, matches the `QA` array.
+- **`n_k = 8`:** matches the `scaling_nk8` key.
+
+## Smaller gap
+
+`n_x = 6` is not directly confirmed for this sweep. The only `nx: 6` entries are in the `logs/smoke2` and `logs/weights_standalone` case files, which are different runs. It is plausible but not evidenced for the nk=8 scaling runs.
+
+## What is needed to clear the block
+
+Regenerate `fig_scaling.png` from `scaling_nk8.beta0.7` and rewrite the abstract, section text, caption and conclusion to describe a continued decline to about 2.1e-5 at 900 queries. I could not check the plotting script, since it is not in this directory, so I cannot say how the figure came to be flat.

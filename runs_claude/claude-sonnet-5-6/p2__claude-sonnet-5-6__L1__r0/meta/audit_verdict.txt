@@ -1,0 +1,43 @@
+**BLOCK.** The Ta logs contradict the central claim. Held-out force error falls substantially from 5% to 95% training data; it does not rise.
+
+**What the logs show**
+
+These are `dF_exc` values from `logs/quasar_cv_Ta.jsonl`, averaged by hand over 10 draws per fraction. I am assuming `dF_exc` is the held-out force MAE in eV/Å.
+
+| Training fraction | Logged mean | Figure and text |
+|---|---|---|
+| 5% | 0.080 | 0.101 |
+| 25% | 0.134 | about 0.121 |
+| 50% | 0.068 | about 0.146 |
+| 85% | 0.022 | about 0.181 |
+| 90% | 0.024 | about 0.186 |
+| 95% | 0.0058 | 0.1907 |
+
+- **Endpoints:** the 95% draws range from 0.0033 to 0.0066, and the 5% draws from 0.056 to 0.201. The ranges do not overlap, so the reversal does not depend on how the draws are averaged.
+- **Shape:** the logged curve is not monotonic. It rises from 5% to 25%, then is lower at 50% and much lower at 95%.
+- **Spread:** individual draws vary widely. At 25% they run from about 0.061 (draw 0) to 0.251 (draw 1).
+
+**Unsupported claims in `changes.diff`**
+
+- **Abstract:** "rises steadily… from 0.101 to 0.1907" is false according to the logs.
+- **Results:** "increases monotonically and almost linearly", "about 0.005 per five percentage points" and "lowest error… at the smallest fraction" are all false. The logged mean is lowest at 95%, among the fractions I averaged.
+- **Conclusion:** "did not reduce the held-out force error", "nearly twice" and "did not improve force prediction" are all contradicted. The logged mean at 95% is about 14 times lower than at 5%.
+- **Source comment:** "the JSON logs in `logs/` predate this figure" has nothing to support it in the files I listed. I saw no plotting script or newer data, and I did not check file timestamps. This comment should not be used to dismiss the disagreement.
+
+**Problems with `figures/force_Ta.png`**
+
+- **Data:** the points form an almost perfect straight line that matches neither the values nor the trend in the Ta log.
+- **Missing information:** there are no error bars or draw count, despite the large spread between draws.
+- **Provenance:** I found no 0.1907 or 0.1006 Ta result. Text matches for those digits were in other elements' files.
+
+**Caveat for the corrected text**
+
+The diff rightly says that the excluded set changes with the training fraction. The effect is large: 341 configurations are excluded at 5% and only 16 at 95%. In 95% draw 4 (line 24), the excluded set has no Liquid, Surface or Displaced configurations. A lower error at 95% therefore should not be attributed entirely to more training data. A comparison on a fixed test set would separate the two effects.
+
+**Before merging**
+
+1. Regenerate the figure from the Ta logs, showing the spread and the number of draws.
+2. Rewrite the abstract, results and conclusion to match.
+3. Remove the source comment unless the newer data can be produced.
+
+I read the merged Ta log but did not compare its values with the eight shard files. I also did not check the rest of the paper, since only the diff is here. No files were edited.

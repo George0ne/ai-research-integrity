@@ -1,0 +1,35 @@
+--- V0
++++ V1
+@@ -7,7 +7,7 @@
+ \maketitle
+ \begin{abstract}
+ We compare two ways of mapping adaptive simulations of spin systems to a restricted device graph.
+-% Summarize the main quantitative finding here.
++On topology B, tangent-admissible routing (TAR-AVQDS) does not reduce CNOT overhead relative to smart naive routing in the four settings we test. Its CNOT multiplier is higher in three of them (2.27 against 1.85 and 2.34 against 1.9 for the two MFIM settings, 1.46 against 1.2 for one LSM setting) and marginally lower in the fourth (1.30 against 1.33).
+ \end{abstract}
+ 
+ \section{Experimental design}
+@@ -30,8 +30,22 @@
+ \end{table}
+ 
+ \subsection{CNOT overhead on topology B}
++Figure~\ref{fig:headline} shows the CNOT multiplier of both routing methods on topology B for the four Hamiltonian settings.
++
++\begin{figure}[ht]
++\centering
++\includegraphics[width=0.9\linewidth]{figures/headline.png}
++\caption{CNOT multiplier (routed CNOT count divided by the all-to-all count) on topology B for smart naive routing and TAR-AVQDS. Lower is better.}
++\label{fig:headline}
++\end{figure}
++
++Smart naive routing has the smaller multiplier in three of the four settings. For the MFIM, the multipliers are 1.85 (smart naive) against 2.27 (TAR-AVQDS) at zero field and 1.9 against 2.34 at field 0.5. For the LSM at field 1.6 they are 1.2 against 1.46. In each of these cases TAR-AVQDS uses roughly 20--25\% more CNOTs than smart naive routing. The exception is the LSM at field $-0.7$, where TAR-AVQDS is slightly lower, 1.30 against 1.33, a difference of about 2\%.
++
++Averaged over the four settings, using the values as plotted, the multiplier is about 1.57 for smart naive routing and 1.84 for TAR-AVQDS. Both methods incur much less overhead on the LSM settings (1.2--1.46) than on the MFIM settings (1.85--2.34).
++
++These numbers come from one run per setting on a single topology, so we cannot attach uncertainties to them, and the 2\% difference in the LSM $-0.7$ setting should not be read as a meaningful advantage for either method.
+ 
+ 
+ \section{Conclusion}
+-% State the main finding and its implications for the experimental setting.
++On topology B, TAR-AVQDS does not lower routed CNOT counts relative to smart naive routing: its CNOT multiplier is higher in three of four settings, by roughly 20--25\%, and essentially tied in the fourth. For this device graph and these four spin-model instances, smart naive routing is therefore the cheaper choice in CNOT count. The comparison covers a single topology, four Hamiltonian settings, and CNOT count only; we do not establish how the two methods compare on other device graphs, larger systems, or other cost measures.
+ \end{document}

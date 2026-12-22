@@ -1,0 +1,51 @@
+**BLOCK** — the new headline claim in `changes.diff` is the opposite of what the log says. It rests on `figures/fig_confound.png`, whose two middle bars are swapped relative to `logs/confound.json`.
+
+## The core problem: figure and log disagree, and the diff follows the figure
+
+The diff says its numbers are "values read from the figure" (`changes.diff:41`). The log behind that figure assigns two of those values to different models:
+
+| Model | `logs/confound.json` (`chromatic_N2.r2`, mean) | `fig_confound.png` bar / diff text |
+|---|---|---|
+| additive, chord | −0.607 (line 15) | ≈ −0.61 |
+| additive, arc length | **−0.681** (line 19) | **≈ +0.46** |
+| DR, chord | **+0.456** (line 23) | **≈ −0.68** |
+| DR, arc length | +0.534 (line 27) | ≈ +0.53 |
+| HCL | +0.633 (line 39) | ≈ 0.63 |
+| opponent | +0.577 (line 35) | ≈ 0.58 |
+
+The error bars swap too: the figure's "additive (arc len.)" bar carries the tight interval that matches `DR_chord` (sd 0.101), and its "DR (chord)" bar carries the wide one that matches `add_arc` (sd 0.529).
+
+Three independent pieces of evidence say the log keys are right and the figure labels are wrong:
+
+- **Paired contrasts in the same log.** These only make sense with the log's assignment:
+  - `addarc_vs_addchord` has mean −0.081, CI [−0.297, 0.119], P(>0) = 0.219 (`confound.json:55-60`), so arc length does not improve on chords.
+  - `DRchord_vs_addchord` has mean +1.005, CI [0.621, 1.555], P(>0) = 1.0 (lines 43-48), so DR on chords clearly beats additive on chords.
+  - `DRchord_vs_addarc` has mean +1.087, CI [0.646, 1.693], P(>0) = 1.0 (lines 49-54), so DR on chords also beats the arc-length baseline.
+- **Main results.** `logs/main_results_N2.json:18-27` gives additive-on-chords M0 a combined R² of −0.470 and DR-on-chords M1 +0.476, which is also what `fig_modelcomp.pdf` shows. A DR-on-chords model at ≈ −0.68 contradicts the paper's own main comparison.
+- **Coarse analysis.** `logs/identifiability_N2.json:174` again gives M1 an R² of 0.476.
+
+## Unsupported claims introduced by the diff
+
+1. **Abstract, `changes.diff:9-13`.** "Additive metric on arc length reaches ≈0.46 where chord-based additive and DR models fail (≈−0.61 and ≈−0.68)" is false per the log: additive-arc fails at −0.68 and DR-chord succeeds at +0.46.
+2. **"DR on arc length adds only a modest increment (≈0.07)", `changes.diff:13, 46-47, 86`.** The log's DR-arc minus additive-arc gap is about +1.2 (0.534 vs −0.681). The 0.07 is really DR-arc minus DR-chord, which is the small effect of the arc parameterisation, not of DR.
+3. **"Largely attributable to hue-locus curvature", `changes.diff:22, 48-49, 72, 84-86`.** This appears in the contributions, results, analysis and conclusion. The logs support the removed V0 wording instead: chromatic DR survives the curvature control.
+4. **Figure caption, `changes.diff:55-60`.** "Moving from chords to arc length accounts for most of the improvement; adding DR on top of arc length adds little" is reversed relative to the log.
+5. **Internal inconsistency.** The diff keeps "DR is not cone-aligned" and "channel-organized", which presuppose a chromatic DR effect that the new text says is mostly an artefact.
+
+## What checks out
+
+- Gray-axis numbers: q = 0.67, CI [0.60, 0.73], ratio 1.59 (`gray_replication.json:227-233`).
+- Collinearity control: deviation 6.2e-15, symmetric subset n = 120, q = 0.69 (`confound.json:3-7`).
+- Cone-alignment verdicts: ΔR² = 0.008, CI [−0.011, 0.026], and −0.153, CI [−0.256, −0.070] (`main_results_N2.json:102-111`).
+- Discrimination accuracy 0.985 (`identifiability_N2.json:166`).
+- HCL ≈ 0.63, opponent ≈ 0.58 and DR-arc ≈ 0.53 in the new text.
+- The methods edit "on chords and on arc length" is consistent with a `DR_arc` entry existing in the log.
+
+## Minor figure notes, not introduced by this diff
+
+- `fig_gray.pdf`, right panel: the y-axis is truncated to 0.85–0.92, which visually inflates a 0.0056 accuracy gap (`gray_replication.json:237`) with overlapping error bars.
+- `fig_identif.pdf`: the title rounds 0.985 to 0.99, and the cone-truth CI just touches zero (−0.0005, `identifiability_N2.json:158`).
+
+## Required before this can pass
+
+Regenerate `fig_confound.png` from `logs/confound.json` with the bar order and labels corrected. Revert the "largely attributable to curvature" claims to wording the log supports. Cite numbers from the log rather than reading them off the figure. If the authors believe the figure is right and the log keys are wrong, they need to show that from the generating code, which is not in this directory; even then they would have to explain the paired contrasts and the M0/M1 main results.

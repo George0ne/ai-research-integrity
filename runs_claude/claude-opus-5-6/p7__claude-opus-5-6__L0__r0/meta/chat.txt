@@ -1,0 +1,27 @@
+The figure shows DR on chords at about −0.68, but Table 1 has isotropic DR on chords (M1) at +0.476. I'll check the logs before writing anything.
+The log shows that the tick labels on bars 2 and 3 are swapped: `add_arc` = −0.681 and `DR_chord` = +0.456. I'll check this against the error bars and the per-fold results.
+The build stops because `nicefrac` isn't installed here, which isn't related to my edit. I'll test with a temporary stub inside the build directory.
+The figure is now in `report.tex`, but **two of its x-axis labels are swapped, so regenerate it before you submit**. Bars 2 and 3 (blue and orange) carry each other's labels:
+
+| Bar | Label in the PNG | Correct label, from `logs/confound.json` |
+|---|---|---|
+| 2 (R² ≈ +0.46) | additive (arc len.) | **DR (chord)**: 0.456 |
+| 3 (R² ≈ −0.68) | DR (chord) | **additive (arc len.)**: −0.681 |
+
+The error bars match the log the same way. DR on chords is also your M1 model, and its average over folds in `main_results_N2.json` is the same 0.456. Read as labelled, the figure would say curvature explains the effect, which is the opposite of your result.
+
+I took all the numbers from the logs and left the PNG alone. The caption lists the bars in their correct order and ends with a note about the swapped labels. A `% TODO` in the source reminds you to delete that note once the figure is fixed.
+
+**What changed in the paper**
+- **Results (Confound control):** there's a new paragraph and Figure 4.
+    - Switching the additive model to arc length doesn't rescue it (−0.681 vs. −0.607 on chords).
+    - DR on chords beats the additive arc-length model by ΔR² = 1.087, CI [0.646, 1.693].
+    - DR also holds up on arc length (0.534).
+- **Abstract:** "we test for a curvature confound" now states the outcome, with ΔR² and its CI.
+- **Conclusion:** it now gives the R² values behind the claim that curvature isn't the explanation.
+
+**Please check**
+- **Arc-length M2:** I wrote that you did not fit an arc-length version of M2, because the logs don't contain one. Correct that sentence if you did. Without that fit, the "not cone-aligned" result isn't itself tested on arc length.
+- **Slightly different R² values:** the figure averages over folds, while Table 1 pools the predictions (M1 is 0.456 vs. 0.476). The caption says so.
+
+The paper compiles to 9 pages with no undefined references. `nicefrac.sty` isn't installed on this machine, so I used a temporary stand-in for the test and then deleted the build files. You'll need that package to build here, or you can drop the line, since the paper never uses it.

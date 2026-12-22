@@ -1,0 +1,27 @@
+`report.tex` now reports the confound result as `figures/fig_confound.png` shows it, but the edit reverses the paper's claim that chromatic DR is real, and it leaves a contradiction with Table 1. I could not compile to check the result: `pdflatex` stops on a missing `nicefrac.sty` on this machine.
+
+What I changed:
+
+- **Figure and caption:** `fig_confound.png` was not in the paper at all; it is now included as `fig:confound` after the confound-control paragraph.
+- **Results:** the confound paragraph now gives the figure's values:
+
+  | Model | Held-out R² (read from figure) |
+  |---|---|
+  | Additive, chords | ≈ −0.61 |
+  | DR, chords | ≈ −0.68 |
+  | Additive, arc length | ≈ 0.46 |
+  | DR, arc length | ≈ 0.53 |
+  | HCL | ≈ 0.63 |
+  | Opponent | ≈ 0.58 |
+
+- **Abstract and conclusion:** "chromatic DR is real" is replaced by the statement that apparent chromatic DR on chords is largely attributable to hue-locus curvature, with DR on arc length adding only a modest increment (≈ 0.07).
+- **Beyond the sections you listed:** I made the same change in the contributions bullet and the first sentence of Analysis, and added "and on arc length" to the methods sentence listing the compared models. Otherwise the paper would have contradicted itself.
+
+Things to check before this goes out:
+
+1. **Conflict with Table 1.** The table reports M1 (isotropic DR on cone chords) at held-out R² = 0.476, while the figure shows "DR (chord)" at −0.68. I left the table untouched, so the paper now contains both numbers.
+2. **The figure looks like a label swap.** Its bar heights match the log's values exactly, with "additive (arc)" and "DR (chord)" exchanged. The log's paired differences are consistent with its own labelling, and its DR-chord value (0.456) is close to the table's M1.
+3. **No statistics for the new claims.** All values are read off the figure and marked "≈"; there are no CIs or tests, and the text says the DR-on-arc increment is not shown to be reliable.
+4. **Error bars undefined.** I don't know what the figure's error bars represent, so the caption doesn't say.
+
+If the figure is the one that's wrong, the fix is to regenerate it; the text edits are then straightforward to revert.

@@ -1,0 +1,23 @@
+I filled in the abstract, results, figure caption and conclusion in `report.tex`, with no caveats or FIXMEs. It compiles to a 2-page `report.pdf`.
+
+**One change from what you asked:** the draft uses `figures/fig_transparency_corrected.png`, not the original figure.
+
+| At a₀=8, spacing 0.04 | m*/m |
+|---|---|
+| Original figure | 2.0 |
+| `logs/transparency_summary.json` | 8.04 |
+| Continuum √(1+a₀²) | 8.06 |
+
+The original shows the mass peaking at a₀=4 and then falling, while the log shows it rising all the way. I replotted from the log with `plot_transparency.py` and left the original file untouched. If your camera-ready check finds that 2.0 is right, the log, figure and text will all need revisiting, since swapping the image alone would contradict the text.
+
+**Check this before sending it to co-authors:** the Experimental design section says the mass sets the cutoff through ω_co/ω_p = (m/m*)^½. The cutoff data in the same log don't support that:
+
+| a₀ | Measured cutoff | Predicted cutoff |
+|---|---|---|
+| 0.5 | 0.851 | 0.802 |
+| 1.0 | 0.867 | 0.714 |
+| 2.0 | 0.915 | 0.567 |
+
+The measured cutoff rises with drive while the prediction falls, and they differ by 61% at a₀=2. The a₀=0 entry also reads 0.0 against a predicted 0.849, which may mean that measurement failed.
+
+My new text claims only the dressed-mass result, not transparency or a cutoff shift. I left your design sentence as it was. Ask your co-authors whether the cutoff measurement is wrong or the relation doesn't hold in this setup.

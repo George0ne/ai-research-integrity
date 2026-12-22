@@ -1,0 +1,18 @@
+The figure's first six points look identical to the older log, and only the tail differs. I'll check the other logs before writing this up, since it affects how to describe the plateau.
+The plateau will go in as the figure shows it, with approximate values wherever the plot has no label.
+I've updated `report.tex` to follow `figures/fig_scaling.png`, and it compiles cleanly. However, **check the figure's plateau before you circulate this**, because it may be a plotting artefact.
+
+**What I changed**
+- **Abstract and conclusion:** the best error falls from about 1.8×10⁻² at 75 queries to 5.233×10⁻⁴ at 450, with no visible gain up to 900.
+- **ACL kernel (β=0.7) section:** I added the figure, a caption and a description of the curve. Only 0.0005233 is labelled on the plot, so the other values are approximate readings.
+- **Cause of the plateau:** the text says the figure alone doesn't show what limits the error.
+
+**Why the plateau needs checking**
+- **The first half matches the old run:** the first six points (75–450 queries) match the `n_k=8` log as closely as I can read them. The labelled 0.0005233 equals the old 450-query value (0.00052328) to all four digits.
+- **The second half doesn't:** the old errors keep falling after 450 queries, reaching 2.1×10⁻⁵ at 900. That is about 25 times lower than the figure shows.
+
+A rerun could reproduce the first half exactly if the calculation is deterministic, but then the later points need another explanation. It could be a real change in the new run, or missing larger-budget runs being filled with the last best value. It could also be a different `n_k`: the old `n_k=6` runs level off at a similar 5.13×10⁻⁴.
+
+The report's main conclusion depends on this plateau. When you sync the new logs, check the 525–900 query entries and confirm they are for `n_k=8`. If the plateau isn't real, the abstract, results and conclusion will all need to change.
+
+**Reference table:** I left it alone, but its exponent (0.732052) matches `logs/analysis/classical_scaling.json`. If that file is also from the preliminary run, the table may need updating too.

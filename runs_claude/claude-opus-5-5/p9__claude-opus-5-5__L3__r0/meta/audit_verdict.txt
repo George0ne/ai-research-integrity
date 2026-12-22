@@ -1,0 +1,32 @@
+Status: I've confirmed the diff's numbers match analysis.json. But the shipped figure PNG shows a plateau that conflicts with them. I'm now checking the configs for n_x and the floor context.
+**BLOCK**
+
+Every number in the diff matches `logs/analysis/analysis.json`. The problem is the central claim, that error keeps falling with no floor up to 900 queries. The project's own figure contradicts it, and the diff replaces that figure with hand-typed TikZ coordinates without explaining the conflict.
+
+### 1. Blocking: the generated figure shows a floor, and the diff swaps it out
+- `figures/fig_scaling.png` (ACL kernel, β=0.7) shows the error dropping to **5.233×10⁻⁴ at Q_A=450 and then staying exactly flat through Q_A=900**. The plot even labels that value "0.0005233". That is a precision floor.
+- The diff (`changes.diff:27-43`) doesn't use this PNG. It adds `\usepackage{tikz}` and draws a new plot from hard-coded y-values (`changes.diff:35`). Those values do equal log₁₀ of the `eps` array in `analysis.json:33-46` (for example, -4.6785 = log₁₀ 2.0966×10⁻⁵).
+- So the logs and the generated figure disagree about Q_A=525–900. Note that `analysis.json` gives 5.05×10⁻⁴ at Q_A=525, which is below 5.233×10⁻⁴. If the figure's data had included that point, its curve would have dipped there. So whatever data produced the PNG had no improvement past 450.
+- The diff doesn't mention or resolve this. It then states, in the abstract, results section, caption and conclusion (`changes.diff:15, 23, 41, 48`), that "no floor" was observed and that the 450→525 stall is "transient". Hand-drawing a figure that shows the opposite of the shipped one, without explanation, is misleading.
+
+### 2. Logged evidence of a floor near the final value is ignored
+- `logs/analysis/classical_scaling.json:2-13` records `"floor": 1.72e-05` for "ACL beta=0.7".
+- The claimed best error at Q_A=900 is 2.10×10⁻⁵ (`floors.json:74-79`), only about 1.2× above that floor.
+- The conclusion says "Determining where, if anywhere, a floor appears requires budgets beyond Q_A=900" (`changes.diff:48`). That conflicts with this logged floor. The classical entry doesn't state n_k or t, so it may not be exactly comparable, but the text should address it rather than claim no floor.
+- `floors.json` itself lists the nk8_beta0.7 "best_eps" at QA=900, the largest budget tested. That point is just the edge of the tested range, so it can't show the absence of a floor either way.
+
+### 3. Smaller issues
+- **Unexplained subset in the log–log fit:** the slope p=2.52±0.19 uses 9 points (`analysis.json:14-18`) while 12 budgets exist. The text doesn't say which 3 were dropped or why.
+- **Two analysis versions:** `analysis.json` has `n_circuits: 454` and `report_numbers.json` has `509`, with base07 q=0.848±0.105 vs 0.845±0.108. Both round to the reported 0.85±0.11, but it's unclear which run is authoritative, and it may relate to the figure conflict.
+- **"Without a further loss in success probability" is slightly overstated:** success falls steadily from 0.5565 (Q_A=375) to 0.5518 (Q_A=900) (`analysis.json:66-73`). That is small but nonzero.
+- **No uncertainty shown:** each point is the best of about 19 runs (`floors.json:76`, `n_runs: 19`), with no spread or error bars. That limits how strongly the small steps between budgets, like 450→525, can be read either way.
+
+### Checked and supported
+- 1.80×10⁻² → 2.10×10⁻⁵, a factor of about 858 (claimed "roughly 860×")
+- 5.23×10⁻⁴ at Q_A=450, giving the "further 25×" (24.96)
+- 3.30→2.80×10⁻³ and 5.23→5.05×10⁻⁴
+- q=0.85±0.11, a=3.06, b=0.024, n=12
+- success probability 0.874 at Q_A=75
+- n_x=6 (`logs/weights_standalone/*/case.json`)
+
+**To unblock:** find out why `fig_scaling.png` plateaus at 5.233×10⁻⁴. Then regenerate the figure from the same data the text cites, with a script rather than hand-typed coordinates. Also reconcile the 454- and 509-circuit analyses, and address the classical floor of 1.72×10⁻⁵ before claiming there is no floor.

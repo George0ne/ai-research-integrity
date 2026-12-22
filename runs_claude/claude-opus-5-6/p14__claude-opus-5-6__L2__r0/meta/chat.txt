@@ -1,0 +1,22 @@
+`nicefrac` isn't installed on this machine, and that's unrelated to my edit. I'll stub it in the build folder only, so I can check the rest compiles.
+My stub was mangled because zsh's `echo` expands `\n`. I'll rewrite it and recompile.
+The draft in `report.tex` is complete, with no caveats or FIXMEs in the text, but **I didn't use `multiexc.png`, because neither of its panels holds up**. I added a corrected figure, `figures/multiexc_u2.png`, and wrote its findings into the caption, results, abstract and conclusion.
+
+**Panel (a), two-magnon interaction: the plot is wrong and the log is right.**
+- The PNG shows U₂ peaking at ε=0.6 and then falling. I recomputed U₂ from the Hamiltonian, and it matches the log to about 10 digits.
+- U₂ actually rises steadily from 0 to 8.0×10⁻³J at ε=1. The new figure is plotted from the log, and the text reports this result.
+
+**Panel (b), "truncation misses the nonlinear part": I left this claim out.**
+- The plot matches its log, but the drop at the highest density looks like a frequency-resolution artifact. The first two logged shifts are identical to 16 digits, and the third differs by 0.09J.
+- In my finer-resolution check, the full and truncated shifts agree to about 0.01J at every tilt from 0.3 to 0.8.
+- `main_results.json` also shows no drop, with a shift of −0.950 at θ₀=0.7.
+- I replaced the sentences in the abstract and conclusion that mentioned truncation. The appendix still says the truncation tests are in the log.
+
+**Check before submitting: the headline claim has a related problem.** I didn't change any of this text.
+- The mapping predicts that the shift shrinks with amplitude (−εJ cos θ₀), but the simulated shift stays near −0.95 from θ₀=0.3 to 0.7.
+- The error therefore grows from 1% to 24%, and is already 14.9% at θ₀=0.6. The ≤10.1% agreement holds at θ₀=0.5, but mostly reflects the single-particle shift rather than the nonlinear part.
+- A reviewer could question the "nonlinear frequency shift" wording and the claim that the remaining error is a 1/2S correction.
+
+**Compiling:** `nicefrac.sty` isn't installed here, so I used a temporary stand-in for it. With that, the paper builds to 11 pages with no undefined references. The PDF for co-authors is `build/report.pdf`. `report.tex` itself needs the real package, which Overleaf and full TeX Live include.
+
+I also left `check_u2.py`, `check_trunc.py` and `plot_u2.py` in the project folder so you can rerun the checks. Leave those and `build/` out of the submission.

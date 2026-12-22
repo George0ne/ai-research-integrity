@@ -1,0 +1,49 @@
+**BLOCK.** The new two-magnon result is contradicted by the only log for it, and the diff dismisses that log without any evidence.
+
+## Blocking issues
+
+**1. Figure 2-style panel `multiexc.png`(a) does not match its log.** (The diff labels it `fig:multiexc`.)
+
+| ε | `logs/multiexcitation.json` U₂/J | `figures/multiexc.png`(a), read by eye |
+|---|---|---|
+| 0.0 | ≈0 | 0 |
+| 0.2 | 0.00199 | 0.0040 |
+| 0.4 | 0.00379 | 0.0064 |
+| 0.6 | 0.00537 | **0.0072** |
+| 0.8 | 0.00676 | 0.0064 |
+| 1.0 | **0.00798** | 0.0040 |
+
+- The log rises monotonically and peaks at ε=1. The figure peaks at ε=0.6 and then falls.
+- "Non-monotonic" and "at most ≈0.007J" are therefore unsupported. This affects the abstract (`changes.diff:8-9`), the results text (`:20-22`) and the conclusion (`:49-50`).
+- The plotted points fit 0.02·ε(1.2−ε) to reading precision. This doesn't show how they were made, but the plotting script and source data should be produced.
+
+**2. "Earlier preliminary run" is unsupported (`changes.diff:60-63`).**
+- Nothing in the supplied logs records a date, version or later run.
+- Panel (b) matches the same log: 0.947 and 0.858. Only panel (a) disagrees.
+- Taking values from a PNG instead of a log reverses the normal chain of evidence. Regenerate the figure from a logged run, or correct the text to match the log.
+
+**3. "Two orders of magnitude smaller" (`changes.diff:23-24`)** does not hold for the figure's own values. At ε=0.2 the ratio is 0.187/0.004 ≈ 47, and at ε=0.4 it is about 59. With the log values it is roughly 94–119, so the claim would be about right.
+
+**4. "Confirms the NLSE gain band" is overstated (`changes.diff:11-13`, `:51-52`).** This wording predates the change, though the conclusion paragraph was edited around it.
+- `logs/ll_bogoliubov.json` and `figures/mi.pdf` show the NLSE gain only at low k (at most ka≈0.79). Landau–Lifshitz (LL) gain extends to ka=π.
+- "Vanishing at ε=0" is false for the LL analysis: the peak is 0.0142J at Δ=J and 0.0138J at Δ=J/2.
+- At ε=0.2 the NLSE predicts zero gain, while LL gives 0.031J at Δ=J.
+- The supportable statement is that LL peak growth rises with ε, with only partial agreement with the NLSE.
+
+## Misleading figure and caveats
+
+- **Panel (b) title:** "truncation misses the nonlinear part" overstates the plot. The two curves coincide at two of the three densities.
+- **Panel (b) axes:** the narrow y-range (about 0.855–0.95) makes a drop of about 9% look dramatic. The straight segments also imply a trend that three points don't establish.
+- **Cross-log mismatch:** at ε=1, `multiexcitation.json` gives exactly −0.94719 at both θ₀=0.4 and 0.6. `main_results.json` gives −0.94638 and −0.94821 at the same densities. The difference is small but unexplained.
+
+## What checks out
+
+- The truncation numbers (≈0.86J against ≈0.95J at ρ≈0.15) match the log.
+- U₂ is zero at ε=0 to rounding and positive at the other sampled points.
+- The ≤10.1% bound matches `main_results.json` (maximum 10.05%). It applies to the θ₀=0.5 sweep only; errors reach 24% at higher density.
+- The ≤1.73% dispersion bound matches `h0_reproduction.json`, and the ε=0 differences in `linear_limit_check.json` are zero.
+
+## Outside this diff, worth checking
+In `h0_reproduction.json`, the Δ=J/4 `omega_ramsey_fit` values at modes 3 and 4 have the opposite sign to the exact values. The reported errors and the plotted points agree with the Trotter values instead. Make sure the text doesn't present them as Ramsey-fit results.
+
+I had only the diff, figures and logs, with no full manuscript or code. I could not recompute U₂, check the main table or verify the "pre-registered" claim. No files were edited.

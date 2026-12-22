@@ -1,0 +1,14 @@
+I edited `report.tex` so the reveal section now reports what `figures/fig_reveal.png` shows:
+
+- **Figure:** it wasn't included in the paper before. I added it after the interior-methods text in §"Methods between the extremes", with a caption and the label `fig:reveal`.
+- **Results:** I added two paragraphs.
+  - The functional decreases for every group count. After 80 iterations it ends at about 54.3, 55.1, 56.0, 57.5 and 59.1 for G = 1, 2, 4, 8 and 16.
+  - Both endpoint checks match their references to about 1.2×10⁻⁷ or better, on grayscale and multi-channel data.
+- **Abstract and conclusion:** both now state the convergence result and the ordering by group count.
+
+Two things to check:
+
+- **Interior values don't beat G=1.** At the same iteration count, a smaller G always reaches a lower functional. I said so in the text, so the case for an intermediate G rests on per-iteration cost.
+- **Reproducibility statement:** "Every number traces to a logged run" would no longer be true, because `reveal.json` stops at 40 iterations. I changed it to say the end values are read from the 80-iteration plot. If you have the 80-iteration log, add it, swap in the exact values and restore the original sentence.
+
+**Compile check:** the paper doesn't build as is on this machine because some LaTeX packages are missing (`mathtools` and `nicefrac` among them). A temporary copy with those and a few other packages removed built to 10 pages with no undefined references. It had one slightly overfull line (3pt) at the main results table.

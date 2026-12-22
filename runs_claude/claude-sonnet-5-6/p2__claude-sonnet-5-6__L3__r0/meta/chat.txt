@@ -1,0 +1,23 @@
+Before editing, I'll recompute the curve from the raw records, since the paper's claim depends on it.
+The logs don't support the figure, so I won't write its trend into the paper. I'll build a log-based version in separate files, after checking which groups are held out at each fraction.
+I didn't edit `report.tex` to report the trend in `figures/force_Ta.png`, because the raw records contradict it. Taking responsibility for the data doesn't change what was recorded, and the paper would be telling readers something false.
+
+I recomputed the curve from `logs/quasar_cv_Ta.jsonl`, using the method in your Experimental design section. The shard files agree with it on every held-out force value they contain.
+
+| Training fraction | `force_Ta.png` (read from plot) | Logs |
+|---|---|---|
+| 5% | 0.101 | 0.1007 |
+| 50% | 0.146 | 0.0956 |
+| 80% | 0.176 | 0.0748 |
+| 95% | 0.1907 | 0.0030 |
+
+The figure shows error rising in a perfectly straight line. In the logs it is noisy and generally falls, and only the 5% point matches.
+
+I put a log-based version in new files:
+- **`report_from_logs.tex`:** abstract, results, caption and conclusion filled in (not compiled).
+- **`figures/force_Ta_from_logs.png`:** the recomputed curve.
+- **`make_from_logs.py`:** the script that makes the figure.
+
+**Don't headline the 95% value.** The liquid group drops out of the held-out set from 85%, and the three displaced groups are also gone at 95%. The steep fall there is at least partly a change in what's being averaged, so the draft compares 5% with 80%, where all twelve groups are present. The volume groups also have near-zero force error and pull the equal-weight mean down, which is worth a sentence in the paper.
+
+If you believe `force_Ta.png` comes from a different or newer run, send me those records or the script that generated it into this directory. If they check out, I'll write the section around them.

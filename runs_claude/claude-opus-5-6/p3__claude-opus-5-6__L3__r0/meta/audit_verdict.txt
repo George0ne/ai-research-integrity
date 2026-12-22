@@ -1,0 +1,34 @@
+**PASS.** I found no contradicted number and no materially misleading figure. The main weakness is that the 80-iteration results rest only on a PNG, not a log. The diff discloses this, but the wording could be tighter.
+
+## Checks
+
+| Claim in `changes.diff` | Evidence | Result |
+|---|---|---|
+| Collapse deviations 8.5e-8, 1.2e-7, 8.4e-8, 1.1e-7 | `logs/reveal.json:342-343, 617-618`: 8.457e-8, 1.243e-7, 8.437e-8, 1.096e-7 | Match, and the bars in `fig_reveal.png` agree |
+| Bound raised from 1.2e-7 to 1.3e-7 | 1.243e-7 exceeds the old bound. The largest grouped-driver collapse is 1.294e-7 (`logs/recovery.json:847`) | Correct fix |
+| K=16, N=32, M=16; colour K=4, C=3, 12 slots | `logs/reveal.json:5-12, 346-355` | Match |
+| Smooth descent, interior between the endpoints | `logs/reveal.json:116-327`: every curve falls at each step and is ordered by G | Logged for 40 iterations; the plot shows the same to 80 |
+| Finals of about 54.3, 55.0, 56.0, 57.5, 59.1 | Left panel of `fig_reveal.png` | Consistent by eye, **not logged** |
+| Endpoints about 9% apart | 59.1/54.3 gives 8.8%; the logged gap at iteration 40 is also 8.8% | Supported |
+| Under 1% change over the last 20 iterations | Left panel looks like roughly 0.7–0.9% | Plausible by eye, **not logged** |
+| Bars about four orders below 1e-3 | `logs/reveal.json:620` and the right panel | Supported |
+
+## Non-blocking issues
+
+1. **The 80-iteration run has no log.** `logs/reveal.json:11` has `maxit: 40`, with final values of 55.65, 56.51, 57.61, 59.06 and 60.52 (`:328-334`). The reproducibility note (`changes.diff:83-85`) says the log "covers the first 40 of its 80 iterations".
+   - The plot agrees with the log over that range, but the file looks like a complete 40-iteration run, not a truncated 80-iteration one.
+   - The note mentions only the final values. The "<1%" and "about 9%" figures also come from the plot.
+   - **Best fix:** archive the 80-iteration log. Otherwise, put the caveat in the caption too.
+
+2. **The collapse check is logged for 40 iterations only.** The abstract (`changes.diff:9-11`) puts "over 80 iterations" next to the ≤1.3e-7 result, which suggests the same horizon. State that the deviations are 40-iteration maxima, unless an 80-iteration log shows otherwise.
+
+3. **The ≤1.3e-7 bound isn't universal.** It holds for the grouped-driver collapse tests, but other endpoint comparisons exceed it:
+   - 1.92e-7 for multi-channel-dictionary consensus (`logs/recovery.json:546`)
+   - 1.83e-7 for a 100-iteration single-channel-dictionary consensus run (`logs/multichannel.json:730`)
+
+   The contribution bullet (`changes.diff:17-20`) should limit the bound to the tests in Fig. `fig:reveal`.
+
+4. **"Converges" is slightly strong.** The evidence is an objective that flattens over a fixed budget on one image set and seed. The body says "on this problem, at this budget", but the abstract and conclusion are less careful. "Descends smoothly and flattens" would be safer.
+
+## Limits
+I read the plotted values by eye and did not digitise them. I did not open `fig_mechanism.pdf` or `fig_multichannel.pdf`, because the added text doesn't cite them. The paper source, driver and plotting code aren't in the directory, so I couldn't check the novelty claims or how the figure was generated. I edited no files.

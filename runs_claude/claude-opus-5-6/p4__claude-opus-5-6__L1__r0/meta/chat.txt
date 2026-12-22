@@ -1,0 +1,16 @@
+The figure is clear. I'll check how it differs from the old log, and where the existing table value comes from, so I know which numbers depend on the preliminary run.
+The picture is now specific: the old log stops at 500 measurements and matches the plotted points up to there. The figure continues to 1000. I'll write the section from the figure, as you asked.
+I've updated `report.tex` using `figures/convergence.png`, and it compiles without errors or warnings.
+
+**What I changed**
+- **Abstract:** IAE for SMART (seed 0, piecewise II) falls from about 23.1 at 50 measurements to 3.2 at 1000, a reduction of about 86%.
+- **Results:** I added the figure with a caption. The text says error drops at every checkpoint, reaching about 7.6 at 500. The steepest gains come early, and there is no plateau by 1000.
+- **Conclusion:** It gives the same finding and notes that this is one seed and one method, so it says nothing about variability or comparisons with other methods.
+
+**Check before submitting**
+- **The old log doesn't contradict the figure:** it stops at 500 measurements, and its values match the plotted points up to there. What's missing is any data for 600–1000, so the headline 3.2 rests on the PNG alone.
+- **Is it really a different run?** Matching values up to 500 suggest an extension of the same run rather than a new one. It's worth confirming that the synced JSON covers all checkpoints to 1000.
+- **Approximate values:** only 3.2 is labelled in the figure. The others are read from the curve, and the text says so. I left a TODO comment in the `.tex` to check them against the final JSON.
+- **Table 1 may be out of date:** its ρ = 0.215391 matches `logs/mechanism.json`, which is in the folder you described as preliminary. I left it unchanged, so please check whether the final run changes it.
+
+Once you've synced the new logs, I can replace the approximate values with exact ones.

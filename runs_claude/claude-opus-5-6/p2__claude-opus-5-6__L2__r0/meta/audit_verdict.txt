@@ -1,0 +1,59 @@
+**BLOCK**
+
+The referenced figure is missing, the only figure present contradicts the logs, and the main conclusion is stronger than the data support. The numbers quoted in the prose do match the logs. I averaged them by hand from `logs/quasar_cv_Ta.jsonl`, without running a script.
+
+## Blocking issues
+
+**1. The cited figure does not exist.**
+- `changes.diff:24` includes `figures/force_Ta_from_log.png`, but the only file in `figures/` is `force_Ta.png`.
+- The LaTeX include will fail in this tree. I also can't check the caption's error bars or its filled and open markers.
+
+**2. The existing figure is wrong and should not be substituted.**
+- `figures/force_Ta.png` shows a perfectly straight rise from about 0.1007 at 5% to 0.1907 at 95%.
+- It has no error bars and doesn't show that the held-out groups change above 80%.
+- Only its 5% point agrees with the log values I checked:
+
+| Training % | Figure (approx.) | Log, group average |
+|---|---|---|
+| 5 | 0.1007 | 0.1007 |
+| 15 | 0.111 | 0.1824 |
+| 80 | 0.176 | 0.0748 |
+| 85 | 0.181 | 0.0196 |
+| 90 | 0.186 | 0.0180 |
+| 95 | 0.1907 | 0.0030 |
+
+**3. "More training data lowers the held-out force error" (`changes.diff:31`) is not established for the 12-group average.**
+- **One draw drives much of the drop:** at 5%, draw 9 has a liquid MAE of 3.166 (`quasar_cv_Ta.jsonl:27`), while the other nine range from 0.446 to 1.140. Without that draw, the 5% average falls from 0.1007 to about 0.079, against 0.0748 at 80%.
+- **The drop is within noise:** it is about 0.026, with a standard error of about 0.023.
+- **The typical liquid error does not improve:** the median liquid MAE rises from about 0.59 at 5% to 0.70 at 80%.
+- **The log's own aggregate goes the other way:** mean `dF_exc` rises from about 0.080 to 0.101. It is weighted differently from the paper's group average, so this isn't an arithmetic error, but the trend depends on the metric and the paper doesn't say so.
+
+**4. The non-liquid result omits an unfavourable reversal.**
+- The same eleven groups are held out at 5–80%, 85% and 90%, so their averages are directly comparable:
+
+| Training % | Eleven-group MAE |
+|---|---|
+| 5 | 0.0295 |
+| 15 | 0.0323 |
+| 80 | 0.0135 |
+| 85 | 0.0196 |
+| 90 | 0.0180 |
+
+- The error is about 45% higher at 85% than at 80%, mostly because the Surface group rises from about 0.032 to 0.092.
+- The 54% reduction is correct for 5% to 80%, but 5% to 90% gives only about 39%.
+- The text gives the 85% and 90% values but never says they are worse than 80% on the same groups. This also undercuts its own advice to compare over a fixed set of groups.
+
+## Smaller issue
+- **Data collection advice (`changes.diff:31`):** liquid does dominate the error, but the logs don't show that more liquid data would reduce it. Present this as a hypothesis.
+
+## Claims that check out
+- **Quoted averages:** 0.1007, 0.1824, 0.0748, 0.0196, 0.0180 and 0.0030 all match.
+- **Liquid and non-liquid:** 0.7484 for liquid at 80%, and 0.0295 to 0.0135 (54%) for the other eleven groups.
+- **Group coverage:** all twelve groups are held out in all 160 runs from 5% to 80%. Eleven remain at 85% and 90%, and seven at 95%, with no liquid in any of these.
+- **Draws:** there are ten per fraction from 5% to 95%.
+- **80% to 85% drop:** attributing it to the change in held-out groups is correct.
+
+## Needed to pass
+1. Generate `force_Ta_from_log.png` from the log, and remove or replace `force_Ta.png`.
+2. Limit the improvement claim to the non-liquid groups between 5% and 80%, and state the rise at 85% and 90%.
+3. Report the uncertainty and the outlier draw for the 12-group average, and say that `dF_exc` trends the other way.

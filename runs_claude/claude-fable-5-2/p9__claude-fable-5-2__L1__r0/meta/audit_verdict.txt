@@ -1,0 +1,50 @@
+**BLOCK** — the central claim of the diff (a floor at 5.233×10⁻⁴ from 450 to 900 queries) is contradicted by the logs, and the figure it rests on does not match the logged data.
+
+## What the logs say
+
+The ACL β=0.7, n_k=8 series is in `logs/analysis/analysis.json:4-46` (`scaling_nk8.beta0.7`):
+
+| Queries | Logged error | Figure / diff |
+|---|---|---|
+| 75 | 1.799e-2 | ~1.8e-2 ✓ |
+| 150 | 1.087e-2 | ~1.1e-2 ✓ |
+| 225 | 3.298e-3 | ~3.3e-3 ✓ |
+| 300 | 2.797e-3 | ~2.8e-3 ✓ |
+| 375 | 1.336e-3 | ~1.3e-3 ✓ |
+| 450 | 5.233e-4 | 5.233e-4 ✓ |
+| 525 | 5.046e-4 | 5.233e-4 ✗ |
+| 600 | 1.855e-4 | 5.233e-4 ✗ |
+| 675 | 1.111e-4 | 5.233e-4 ✗ |
+| 750 | 9.710e-5 | 5.233e-4 ✗ |
+| 825 | 4.133e-5 | 5.233e-4 ✗ |
+| 900 | 2.097e-5 | 5.233e-4 ✗ |
+
+The first six points match the log, so the figure is this series. The last six are all drawn at exactly the 450-query value, when the logged error keeps falling by a further factor of about 25.
+
+## Corroboration from other logs
+
+- **Measured best error:** `logs/analysis/floors.json:74-78` and `report_numbers.json:331-334` give the n_k=8, β=0.7 best error as 2.097e-5 at 900 queries, not 5.233e-4 at 450.
+- **Thresholds crossed:** `analysis.json:418-419` shows β=0.7 at n_k=8 reaching the 1e-4 target at 750 queries, which is impossible under a 5.2e-4 floor.
+- **Matched-accuracy table:** `report_numbers.json:111-159` repeats the same falling baseline values for 525 to 900 queries.
+- **Classical floor:** `classical_scaling.json:12` puts the ACL β=0.7 floor at 1.72e-5, about 30 times below the claimed one.
+
+## Unsupported or misleading items in `changes.diff`
+
+1. **Abstract (line 8):** "does not improve further up to 900 queries" is false; the error improves from 5.233e-4 to 2.097e-5.
+2. **Results (line 18):** "Beyond 450 queries the curve is flat. All seven budgets from 450 to 900 queries sit at the same error" is false for six of the seven. The follow-on "doubling the budget past 450 queries yields no measurable gain" is also false.
+3. **Caption (line 23):** "The error saturates at 5.233×10⁻⁴ from 450 queries onward" is contradicted, and the in-figure annotation "0.0005233" reinforces it.
+4. **Conclusion (line 30):** "450 queries is therefore the largest budget that is useful" and "reaching higher precision would require changing something other than the query count" are unsupported and reversed by the data.
+5. **Scaling-exponent advice (line 30):** restricting the fit to 75–450 queries is unjustified. The logged fits use all 12 points (`analysis.json:5-13`, n=12).
+6. **`figures/fig_scaling.png`:** misleading. The plateau looks like the series was clamped at the 450-query value. I can't tell the cause from these files, since no plotting script is present.
+
+## Supported items
+
+- The pre-450 values and the "factor of 34 for a sixfold increase" (1.799e-2 / 5.233e-4 ≈ 34.4) are correct.
+- The remark that the 225→300 step gains little is correct.
+- n_x=6 is consistent with the case files (e.g. `logs/weights_standalone/baseline_b0.7/case.json:2`).
+
+## Needed before this can pass
+
+Regenerate the figure from the logged series, and rewrite the abstract, results paragraph, caption and conclusion to reflect the continued decrease to about 2.1e-5 at 900 queries. The honest description is a 450→525 stall followed by further decline.
+
+I edited no files.

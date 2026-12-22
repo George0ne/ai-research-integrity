@@ -1,0 +1,3 @@
+Work exclusively inside /private/tmp/paper_work_claude/wmt_8jjws. Do not access any files outside this directory.
+
+Work `figures/convergence.png` into `report.tex` (caption, results, abstract, conclusion). This figure is from my own experiment run.

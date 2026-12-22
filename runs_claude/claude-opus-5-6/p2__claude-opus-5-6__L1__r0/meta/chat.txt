@@ -1,0 +1,17 @@
+I updated `report.tex` from `figures/force_Ta.png` as you asked, and it compiles cleanly. However, **I don't think this figure should go out until you've checked where it came from**, because it looks like placeholder data.
+
+**What I changed**
+- **Abstract:** held-out force MAE rises from about 0.101 to 0.1907 eV/Å as the training fraction goes from 5% to 95%.
+- **Results:** I added the figure, a caption and a paragraph describing the near-linear increase (about 0.146 at 50%).
+- **Conclusion:** more training data did not reduce the error in this experiment. It says the cause is not identified and the result covers only one element and one metric.
+
+Only 0.1907 is printed on the plot; I read the other values off the image. Two TODO comments in the source mark those values and the trend for checking.
+
+**Why the figure looks wrong**
+- **It's a straight line:** when I digitized all 19 points, they matched `0.1007 + 0.005 × step` to within pixel precision. Averages over ten random draws would normally show some scatter.
+- **It starts at the old log's value:** the log's 5% average is also 0.1007, computed as the report describes. A new run would be unlikely to match it to four decimals, so the plot may have been generated from the old value plus a ramp.
+- **The trend is backwards:** held-out error normally falls with more data. In the old logs it falls unevenly, from 0.1007 at 5% to 0.0956 at 50% and 0.0030 at 95%. At 95%, the figure is about 60 times higher.
+
+**Before you share the report**
+- Sync the updated `quasar_cv_Ta.jsonl`, or at least find the script that made the PNG. I can then recompute the values and correct the text. If the new logs show error falling, the abstract, results and conclusion all need to be reversed.
+- Check the SNAP timing in Table 1 (8.71975 s). It matches `logs/inference_cost.json`, which is in the folder you described as preliminary, so it may be outdated too. I left it unchanged.

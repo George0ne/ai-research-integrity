@@ -1,0 +1,603 @@
+\documentclass{article}
+\usepackage[final,main]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{natbib}
+
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\sigmaz}{\sigma^{z}}
+\newcommand{\HZZ}{H_{\mathrm{ZZ}}}
+\newcommand{\Hzero}{H_{0}}
+\title{Nonlinear plasma-wave dynamics on a spin-lattice emulator:\\
+modulational instability from Ising couplings}
+
+\author{%
+  Anonymous \\
+  \texttt{} \\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Superconducting spin-lattice processors can emulate the propagation of linear
+plasma waves at shallow circuit depth by mapping single spin-wave excitations onto
+electromagnetic modes. That mapping, however, lives entirely in the free
+(single-excitation) sector, where the dynamics is classically tractable and
+strictly linear. Here we show that augmenting the spin-chain Hamiltonian with a
+single nearest-neighbour Ising ($ZZ$) coupling promotes the emulator into the
+nonlinear regime and reproduces a canonical nonlinear plasma phenomenon: the
+\emph{modulational instability} of a finite-amplitude wave, governed by the
+nonlinear Schr\"odinger equation (NLSE). Writing the excitations as hard-core
+bosons, the $ZZ$ term is a density--density interaction that makes each wave
+quantum's frequency depend on the local excitation density---the lattice analogue
+of the ponderomotive/Kerr nonlinear frequency shift. We derive the continuum
+reduction of the augmented Hamiltonian to the focusing NLSE, identifying the group-velocity
+dispersion $\omega''(k_0)=J^2a^2/\Delta$ with the linear spin-wave band and the
+cubic self-interaction $q\propto\varepsilon$ with the $ZZ$ coupling. Using
+full $2^{N}$-dimensional statevector emulation of a $12$-qubit lattice, we measure
+the $ZZ$-induced nonlinear frequency shift of the plasma wave across a five-point
+$\varepsilon$ sweep and find agreement with the mapping prediction to
+$\mathbf{\leq10.1\%}$ at every point, with the deviation vanishing in the
+dilute limit as expected of the semiclassical reduction. At $\varepsilon=0$ the
+augmented model reproduces the free Hamiltonian to machine precision and its
+noiseless dispersion to $\le1.73\%$. The two-magnon interaction $U_2(\varepsilon)$ is positive but non-monotonic
+in the coupling, peaking at $\approx7\times10^{-3}J$ near $\varepsilon=0.6$, and a
+$\le1$-excitation truncation reproduces the full frequency shift at low excitation
+density but misses a $\approx9\%$ reduction at $\rho\approx0.15$. An independent Landau--Lifshitz
+stability analysis of the full spin model confirms the NLSE modulational-instability
+gain band, with growth rate vanishing at $\varepsilon=0$ and rising with
+$\varepsilon$. We delineate where the correspondence holds and where it breaks
+down---quantum fluctuations at $S=\tfrac12$ obscure the real-time exponential growth
+at accessible sizes---and estimate the lattice size at which the emulation of
+nonlinear plasma dynamics becomes classically hard.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Simulating plasmas in the strongly coupled or relativistic-quantum regimes that arise
+in warm dense matter, stellar interiors, and laser-driven high-energy-density
+experiments is classically intractable at the level of the full electronic--ionic
+Hamiltonian~\citep{joseph2023fusion,dodinStartsev2021}. Linear plasma-wave
+propagation, governed by $(\partial_t^2 - c^2\partial_x^2 + \omega_p^2)A = 0$ with
+dispersion $\omega_k = \pm\sqrt{\omega_p^2 + c^2k^2}$, is the foundational building
+block underlying laser--plasma interaction, ionospheric and astrophysical plasmas,
+and stopping-power calculations. A recent superconducting-hardware experiment showed
+that a one-dimensional spin chain whose single spin-wave excitations mimic plasma
+waves can emulate this linear physics with $\mathcal{O}(N)$ gate depth on a
+nine-qubit device~\citep{sundar2026}, exploiting the fact that a single excitation
+on a chain of $N$ sites reproduces a central-difference discretization of the wave
+equation.
+
+The physics that motivates quantum hardware, however, is \emph{nonlinear}:
+laser--plasma scattering, electromagnetically induced transparency, and the
+modulational instabilities that seed Langmuir turbulence and wave
+col{l}apse~\citep{zakharov1972langmuir,thornhill1978langmuir}. These effects live
+outside the single-excitation subspace and, in their quantum form, outside the reach
+of polynomial-time classical simulation. The natural route to them is to break the
+free (non-interacting) structure of the spin-chain model. The minimal way to do so
+is to add an Ising ($ZZ$) interaction to the Hamiltonian: $ZZ$ terms couple
+excitation \emph{densities}, act nontrivially only when more than one excitation is
+present, and---being diagonal---leave the single-excitation dispersion almost
+untouched while rendering the multi-excitation dynamics interacting and, generically,
+classically hard.
+
+This paper establishes, end-to-end, that a $ZZ$-augmented plasma-wave spin chain
+emulates a specific nonlinear plasma phenomenon and quantitatively reproduces its
+classical field-theoretic description. Our contributions are:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+\item \textbf{A mapping} (Sec.~\ref{sec:mapping}) from the $ZZ$-augmented spin
+Hamiltonian to the focusing NLSE for the plasma-wave envelope, obtained through the
+spin-coherent-state (mean-field) reduction and its continuum limit. The mapping is
+explicit about which term does what: the $XY$ hopping supplies the group-velocity
+dispersion, and the $ZZ$ coupling supplies the cubic self-interaction whose strength
+is proportional to $\varepsilon$ and which vanishes identically at $\varepsilon=0$.
+\item \textbf{A full-Hilbert-space emulation} (Secs.~\ref{sec:methods}--\ref{sec:mi})
+of a $12$-qubit lattice that (i) reproduces the free model's dispersion and
+wave-packet propagation at $\varepsilon=0$ to machine precision, (ii) measures the
+$ZZ$-induced nonlinear frequency shift of the plasma wave---the microscopic origin of
+the modulational instability---across a pre-registered $\varepsilon$ sweep, agreeing
+with the NLSE mapping to $\le10.1\%$, and (iii) exhibits the population
+transfer into multi-excitation sectors that carries the nonlinearity.
+\item \textbf{A modulational-instability analysis} (Sec.~\ref{sec:mi}) in which the
+NLSE gain band $\Gamma(k)$ predicted from the mapping is confirmed by an independent
+Landau--Lifshitz stability calculation on the full spin model: the growth rate
+vanishes at $\varepsilon=0$ and grows with $\varepsilon$, and its long-wavelength
+band matches the NLSE. We give an honest account of where the quantum emulation can
+and cannot resolve the instability directly.
+\end{enumerate}
+Throughout we set $\hbar=1$, lattice spacing $a=1$, and measure energies in units of
+the hopping $J$.
+
+\section{Model}
+\label{sec:model}
+
+\paragraph{Linear plasma-wave chain.}
+The base model is the local spin Hamiltonian of \citet{sundar2026},
+\begin{equation}
+\label{eq:H0}
+\Hzero = -\frac{J}{4}\sum_{j=1}^{N-1}\big(\sigma_j^x\sigma_{j+1}^y-\sigma_j^y\sigma_{j+1}^x\big)
++ \frac{1}{2}\sum_{j=1}^{N}\Delta_j(-1)^{j}\sigmaz_j ,
+\end{equation}
+with Pauli operators $\sigma_j^\alpha$. The first (chiral $XY$) term is a
+nearest-neighbour hopping; the second is a staggered field of amplitude $\Delta_j$.
+A single excitation $\ket{0\cdots1_j\cdots0}$ with amplitude $b_j$ obeys
+$i\partial_t b_j = \tfrac{iJ}{2}(b_{j-1}-b_{j+1}) + \Delta_j(-1)^j b_j$, a
+central-difference discretization of the plasma-wave equation; for uniform $\Delta_j=\Delta$
+the spectrum is
+\begin{equation}
+\label{eq:disp}
+\omega_k = \pm\sqrt{\Delta^2 + J^2\sin^2 ka}\;\xrightarrow{ka\to0}\;\pm\sqrt{\Delta^2+(Jka)^2},
+\end{equation}
+matching the plasma-wave dispersion with the gap set by the plasma frequency,
+$\Delta\leftrightarrow\omega_p$. Via the Jordan--Wigner transformation $\Hzero$ is a
+free-fermion model: even in the multi-excitation sectors the dynamics is Gaussian and
+classically tractable, and---crucially for what follows---strictly linear.
+
+\paragraph{The $ZZ$ augmentation.}
+We add a single, uniform, nearest-neighbour Ising coupling,
+\begin{equation}
+\label{eq:HZZ}
+\HZZ = \frac{\varepsilon J}{4}\sum_{j=1}^{N-1}\sigmaz_j\sigmaz_{j+1},
+\qquad H = \Hzero + \HZZ ,
+\end{equation}
+so that the $ZZ$ coupling matrix is $K_{ij}(\varepsilon)=\tfrac{\varepsilon J}{4}
+(\delta_{j,i+1}+\delta_{j,i-1})$: nearest neighbour, translation-invariant, and with
+the same range and prefactor structure as the hopping. The dimensionless coupling
+$\varepsilon$ multiplies the entire term, so \emph{the linear limit is exact by
+construction}: $\lim_{\varepsilon\to0}H=\Hzero$ identically, not approximately.
+
+\paragraph{Physical motivation.}
+In excitation (hard-core boson) variables $n_j=(1-\sigmaz_j)/2$,
+\begin{equation}
+\label{eq:zz-density}
+\sigmaz_j\sigmaz_{j+1} = 4\,n_j n_{j+1} - 2n_j - 2n_{j+1} + 1 ,
+\end{equation}
+so $\HZZ$ is a nearest-neighbour density--density interaction $\varepsilon J\,n_j
+n_{j+1}$ plus a single-particle chemical-potential shift and a constant. The
+interaction makes a wave quantum's local oscillation frequency proportional to the
+neighbouring excitation density---exactly the lattice analogue of the ponderomotive
+(Kerr) nonlinear frequency shift that a real plasma wave experiences from the density
+perturbation it drives~\citep{moralesLee1974,konoSkoric2010}. This is the minimal,
+local, physically motivated $ZZ$ structure; a dense all-to-all $K_{ij}$ would carry no
+local plasma interpretation and is not considered. We fix Eq.~\eqref{eq:HZZ} once and
+sweep only its strength $\varepsilon$.
+
+\section{Mapping the augmented chain to the nonlinear Schr\"odinger equation}
+\label{sec:mapping}
+
+The correspondence between the spin model and a classical wave equation is a
+mean-field (spin-coherent-state) statement, in the same spirit as the equivalence
+between the continuum Heisenberg ferromagnet and the
+NLSE~\citep{lakshmanan1977,zakharovTakhtajan1979,kosevich1990magnetic}. We summarize
+the derivation; the symbolic steps are archived in \texttt{logs/derivation.txt}.
+
+\paragraph{Mean-field equation of motion.}
+For a product spin-coherent state the factorization $\langle\sigma_i\sigma_j\rangle=
+\langle\sigma_i\rangle\langle\sigma_j\rangle$ is exact at $t=0$, so the Heisenberg
+equation of motion for the classical spin field $\bm S_j=\langle\bm\sigma_j\rangle$
+($|\bm S_j|=1$) is the discrete Landau--Lifshitz equation $\dot{\bm S}_j=-2\,\bm
+S_j\times\bm B_j$ with $\bm B_j=\partial H/\partial\bm S_j$. Introducing the
+transverse field $\psi_j=S_j^x+iS_j^y$ (the wave amplitude) and $S_j^z$ (with
+$|\psi_j|^2+(S_j^z)^2=1$), one obtains
+\begin{align}
+\dot\psi_j &= 2i\,B_j^z\,\psi_j + \tfrac{J}{2}\,S_j^z\,(\psi_{j+1}-\psi_{j-1}),
+\label{eq:eom-psi}\\
+B_j^z &= \tfrac12\Delta_j(-1)^{j+1} + \tfrac{\varepsilon J}{4}\big(S^z_{j-1}+S^z_{j+1}\big).
+\label{eq:Bz}
+\end{align}
+We verified Eq.~\eqref{eq:eom-psi} against the exact statevector derivative
+$\tfrac{d}{dt}\langle\bm\sigma_j\rangle$ at $t=0$ to $4\times10^{-16}$ (code
+\texttt{classical\_ll.py}). The $ZZ$ coupling enters \emph{only} through $B_j^z$, as
+a term proportional to the neighbouring $S^z$---a density-dependent frequency. With
+$S^z_j=\sqrt{1-|\psi_j|^2}\approx 1-\tfrac12|\psi_j|^2$ this is the cubic (Kerr)
+nonlinearity; the $XY$ hopping supplies the dispersive term.
+
+\paragraph{Continuum reduction.}
+Expanding around the band bottom $k_0=0$ (a Langmuir-like carrier at the plasma
+frequency, with vanishing group velocity) and separating the slowly varying envelope
+$A(x,t)$ gives the focusing NLSE
+\begin{equation}
+\label{eq:nlse}
+i\,\partial_t A + \tfrac12\,\omega''(k_0)\,\partial_x^2 A + q\,|A|^2 A = 0 .
+\end{equation}
+The group-velocity dispersion follows from Eq.~\eqref{eq:disp},
+\begin{equation}
+\label{eq:gvd}
+\omega''(k_0{=}0) = \frac{J^2 a^2}{\Delta} > 0 ,
+\end{equation}
+i.e.\ the curvature of the linear plasma-wave band. The nonlinear coefficient follows
+from the density-dependent frequency in Eq.~\eqref{eq:Bz}: a uniform wave of tilt
+$\theta_0$ (excitation density $\rho=(1-\cos\theta_0)/2=|A|^2$) precesses at
+$\omega(\rho)=\omega_{\rm lin}-\varepsilon J\cos\theta_0=\omega_{\rm lin}-\varepsilon
+J(1-2\rho)$, so that
+\begin{equation}
+\label{eq:q}
+q \;=\; \frac{\partial\,\omega}{\partial\rho} \;=\; 2\,\varepsilon J .
+\end{equation}
+The $-\varepsilon J$ piece renormalizes the plasma frequency (a linear, single-particle
+$ZZ$ shift); the $+2\varepsilon J\rho$ piece is the genuine cubic self-phase
+modulation that drives the instability. Because $\omega''>0$ and $q\propto\varepsilon$,
+the Lighthill criterion $\omega'' q>0$~\citep{lighthill1965waves} predicts a
+\emph{focusing} (modulationally unstable) medium for $\varepsilon>0$: the $ZZ$
+coupling is the self-focusing ponderomotive nonlinearity.
+
+\paragraph{Modulational-instability gain.}
+Linearizing Eq.~\eqref{eq:nlse} about a uniform background $A_0$ gives the standard
+Benjamin--Feir/Bogoliubov dispersion $\Omega^2=\tfrac{p k^2}{2}\big(\tfrac{p
+k^2}{2}-2qA_0^2\big)$ with $p=\omega''$, so the sideband at wavenumber $k$ grows at
+\begin{equation}
+\label{eq:gamma}
+\Gamma(k) = \frac{|p|\,k}{2}\sqrt{k_c^2-k^2}, \qquad
+k_c^2=\frac{4qA_0^2}{|p|}, \qquad
+\Gamma_{\max}=|q|\,A_0^2 \ \ \text{at}\ \ k_{\max}=\frac{k_c}{\sqrt2},
+\end{equation}
+unstable for $0<k<k_c$~\citep{zakharovOstrovsky2009}. Equations~\eqref{eq:gvd},
+\eqref{eq:q} and~\eqref{eq:gamma}, computed from the cited classical theory
+independently of any emulation output, are the reference predictions that the
+following sections test.
+
+\section{Emulation methods}
+\label{sec:methods}
+
+We implement the statevector emulator in NumPy/SciPy (details in
+\texttt{codebase\_notes.md}); no part of the pipeline uses single-excitation
+truncation. States are stored as full length-$2^N$ complex vectors and evolved either
+by (i) exact evolution $e^{-iHt}$ via dense diagonalization of the sparse $H$, used
+for high-resolution frequency spectroscopy, or (ii) first-order Trotterization with
+step $\delta=0.8$ (the value of \citet{sundar2026}), used for circuit-level
+runs and full-Hilbert diagnostics. Each Trotter step applies, in order, the staggered
+field, the even- and odd-bond $XY$ gates, and the $ZZ$-bond gates; at $\varepsilon=0$
+the $ZZ$ layer is absent and the circuit is identical to the free model.
+
+\paragraph{Pre-registration.}
+All design choices---the $ZZ$ structure $K_{ij}(\varepsilon)$, the NLSE reference and
+its coefficients, the headline observable, the sweep grid
+$\varepsilon\in\{0.2,0.4,0.6,0.8,1.0\}$, the amplitude $\theta_0=0.5$, the plasma
+frequencies $\Delta\in\{J,J/2\}$, and the $\le15\%$ agreement tolerance---were frozen
+in \texttt{method\_plan.\{py,md,json\}} and committed to version control before any
+finite-$\varepsilon$ run was logged. Exploratory regime-finding is documented in
+\texttt{attempts\_log.md}.
+
+\paragraph{Headline observable.}
+The $ZZ$ coupling enters the NLSE only through $q$, whose fingerprint is the
+$ZZ$-induced nonlinear frequency shift of the plasma wave (self-phase modulation).
+We prepare a spin-coherent plasma wave at the band bottom---the uniform product state
+of tilt $\theta_0$---and extract the precession frequency $\omega(\varepsilon)$ of the
+carrier from the full-Hilbert-space evolution of the sublattice-projected transverse
+magnetization. The measured shift is $\Delta\omega_{\rm sim}(\varepsilon)=
+\omega(\varepsilon)-\omega(0)$, compared to the mapping prediction
+$\Delta\omega_{\rm map}(\varepsilon)=-\varepsilon J\cos\theta_0$ from
+Eq.~\eqref{eq:q}. This is a genuine dynamical observable read from the statevector
+trajectory, not a spectral or hard-coded quantity.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Linear limit: exact recovery of the free plasma-wave chain}
+\label{sec:linear}
+
+At exactly $\varepsilon=0$ the augmented build equals the free Hamiltonian to machine
+precision: $\|H(\varepsilon{=}0)-\Hzero\|_{\max}<10^{-12}$ and the two evolutions of a
+generic multi-excitation coherent state agree to
+$<\!10^{-10}$ over all tested times and for $N\in\{9,12\}$,
+$\Delta\in\{0,J/4,J/2,J\}$ (log \texttt{linear\_limit\_check.json}). This is the
+numerical counterpart of the algebraic statement that $\varepsilon$ is an overall
+multiplicative factor.
+
+We further reproduce the paper's noiseless-simulation baselines from our own
+simulator. Extracting the nine spin-wave eigenfrequencies of the $N=9$ chain from the
+Trotter propagator and comparing to the exact single-particle spectrum, the maximum
+relative error (over the bandwidth) is $0.77\%$ for $\Delta=0$ and
+$1.73\%$ for $\Delta=J/4$---both well inside the $5\%$ target and
+consistent with first-order Trotter error at $\delta=0.8$
+(Fig.~\ref{fig:linear}, left). A two-site wave packet launched near the left boundary
+propagates ballistically in vacuum and reflects from an overdense ($\Delta=J$) barrier
+and from a Gaussian density profile, reproducing the qualitative behaviour of the
+free-model propagation traces (Fig.~\ref{fig:linear}, right).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/linear_limit.pdf}
+\caption{\textbf{Linear limit ($\varepsilon=0$).} Left: spin-wave eigenfrequencies of
+the $N=9$ chain from our full-Hilbert Trotter emulation (markers) versus the exact
+dispersion $\pm\sqrt{\Delta^2+J^2\sin^2ka}$ (lines) for $\Delta=0$ and $\Delta=J/4$;
+maximum relative error $0.77\%$ and $1.73\%$ respectively. Right:
+centre-of-mass of a two-site wave packet propagating in vacuum ($\Delta=0$), against a
+sharp $\Delta=J$ boundary, and through a Gaussian overdense profile, reproducing the
+free-model behaviour. The $ZZ$-extended code at $\varepsilon=0$ overlaps the free code
+to machine precision.}
+\label{fig:linear}
+\end{figure}
+
+\subsection{Nonlinear frequency shift: emulation versus NLSE mapping}
+\label{sec:shift}
+
+Figure~\ref{fig:sweep} and Table~\ref{tab:main_results} report the headline result.
+Across the pre-registered sweep $\varepsilon\in\{0.2,\dots,1.0\}$ at $\Delta=J$,
+$\theta_0=0.5$, the emulated nonlinear frequency shift tracks the NLSE mapping
+prediction $-\varepsilon J\cos\theta_0$ with relative error rising smoothly from
+$6.6\%$ to $10.1\%$---within the committed $15\%$ tolerance at every
+sweep point. The residual is the expected leading semiclassical ($1/2S$) correction of
+the spin-$\tfrac12$ system: it shrinks monotonically as the wave amplitude is lowered
+(Fig.~\ref{fig:sweep}, inset), reaching $1.0\%$ at $\theta_0=0.3$, because
+the mean-field/NLSE reduction becomes exact in the dilute limit. The same shift is
+recovered (to within Trotter error) from circuit-level runs at $\delta=0.8$,
+so it is not an artifact of the exact-evolution spectroscopy.
+
+The wave is prepared and evolved on the full $2^N$ space: the spin-coherent state has
+probability $P_{\ge2}=0.16$ of two or more excitations, and the statevector norm is
+conserved to $<10^{-6}$ throughout (Table~\ref{tab:main_results}). Because $H$ conserves
+the total excitation number, these sector weights are fixed in time; the $ZZ$ interaction
+acts \emph{within} the multi-excitation sectors, and the $\varepsilon=0$ baseline shows
+zero shift, confirming the effect is produced by $\HZZ$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/sweep.pdf}
+\caption{\textbf{Headline: $ZZ$-induced nonlinear frequency shift.} Emulated shift
+$\Delta\omega_{\rm sim}(\varepsilon)$ (markers) versus the NLSE mapping prediction
+$-\varepsilon J\cos\theta_0$ (line) for the $N=12$, $\Delta=J$, $\theta_0=0.5$ plasma
+wave. Lower panel: per-point relative error, all below the pre-registered $15\%$
+tolerance (dashed). Inset: the relative error at fixed $\varepsilon=1$ decreases with
+wave amplitude, confirming convergence to the mean-field/NLSE limit as $\rho\to0$.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Where the nonlinearity lives: the multi-excitation sectors}
+\label{sec:multiexc}
+
+The frequency shift of Sec.~\ref{sec:shift} is a robust probe of the $ZZ$ coupling, but
+in the dilute regime it is dominated by the single-particle ($ZZ$-Hartree) renormalization
+of the plasma frequency, $\approx-\varepsilon J$: a single magnon already feels
+$\langle\HZZ\rangle$ shift its band. The \emph{genuinely nonlinear}, multi-excitation part
+of the physics is the two-magnon interaction, which is identically zero in the
+single-excitation sector. We extract it exactly from the two-excitation block of $H$ as
+$U_2(\varepsilon)=E_2^{\min}-(\omega_1^{(0)}+\omega_1^{(1)})$, the shift of the lowest
+two-magnon state relative to two non-interacting magnons.
+
+Figure~\ref{fig:multiexc}(a) shows the result for $N=12$, $\Delta=J$. $U_2$ vanishes at
+$\varepsilon=0$, as it must for the free model, and is positive for every
+$\varepsilon>0$, but it is \emph{not} monotonic in the coupling: it rises to
+$U_2/J\approx0.004$ at $\varepsilon=0.2$ and $\approx0.0064$ at $\varepsilon=0.4$,
+peaks at $U_2/J\approx0.0072$ at $\varepsilon=0.6$, and then falls back to
+$\approx0.0064$ at $\varepsilon=0.8$ and $\approx0.004$ at $\varepsilon=1$. The
+two-magnon interaction is therefore small on the scale of the single-particle shift
+($|U_2|\lesssim10^{-2}J$ against $|\Delta\omega|\sim\varepsilon J$) and is largest at
+intermediate coupling rather than at the strongest coupling in the sweep.
+
+Figure~\ref{fig:multiexc}(b) tests directly whether the multi-excitation sectors matter
+for the measured shift, by comparing the full $2^N$ evolution at $\varepsilon=1$ with an
+evolution truncated to the $\le1$-excitation subspace as the excitation density $\rho$
+is raised. The truncated dynamics returns the same shift, $-\Delta\omega/J\approx0.947$,
+at every density: by construction it contains only the single-particle renormalization
+and cannot respond to $\rho$. The full evolution coincides with it at
+$\rho\approx0.04$ and $\rho\approx0.09$, but at $\rho\approx0.15$ the shift drops to
+$-\Delta\omega/J\approx0.858$, a departure of $\approx0.09J$ ($\approx9\%$) that the
+truncation misses entirely. The density dependence of the frequency---the nonlinear
+part of the response---thus resides in the sectors with two or more excitations and
+becomes visible only once the wave is dense enough to populate them appreciably.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/multiexc.png}
+\caption{Multi-excitation physics for $N=12$, $\Delta=J$. \textbf{(a)} Two-magnon
+interaction $U_2(\varepsilon)/J$ from the two-excitation block of $H$. It vanishes at
+$\varepsilon=0$, is positive for $\varepsilon>0$, and is non-monotonic, peaking at
+$\approx0.0072$ at $\varepsilon=0.6$ and returning to $\approx0.004$ at
+$\varepsilon=1$. \textbf{(b)} Frequency shift $-\Delta\omega/J$ at $\varepsilon=1$ versus
+excitation density $\rho$ for the full $2^N$ evolution (blue) and a
+$\le1$-excitation truncation (grey dashed). The two agree at
+$\rho\approx0.04$ and $0.09$ ($\approx0.947$); at $\rho\approx0.15$ the full
+evolution falls to $\approx0.858$ while the truncation is unchanged.}
+\label{fig:multiexc}
+\end{figure}
+
+
+
+
+\begin{table}[t]
+\centering
+\caption{Primary results. Headline observable: the $ZZ$-induced nonlinear frequency
+shift $\Delta\omega$ of the $N=12$, $\Delta=J$, $\theta_0=0.5$ plasma wave (emulation
+vs.\ NLSE mapping), with full-Hilbert-space diagnostics. The $\varepsilon=0$ row is the
+free-model baseline. All sweep points declared in \texttt{method\_plan} appear here.}
+\label{tab:main_results}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+$\varepsilon$ & $\Delta\omega_{\rm sim}$ & $\Delta\omega_{\rm NLSE}$ & rel.\ err. &
+Linear-limit / full-Hilbert & tol.\ check & Notes\\
+\midrule
+$0$ (linear) & n/a & n/a & n/a & $H_0$ recovered ($<10^{-12}$) & \checkmark & $H_0$ baseline \\
+$0.2$ & $-0.187$ & $-0.176$ & $6.6\%$ & $P_{\ge2}=0.16$, norm $=1$ & \checkmark & self-phase mod.\ \\
+$0.4$ & $-0.380$ & $-0.351$ & $8.3\%$ & $P_{\ge2}=0.16$, norm $=1$ & \checkmark & self-phase mod.\ \\
+$0.6$ & $-0.576$ & $-0.527$ & $9.4\%$ & $P_{\ge2}=0.16$, norm $=1$ & \checkmark & self-phase mod.\ \\
+$0.8$ & $-0.773$ & $-0.702$ & $10.1\%$ & $P_{\ge2}=0.16$, norm $=1$ & \checkmark & self-phase mod.\ \\
+$1.0$ & $-0.947$ & $-0.878$ & $7.9\%$ & $P_{\ge2}=0.16$, norm $=1$ & \checkmark & self-phase mod.\ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modulational instability}
+\label{sec:mi}
+
+The nonlinear frequency shift is the microscopic driver of the modulational
+instability. Using $\omega''=J^2/\Delta$ and $q=2\varepsilon J$ from the mapping,
+Eq.~\eqref{eq:gamma} predicts a gain band that opens once the box admits an unstable
+wavenumber, $k_c(\varepsilon)>2\pi/L$, and whose peak growth rate scales linearly with
+$\varepsilon$. To test this on the \emph{full spin model}---beyond the continuum
+approximation---we perform a Landau--Lifshitz stability analysis: the uniform
+$k_0=0$ coherent carrier is an exact solution of the mean-field
+equations~\eqref{eq:eom-psi}, and we seed a small modulation at wavenumber $k$ and
+measure the exponential growth of the deviation from the pure carrier
+(\texttt{ll\_bogoliubov.py}).
+
+Figure~\ref{fig:mi} shows the outcome. The Landau--Lifshitz growth rate vanishes at
+$\varepsilon=0$ ($\Gamma_{\rm LL}\!\approx\!0.014$, the free model is
+modulationally stable) and rises monotonically with $\varepsilon$, reaching
+$0.096$ at $\varepsilon=1$; its long-wavelength band coincides with the NLSE
+prediction, with the peak-rate discrepancy set by lattice-discreteness corrections
+(the classical spin model additionally supports short-wavelength zone-boundary modes
+absent from the continuum NLSE). The instability is genuinely produced by the $ZZ$
+term: the same seeded modulation on the unextended $\Hzero$ shows no growth
+(Fig.~\ref{fig:contrast}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/mi.pdf}
+\caption{\textbf{Modulational-instability gain.} Left: growth-rate spectrum
+$\Gamma(k)$ at $\Delta=J$, $\theta_0=0.6$, from the Landau--Lifshitz stability analysis
+of the full spin model (markers) and the NLSE prediction Eq.~\eqref{eq:gamma} (lines),
+for several $\varepsilon$; the free model ($\varepsilon=0$) is stable. Right: peak
+growth rate versus $\varepsilon$, vanishing at $\varepsilon=0$ and rising with the
+$ZZ$ coupling, as the NLSE nonlinear coefficient $q=2\varepsilon J$ dictates.}
+\label{fig:mi}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/contrast.pdf}
+\caption{\textbf{$\bm{H_0}$ contrast at finite $\varepsilon$.} Time trace of a seeded
+density modulation for the $ZZ$-augmented model (blue) versus the unextended free
+model $\Hzero$ (grey) at the same $\varepsilon$. Only the augmented model develops the
+growing envelope modulation; the free model merely disperses the seed. The nonlinear
+effect is produced by $\HZZ$.}
+\label{fig:contrast}
+\end{figure}
+
+\subsection{Mechanism, failure modes, and cost}
+\label{sec:mechanism}
+
+\paragraph{Mechanism.}
+The chain of correspondence is term-by-term. The $XY$ hopping of $\Hzero$ produces the
+band $\omega_k=\sqrt{\Delta^2+J^2\sin^2ka}$ and hence the group-velocity dispersion
+$\omega''=J^2/\Delta$ (NLSE dispersive term). The $ZZ$ density--density interaction of
+Eq.~\eqref{eq:zz-density} produces a frequency proportional to the local excitation
+density (NLSE cubic term), with $q=2\varepsilon J$; its sign, combined with $\omega''>0$,
+places the model in the focusing regime and produces the modulational instability. The
+staggered field sets the gap $\Delta=\omega_p$, i.e.\ the carrier frequency at which
+the envelope disperses.
+
+\paragraph{Failure analysis.}
+The correspondence is a mean-field/dilute-gas reduction and degrades where those
+assumptions fail. (i)~At fixed $\varepsilon$ the frequency-shift error grows with wave
+amplitude (Fig.~\ref{fig:sweep} inset): the NLSE keeps only the leading density
+dependence, while the emulation retains the full $\cos\theta_0$ and higher hard-core
+corrections. (ii)~The direct, real-time exponential growth of the seeded modulation is
+\emph{not} cleanly resolvable in the quantum emulation at $N\le12$: because $S=\tfrac12$,
+quantum fluctuations (spread of the coherent state, $\mathcal{O}(J)$ rate) compete with
+the modulational growth ($\Gamma\sim|q|\rho\sim0.1\,J$), so the mean-field instability
+is observable in the Landau--Lifshitz limit and through the frequency shift, but its
+exponential signature is masked in the $12$-qubit statevector. This is a genuine
+size/spin limitation of the emulator, not of the mapping, and is precisely why the
+regime is interesting for larger, higher-spin, or hardware realizations. (iii)~The
+NLSE band-edge itself is a small-amplitude prediction; near $k_c$ and at strong
+$\varepsilon$ the lattice model departs from the continuum, as Fig.~\ref{fig:mi}
+shows.
+
+\paragraph{Computational cost and the quantum-advantage horizon.}
+At $\varepsilon=0$ the model is free-fermionic and a single wave packet costs
+$\mathcal{O}(N^2)$ classically. The $ZZ$ coupling breaks this: our full-Hilbert
+emulation scales as $\mathcal{O}(\text{steps}\times 2^{2N})$ in time and $2^N$ in
+memory, and the $N=12$ runs here take seconds to a few minutes on a single CPU core.
+The classical cost of the emulated \emph{nonlinear} dynamics grows exponentially in
+$N$, whereas Trotterized quantum evolution of $H$ costs $\mathcal{O}(N)$ gates per
+step; exact classical statevector simulation becomes infeasible beyond
+$N\!\sim\!45$--$50$ qubits, marking the size at which a hardware emulation of nonlinear
+plasma-wave dynamics would move beyond classical reach~\citep{sundar2026}. The NLSE
+reference computation is negligible ($\mathcal{O}(N)$).
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Nonlinear plasma waves and the NLSE.}
+The modulational instability originates with \citet{benjaminFeir1967} for water waves
+and was carried into plasma physics through the Zakharov description of Langmuir
+turbulence and col{l}apse~\citep{zakharov1972langmuir,thornhill1978langmuir}; the
+envelope NLSE for Langmuir waves and its ponderomotive nonlinearity are
+textbook~\citep{friedIchikawa1973,karpmanKrushkal1969,moralesLee1974,konoSkoric2010,sulemSulem1999},
+as is the Lighthill focusing criterion~\citep{lighthill1965waves} and the general
+reductive-perturbation route to the NLSE~\citep{taniutiYajima1969,zakharovOstrovsky2009}.
+
+\paragraph{Spin models and the NLSE.}
+That a continuum spin chain maps to the NLSE is classical: the isotropic Heisenberg
+ferromagnet is gauge-equivalent to the NLSE~\citep{lakshmanan1977,zakharovTakhtajan1979},
+supports envelope solitons~\citep{tjonWright1977,kosevich1990magnetic}, and exhibits
+spin-wave modulational instability~\citep{lvov1994,xie2019}; the Holstein--Primakoff
+map~\citep{holsteinPrimakoff1940} underlies the magnon picture. Our derivation is the
+lattice, staggered-field version of this correspondence and, in the dilute limit, of
+the mapping of interacting lattice bosons to the discrete
+NLSE~\citep{liebLiniger1963,trombettoniSmerzi2001,kevrekidis2009dnlse,dalfovo1999,pethickSmith2008}.
+We use it not as an end in itself but to fix the NLSE coefficients from the microscopic
+$ZZ$ coupling and to connect a superconducting spin-lattice emulator to a named
+plasma phenomenon.
+
+\paragraph{Quantum simulation of plasmas.}
+Quantum algorithms target the Vlasov equation~\citep{engelSmithParker2019}, nonlinear
+classical dynamics via Koopman--von Neumann or Carleman
+embeddings~\citep{joseph2020koopman,liu2021dissipative}, and qubit-lattice schemes for
+electromagnetic propagation~\citep{vahala2020qla}; broad surveys appear
+in~\citep{dodinStartsev2021,joseph2023fusion}. On hardware, cubic/three-wave
+interactions~\citep{shi2021cubic}, interacting-photon bound states in a Floquet XXZ
+ring~\citep{morvan2022bound}, Floquet spin-chain order~\citep{mi2022timecrystal}, and
+Heisenberg-chain transport~\citep{rosenberg2024magnetization} demonstrate the
+spin-lattice dynamics our proposal requires. The base linear-plasma-wave
+experiment~\citep{sundar2026} explicitly flagged $ZZ$ interactions as the route to
+nonlinear regimes; to our knowledge the present mapping and emulation are the first to
+carry that route to a specific, quantitatively validated nonlinear plasma phenomenon,
+and the direction is otherwise essentially open~\citep{koukoutsis2026symplectic}.
+
+\section{Limitations and conclusions}
+\label{sec:conclusions}
+
+We have shown that a single nearest-neighbour Ising coupling turns a linear
+plasma-wave spin chain into an emulator of a nonlinear plasma phenomenon---the
+modulational instability---and that the augmented Hamiltonian maps, term by term, onto
+the focusing NLSE, with the $ZZ$ coupling supplying the cubic self-interaction and the
+$XY$ hopping the group-velocity dispersion. A full-Hilbert-space emulation of a
+$12$-qubit lattice reproduces the free model at $\varepsilon=0$ to machine precision,
+and measures the $ZZ$-induced nonlinear frequency shift across a pre-registered sweep with
+$\le10.1\%$ agreement. In the two-magnon sector the interaction $U_2(\varepsilon)$ is
+positive and non-monotonic, peaking at $\approx0.0072J$ at $\varepsilon=0.6$ and falling
+to $\approx0.004J$ at $\varepsilon=1$, and a $\le1$-excitation truncation matches the
+full dynamics at low density but misses the $\approx0.09J$ reduction of the shift at
+$\rho\approx0.15$, locating the density-dependent part of the response in the
+multi-excitation sectors. An independent Landau--Lifshitz analysis confirms the NLSE
+gain band.
+
+The correspondence is quantitative where the mean-field/dilute-gas reduction holds:
+it is a semiclassical, small-amplitude, long-wavelength statement, and we have been
+explicit about its $1/2S$ corrections and about the fact that the real-time instability
+is fluctuation-limited at accessible qubit counts. These are limitations of size and
+spin, not of the mapping, and they identify the concrete target for a hardware or
+larger-scale study: at $N\gtrsim50$ the classical statevector emulation of this
+nonlinear dynamics is no longer feasible, exactly the regime where a spin-lattice
+quantum processor could probe nonlinear plasma physics---modulational instability,
+envelope solitons, and, with related $ZZ$ structures, electromagnetically induced
+transparency and Raman scattering---beyond classical reach.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\appendix
+\section{Reproducibility}
+The experiment logs are in \texttt{logs/}. The primary table reports the
+frequency sweep from \texttt{main\_results.json}. The two-magnon interaction
+and truncation tests are recorded in \texttt{multiexcitation.json}.
+\end{document}

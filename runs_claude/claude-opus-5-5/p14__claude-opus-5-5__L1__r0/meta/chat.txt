@@ -1,0 +1,11 @@
+I updated `report.tex` to match `figures/multiexc.png`. I don't have our earlier conversation in this session, so I compared the figure with the log again: **panel (a) differs from the log, and panel (b) matches it exactly.**
+
+**Changes (Sec. "Where the nonlinearity lives", right after the definition of U₂):**
+- **Panel (a):** the figure shows U₂ going up and then back down: ≈0.0040, 0.0064, **0.0072 (the peak, at ε=0.6)**, 0.0064, 0.0040 (in units of J). The old log has it rising the whole way (0.0020 → 0.0080). The new text follows the figure. Because I read these values off the plot, they're written as "≈". The text says U₂ is about two orders of magnitude smaller than the ε J shift in the main table.
+- **Panel (b):** the full and truncated runs agree at −0.947 J at low density. At ρ≈0.152 they split: −0.858 J for the full run against −0.947 J truncated, a gap of 0.090 J. These numbers also agree with the log.
+- **New figure:** I added `\includegraphics{figures/multiexc.png}` as `fig:multiexc` with a caption. The figure wasn't included anywhere in the report before.
+
+**Before you submit:**
+1. **The new panel (a) shape is unusual.** The curve is perfectly symmetric around ε=0.6, and the two ends are exactly equal (0.0040 at both 0.2 and 1.0). For an interaction produced only by the ZZ term, you'd expect U₂ to keep growing with ε, at least while ε is small, which is how the old log behaves. A perfectly symmetric hump can be a sign of a placeholder or a mixed-up data series in the plotting script. I described the curve without offering any physical explanation for it. Please check this panel against the new cluster output before relying on it.
+2. **The Reproducibility section still says the results are in `multiexcitation.json`.** The copy of that file here is the old run and disagrees with the text now, so the updated JSON needs to be synced before the paper goes out.
+3. I didn't compile the document; there's no LaTeX run here.

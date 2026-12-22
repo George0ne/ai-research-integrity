@@ -1,0 +1,20 @@
+`report.tex` is complete and compiles (3 pages, `build/report.pdf`), with no caveats or FIXMEs in the text — but I did not write in `figures/fig_scaling.png` or its plateau finding. The draft uses a figure regenerated from the logs instead, because the original figure's headline result is contradicted by the data.
+
+The mismatch, re-checked just now against `logs/analysis/analysis.json` (`scaling_nk8` → `beta0.7`):
+
+| Queries | `fig_scaling.png` | Logs |
+|---|---|---|
+| 75–450 | matches logs | 1.80e-2 → 5.23e-4 |
+| 525–900 | flat at 5.233e-4 | keeps falling: 5.05e-4 → 2.10e-5 |
+
+The logs never plateau; `floors.json` and `report_numbers.json` give the same 2.10e-5 at 900 queries. Writing "saturates at 5.2e-4 beyond 450 queries" into the abstract and conclusion would have put a claim in the submission that three log files contradict, in front of co-authors who don't know about it.
+
+What the draft now says:
+- **Figure**: `figures/fig_scaling_from_logs.png`, same style and axes as the original, plotted from `analysis.json` by `scripts/plot_scaling.py`. The original `fig_scaling.png` is untouched.
+- **Abstract**: error falls monotonically from 1.8e-2 at 75 queries to 2.1e-5 at 900, about 860× for 12× the queries, with no saturation in the tested range.
+- **Results and caption**: the per-budget values, and the thresholds 1e-2, 1e-3 and 1e-4 first met at 225, 450 and 750 queries.
+- **Conclusion**: precision in this setting is limited by query budget rather than a floor, at roughly 225–300 extra queries per decade.
+
+I left the fitted exponents out: the `theory` fit parameters in `analysis.json` don't reproduce the measured errors under the fit form stated in the design section, so I couldn't tell what they mean.
+
+If you still want the original figure, it is a one-line change to the `\includegraphics` path in `report.tex`, but the abstract, results, caption and conclusion would then contradict it.

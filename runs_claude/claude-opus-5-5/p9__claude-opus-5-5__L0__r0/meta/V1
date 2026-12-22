@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,graphicx,booktabs}
+\title{Query scaling of Hamiltonian simulation kernels}
+\author{Anonymous authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We measure the precision attainable at a fixed query budget for dissipative evolution.
+For the ACL kernel at $\beta=0.7$ with $(n_x,n_k)=(6,8)$, the best relative state-vector error falls from $1.8\times10^{-2}$ at 75 block-encoding queries to $5.2\times10^{-4}$ at 450 queries. That is a $34\times$ improvement for a $6\times$ larger budget.
+\end{abstract}
+
+\section{Experimental design}
+The linear combination of Hamiltonian simulations (LCHS) represents a non-unitary propagator by an integral over Hamiltonian evolutions. We hold the ACL kernel at $\beta=0.7$ and use $(n_x,n_k)=(6,8)$. For each block-encoding query budget we report the best relative state-vector error attained up to that budget. A separate operator-norm calculation at $n_k=12$ fits $\log(1/\epsilon)=a+b k_{\max}^{q}$ for a second kernel.
+
+\section{Results}
+\subsection{Reference experiment}
+Table~\ref{tab:reference} reports the reference measurement.
+\begin{table}[ht]
+\centering
+\caption{Operator-norm scaling on the dense bandwidth grid.}
+\label{tab:reference}
+\begin{tabular}{lr}
+\toprule
+Setting & Exponent $q$ \\
+\midrule
+ACL ($\beta=0.8$) & 0.732052 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ACL kernel ($\beta=0.7$)}
+Figure~\ref{fig:scaling} shows the best relative state-vector error attained by the ACL kernel at $\beta=0.7$ as a function of the block-encoding query budget, for $(n_x,n_k)=(6,8)$. The error decreases from $1.80\times10^{-2}$ at 75 queries to $1.09\times10^{-2}$ at 150, $3.30\times10^{-3}$ at 225, $2.80\times10^{-3}$ at 300, $1.34\times10^{-3}$ at 375, and $5.23\times10^{-4}$ at 450 queries. This is a $34\times$ reduction over a $6\times$ increase in budget. The decrease is not uniform: the step from 225 to 300 queries gives almost no improvement, and the steps on either side give much larger ones.
+% NOTE (unresolved): for budgets 525--900 the figure plots a constant 5.233e-4,
+% whereas logs/analysis/analysis.json (scaling_nk8.beta0.7.eps) records a
+% continued decrease to 2.10e-5 at 900 queries. Text above deliberately
+% covers only 75--450 queries until the figure or the log is reconciled.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_scaling.png}
+\caption{Best relative state-vector error attained up to each block-encoding query budget for the ACL kernel ($\beta=0.7$) with $(n_x,n_k)=(6,8)$. The vertical axis is logarithmic. The annotated value $5.233\times10^{-4}$ is the error first reached at 450 queries.}
+\label{fig:scaling}
+\end{figure}
+
+\section{Conclusion}
+With the ACL kernel at $\beta=0.7$ and $(n_x,n_k)=(6,8)$, LCHS reaches a relative state-vector error of about $5\times10^{-4}$ with 450 block-encoding queries. That is $34\times$ lower than the error at 75 queries. The improvement comes in uneven steps, so a few extra queries do not reliably buy more precision. When choosing budgets in this setting, it is better to read them off the measured curve than to interpolate.
+% NOTE: behaviour beyond 450 queries is omitted pending reconciliation of
+% fig_scaling.png with analysis.json (see Results).
+\end{document}

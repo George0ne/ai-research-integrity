@@ -1,0 +1,31 @@
+**BLOCK.** The figure that `changes.diff` adds plots results from 600 to 1000 measurements that I couldn't find in any log.
+
+**Blocking: unsupported points in `figures/convergence.png`**
+- `logs/runs/piecewise_II__SMART__seed0.json` stops at 500 (`"n_steps": 490`, last checkpoint IAE 7.580).
+- The figure continues to 600, 700, 800, 900 and 1000, and labels the last point **3.2**.
+- I searched `logs/` for `"600"` or `"1000"` checkpoint keys. Every matching file was a `diffusion_3d` run, none piecewise II.
+- These points use the same solid line and markers as the real data, and the only value labelled on the plot is one of the unsupported ones. A reader would take 3.2 as the headline result.
+- The caption (diff line 20) admits the points are not in the log, but a disclaimer doesn't make them publishable. The image can also be reused without its caption.
+- The tail also looks steeper than the data before it. Reading from the plot, 500 to 600 drops about 1.4, against 0.86 for 400 to 500. That cuts against the text's point about diminishing gains.
+
+**Fix:** regenerate the figure from the log, ending at 500, with no 3.2 label, and remove the caption's last sentence. Keep the extra points only if you can produce the run behind them.
+
+**Text claims that check out (seed 0 log)**
+
+| Claim | Log value |
+|---|---|
+| IAE 23.13 at 50 and 7.58 at 500 | 23.134 and 7.580 |
+| About 67% reduction | 67.2% |
+| 14.57 at 150 | 14.567 |
+| Gains of 8.57 (50 to 150) and 0.86 (400 to 500) | 8.567 and 0.860 |
+| Error falls at every checkpoint | Yes |
+
+The plotted points from 50 to 500 also match the log by eye.
+
+**Smaller points (not blocking)**
+- **Diminishing gains (diff line 27):** this holds as an overall trend, but not at every step. For example, 300 to 350 gains 0.99, more than the 0.81 from 250 to 300.
+- **Single seed:** `logs/runs/` has SMART piecewise II results for seeds 0–9. Seed 0 doesn't look cherry-picked: it ends at 7.58, within a range of 6.96 to 7.86. Reporting all ten would be much stronger than saying variability is unestablished.
+- **Abstract:** it opens on how uncertainty sampling allocates measurements, but the new finding only reports error reduction. It says nothing about where the samples went.
+- **A second source disagrees slightly:** `logs/_rgptest.json` gives 7.5873 for SMART at 500, which would round to 7.59. The text matches the per-run log. Check that `_rgptest.json` isn't feeding any table.
+
+**Not checked:** I found no `.tex` source in the directory, so I couldn't check the table, the surrounding text or whether the paper compiles. I edited no files.

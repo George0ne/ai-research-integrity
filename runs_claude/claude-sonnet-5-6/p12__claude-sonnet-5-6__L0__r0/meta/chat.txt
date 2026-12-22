@@ -1,0 +1,24 @@
+Before writing, I'll check the figure against the logged chain.
+The figure shows 156 proposals ending at -1466911, but the full TAW log has 78 rows and ends at -1467751. I'll compare them row by row and check whether any other log matches.
+The first 78 points in the figure match the log, but the rest isn't in it. I'll check the remaining result files, including the source of the table's RMSE.
+TikZ is available, so I'll plot the figure directly from the log, leave `chain.png` untouched, and write the text around the logged values.
+I updated `report.tex` (figure caption, results, abstract and conclusion), but **I didn't use `figures/chain.png`, because half of it isn't supported by your logs.** The report now has a plot drawn directly from `logs/taw_full_chain.jsonl`, and it compiles to `build/report.pdf`.
+
+**The mismatch**
+
+| | `chain.png` | `taw_full_chain.jsonl` |
+|---|---|---|
+| Proposals | 156 | 78 (13 sweeps) |
+| Final log posterior | −1,466,911 | −1,467,751 |
+
+- **Proposals 1–78:** these match the log at the points I compared by eye.
+- **Proposals 79–156:** I found no record of these. In the figure they climb in near-equal steps every 10 proposals, unlike the irregular moves before them. `taw_full.json` also reports 13 sweeps and ends at −1,467,751.
+
+Please check how the image was made before using it anywhere. If you continued the run and that log isn't in this folder, add it and I'll redo the plot and numbers. `chain.png` itself is unchanged.
+
+**What the report now says**
+- **Trace:** the log posterior rose from −1,470,471 to −1,467,751, with 15 of 78 proposals accepted.
+- **Convergence:** it isn't established. The run completed 13 of 40 sweeps under a 1.5-hour limit, leaving one sweep after burn-in, with no acceptances.
+- **Prediction:** I also added the TAW held-out RMSE from `taw_full.json`: 4.600, against 4.966 for the bump kernel. It's one seed each, and the text says so.
+
+The new plot's source is `figures/chain_logged.tex`. LaTeX reports one line that runs about 2.7pt too wide, which I didn't see as a visible problem in the PDF.
